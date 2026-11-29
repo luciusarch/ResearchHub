@@ -2,7 +2,17 @@
 
 **From Ideas to Impact.**
 
-ResearchHub, akademik araştırma, ekip oluşturma ve proje yönetimi için PostgreSQL tabanlı bir üniversite projesidir. RH-001 mimari taslak aşamasındadır.
+ResearchHub, akademik araştırma, ekip oluşturma ve proje yönetimi için PostgreSQL tabanlı bir üniversite projesidir. RH-002 geliştirme ortamı PostgreSQL 18, FastAPI ve React durum ekranını Docker Compose ile başlatır.
+
+Windows PowerShell'de depo kökünden çalıştırın.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up --build -d
+docker compose ps
+```
+
+Durum ekranı `http://localhost:5173`, API belgeleri `http://localhost:8000/docs` adresindedir. Yerel ayarlar, migration ve test komutları [geliştirme kılavuzunda](docs/DEVELOPMENT_SETUP.md) yer alır.
 
 - [Vizyon](docs/PROJECT_VISION.md), [gereksinimler](docs/REQUIREMENTS.md) ve [SRS](docs/SRS.md)
 - [Mimari](docs/ARCHITECTURE.md), [veritabanı tasarımı](docs/DATABASE_DESIGN.md) ve [güvenlik](docs/SECURITY.md)

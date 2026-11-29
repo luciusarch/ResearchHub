@@ -1,6 +1,6 @@
 # Akademik kabul matrisi
 
-Toplam azami 100 puan. Aşağıda tasarlanan uygulama ve kanıtlar yer alır. Durumlar PLANNED, IN_PROGRESS, IMPLEMENTED, TESTED, VERIFIED ve BLOCKED. Tüm ölçütler PLANNED; kazanılmış puan kaydedilmedi.
+Toplam azami 100 puan. Aşağıda tasarlanan uygulama ve kanıtlar yer alır. Durumlar PLANNED, IN_PROGRESS, IMPLEMENTED, TESTED, VERIFIED ve BLOCKED. Tüm ölçütler PLANNED. Kazanılmış puan kaydedilmedi. [RH-002 altyapı doğrulaması](evidence/RH-002.md), AC-03 ve AC-10 için gerçek PostgreSQL ve web bağlantısını hazırlar. Akademik kanıtlar ilgili şema ve iş akışı görevlerinde üretilecek.
 
 | ID / azami | Öğretim ölçütü ve uygulama / nesneler | Arayüz | Yöntem ve olumlu test | Olumsuz test | Performans kanıtı | Sunum kanıtı | Durum |
 |---|---|---|---|---|---|---|---|
