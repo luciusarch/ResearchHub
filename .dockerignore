@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/**
+!database/
+!database/alembic.ini
+!database/migrations/
+!database/migrations/**
+**/.env*
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.py[cod]

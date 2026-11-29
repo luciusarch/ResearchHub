@@ -1,7 +1,9 @@
 # Proje durumu
 
-RH-001 mimari kararlar, veri sözlüğü, SQL sözleşmeleri ve akademik izlenebilirlik taslaklarını kapsar. Sekiz kaynak belge incelendi ve Markdown çıkarımı tamamlandı. Bulgular kararlarla eşlendi. [Manifestoyu](research/MANIFEST.md) ve [denetim taslağını](RESEARCH_AUDIT.md) inceleyin.
+RH-001 mimari kararlar, veri sözlüğü, SQL sözleşmeleri ve akademik izlenebilirlik taslaklarını kapsar. Sekiz kaynak belge incelendi ve Markdown çıkarımı tamamlandı. Bulgular kararlarla eşlendi. [Manifesto](research/MANIFEST.md) · [Araştırma denetimi](RESEARCH_AUDIT.md) · [RH-001 doğrulaması](evidence/RH-001.md)
 
-Tüm akademik gereksinimler PLANNED. PostgreSQL 18 çalışma zamanı, SQL nesneleri, API, arayüz, uygulama testleri ve ölçümler henüz bu görevde yürütülmedi. Önerilen sonraki görev RH-002; dış atıf ve çalışma zamanı doğrulaması ilgili sonraki görevlerde yapılır.
+RH-002 **TESTED**. Sabit imaj ve paketlerle Compose ortamı, PostgreSQL 18 bağlantısı, API sağlık uçları, Alembic başlangıç revizyonu ve React durum ekranı bulut Linux ortamında doğrulandı. GitHub Actions koşusu ve Windows Docker Desktop doğrulaması bekliyor. [Kurulum kılavuzu](DEVELOPMENT_SETUP.md) · [RH-002 doğrulaması](evidence/RH-002.md)
 
-Açık kararlar: mimari onay, RH-002 sürüm pinleri, veri saklama süresi, bağımsız proje onay yetkisinin işletimsel onayı, çoklu çağrı desteği ve tavsiye eşiği kalibrasyonu. [Yol haritası](../ROADMAP.md) ve [doğrulama kaydı](evidence/RH-001.md) ilerlemeyi izler.
+Tüm akademik gereksinimler PLANNED. Sonraki görev RH-003, tasarlanan alan şemasını ve Alembic revizyonlarını ekleyecek. [Akademik kabul matrisi](ACCEPTANCE_MATRIX.md) · [Yol haritası](../ROADMAP.md)
+
+Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

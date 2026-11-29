@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ResearchHub local settings and frontend output
+.env.*
+!.env.example
+node_modules/
+*.tsbuildinfo

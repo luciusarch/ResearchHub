@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #102745;
+  --color-primary: #2563eb;
+  --color-teal: #0d9488;
+  --color-surface: #f4f7fb;
+}
+
+body {
+  @apply bg-surface text-navy antialiased;
+}
+
+.status-page {
+  @apply mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-20;
+}
+
+.brand {
+  @apply mb-8 border-l-4 border-primary pl-4;
+}
+
+.brand p {
+  @apply text-sm font-semibold text-primary;
+}
+
+.brand h1 {
+  @apply mt-1 text-4xl font-bold tracking-tight sm:text-6xl;
+}
+
+.status-panel {
+  @apply rounded-2xl border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-8;
+}
+
+.status-panel h2 {
+  @apply mb-3 text-xl font-semibold;
+}
+
+.status-item {
+  @apply flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-4 last:border-0;
+}
+
+.status-item dt,
+.indicator {
+  @apply flex items-center gap-2;
+}
+
+.status-item dt {
+  @apply font-medium;
+}
+
+.status-item dt svg {
+  @apply shrink-0 text-slate-500;
+}
+
+.indicator {
+  @apply rounded-full px-3 py-1 text-sm font-medium;
+}
+
+.indicator.loading {
+  @apply bg-blue-50 text-blue-800;
+}
+
+.indicator.connected,
+.indicator.running {
+  @apply bg-teal/10 text-teal-800;
+}
+
+.indicator.unavailable {
+  @apply bg-red-50 text-red-800;
+}

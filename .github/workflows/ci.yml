@@ -1,0 +1,55 @@
+name: Development checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Validate Docker Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+
+      - name: Install locked dependencies and start PostgreSQL 18, API and web
+        run: docker compose up --build -d --wait --wait-timeout 90
+
+      - name: Validate Python syntax and run backend unit tests
+        run: |
+          docker compose exec -T backend python -m compileall -q app tests ../database/migrations
+          docker compose exec -T backend python -m pytest -q tests/unit
+
+      - name: Run PostgreSQL integration tests and verify migrations
+        run: |
+          docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/integration
+          docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head
+          docker compose exec -T backend alembic -c ../database/alembic.ini current --check-heads
+
+      - name: Run frontend type checks, tests and production build
+        run: |
+          docker compose exec -T frontend npm run typecheck
+          docker compose exec -T frontend npm test
+          docker compose exec -T frontend npm run build
+
+      - name: Verify frontend and same-origin health proxy
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:5173/ | grep -F '<div id="root">'
+          curl --fail --silent --show-error http://127.0.0.1:5173/health/ready | grep -F '"status":"ready"'
+
+      - name: Stop CI services
+        if: always()
+        run: |
+          if test -f .env; then
+            docker compose down
+          fi
