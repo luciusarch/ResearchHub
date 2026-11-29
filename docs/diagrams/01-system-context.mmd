@@ -1,0 +1,9 @@
+%% RH-001 proposed architecture
+flowchart LR
+  Users["Öğrenci, lider, danışman, koordinatör, değerlendirici, yönetici, denetçi"]
+  Browser["ResearchHub web arayüzü"]
+  App["FastAPI"]
+  DB[("PostgreSQL 18")]
+  Evidence["Temizlenmiş akademik kanıt"]
+  Users --> Browser --> App --> DB
+  Evidence --> App

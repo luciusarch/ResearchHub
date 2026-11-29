@@ -1,0 +1,9 @@
+%% RH-001 proposed architecture
+flowchart TD
+  Start["pending masraf"] --> Auth{"Yetkili ve talep eden dışında mı?"}
+  Auth -->|Hayır| Fail["İşlem geri alınır"]
+  Auth -->|Evet| Lock["Önce bütçe sonra masraf kilidi"]
+  Lock --> Rule{"Hâlâ pending ve bakiye yeterli mi?"}
+  Rule -->|Hayır| Fail
+  Rule -->|Evet| Approve["approved ve izin listeli denetim olayı"]
+  Approve --> Done["Commit ve hesaplanan yeni bakiye"]

@@ -1,0 +1,16 @@
+# Performans planı
+
+RH-011, PostgreSQL 18'de sabit rastgele tohum ve UTC referans anı ile 1.000, 10.000 ve 100.000 tasks satırı üretir. Her 100 görev için yaklaşık bir proje, üç üyelik, beş gider ve projelerin yarısı için bir fırsat/başvuru oluşturulur. Proje yükleri hem eşit hem çarpık dağılımla ölçülür. Durum ve son tarih histogramları ile tanım dosyası kanıt kümesine yazılır.
+
+| İş yükü | Aday indeks | Gerekçe |
+|---|---|---|
+| Proje görev listesi ve keyset | tasks (project_id, updated_at DESC, id DESC) | Proje eşitliği ve kararlı sıra |
+| üye iş yükü | tasks (project_id, assignee_id, status) | Atanan üye ve görev filtresi |
+| açık fırsat | opportunities (status, closes_at, id) | Durum, tarih aralığı ve keyset |
+| onaylı gider toplamı | expenses (budget_id, status) | Bütçe eşitliği ve durum seçiciliği |
+
+Zorunlu PK ve UNIQUE indeksleri her yapılandırmada korunur. İlgili FK erişim indeksleri iş yüküyle gerekçelendirilir. Baseline ile her aday ayrı karşılaştırılır. Aynı snapshot, sorgu, parametre, kullanıcı/RLS profili ve PostgreSQL ayarında ANALYZE sonrası iki ısınma ve yedi ölçüm kullanılır. Eşdeğer çıktı ve sıralama kontrol edilir. Sorgu ve indeks sırası dönüşümlü tutulur. Soğuk önbellek ancak kontrollü tekrar kurulabiliyorsa ayrıca ölçülür.
+
+EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) yalnız güvenli test örneğinde çalıştırılır. Yazma senaryolarında izole fixture ve rollback gerekir. Planlama ve yürütme zamanı, medyan ve min/max, shared hit/read, temp read/write, tahmini ve gerçekleşen satır, tarama türü ve indeks boyutu kaydedilir. Ek yazma maliyeti ve bellek baskısı rapora girer. Sürüm, donanım/limit, yapılandırma, veri tohumu, sorgu ve revizyon [kanıta](evidence/README.md) eklenir. Bir indeks taraması zorunlu sonuç değildir.
+
+Kaynak §2 senaryolarından kategori filtreli fırsat, Kanban ve denetim tarih aralığı ana profillerdir. Gözlemevi için audit_logs (occurred_at, id) B-tree ve BRIN (occurred_at) bağımsız adaylardır. Denetim keyset sırası occurred_at DESC, id DESC. FTS için aynı tokenizer ve aynı arama semantiğiyle GIN etkisi, Katman 2'de ayrıca ölçülür. Aday skorları için aynı filtreler ve aynı sıralama korunarak user_skills (skill_id, proficiency, user_id) denenir. Covering tek başına heap erişimini kaldırmayı garanti etmez. Sorgu çıkışı yalnız sentetik veride alınarak planın sabit değerleri ve iç metaverisi izin listesiyle temizlenir.

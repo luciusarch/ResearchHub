@@ -1,0 +1,23 @@
+# UI ve UX tasarımı
+
+Sol kalıcı menü, üst bölümde konum, dil ve kullanıcı menüsü; dar ekranda klavye erişimli açılır menü. #102745 başlık ve menü, #2563EB birincil eylem, #0D9488 vurgu, #F4F7FB zemin ve #FFFFFF kart. Teal küçük yazılarda kontrast testi gerekir. Tutarlı yuvarlatma, 4/8 tabanlı aralık, okunaklı sans, görünür odak ve WCAG AA hedefi. Her veri alanı yükleme, boş veri ve tekrar denenebilir hata mesajı içerir. Rol menüsü görünümü yönetir, erişimi API ve DB uygular.
+
+| Sayfa | Ana kullanım | Katman |
+|---|---|---|
+| Giriş | Form, güvenli hata, odak ve klavye | 1 |
+| Dashboard | Canlı ilerleme, bütçe, görev, süre, etkinlik ve fırsat kartları | 1 |
+| Fırsatlar | Filtre, sıralama, koşul, son tarih | 1 |
+| Projeler | Rol kapsamlı proje listesi ve oluşturma | 1 |
+| Proje ayrıntısı | Üye, görev, kilometre taşı, aktivite | 1 |
+| Kanban | Durum düğmeleri ve atama; klavye eşdeğerli sürükleme daha sonra | 1/2 |
+| Akıllı ekip | Açık beceriler, rızalı adaylar, puan bileşenleri | 2 |
+| Araştırma kütüphanesi | DOI, bağlantı, not ve arama | 2 |
+| Mentor merkezi | Danışman, takvim, geri bildirim ve iş yükü | 2 |
+| Bütçe | Tahsis, masraf, kalan ve karar durumu | 1 |
+| Başvurular | Form, zaman penceresi ve yayımlanmış sonuç | 1 |
+| Analiz | Trend, kırılım ve tablo karşılığı olan Recharts grafikler | 2 |
+| Gözlemevi | İzinli envanter, deney ve kabul kanıtları | 1 |
+| Yönetim | Hesap, rol ve temizlenmiş denetim | 1 |
+| Kullanıcı ayarları | Profil ve dil tercihi | 1 |
+
+Öncelik Türkçe arayüz, çeviri anahtarları ve Intl tabanlı tarih/para biçimleme. İngilizce taslak etiketleri erken, tam çeviri Katman 3. Açık tema önce, koyu tema Katman 3. Ekran okuyucu, klavye, mobil taşma, grafik tablo karşılığı ve boş veri kabul ölçütleridir.

@@ -1,0 +1,18 @@
+# Test planı
+
+| Test grubu | Ölçüt | Yöntem ve olumsuz örnek |
+|---|---|---|
+| Gerçek PostgreSQL, kurulum ve migrations | AC-01/02/03/04 | Boş DB ve yeniden yükseltme, bozuk FK ve şema farkı |
+| Kısıt, atomiklik ve rollback | AC-03/04/06 | PK/FK/UNIQUE/NOT NULL/CHECK ihlalleri, kırılan işlemde yazı yok |
+| Prosedür | AC-06 | Gerçek CALL ve OUT, iş kuralı/SQLSTATE testleri |
+| Eşzamanlılık | AC-03/06 | İki bağlantı ve bariyer, son koltuk ve bütçe aşımı |
+| Görünümler | AC-07 | Çoklu çocuk fixture, boşlar, RLS ve sonuç doğruluğu |
+| Fonksiyonlar | AC-08 | NULL, sınır, gizli proje, deterministik öneri |
+| RLS ve maske | AC-09 | Kapsam geçişi, doğrudan erişim, rol ve bağlantı havuzu |
+| API kimlik ve doğrulama | AC-09/10 | JWT süresi/issuer/rol, hatalı alan ve yetkisiz yazma |
+| Vitest bileşenleri | AC-10 | Yüklenme, erişilebilir boş/hata/başarı durumları |
+| Playwright uçtan uca | AC-09/10 | Gerçek DB destekli proje, başvuru ve gider. İkinci rol kapsam dışı |
+| Performans | AC-05 | Eşdeğer sorgular, tekrarlı plan ve tampon verisi |
+| Akademik kabul | AC-01–10 | Matris satırı başına demo ve gerçek test/ölçüm çıktısı |
+
+Pytest, gerçek PostgreSQL 18 üzerine migration kurar. Her test ayrı işlem/fixture alır. Paralel yarış testleri farklı bağlantıları kullanır. CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.

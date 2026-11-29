@@ -1,0 +1,9 @@
+%% RH-001 proposed architecture
+flowchart TD
+  Request["Yetkili proje için öneri"] --> Limit{"Boş ekip koltuğu var mı?"}
+  Limit -->|Hayır| Empty["Boş sonuç"]
+  Limit -->|Evet| Gap["Ekip beceri açığını hesapla"]
+  Gap --> Filter["Aktif, rızalı ve uygun adayları filtrele"]
+  Filter --> Score["Açık, müsaitlik, ilgi ve deneyim bileşenleri"]
+  Score --> Sort["Skor azalan, user_id artan"]
+  Sort --> Show["Maskeli profil ve bileşen açıklaması"]
