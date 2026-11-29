@@ -1,0 +1,33 @@
+%% RH-001 proposed architecture
+erDiagram
+  users ||--o{ user_roles : receives
+  roles ||--o{ user_roles : grants
+  users ||--o{ user_skills : has
+  skills ||--o{ user_skills : classifies
+  users ||--o{ opportunities : coordinates
+  opportunities o|--o{ projects : governs
+  users ||--o{ projects : creates
+  projects ||--o{ project_members : includes
+  users ||--o{ project_members : joins
+  projects ||--o{ project_skills : needs
+  skills ||--o{ project_skills : defines
+  projects ||--o{ project_advisors : assigns
+  users ||--o{ project_advisors : advises
+  project_advisors ||--o{ mentor_sessions : conducts
+  projects ||--o{ milestones : plans
+  projects ||--o{ tasks : contains
+  milestones o|--o{ tasks : groups
+  project_members o|--o{ tasks : accepts
+  projects ||--o{ research_resources : cites
+  users ||--o{ research_resources : adds
+  projects ||--o| budgets : has
+  budgets ||--o{ expenses : funds
+  users ||--o{ expenses : requests
+  users o|--o{ expenses : decides
+  projects ||--o| applications : submits
+  opportunities ||--o{ applications : receives
+  users ||--o{ applications : submits_as_lead
+  applications ||--o{ application_evaluations : evaluated_by
+  users ||--o{ application_evaluations : evaluates
+  users o|--o{ audit_logs : acts
+  users ||--o| recommendation_profiles : opts_in

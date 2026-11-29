@@ -1,0 +1,8 @@
+%% RH-001 proposed architecture
+flowchart LR
+  Contract["Onaylı model ve ADR"] --> Rev["Alembic revizyonu, yerel SQL"]
+  Rev --> Clean["Boş DB kurulum"]
+  Rev --> Upgrade["Önceki sürümden yükselt"]
+  Clean --> Checks["Kısıt, rutin ve rol testleri"]
+  Upgrade --> Checks
+  Checks --> Review["Revizyon ve dönüş kanıtı"]

@@ -1,0 +1,8 @@
+# Normalizasyon ve bütünlük
+
+- **1NF.** Kullanıcı becerileri veya roller CSV/dizi olarak saklanmaz. İzin listeli denetim JSONB'si işlem bağlamını belgeleyen ve iş kurallarında sorgulanmayan olay yüküdür.
+- **2NF.** (user_id, skill_id) → proficiency, (project_id, skill_id) → required_level, required_count, (project_id,user_id) → member_role, joined_at, ended_at ve (application_id,evaluator_id) → score, feedback, published_at. Beceri adı yalnız skill_id tarafından belirlenir ve bağlantı tablolarında yer almaz.
+- **3NF.** opportunity_id → category, closes_at ve max_team_size tek kaynaktan okunur. budget_id → project_id, allocated_amount, currency. expense_id → budget_id, amount, status ve currency bütçede kalır. Rol adı roles tablosunda, kullanıcı bilgisi users tablosundadır.
+- **Anomaliler.** Beceriyi üye oluşturmadan ekleyebilmek yerleştirme anomalisini, kapasiteyi her üyede çoğaltmamak güncelleme anomalisini, son beceri bağlantısını kaldırınca beceri sözlüğünü kaybetmemek silme anomalisini önler.
+- **Bilinçli yedeklilik.** applications.opportunity_id ile proje üzerinden bulunan fırsat arasında geçişli bağımlılık vardır. Alan, başvurunun kalıcı fırsat kimliğini ve bildirim kapsamını açık tutar. Bileşik FK iki değeri birlikte doğrular. Başvurusu olan projenin fırsatı değiştirilemez. tasks.project_id, bileşik atama ve kilometre taşı FK'lerinde kapsamı kanıtlamak için tutulur. Bu alanlar ve olay anlık görüntüleri dışında türetilmiş ilerleme, kalan bakiye veya toplam skor saklanmaz.
+- **İşlem kuralları.** Kapasite ve bütçe satır kilitleri ile seri hale getirilir. Zorunlu lider varlığı işlem sonuna ertelenmiş kontrol gerektirir. FK kontrolleri, aynı anda üye devre dışı bırakma ve atama gibi iş kurallarının yerini tutmaz.

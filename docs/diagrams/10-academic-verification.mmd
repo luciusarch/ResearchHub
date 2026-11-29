@@ -1,0 +1,9 @@
+%% RH-001 proposed architecture
+flowchart TD
+  Rubric["AC-01 ile AC-10"] --> Matrix["Nesne, ekran ve test eşlemesi"]
+  Matrix --> Implement["Uygulama ve sentetik örnek"]
+  Implement --> Evidence["Gerçek test, benchmark ve demo kanıtı"]
+  Evidence --> Gate{"Kabul ölçütü doğrulandı mı?"}
+  Gate -->|Evet| Verified["VERIFIED"]
+  Gate -->|Hayır| Track["Eksik sonucu kaydet"]
+  Track --> Implement

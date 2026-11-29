@@ -1,0 +1,43 @@
+# ResearchHub yol haritası
+
+Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademik son teslim 27 Aralık 2026 saat 23:59. S/M/L göreli karmaşıklıktır. Aynı tarih aralığındaki bağımsız görevlerin paralel yürütülebilmesi varsayılmıştır. Kapasite daralırsa Katman 2 ertelenir. Her satırın kabulü belirtilen kanıtla yapılır.
+
+| Görev | Amaç / teslim | Bağımlılıklar | Öncelik / karmaşıklık | Önerilen dal | Kabul ve doğrulama | AC |
+|---|---|---|---|---|---|---|
+| RH-001 | Kaynak denetimi, mimari, sözlük | — | P1/L | docs/rh-001-project-foundation | 8 kaynak, 11 ADR ve 10 ölçüt belge denetimi | 01–10 |
+| RH-002 | Compose ve sabit sürümler | RH-001 | P1/M | infra/rh-002-development-environment | Temiz Compose, Postgres 18 sorgusu ve servis sağlık kontrolü | 03/10 |
+| RH-003 | Şema ve Alembic revizyonları | RH-002 | P1/L | db/rh-003-schema | Boş DB head ve katalogdaki anahtar ilişkileri | 01/02/03 |
+| RH-004 | Kısıtlar ve yazma bütünlüğü | RH-003 | P1/L | db/rh-004-integrity | Olumlu ve beş tür ihlal fixture'ı, çapraz proje reddi | 03/04 |
+| RH-005 | Deterministik sentetik tohum | RH-004 | P1/M | db/rh-005-seed | İki temiz kurulum eşdeğer, kişisel veri taraması | 03/05 |
+| RH-006 | Beş prosedür | RH-004 | P1/L | db/rh-006-procedures | CALL, OUT, SQLSTATE, rollback ve yarış testleri | 03/06 |
+| RH-007 | Sekiz görünüm | RH-004 | P1/M | db/rh-007-views | Boş ve fan-out fixture. Maske ifadesi RH-008 ile tamamlanır | 07 |
+| RH-008 | Kanonik UDF'ler | RH-004 | P1/M | db/rh-008-functions | Önce saf maskeyi yayımla, RH-007 raporlarıyla skalerleri bağla; sınır ve null testleri | 08 |
+| RH-009 | Roller, RLS ve işlem bağlamı | RH-006, RH-007, RH-008 | P1/L | db/rh-009-authorization | Gerçek rollerde RLS ret ve izin, havuz yeniden kullanım testi | 09 |
+| RH-010 | Maske, denetim ve ayrı sahipler | RH-009 | P1/M | db/rh-010-masking-audit | Ham alan reddi, audit salt ekleme ve redaksiyon | 09 |
+| RH-011 | Benchmarks ve isteğe bağlı indeksler | RH-005, RH-009 | P1/M | perf/rh-011-benchmarks | 3 ölçek, eşdeğer sorgu ve ölçüm JSON'u | 05 |
+| RH-012 | FastAPI ve kimlik | RH-003 | P1/M | api/rh-012-authentication | Gerçek giriş ve geçersiz/eskimiş JWT reddi; RH-009 sözleşmesi | 09/10 |
+| RH-013 | Temel API rotaları | RH-006, RH-007, RH-010, RH-012 | P1/L | api/rh-013-core-endpoints | Gerçek veri üzerinde yetkili ve yetkisiz istekler | 06–10 |
+| RH-014 | React temeli ve tasarım sistemi | RH-002 | P1/M | web/rh-014-design-system | Klavye, mobil ve bileşen durumları | 10 |
+| RH-015 | Dashboard ve navigasyon | RH-013, RH-014 | P1/M | web/rh-015-dashboard | Sentetik DB değişince canlı metrik değişir | 07/10 |
+| RH-016 | Fırsat ve başvuru | RH-013, RH-014 | P1/M | web/rh-016-opportunities-applications | Başvuru ve mükerrer/kapalı çağrı akışları | 03/06/10 |
+| RH-017 | Proje ve temel Kanban | RH-013, RH-014 | P1/L | web/rh-017-workspace | Üye ve görev yazma DB'den geri okunur | 03/06/10 |
+| RH-018 | Bütçe ekranı | RH-013, RH-014 | P1/M | web/rh-018-budget | Onay, ret ve aynı bakiye değerinin görünümü | 06/07/10 |
+| RH-019 | Açıklanabilir ekip önerisi | RH-024 | P2/L | feat/rh-019-team-builder | Rıza, deterministik sıra, açıklama ve ekran | 08/10 |
+| RH-020 | Kaynak ve danışman | RH-024 | P2/M | feat/rh-020-library-mentor | DOI tekilliği, atanmış danışman ve görünür not | 03/07/10 |
+| RH-021 | Gelişmiş analitik | RH-024 | P2/M | feat/rh-021-analytics | Grafikler gerçek rapor satırlarıyla eşleşir | 07/10 |
+| RH-022 | Güvenli Gözlemevi | RH-011, RH-013, RH-014 | P1/M | feat/rh-022-observatory | Envanter ve temiz planlar, izin dışı senaryo 4xx | 01/04/05/09/10 |
+| RH-023 | Yönetim | RH-013, RH-014 | P1/M | web/rh-023-administration | Rol değişikliği denetlenir, öğrenci ekran dışı | 09/10 |
+| RH-024 | Çekirdek uçtan uca | RH-015, RH-016, RH-017, RH-018, RH-022, RH-023 | P1/L | qa/rh-024-e2e | Playwright gerçek DB ile temel iş akışları | 06/09/10 |
+| RH-025 | Güvenlik, regresyon ve kabul testleri | RH-024 | P1/L | qa/rh-025-acceptance-tests | Gerçek CI raporu ve AC negatif kontrolleri | 01–10 |
+| RH-026 | Akademik denetim | RH-025 | P1/M | docs/rh-026-academic-audit | On ölçüt kanıtla izlenebilir, puan iddiası kanıta bağlı | 01–10 |
+| RH-027 | Sunum ve nihai teslim | RH-026 | P1/M | docs/rh-027-delivery | Demo provası ve tekrar üretilebilir teslim kılavuzu | 01–10 |
+
+## Takvim ve kritik yol
+
+- **29 Kasım–6 Aralık.** RH-001–005, ardından RH-006–008'in çekirdeği. RH-014 kabuk paralel başlayabilir.
+- **7–13 Aralık.** RH-006–010 ve RH-012–013. RH-011 ölçümü sentetik veri ve yetki sözleşmesiyle başlar.
+- **14–20 Aralık.** RH-011 ve RH-015–018, RH-022–024. Sürükle bırak ve geniş raporları MVP dışına al.
+- **21–24 Aralık.** RH-025–026, yalnız doğrulama ve MVP hataları. 24 Aralık iç teslim.
+- **25–26 Aralık.** RH-027 son doğrulama ve sunum. 27 Aralık yalnız akademik teslim tamponu.
+
+Kritik yol RH-001 → 002 → 003 → 004 → 006/007/008 → 009 → 010 → 013 → temel ekranlar → 024 → 025 → 026 → 027. RH-005 → 011 → 022 ve RH-014 → ekranlar birleşme kapılarıdır. RH-019–021 akademik teslimi bloke etmez.

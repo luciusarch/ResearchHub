@@ -1,0 +1,9 @@
+%% RH-001 proposed architecture
+stateDiagram-v2
+  [*] --> planning : sp_create_project
+  planning --> active
+  planning --> archived
+  active --> completed
+  active --> archived
+  completed --> archived
+  archived --> [*]

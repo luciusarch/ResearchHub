@@ -1,0 +1,15 @@
+%% RH-001 proposed architecture
+sequenceDiagram
+  actor U as Kullanıcı
+  participant W as React
+  participant A as FastAPI
+  participant D as PostgreSQL
+  U->>W: Giriş
+  W->>A: HTTPS kimlik bilgisi
+  A->>D: Kısıtlı kimlikle hash ve hesap durumu
+  A->>A: Argon2id doğrulaması
+  alt Geçerli ve aktif
+    A-->>W: Kısa ömürlü JWT
+  else Geçersiz
+    A-->>W: Genel 401
+  end

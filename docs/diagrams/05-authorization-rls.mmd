@@ -1,0 +1,9 @@
+%% RH-001 proposed architecture
+flowchart TD
+  Request["İstek ve JWT"] --> Verify{"İmza, süre ve hesap geçerli mi?"}
+  Verify -->|Hayır| Deny["Erişimi reddet"]
+  Verify -->|Evet| Tx["İşlem aç ve doğrulanmış aktör bağlamını kur"]
+  Tx --> Rule{"İşlem yetkisi ve satır kapsamı var mı?"}
+  Rule -->|Hayır| Deny
+  Rule -->|Evet| Query["RLS ve GRANT altında SQL, gerekiyorsa maskeli görünüm"]
+  Query --> Finish["Commit veya rollback, ardından havuza iade"]

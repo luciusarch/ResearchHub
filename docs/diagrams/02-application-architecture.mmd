@@ -1,0 +1,10 @@
+%% RH-001 proposed architecture
+flowchart TB
+  Web["React ve TanStack Query"]
+  Contracts["FastAPI ve Pydantic"]
+  Service["Kimlik, iş komutları, rapor kapısı"]
+  Session["SQLAlchemy 2 ve Psycopg işlemi"]
+  DB[("PostgreSQL 18: RLS, kısıtlar ve yerel SQL")]
+  Migrate["Alembic revizyonları"]
+  Web -->|HTTPS| Contracts --> Service --> Session --> DB
+  Migrate --> DB
