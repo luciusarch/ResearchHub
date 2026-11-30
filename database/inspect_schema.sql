@@ -50,6 +50,8 @@ ORDER BY t.relname, c.contype, c.conname;
 SELECT t.relname AS domain_table, i.relname AS index_name,
        CASE
            WHEN c.oid IS NOT NULL THEN 'supports PK/UNIQUE constraint'
+           WHEN x.indisunique AND x.indpred IS NOT NULL THEN 'enforces partial unique index'
+           WHEN x.indisunique AND x.indexprs IS NOT NULL THEN 'enforces unique expression index'
            WHEN x.indisunique THEN 'enforces unique index'
            ELSE 'other index'
        END AS purpose,
@@ -60,5 +62,46 @@ JOIN pg_catalog.pg_class AS i ON i.oid = x.indexrelid
 LEFT JOIN pg_catalog.pg_constraint AS c
     ON c.conindid = x.indexrelid AND c.conrelid = t.oid AND c.contype IN ('p', 'u')
 ORDER BY t.relname, i.relname;
+
+SELECT count(*) AS domain_indexes,
+       count(*) FILTER (WHERE x.indisunique AND x.indexprs IS NOT NULL)
+           AS unique_expression_indexes,
+       count(*) FILTER (WHERE x.indisunique AND x.indpred IS NOT NULL)
+           AS unique_partial_indexes
+FROM pg_catalog.pg_index AS x
+JOIN rh_schema_tables AS t ON t.oid = x.indrelid;
+
+SELECT count(*) FILTER (WHERE g.tgconstraint = 0) AS regular_triggers,
+       count(*) FILTER (WHERE g.tgconstraint <> 0) AS constraint_triggers,
+       count(*) FILTER (WHERE g.tgdeferrable) AS deferrable_triggers,
+       count(*) FILTER (WHERE g.tginitdeferred) AS initially_deferred_triggers
+FROM pg_catalog.pg_trigger AS g
+JOIN rh_schema_tables AS t ON t.oid = g.tgrelid
+WHERE NOT g.tgisinternal;
+
+SELECT t.relname AS domain_table, g.tgname AS trigger_name,
+       g.tgconstraint <> 0 AS is_constraint_trigger,
+       g.tgdeferrable, g.tginitdeferred, g.tgenabled,
+       pg_catalog.pg_get_triggerdef(g.oid) AS definition
+FROM pg_catalog.pg_trigger AS g
+JOIN rh_schema_tables AS t ON t.oid = g.tgrelid
+WHERE NOT g.tgisinternal
+ORDER BY t.relname, g.tgname;
+
+SELECT count(*) AS integrity_functions,
+       count(*) FILTER (WHERE p.prorettype = 'pg_catalog.trigger'::regtype)
+           AS trigger_functions
+FROM pg_catalog.pg_proc AS p
+JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public' AND starts_with(p.proname, 'rh004_');
+
+SELECT p.oid::regprocedure AS integrity_function,
+       p.prorettype = 'pg_catalog.trigger'::regtype AS returns_trigger,
+       p.prosecdef AS security_definer, p.provolatile AS volatility,
+       pg_catalog.pg_get_functiondef(p.oid) AS definition
+FROM pg_catalog.pg_proc AS p
+JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public' AND starts_with(p.proname, 'rh004_')
+ORDER BY p.proname, pg_catalog.pg_get_function_identity_arguments(p.oid);
 
 ROLLBACK;

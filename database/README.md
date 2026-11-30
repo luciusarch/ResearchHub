@@ -1,6 +1,6 @@
 # Veritabanı
 
-Alembic tek şema kurulum yoludur. RH-003 alan şemasını `0001_bootstrap` üzerine kurar. SQLAlchemy eşlemeleri `backend/app/db/models/` altındadır. Üretim yetkilendirmesi RH-009 ve RH-010 kapsamındadır. [Veri sözlüğü](../docs/DATA_DICTIONARY.md) · [Migration grafiği, katalog ve Windows doğrulaması](../docs/evidence/RH-003.md)
+Alembic tek şema kurulum yoludur. RH-003 alan şemasını `0001_bootstrap` üzerine kurar. SQLAlchemy eşlemeleri `backend/app/db/models/` altındadır. RH-004, `0008_currency_codes` üzerine `0009_integrity`, `0010_work_integrity` ve `0011_finance_applications` revizyonlarını kurar. Üretim yetkilendirmesi RH-009 ve RH-010 kapsamındadır. [Veri sözlüğü](../docs/DATA_DICTIONARY.md) · [Yazım kuralları](../docs/DATA_INTEGRITY.md) · [Windows doğrulaması](../docs/evidence/RH-004-windows.md)
 
 Depo kökünde, Compose servisleri çalışırken:
 
@@ -10,8 +10,9 @@ docker compose exec -T backend alembic -c ../database/alembic.ini current --chec
 docker compose exec -T backend alembic -c ../database/alembic.ini check
 docker compose exec -T db sh -c 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/inspect_schema.sql
 docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/schema
+docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/integrity
 ```
 
-Katalog betiği oturumluk görünüm kullanır ve işlemi geri alır. Sürüm tablosunu ayrı gösterir. Alan tablolarının kolonlarını, kısıtlarını ve indekslerini listeler. API hiçbir katalog sorgusu sunmaz.
+Katalog betiği oturumluk görünüm kullanır ve işlemi geri alır. Sürüm tablosunu ayrı gösterir. Alan tablolarının kolonlarını, kısıtlarını ve indekslerini, yerel tetikleyicileri ve iç bütünlük işlevlerini listeler. Katalog incelemesi geliştirici erişimiyle yürütülür.
 
-Şema testleri yetkili yerel geliştirme bağlantısıyla `template0` üzerinden benzersiz bir `rh003_test_…` veritabanı oluşturur. Yıkıcı geri dönüş ve fixture yazıları bu veritabanında çalışır. Test sonunda geçici DB silinir. Domain revizyonlarının downgrade işlemleri o revizyondaki tabloları ve satırları kaldırır. Normal geliştirme veritabanında yalnız ileri geçişi uygulayın.
+Şema ve bütünlük testleri yetkili geliştirme bağlantısıyla `template0` üzerinden benzersiz geçici veritabanları oluşturur. Geri dönüş ve sentetik test yazımları bu veritabanlarında çalışır. RH-004 revizyonları mevcut veriyi önceden denetler ve ihlal durumunda hata ile geri alınır. Düzeltilecek veriyi ve ilgili kuralı inceleyip yeniden yükseltin. RH-004’ten RH-003’e dönüş tetikleyici, fonksiyon, ek CHECK ve kısmi indeksi kaldırır. Daha eski tablolama revizyonlarına dönüş ilgili tablolardaki veriyi de kaldırabilir. Normal geliştirme veritabanında yalnız ileri geçişi uygulayın.

@@ -1,0 +1,1125 @@
+Pager usage is off.
+Output format is unaligned.
+BEGIN
+CREATE VIEW
+version
+PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+version_num
+0011_finance_applications
+(1 row)
+domain_tables
+20
+(1 row)
+columns|not_null_columns|identity_columns
+114|89|13
+(1 row)
+primary_keys|foreign_keys|unique_constraints|checks|composite_keys
+20|30|6|33|13
+(1 row)
+domain_table
+application_evaluations
+applications
+audit_logs
+budgets
+expenses
+mentor_sessions
+milestones
+opportunities
+project_advisors
+project_members
+project_skills
+projects
+recommendation_profiles
+research_resources
+roles
+skills
+tasks
+user_roles
+user_skills
+users
+(20 rows)
+domain_table|column_name|data_type|is_nullable|column_default|identity_generation
+application_evaluations|application_id|bigint|NO||
+application_evaluations|evaluator_id|bigint|NO||
+application_evaluations|score|numeric(5,2)|YES||
+application_evaluations|feedback|text|YES||
+application_evaluations|published_at|timestamp with time zone|YES||
+applications|id|bigint|NO||ALWAYS
+applications|project_id|bigint|NO||
+applications|opportunity_id|bigint|NO||
+applications|submitted_by|bigint|NO||
+applications|submitted_at|timestamp with time zone|NO||
+applications|status|text|NO||
+audit_logs|id|bigint|NO||ALWAYS
+audit_logs|actor_id|bigint|YES||
+audit_logs|action|text|NO||
+audit_logs|entity_type|text|NO||
+audit_logs|entity_id|bigint|NO||
+audit_logs|occurred_at|timestamp with time zone|NO||
+audit_logs|old_data|jsonb|YES||
+audit_logs|new_data|jsonb|YES||
+budgets|id|bigint|NO||ALWAYS
+budgets|project_id|bigint|NO||
+budgets|allocated_amount|numeric(14,2)|NO||
+budgets|currency|text|NO||
+expenses|id|bigint|NO||ALWAYS
+expenses|budget_id|bigint|NO||
+expenses|requester_id|bigint|NO||
+expenses|decided_by|bigint|YES||
+expenses|category|text|NO||
+expenses|amount|numeric(14,2)|NO||
+expenses|status|text|NO||
+expenses|submitted_at|timestamp with time zone|NO||
+expenses|decided_at|timestamp with time zone|YES||
+mentor_sessions|id|bigint|NO||ALWAYS
+mentor_sessions|project_id|bigint|NO||
+mentor_sessions|advisor_id|bigint|NO||
+mentor_sessions|scheduled_at|timestamp with time zone|NO||
+mentor_sessions|status|text|NO||
+mentor_sessions|feedback|text|YES||
+milestones|id|bigint|NO||ALWAYS
+milestones|project_id|bigint|NO||
+milestones|title|text|NO||
+milestones|due_at|timestamp with time zone|NO||
+milestones|status|text|NO||
+opportunities|id|bigint|NO||ALWAYS
+opportunities|coordinator_id|bigint|NO||
+opportunities|title|text|NO||
+opportunities|organizer|text|NO||
+opportunities|category|text|NO||
+opportunities|eligibility_text|text|NO||
+opportunities|opens_at|timestamp with time zone|NO||
+opportunities|closes_at|timestamp with time zone|NO||
+opportunities|status|text|NO||
+opportunities|max_team_size|integer|NO||
+project_advisors|project_id|bigint|NO||
+project_advisors|advisor_id|bigint|NO||
+project_advisors|assigned_at|timestamp with time zone|NO||
+project_advisors|ended_at|timestamp with time zone|YES||
+project_members|project_id|bigint|NO||
+project_members|user_id|bigint|NO||
+project_members|member_role|text|NO||
+project_members|joined_at|timestamp with time zone|NO||
+project_members|ended_at|timestamp with time zone|YES||
+project_skills|project_id|bigint|NO||
+project_skills|skill_id|bigint|NO||
+project_skills|required_level|integer|NO||
+project_skills|required_count|integer|NO||
+projects|id|bigint|NO||ALWAYS
+projects|opportunity_id|bigint|YES||
+projects|created_by|bigint|NO||
+projects|title|text|NO||
+projects|summary|text|NO||
+projects|starts_at|timestamp with time zone|NO||
+projects|target_end_at|timestamp with time zone|YES||
+projects|status|text|NO||
+projects|independent_team_limit|integer|YES||
+projects|created_at|timestamp with time zone|NO||
+recommendation_profiles|user_id|bigint|NO||
+recommendation_profiles|availability_hours|numeric|YES||
+recommendation_profiles|interest_category|text|YES||
+recommendation_profiles|experience_count|integer|YES||
+research_resources|id|bigint|NO||ALWAYS
+research_resources|project_id|bigint|NO||
+research_resources|title|text|NO||
+research_resources|doi|text|YES||
+research_resources|url|text|YES||
+research_resources|notes|text|YES||
+research_resources|created_by|bigint|NO||
+roles|id|bigint|NO||ALWAYS
+roles|code|text|NO||
+skills|id|bigint|NO||ALWAYS
+skills|code|text|NO||
+skills|label|text|NO||
+tasks|id|bigint|NO||ALWAYS
+tasks|project_id|bigint|NO||
+tasks|milestone_id|bigint|YES||
+tasks|assignee_id|bigint|YES||
+tasks|title|text|NO||
+tasks|priority|text|NO||
+tasks|status|text|NO||
+tasks|due_at|timestamp with time zone|YES||
+tasks|completed_at|timestamp with time zone|YES||
+tasks|updated_at|timestamp with time zone|NO||
+user_roles|user_id|bigint|NO||
+user_roles|role_id|bigint|NO||
+user_skills|user_id|bigint|NO||
+user_skills|skill_id|bigint|NO||
+user_skills|proficiency|integer|NO||
+users|id|bigint|NO||ALWAYS
+users|email|text|NO||
+users|phone|text|YES||
+users|display_name|text|NO||
+users|password_hash|text|NO||
+users|is_active|boolean|NO||
+users|created_at|timestamp with time zone|NO||
+(114 rows)
+domain_table|conname|definition
+application_evaluations|ck_application_evaluations_publication|CHECK (((published_at IS NULL) OR (score IS NOT NULL)))
+application_evaluations|ck_application_evaluations_score|CHECK (((score >= (0)::numeric) AND (score <= (100)::numeric)))
+application_evaluations|fk_application_evaluations_application_id_applications|FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE RESTRICT
+application_evaluations|fk_application_evaluations_evaluator_id_users|FOREIGN KEY (evaluator_id) REFERENCES users(id) ON DELETE RESTRICT
+application_evaluations|pk_application_evaluations|PRIMARY KEY (application_id, evaluator_id)
+applications|ck_applications_status|CHECK ((status = ANY (ARRAY['submitted'::text, 'under_review'::text, 'accepted'::text, 'rejected'::text, 'withdrawn'::text])))
+applications|fk_applications_project_id_opportunity_id_projects|FOREIGN KEY (project_id, opportunity_id) REFERENCES projects(id, opportunity_id) ON DELETE RESTRICT
+applications|fk_applications_submitted_by_users|FOREIGN KEY (submitted_by) REFERENCES users(id) ON DELETE RESTRICT
+applications|pk_applications|PRIMARY KEY (id)
+applications|uq_applications_project_id_opportunity_id|UNIQUE (project_id, opportunity_id)
+audit_logs|fk_audit_logs_actor_id_users|FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE RESTRICT
+audit_logs|pk_audit_logs|PRIMARY KEY (id)
+budgets|ck_budgets_allocated_amount|CHECK (((allocated_amount >= (0)::numeric) AND (allocated_amount < 'Infinity'::numeric)))
+budgets|ck_budgets_currency_iso4217|CHECK (((currency COLLATE "C") = ANY (ARRAY['AED'::text, 'AFN'::text, 'ALL'::text, 'AMD'::text, 'AOA'::text, 'ARS'::text, 'AUD'::text, 'AWG'::text, 'AZN'::text, 'BAM'::text, 'BBD'::text, 'BDT'::text, 'BHD'::text, 'BIF'::text, 'BMD'::text, 'BND'::text, 'BOB'::text, 'BOV'::text, 'BRL'::text, 'BSD'::text, 'BTN'::text, 'BWP'::text, 'BYN'::text, 'BZD'::text, 'CAD'::text, 'CDF'::text, 'CHE'::text, 'CHF'::text, 'CHW'::text, 'CLF'::text, 'CLP'::text, 'CNY'::text, 'COP'::text, 'COU'::text, 'CRC'::text, 'CUP'::text, 'CVE'::text, 'CZK'::text, 'DJF'::text, 'DKK'::text, 'DOP'::text, 'DZD'::text, 'EGP'::text, 'ERN'::text, 'ETB'::text, 'EUR'::text, 'FJD'::text, 'FKP'::text, 'GBP'::text, 'GEL'::text, 'GHS'::text, 'GIP'::text, 'GMD'::text, 'GNF'::text, 'GTQ'::text, 'GYD'::text, 'HKD'::text, 'HNL'::text, 'HTG'::text, 'HUF'::text, 'IDR'::text, 'ILS'::text, 'INR'::text, 'IQD'::text, 'IRR'::text, 'ISK'::text, 'JMD'::text, 'JOD'::text, 'JPY'::text, 'KES'::text, 'KGS'::text, 'KHR'::text, 'KMF'::text, 'KPW'::text, 'KRW'::text, 'KWD'::text, 'KYD'::text, 'KZT'::text, 'LAK'::text, 'LBP'::text, 'LKR'::text, 'LRD'::text, 'LSL'::text, 'LYD'::text, 'MAD'::text, 'MDL'::text, 'MGA'::text, 'MKD'::text, 'MMK'::text, 'MNT'::text, 'MOP'::text, 'MRU'::text, 'MUR'::text, 'MVR'::text, 'MWK'::text, 'MXN'::text, 'MXV'::text, 'MYR'::text, 'MZN'::text, 'NAD'::text, 'NGN'::text, 'NIO'::text, 'NOK'::text, 'NPR'::text, 'NZD'::text, 'OMR'::text, 'PAB'::text, 'PEN'::text, 'PGK'::text, 'PHP'::text, 'PKR'::text, 'PLN'::text, 'PYG'::text, 'QAR'::text, 'RON'::text, 'RSD'::text, 'RUB'::text, 'RWF'::text, 'SAR'::text, 'SBD'::text, 'SCR'::text, 'SDG'::text, 'SEK'::text, 'SGD'::text, 'SHP'::text, 'SLE'::text, 'SOS'::text, 'SRD'::text, 'SSP'::text, 'STN'::text, 'SVC'::text, 'SYP'::text, 'SZL'::text, 'THB'::text, 'TJS'::text, 'TMT'::text, 'TND'::text, 'TOP'::text, 'TRY'::text, 'TTD'::text, 'TWD'::text, 'TZS'::text, 'UAH'::text, 'UGX'::text, 'USD'::text, 'USN'::text, 'UYI'::text, 'UYU'::text, 'UYW'::text, 'UZS'::text, 'VED'::text, 'VES'::text, 'VND'::text, 'VUV'::text, 'WST'::text, 'XAD'::text, 'XAF'::text, 'XAG'::text, 'XAU'::text, 'XBA'::text, 'XBB'::text, 'XBC'::text, 'XBD'::text, 'XCD'::text, 'XCG'::text, 'XDR'::text, 'XOF'::text, 'XPD'::text, 'XPF'::text, 'XPT'::text, 'XSU'::text, 'XTS'::text, 'XUA'::text, 'XXX'::text, 'YER'::text, 'ZAR'::text, 'ZMW'::text, 'ZWG'::text])))
+budgets|fk_budgets_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+budgets|pk_budgets|PRIMARY KEY (id)
+budgets|uq_budgets_project_id|UNIQUE (project_id)
+expenses|ck_expenses_amount|CHECK (((amount > (0)::numeric) AND (amount < 'Infinity'::numeric)))
+expenses|ck_expenses_decision_pair|CHECK (((decided_by IS NULL) = (decided_at IS NULL)))
+expenses|ck_expenses_decision_status|CHECK ((((status = 'pending'::text) AND (decided_at IS NULL)) OR ((status = ANY (ARRAY['approved'::text, 'rejected'::text])) AND (decided_at IS NOT NULL)) OR (status = 'cancelled'::text)))
+expenses|ck_expenses_decision_time|CHECK ((decided_at >= submitted_at))
+expenses|ck_expenses_no_self_approval|CHECK (((status <> 'approved'::text) OR (decided_by <> requester_id)))
+expenses|ck_expenses_status|CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'cancelled'::text])))
+expenses|fk_expenses_budget_id_budgets|FOREIGN KEY (budget_id) REFERENCES budgets(id) ON DELETE RESTRICT
+expenses|fk_expenses_decided_by_users|FOREIGN KEY (decided_by) REFERENCES users(id) ON DELETE RESTRICT
+expenses|fk_expenses_requester_id_users|FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE RESTRICT
+expenses|pk_expenses|PRIMARY KEY (id)
+mentor_sessions|ck_mentor_sessions_status|CHECK ((status = ANY (ARRAY['scheduled'::text, 'completed'::text, 'cancelled'::text])))
+mentor_sessions|fk_mentor_sessions_project_id_advisor_id_project_advisors|FOREIGN KEY (project_id, advisor_id) REFERENCES project_advisors(project_id, advisor_id) ON DELETE RESTRICT
+mentor_sessions|pk_mentor_sessions|PRIMARY KEY (id)
+milestones|ck_milestones_status|CHECK ((status = ANY (ARRAY['open'::text, 'done'::text, 'cancelled'::text])))
+milestones|fk_milestones_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+milestones|pk_milestones|PRIMARY KEY (id)
+milestones|uq_milestones_project_id_id|UNIQUE (project_id, id)
+opportunities|ck_opportunities_max_team_size|CHECK ((max_team_size > 0))
+opportunities|ck_opportunities_status|CHECK ((status = ANY (ARRAY['draft'::text, 'open'::text, 'closed'::text])))
+opportunities|ck_opportunities_window|CHECK ((closes_at > opens_at))
+opportunities|fk_opportunities_coordinator_id_users|FOREIGN KEY (coordinator_id) REFERENCES users(id) ON DELETE RESTRICT
+opportunities|pk_opportunities|PRIMARY KEY (id)
+project_advisors|ck_project_advisors_interval|CHECK (((ended_at IS NULL) OR (ended_at >= assigned_at)))
+project_advisors|fk_project_advisors_advisor_id_users|FOREIGN KEY (advisor_id) REFERENCES users(id) ON DELETE RESTRICT
+project_advisors|fk_project_advisors_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+project_advisors|pk_project_advisors|PRIMARY KEY (project_id, advisor_id)
+project_members|ck_project_members_interval|CHECK ((ended_at >= joined_at))
+project_members|ck_project_members_member_role|CHECK ((member_role = ANY (ARRAY['leader'::text, 'member'::text])))
+project_members|fk_project_members_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+project_members|fk_project_members_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+project_members|pk_project_members|PRIMARY KEY (project_id, user_id)
+project_skills|ck_project_skills_required_count|CHECK ((required_count > 0))
+project_skills|ck_project_skills_required_level|CHECK (((required_level >= 1) AND (required_level <= 5)))
+project_skills|fk_project_skills_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+project_skills|fk_project_skills_skill_id_skills|FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT
+project_skills|pk_project_skills|PRIMARY KEY (project_id, skill_id)
+projects|ck_projects_date_order|CHECK ((target_end_at >= starts_at))
+projects|ck_projects_status|CHECK ((status = ANY (ARRAY['planning'::text, 'active'::text, 'completed'::text, 'archived'::text])))
+projects|ck_projects_team_limit|CHECK ((((opportunity_id IS NULL) AND (independent_team_limit IS NOT NULL) AND (independent_team_limit > 0)) OR ((opportunity_id IS NOT NULL) AND (independent_team_limit IS NULL))))
+projects|fk_projects_created_by_users|FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT
+projects|fk_projects_opportunity_id_opportunities|FOREIGN KEY (opportunity_id) REFERENCES opportunities(id) ON DELETE RESTRICT
+projects|pk_projects|PRIMARY KEY (id)
+projects|uq_projects_id_opportunity_id|UNIQUE (id, opportunity_id)
+recommendation_profiles|ck_recommendation_profiles_availability_hours|CHECK (((availability_hours >= (0)::numeric) AND (availability_hours < 'Infinity'::numeric)))
+recommendation_profiles|ck_recommendation_profiles_experience_count|CHECK ((experience_count >= 0))
+recommendation_profiles|fk_recommendation_profiles_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+recommendation_profiles|pk_recommendation_profiles|PRIMARY KEY (user_id)
+research_resources|ck_research_resources_doi_nonblank|CHECK (((doi IS NULL) OR (btrim(doi) <> ''::text)))
+research_resources|ck_research_resources_locator|CHECK (((doi IS NOT NULL) OR (NULLIF(btrim(url), ''::text) IS NOT NULL)))
+research_resources|fk_research_resources_created_by_users|FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT
+research_resources|fk_research_resources_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+research_resources|pk_research_resources|PRIMARY KEY (id)
+roles|pk_roles|PRIMARY KEY (id)
+roles|uq_roles_code|UNIQUE (code)
+skills|pk_skills|PRIMARY KEY (id)
+skills|uq_skills_code|UNIQUE (code)
+tasks|ck_tasks_completion|CHECK ((((status = 'done'::text) AND (completed_at IS NOT NULL)) OR ((status <> ALL (ARRAY['done'::text, 'archived'::text])) AND (completed_at IS NULL)) OR (status = 'archived'::text)))
+tasks|ck_tasks_priority|CHECK ((priority = ANY (ARRAY['low'::text, 'normal'::text, 'high'::text])))
+tasks|ck_tasks_status|CHECK ((status = ANY (ARRAY['todo'::text, 'in_progress'::text, 'review'::text, 'done'::text, 'cancelled'::text, 'archived'::text])))
+tasks|fk_tasks_project_id_assignee_id_project_members|FOREIGN KEY (project_id, assignee_id) REFERENCES project_members(project_id, user_id) ON DELETE RESTRICT
+tasks|fk_tasks_project_id_milestone_id_milestones|FOREIGN KEY (project_id, milestone_id) REFERENCES milestones(project_id, id) ON DELETE RESTRICT
+tasks|fk_tasks_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+tasks|pk_tasks|PRIMARY KEY (id)
+user_roles|fk_user_roles_role_id_roles|FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT
+user_roles|fk_user_roles_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+user_roles|pk_user_roles|PRIMARY KEY (user_id, role_id)
+user_skills|ck_user_skills_proficiency|CHECK (((proficiency >= 1) AND (proficiency <= 5)))
+user_skills|fk_user_skills_skill_id_skills|FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT
+user_skills|fk_user_skills_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+user_skills|pk_user_skills|PRIMARY KEY (user_id, skill_id)
+users|ck_users_email_nonblank|CHECK ((btrim(email) <> ''::text))
+users|pk_users|PRIMARY KEY (id)
+(89 rows)
+domain_table|index_name|purpose|definition
+application_evaluations|pk_application_evaluations|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_application_evaluations ON public.application_evaluations USING btree (application_id, evaluator_id)
+applications|pk_applications|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_applications ON public.applications USING btree (id)
+applications|uq_applications_project_id_opportunity_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_applications_project_id_opportunity_id ON public.applications USING btree (project_id, opportunity_id)
+audit_logs|pk_audit_logs|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_audit_logs ON public.audit_logs USING btree (id)
+budgets|pk_budgets|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_budgets ON public.budgets USING btree (id)
+budgets|uq_budgets_project_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_budgets_project_id ON public.budgets USING btree (project_id)
+expenses|pk_expenses|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_expenses ON public.expenses USING btree (id)
+mentor_sessions|pk_mentor_sessions|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_mentor_sessions ON public.mentor_sessions USING btree (id)
+milestones|pk_milestones|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_milestones ON public.milestones USING btree (id)
+milestones|uq_milestones_project_id_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_milestones_project_id_id ON public.milestones USING btree (project_id, id)
+opportunities|pk_opportunities|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_opportunities ON public.opportunities USING btree (id)
+project_advisors|pk_project_advisors|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_project_advisors ON public.project_advisors USING btree (project_id, advisor_id)
+project_members|pk_project_members|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_project_members ON public.project_members USING btree (project_id, user_id)
+project_members|ux_project_members_active_leader|enforces partial unique index|CREATE UNIQUE INDEX ux_project_members_active_leader ON public.project_members USING btree (project_id) WHERE ((ended_at IS NULL) AND (member_role = 'leader'::text))
+project_skills|pk_project_skills|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_project_skills ON public.project_skills USING btree (project_id, skill_id)
+projects|pk_projects|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_projects ON public.projects USING btree (id)
+projects|uq_projects_id_opportunity_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_projects_id_opportunity_id ON public.projects USING btree (id, opportunity_id)
+recommendation_profiles|pk_recommendation_profiles|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_recommendation_profiles ON public.recommendation_profiles USING btree (user_id)
+research_resources|pk_research_resources|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_research_resources ON public.research_resources USING btree (id)
+research_resources|ux_research_resources_project_doi_normalized|enforces unique expression index|CREATE UNIQUE INDEX ux_research_resources_project_doi_normalized ON public.research_resources USING btree (project_id, lower(btrim(doi)))
+roles|pk_roles|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_roles ON public.roles USING btree (id)
+roles|uq_roles_code|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_roles_code ON public.roles USING btree (code)
+skills|pk_skills|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_skills ON public.skills USING btree (id)
+skills|uq_skills_code|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_skills_code ON public.skills USING btree (code)
+tasks|pk_tasks|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_tasks ON public.tasks USING btree (id)
+user_roles|pk_user_roles|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_user_roles ON public.user_roles USING btree (user_id, role_id)
+user_skills|pk_user_skills|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_user_skills ON public.user_skills USING btree (user_id, skill_id)
+users|pk_users|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_users ON public.users USING btree (id)
+users|ux_users_email_normalized|enforces unique expression index|CREATE UNIQUE INDEX ux_users_email_normalized ON public.users USING btree (lower(btrim(email)))
+(29 rows)
+domain_indexes|unique_expression_indexes|unique_partial_indexes
+29|2|1
+(1 row)
+regular_triggers|constraint_triggers|deferrable_triggers|initially_deferred_triggers
+22|4|4|4
+(1 row)
+domain_table|trigger_name|is_constraint_trigger|tgdeferrable|tginitdeferred|tgenabled|definition
+applications|rh004_application_write|f|f|f|O|CREATE TRIGGER rh004_application_write BEFORE INSERT OR DELETE OR UPDATE ON public.applications FOR EACH ROW EXECUTE FUNCTION rh004_guard_application()
+applications|rh004_applications_truncate|f|f|f|O|CREATE TRIGGER rh004_applications_truncate BEFORE TRUNCATE ON public.applications FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+budgets|rh004_budget_write|f|f|f|O|CREATE TRIGGER rh004_budget_write BEFORE INSERT OR DELETE OR UPDATE ON public.budgets FOR EACH ROW EXECUTE FUNCTION rh004_guard_budget()
+budgets|rh004_budgets_truncate|f|f|f|O|CREATE TRIGGER rh004_budgets_truncate BEFORE TRUNCATE ON public.budgets FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+expenses|rh004_expense_total|f|f|f|O|CREATE TRIGGER rh004_expense_total AFTER UPDATE ON public.expenses FOR EACH ROW EXECUTE FUNCTION rh004_verify_expense_total()
+expenses|rh004_expense_write|f|f|f|O|CREATE TRIGGER rh004_expense_write BEFORE INSERT OR DELETE OR UPDATE ON public.expenses FOR EACH ROW EXECUTE FUNCTION rh004_guard_expense()
+expenses|rh004_expenses_truncate|f|f|f|O|CREATE TRIGGER rh004_expenses_truncate BEFORE TRUNCATE ON public.expenses FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+mentor_sessions|mentor_sessions_rh004_truncate|f|f|f|O|CREATE TRIGGER mentor_sessions_rh004_truncate BEFORE TRUNCATE ON public.mentor_sessions FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+mentor_sessions|mentor_sessions_rh004_write|f|f|f|O|CREATE TRIGGER mentor_sessions_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.mentor_sessions FOR EACH ROW EXECUTE FUNCTION rh004_guard_mentor_session()
+milestones|milestones_rh004_truncate|f|f|f|O|CREATE TRIGGER milestones_rh004_truncate BEFORE TRUNCATE ON public.milestones FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+milestones|milestones_rh004_write|f|f|f|O|CREATE TRIGGER milestones_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.milestones FOR EACH ROW EXECUTE FUNCTION rh004_guard_milestone()
+opportunities|rh004_block_truncate|f|f|f|O|CREATE TRIGGER rh004_block_truncate BEFORE TRUNCATE ON public.opportunities FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+opportunities|rh004_guard_opportunity|f|f|f|O|CREATE TRIGGER rh004_guard_opportunity BEFORE INSERT OR DELETE OR UPDATE ON public.opportunities FOR EACH ROW EXECUTE FUNCTION rh004_guard_opportunity()
+project_advisors|project_advisors_rh004_active_work|t|t|t|O|CREATE CONSTRAINT TRIGGER project_advisors_rh004_active_work AFTER UPDATE ON public.project_advisors DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN ((old.ended_at IS DISTINCT FROM new.ended_at)) EXECUTE FUNCTION rh004_validate_relationship_activity()
+project_advisors|project_advisors_rh004_truncate|f|f|f|O|CREATE TRIGGER project_advisors_rh004_truncate BEFORE TRUNCATE ON public.project_advisors FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+project_advisors|project_advisors_rh004_write|f|f|f|O|CREATE TRIGGER project_advisors_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.project_advisors FOR EACH ROW EXECUTE FUNCTION rh004_guard_advisor_assignment()
+project_members|project_members_rh004_active_work|t|t|t|O|CREATE CONSTRAINT TRIGGER project_members_rh004_active_work AFTER UPDATE ON public.project_members DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN ((old.ended_at IS DISTINCT FROM new.ended_at)) EXECUTE FUNCTION rh004_validate_relationship_activity()
+project_members|rh004_block_truncate|f|f|f|O|CREATE TRIGGER rh004_block_truncate BEFORE TRUNCATE ON public.project_members FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+project_members|rh004_check_membership_capacity|f|f|f|O|CREATE TRIGGER rh004_check_membership_capacity AFTER INSERT OR UPDATE ON public.project_members FOR EACH ROW WHEN ((new.ended_at IS NULL)) EXECUTE FUNCTION rh004_check_membership_capacity()
+project_members|rh004_lock_membership_write|f|f|f|O|CREATE TRIGGER rh004_lock_membership_write BEFORE INSERT OR DELETE OR UPDATE ON public.project_members FOR EACH ROW EXECUTE FUNCTION rh004_lock_membership_write()
+project_members|rh004_member_required_leader|t|t|t|O|CREATE CONSTRAINT TRIGGER rh004_member_required_leader AFTER INSERT OR DELETE OR UPDATE ON public.project_members DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rh004_check_required_leader()
+projects|rh004_block_truncate|f|f|f|O|CREATE TRIGGER rh004_block_truncate BEFORE TRUNCATE ON public.projects FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+projects|rh004_guard_project|f|f|f|O|CREATE TRIGGER rh004_guard_project BEFORE INSERT OR DELETE OR UPDATE ON public.projects FOR EACH ROW EXECUTE FUNCTION rh004_guard_project()
+projects|rh004_project_required_leader|t|t|t|O|CREATE CONSTRAINT TRIGGER rh004_project_required_leader AFTER INSERT OR UPDATE ON public.projects DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rh004_check_required_leader()
+tasks|tasks_rh004_truncate|f|f|f|O|CREATE TRIGGER tasks_rh004_truncate BEFORE TRUNCATE ON public.tasks FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()
+tasks|tasks_rh004_write|f|f|f|O|CREATE TRIGGER tasks_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.tasks FOR EACH ROW EXECUTE FUNCTION rh004_guard_task()
+(26 rows)
+integrity_functions|trigger_functions
+21|15
+(1 row)
+integrity_function|returns_trigger|security_definer|volatility|definition
+rh004_assert_active_leader(bigint)|f|f|v|CREATE OR REPLACE FUNCTION public.rh004_assert_active_leader(target_project bigint)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM public.projects AS p
+         WHERE p.id = target_project AND p.status <> 'archived'
+           AND NOT EXISTS (
+                SELECT 1 FROM public.project_members AS m
+                 WHERE m.project_id = p.id
+                   AND m.ended_at IS NULL AND m.member_role = 'leader'
+           )
+    ) THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_active_leader',
+            MESSAGE = 'Project requires an active leader';
+    END IF;
+END;
+$function$
+
+rh004_assert_budget_limit(bigint,numeric)|f|f|v|CREATE OR REPLACE FUNCTION public.rh004_assert_budget_limit(target_budget bigint, allocation numeric)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        BEGIN
+            IF allocation < (
+                SELECT coalesce(sum(expense.amount), 0)
+                FROM public.expenses AS expense
+                WHERE expense.budget_id = target_budget AND expense.status = 'approved'
+            ) THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_budget_limit',
+                    MESSAGE = 'Approved expenses exceed the budget allocation';
+            END IF;
+        END;
+        $function$
+
+rh004_assert_team_capacity(bigint)|f|f|v|CREATE OR REPLACE FUNCTION public.rh004_assert_team_capacity(target_project bigint)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+DECLARE
+    team_limit integer;
+    active_count bigint;
+BEGIN
+    -- Callers have already acquired the relevant parent locks. In READ
+    -- COMMITTED each SQL command in this VOLATILE function can see commits
+    -- that became visible while lock acquisition was waiting.
+    SELECT COALESCE(o.max_team_size, p.independent_team_limit) INTO team_limit
+      FROM public.projects AS p
+      LEFT JOIN public.opportunities AS o ON o.id = p.opportunity_id
+     WHERE p.id = target_project;
+
+    SELECT count(*) INTO active_count
+      FROM public.project_members
+     WHERE project_id = target_project AND ended_at IS NULL;
+    IF active_count > team_limit THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_team_capacity',
+            MESSAGE = 'Active team exceeds its capacity';
+    END IF;
+END;
+$function$
+
+rh004_check_membership_capacity()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_check_membership_capacity()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+BEGIN
+    PERFORM public.rh004_assert_team_capacity(NEW.project_id);
+    RETURN NULL;
+END;
+$function$
+
+rh004_check_required_leader()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_check_required_leader()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+BEGIN
+    IF TG_TABLE_NAME = 'projects' THEN
+        PERFORM public.rh004_assert_active_leader(NEW.id);
+    ELSIF TG_OP = 'DELETE' THEN
+        PERFORM public.rh004_assert_active_leader(OLD.project_id);
+    ELSE
+        PERFORM public.rh004_assert_active_leader(NEW.project_id);
+    END IF;
+    RETURN NULL;
+END;
+$function$
+
+rh004_guard_advisor_assignment()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_advisor_assignment()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        BEGIN
+            IF TG_OP = 'DELETE' THEN
+                RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_project_advisors_history',
+                    MESSAGE = 'Advisor assignments must be retained';
+            END IF;
+            IF TG_OP = 'UPDATE' AND
+                (OLD.project_id, OLD.advisor_id) IS DISTINCT FROM (NEW.project_id, NEW.advisor_id)
+            THEN
+                RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_project_advisors_scope',
+                    MESSAGE = 'Advisor assignment keys are immutable';
+            END IF;
+            PERFORM public.rh004_lock_work_project(
+                NEW.project_id, 'fk_project_advisors_project_id_projects'
+            );
+            RETURN NEW;
+        END
+        $function$
+
+rh004_guard_application()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_application()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        DECLARE
+            project_state text;
+            opportunity_state text;
+            window_start timestamptz;
+            window_end timestamptz;
+            admitted_at timestamptz;
+        BEGIN
+            PERFORM public.rh004_require_read_committed();
+
+            IF TG_OP = 'DELETE' THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_application_delete',
+                    MESSAGE = 'Applications retain their submission history';
+            END IF;
+
+            IF TG_OP = 'UPDATE' THEN
+                IF ROW(NEW.id, NEW.project_id, NEW.opportunity_id, NEW.submitted_by, NEW.submitted_at)
+                    IS DISTINCT FROM
+                    ROW(OLD.id, OLD.project_id, OLD.opportunity_id, OLD.submitted_by, OLD.submitted_at)
+                THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_application_history',
+                        MESSAGE = 'Application identity, scope and submission are immutable';
+                END IF;
+
+                IF NEW.status IS DISTINCT FROM OLD.status AND NOT (
+                    (OLD.status = 'submitted' AND NEW.status IN ('under_review', 'withdrawn'))
+                    OR (OLD.status = 'under_review' AND NEW.status IN ('accepted', 'rejected', 'withdrawn'))
+                ) THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_application_state',
+                        MESSAGE = 'The application state transition is not allowed';
+                END IF;
+
+                RETURN NEW;
+            END IF;
+
+            IF NEW.status <> 'submitted' THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_application_state',
+                    MESSAGE = 'New applications must start as submitted';
+            END IF;
+
+            IF NEW.project_id IS NULL OR NEW.opportunity_id IS NULL THEN
+                -- Let the table diagnose missing required columns.
+                RETURN NEW;
+            END IF;
+            PERFORM public.rh004_lock_team(NEW.project_id);
+            SELECT project.status, opportunity.status, opportunity.opens_at, opportunity.closes_at
+                INTO project_state, opportunity_state, window_start, window_end
+            FROM public.projects AS project
+            JOIN public.opportunities AS opportunity ON opportunity.id = project.opportunity_id
+            WHERE project.id = NEW.project_id AND opportunity.id = NEW.opportunity_id;
+            IF NOT FOUND THEN
+                -- Preserve the native diagnostic for an invalid composite scope.
+                RETURN NEW;
+            END IF;
+
+            admitted_at := clock_timestamp();
+            IF opportunity_state <> 'open'
+                OR admitted_at < window_start OR admitted_at >= window_end
+                OR NEW.submitted_at < window_start OR NEW.submitted_at >= window_end
+                OR NEW.submitted_at > admitted_at
+            THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_application_window',
+                    MESSAGE = 'Application must be submitted within the open opportunity window';
+            END IF;
+
+            IF project_state NOT IN ('planning', 'active') THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_application_project_state',
+                    MESSAGE = 'Applications require a planning or active project';
+            END IF;
+
+            PERFORM public.rh004_assert_active_leader(NEW.project_id);
+            IF NOT EXISTS (
+                SELECT 1
+                FROM public.project_members
+                WHERE project_id = NEW.project_id AND user_id = NEW.submitted_by
+                    AND member_role = 'leader' AND ended_at IS NULL
+            ) THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_application_submitter',
+                    MESSAGE = 'The submitter must be the active project leader';
+            END IF;
+            PERFORM public.rh004_assert_team_capacity(NEW.project_id);
+
+            RETURN NEW;
+        END;
+        $function$
+
+rh004_guard_budget()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_budget()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        BEGIN
+            PERFORM public.rh004_require_read_committed();
+
+            IF TG_OP = 'DELETE' THEN
+                -- The existing RESTRICT foreign key protects recorded expenses.
+                RETURN OLD;
+            END IF;
+
+            IF TG_OP = 'UPDATE' THEN
+                IF ROW(NEW.id, NEW.project_id) IS DISTINCT FROM ROW(OLD.id, OLD.project_id) THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_budget_scope',
+                        MESSAGE = 'Budget identity and project are immutable';
+                END IF;
+
+                -- UPDATE already holds an incompatible row lock against expense writes.
+                IF NEW.currency IS DISTINCT FROM OLD.currency AND EXISTS (
+                    SELECT 1 FROM public.expenses WHERE budget_id = OLD.id
+                ) THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_budget_currency',
+                        MESSAGE = 'Currency is fixed after expenses exist';
+                END IF;
+
+                IF NEW.allocated_amount IS DISTINCT FROM OLD.allocated_amount THEN
+                    PERFORM public.rh004_assert_budget_limit(OLD.id, NEW.allocated_amount);
+                END IF;
+            END IF;
+
+            RETURN NEW;
+        END;
+        $function$
+
+rh004_guard_expense()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_expense()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        BEGIN
+            PERFORM public.rh004_require_read_committed();
+
+            IF TG_OP = 'DELETE' THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_expense_delete',
+                    MESSAGE = 'Expenses retain their financial history';
+            END IF;
+
+            IF TG_OP = 'INSERT' THEN
+                IF NEW.status <> 'pending' THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_expense_state',
+                        MESSAGE = 'New expenses must be pending';
+                END IF;
+            ELSE
+                IF ROW(NEW.id, NEW.budget_id, NEW.requester_id, NEW.submitted_at)
+                    IS DISTINCT FROM ROW(OLD.id, OLD.budget_id, OLD.requester_id, OLD.submitted_at)
+                THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_expense_history',
+                        MESSAGE = 'Expense identity, scope and submission are immutable';
+                END IF;
+
+                IF (OLD.status = 'approved' OR NEW.status <> 'pending')
+                    AND ROW(NEW.amount, NEW.category) IS DISTINCT FROM ROW(OLD.amount, OLD.category)
+                THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_expense_history',
+                        MESSAGE = 'Decisions must preserve the original request';
+                END IF;
+
+                IF OLD.status = 'approved' AND NEW.status = 'cancelled' THEN
+                    IF ROW(NEW.decided_by, NEW.decided_at)
+                        IS DISTINCT FROM ROW(OLD.decided_by, OLD.decided_at)
+                    THEN
+                        RAISE EXCEPTION USING
+                            ERRCODE = 'P2001', CONSTRAINT = 'rh004_expense_history',
+                            MESSAGE = 'Cancellation must preserve the original approval';
+                    END IF;
+                ELSIF OLD.status <> 'pending' THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_expense_state',
+                        MESSAGE = 'The expense already has a decision';
+                ELSIF NEW.status = 'cancelled'
+                    AND (NEW.decided_by IS NOT NULL OR NEW.decided_at IS NOT NULL)
+                THEN
+                    RAISE EXCEPTION USING
+                        ERRCODE = 'P2001', CONSTRAINT = 'rh004_expense_history',
+                        MESSAGE = 'Cancelling a pending expense must preserve empty decision fields';
+                END IF;
+            END IF;
+
+            -- Serialize the write before the row changes. Aggregation uses a
+            -- separate VOLATILE statement after the mutation, never this snapshot.
+            PERFORM 1 FROM public.budgets WHERE id = NEW.budget_id FOR NO KEY UPDATE;
+            IF NOT FOUND AND NEW.budget_id IS NOT NULL THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = '23503', CONSTRAINT = 'fk_expenses_budget_id_budgets',
+                    MESSAGE = 'Expenses require an existing budget';
+            END IF;
+            RETURN NEW;
+        END;
+        $function$
+
+rh004_guard_mentor_session()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_mentor_session()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        DECLARE
+            assignment_end timestamptz;
+        BEGIN
+            IF TG_OP = 'DELETE' THEN
+                RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_mentor_sessions_history',
+                    MESSAGE = 'Mentor sessions must be retained';
+            ELSIF TG_OP = 'INSERT' THEN
+                IF NEW.status IS NOT NULL AND NEW.status <> 'scheduled' THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001',
+                        CONSTRAINT = 'ri_mentor_sessions_transition',
+                        MESSAGE = 'New mentor sessions must start scheduled';
+                END IF;
+            ELSE
+                IF (OLD.id, OLD.project_id) IS DISTINCT FROM (NEW.id, NEW.project_id) THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_mentor_sessions_scope',
+                        MESSAGE = 'Mentor session identity and project are immutable';
+                END IF;
+                IF OLD.status <> 'scheduled' AND NEW.status <> OLD.status THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001',
+                        CONSTRAINT = 'ri_mentor_sessions_transition',
+                        MESSAGE = 'Invalid mentor session status transition';
+                END IF;
+                IF (OLD.status <> 'scheduled' OR NEW.status <> 'scheduled') AND (
+                    (NEW.advisor_id, NEW.scheduled_at) IS DISTINCT FROM
+                        (OLD.advisor_id, OLD.scheduled_at)
+                    OR (OLD.status = 'cancelled' AND NEW.feedback IS DISTINCT FROM OLD.feedback)
+                ) THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_mentor_sessions_history',
+                        MESSAGE = 'Historical mentor session fields must be preserved';
+                END IF;
+            END IF;
+
+            PERFORM public.rh004_lock_work_project(
+                NEW.project_id, 'fk_mentor_sessions_project_id_advisor_id_project_advisors'
+            );
+            IF NEW.status = 'scheduled' AND NEW.project_id IS NOT NULL AND NEW.advisor_id IS NOT NULL THEN
+                SELECT ended_at INTO assignment_end FROM public.project_advisors
+                WHERE project_id = NEW.project_id AND advisor_id = NEW.advisor_id;
+                IF NOT FOUND THEN
+                    RAISE EXCEPTION USING ERRCODE = '23503',
+                        CONSTRAINT = 'fk_mentor_sessions_project_id_advisor_id_project_advisors',
+                        MESSAGE = 'Scheduled sessions require an existing advisor assignment';
+                ELSIF assignment_end IS NOT NULL THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001',
+                        CONSTRAINT = 'ri_mentor_sessions_active_advisor',
+                        MESSAGE = 'Scheduled sessions require an active advisor';
+                END IF;
+            END IF;
+            RETURN NEW;
+        END
+        $function$
+
+rh004_guard_milestone()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_milestone()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        DECLARE
+            project_start timestamptz;
+        BEGIN
+            IF TG_OP = 'DELETE' THEN
+                RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_milestones_history',
+                    MESSAGE = 'Milestones must be retained';
+            ELSIF TG_OP = 'INSERT' THEN
+                IF NEW.status IS NOT NULL AND NEW.status <> 'open' THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_milestones_transition',
+                        MESSAGE = 'New milestones must start open';
+                END IF;
+            ELSE
+                IF (OLD.id, OLD.project_id) IS DISTINCT FROM (NEW.id, NEW.project_id) THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_milestones_scope',
+                        MESSAGE = 'Milestone identity and project are immutable';
+                END IF;
+                IF OLD.status <> 'open' AND NEW.status <> OLD.status THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_milestones_transition',
+                        MESSAGE = 'Invalid milestone status transition';
+                END IF;
+                IF OLD.status <> 'open' AND NEW IS DISTINCT FROM OLD THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_milestones_history',
+                        MESSAGE = 'Historical milestone fields must be preserved';
+                END IF;
+            END IF;
+
+            project_start := public.rh004_lock_work_project(
+                NEW.project_id, 'fk_milestones_project_id_projects'
+            );
+            IF NEW.due_at < project_start THEN
+                RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_milestones_project_start',
+                    MESSAGE = 'Milestone deadline precedes project start';
+            END IF;
+            RETURN NEW;
+        END
+        $function$
+
+rh004_guard_opportunity()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_opportunity()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+DECLARE
+    linked_project bigint;
+    active_count bigint;
+BEGIN
+    PERFORM public.rh004_require_read_committed();
+    IF TG_OP = 'DELETE' THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_opportunity_delete',
+            MESSAGE = 'Physical opportunity deletion is blocked';
+    END IF;
+
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status = 'closed' THEN
+            RAISE EXCEPTION USING
+                ERRCODE = 'P2001', CONSTRAINT = 'rh004_opportunity_status',
+                MESSAGE = 'New opportunity must be draft or open';
+        END IF;
+        RETURN NEW;
+    END IF;
+
+    IF NEW.id IS DISTINCT FROM OLD.id THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_opportunity_identity',
+            MESSAGE = 'Opportunity identity cannot change';
+    END IF;
+    IF NEW.status IN ('draft', 'open', 'closed') AND NEW.status <> OLD.status
+       AND NOT (
+           (OLD.status = 'draft' AND NEW.status = 'open')
+           OR (OLD.status = 'open' AND NEW.status = 'closed')
+       ) THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_opportunity_status',
+            MESSAGE = 'Opportunity transition is not allowed';
+    END IF;
+
+    IF NEW.max_team_size < OLD.max_team_size THEN
+        -- The UPDATE has already locked the opportunity row. New linked
+        -- projects and membership changes take that lock before proceeding.
+        FOR linked_project IN
+            SELECT id FROM public.projects
+             WHERE opportunity_id = OLD.id ORDER BY id FOR NO KEY UPDATE
+        LOOP
+            SELECT count(*) INTO active_count FROM public.project_members
+             WHERE project_id = linked_project AND ended_at IS NULL;
+            IF active_count > NEW.max_team_size THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = 'P2001', CONSTRAINT = 'rh004_team_capacity',
+                    MESSAGE = 'Opportunity limit is below an active team size';
+            END IF;
+        END LOOP;
+    END IF;
+    RETURN NEW;
+END;
+$function$
+
+rh004_guard_project()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_project()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+DECLARE
+    active_count bigint;
+BEGIN
+    PERFORM public.rh004_require_read_committed();
+    IF TG_OP = 'DELETE' THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_project_delete',
+            MESSAGE = 'Physical project deletion is blocked';
+    END IF;
+
+    IF TG_OP = 'INSERT' THEN
+        IF NEW.status IN ('completed', 'archived') THEN
+            RAISE EXCEPTION USING
+                ERRCODE = 'P2001', CONSTRAINT = 'rh004_project_status',
+                MESSAGE = 'New project must be planning or active';
+        END IF;
+        IF NEW.opportunity_id IS NOT NULL THEN
+            PERFORM 1 FROM public.opportunities
+             WHERE id = NEW.opportunity_id FOR NO KEY UPDATE;
+            IF NOT FOUND THEN
+                RAISE EXCEPTION USING
+                    ERRCODE = '23503', CONSTRAINT = 'fk_projects_opportunity_id_opportunities',
+                    MESSAGE = 'Opportunity does not exist';
+            END IF;
+        END IF;
+        RETURN NEW;
+    END IF;
+
+    IF NEW.id IS DISTINCT FROM OLD.id OR NEW.opportunity_id IS DISTINCT FROM OLD.opportunity_id THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_project_identity',
+            MESSAGE = 'Project identity and opportunity link cannot change';
+    END IF;
+    IF NEW.status IN ('planning', 'active', 'completed', 'archived') AND NEW.status <> OLD.status
+       AND NOT (
+           (OLD.status = 'planning' AND NEW.status IN ('active', 'archived'))
+           OR (OLD.status = 'active' AND NEW.status IN ('completed', 'archived'))
+           OR (OLD.status = 'completed' AND NEW.status = 'archived')
+       ) THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_project_status',
+            MESSAGE = 'Project transition is not allowed';
+    END IF;
+
+    -- The project row is already locked. Dependent inserts and updates
+    -- also serialize on that row before performing their own checks.
+    IF NEW.starts_at IS DISTINCT FROM OLD.starts_at AND (
+        EXISTS (SELECT 1 FROM public.tasks WHERE project_id = OLD.id)
+        OR EXISTS (SELECT 1 FROM public.milestones WHERE project_id = OLD.id)
+    ) THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_project_start',
+            MESSAGE = 'Project start cannot change while tasks or milestones exist';
+    END IF;
+
+    IF NEW.independent_team_limit < OLD.independent_team_limit THEN
+        SELECT count(*) INTO active_count FROM public.project_members
+         WHERE project_id = OLD.id AND ended_at IS NULL;
+        IF active_count > NEW.independent_team_limit THEN
+            RAISE EXCEPTION USING
+                ERRCODE = 'P2001', CONSTRAINT = 'rh004_team_capacity',
+                MESSAGE = 'Project limit is below the active team size';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$function$
+
+rh004_guard_task()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_guard_task()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        DECLARE
+            project_start timestamptz;
+            membership_end timestamptz;
+        BEGIN
+            IF TG_OP = 'DELETE' THEN
+                RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_history',
+                    MESSAGE = 'Tasks must be retained';
+            ELSIF TG_OP = 'INSERT' THEN
+                IF NEW.status IS NOT NULL AND NEW.status <> 'todo' THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_transition',
+                        MESSAGE = 'New tasks must start in todo';
+                END IF;
+            ELSE
+                IF (OLD.id, OLD.project_id) IS DISTINCT FROM (NEW.id, NEW.project_id) THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_scope',
+                        MESSAGE = 'Task identity and project are immutable';
+                END IF;
+                IF NEW.status IS NOT NULL AND OLD.status <> NEW.status AND NOT (
+                    (OLD.status IN ('todo', 'in_progress', 'review') AND
+                        NEW.status IN ('todo', 'in_progress', 'review', 'done', 'cancelled', 'archived'))
+                    OR (OLD.status = 'done' AND NEW.status IN ('todo', 'in_progress', 'review', 'archived'))
+                    OR (OLD.status = 'cancelled' AND NEW.status = 'archived')
+                ) THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_transition',
+                        MESSAGE = 'Invalid task status transition';
+                END IF;
+
+                IF (OLD.status = 'archived' AND NEW IS DISTINCT FROM OLD)
+                   OR (OLD.status IN ('done', 'cancelled') AND NEW.status IN (OLD.status, 'archived')
+                       AND (NEW.title, NEW.priority, NEW.milestone_id, NEW.assignee_id,
+                            NEW.due_at, NEW.completed_at)
+                           IS DISTINCT FROM
+                           (OLD.title, OLD.priority, OLD.milestone_id, OLD.assignee_id,
+                            OLD.due_at, OLD.completed_at))
+                   OR (NEW.status = 'archived' AND NEW.completed_at IS DISTINCT FROM OLD.completed_at)
+                THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_history',
+                        MESSAGE = 'Historical task fields must be preserved';
+                END IF;
+            END IF;
+
+            project_start := public.rh004_lock_work_project(NEW.project_id, 'fk_tasks_project_id_projects');
+            IF NEW.due_at < project_start THEN
+                RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_project_start',
+                    MESSAGE = 'Task deadline precedes project start';
+            END IF;
+            IF NEW.status IN ('todo', 'in_progress', 'review')
+                AND NEW.project_id IS NOT NULL AND NEW.assignee_id IS NOT NULL
+            THEN
+                SELECT ended_at INTO membership_end FROM public.project_members
+                WHERE project_id = NEW.project_id AND user_id = NEW.assignee_id;
+                IF NOT FOUND THEN
+                    RAISE EXCEPTION USING ERRCODE = '23503',
+                        CONSTRAINT = 'fk_tasks_project_id_assignee_id_project_members',
+                        MESSAGE = 'Assigned tasks require an existing project membership';
+                ELSIF membership_end IS NOT NULL THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_active_assignee',
+                        MESSAGE = 'Ongoing tasks require an active assignee';
+                END IF;
+            END IF;
+            RETURN NEW;
+        END
+        $function$
+
+rh004_lock_membership_write()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_lock_membership_write()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        PERFORM public.rh004_lock_team(OLD.project_id);
+        RETURN OLD;
+    END IF;
+
+    IF TG_OP = 'UPDATE' AND (
+        NEW.project_id IS DISTINCT FROM OLD.project_id OR NEW.user_id IS DISTINCT FROM OLD.user_id
+    ) THEN
+        RAISE EXCEPTION USING
+            ERRCODE = 'P2001', CONSTRAINT = 'rh004_member_identity',
+            MESSAGE = 'Membership identity cannot change';
+    END IF;
+
+    IF NEW.project_id IS NULL THEN
+        RETURN NEW;
+    END IF;
+    PERFORM public.rh004_lock_team(NEW.project_id);
+    RETURN NEW;
+END;
+$function$
+
+rh004_lock_team(bigint)|f|f|v|CREATE OR REPLACE FUNCTION public.rh004_lock_team(target_project bigint)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+DECLARE
+    linked_opportunity bigint;
+BEGIN
+    PERFORM public.rh004_require_read_committed();
+
+    -- The project ID and its opportunity link are immutable, so this
+    -- discovery read can precede acquisition of both serialization locks.
+    SELECT opportunity_id INTO linked_opportunity
+      FROM public.projects
+     WHERE id = target_project;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '23503', CONSTRAINT = 'rh004_team_project_exists',
+            MESSAGE = 'Project does not exist';
+    END IF;
+
+    IF linked_opportunity IS NOT NULL THEN
+        PERFORM 1 FROM public.opportunities
+         WHERE id = linked_opportunity FOR NO KEY UPDATE;
+    END IF;
+    PERFORM 1 FROM public.projects
+     WHERE id = target_project FOR NO KEY UPDATE;
+END;
+$function$
+
+rh004_lock_work_project(bigint,text)|f|f|v|CREATE OR REPLACE FUNCTION public.rh004_lock_work_project(work_project_id bigint, foreign_key_name text)
+ RETURNS timestamp with time zone
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        DECLARE
+            project_start timestamptz;
+        BEGIN
+            PERFORM public.rh004_require_read_committed();
+            SELECT starts_at INTO project_start
+            FROM public.projects WHERE id = work_project_id
+            FOR NO KEY UPDATE;
+            -- An immediate FK can see parents inserted later by a writable CTE.
+            -- Require a visible parent here to validate against its locked row.
+            IF NOT FOUND AND work_project_id IS NOT NULL THEN
+                RAISE EXCEPTION USING ERRCODE = '23503', CONSTRAINT = foreign_key_name,
+                    MESSAGE = 'Work requires an existing project';
+            END IF;
+            RETURN project_start;
+        END
+        $function$
+
+rh004_reject_truncate()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_reject_truncate()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+BEGIN
+    RAISE EXCEPTION USING
+        ERRCODE = 'P2001', CONSTRAINT = 'rh004_truncate',
+        MESSAGE = 'Truncation is blocked on integrity-guarded tables';
+END;
+$function$
+
+rh004_require_read_committed()|f|f|v|CREATE OR REPLACE FUNCTION public.rh004_require_read_committed()
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog'
+ SET row_security TO 'off'
+AS $function$
+BEGIN
+    IF current_setting('transaction_isolation') <> 'read committed' THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '0A000', CONSTRAINT = 'rh004_write_isolation',
+            MESSAGE = 'Integrity-guarded writes require READ COMMITTED';
+    END IF;
+END;
+$function$
+
+rh004_validate_relationship_activity()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_validate_relationship_activity()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        BEGIN
+            -- The corresponding BEFORE write already holds the project lock.
+            -- Read the final rows since multiple events can be queued for one relationship.
+            IF TG_TABLE_NAME = 'project_members' THEN
+                IF EXISTS (
+                    SELECT 1 FROM public.project_members AS m
+                    JOIN public.tasks AS t
+                      ON (t.project_id, t.assignee_id) = (m.project_id, m.user_id)
+                    WHERE (m.project_id, m.user_id) = (NEW.project_id, NEW.user_id)
+                      AND m.ended_at IS NOT NULL AND t.status IN ('todo', 'in_progress', 'review')
+                ) THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001', CONSTRAINT = 'ri_tasks_active_assignee',
+                        MESSAGE = 'Resolve ongoing tasks before ending membership';
+                END IF;
+            ELSE
+                IF EXISTS (
+                    SELECT 1 FROM public.project_advisors AS a
+                    JOIN public.mentor_sessions AS s
+                      ON (s.project_id, s.advisor_id) = (a.project_id, a.advisor_id)
+                    WHERE (a.project_id, a.advisor_id) = (NEW.project_id, NEW.advisor_id)
+                      AND a.ended_at IS NOT NULL AND s.status = 'scheduled'
+                ) THEN
+                    RAISE EXCEPTION USING ERRCODE = 'P2001',
+                        CONSTRAINT = 'ri_mentor_sessions_active_advisor',
+                        MESSAGE = 'Resolve scheduled sessions before ending advisor assignment';
+                END IF;
+            END IF;
+            RETURN NULL;
+        END
+        $function$
+
+rh004_verify_expense_total()|t|f|v|CREATE OR REPLACE FUNCTION public.rh004_verify_expense_total()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'pg_temp'
+ SET row_security TO 'off'
+AS $function$
+        DECLARE
+            allocation numeric;
+        BEGIN
+            -- This AFTER UPDATE trigger sees the full statement's row changes.
+            -- The BEFORE trigger holds the budget row for this transaction.
+            IF OLD.status = 'approved' OR NEW.status = 'approved' THEN
+                SELECT allocated_amount INTO allocation
+                FROM public.budgets WHERE id = NEW.budget_id;
+                PERFORM public.rh004_assert_budget_limit(NEW.budget_id, allocation);
+            END IF;
+            RETURN NULL;
+        END;
+        $function$
+
+(21 rows)
+ROLLBACK

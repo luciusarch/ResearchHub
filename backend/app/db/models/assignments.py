@@ -33,6 +33,16 @@ class ProjectMember(Base):
             "member_role IN ('leader', 'member')",
             name="ck_project_members_member_role",
         ),
+        sa.CheckConstraint(
+            "ended_at >= joined_at",
+            name="ck_project_members_interval",
+        ),
+        sa.Index(
+            "ux_project_members_active_leader",
+            "project_id",
+            unique=True,
+            postgresql_where=sa.text("ended_at IS NULL AND member_role = 'leader'"),
+        ),
     )
 
 class ProjectSkill(Base):
@@ -84,5 +94,9 @@ class ProjectAdvisor(Base):
             ['users.id'],
             name="fk_project_advisors_advisor_id_users",
             ondelete="RESTRICT",
+        ),
+        sa.CheckConstraint(
+            "ended_at IS NULL OR ended_at >= assigned_at",
+            name="ck_project_advisors_interval",
         ),
     )

@@ -17,4 +17,6 @@
 
 RH-003 şema testleri, gerçek PostgreSQL 18 üzerinde benzersiz, geçici bir veritabanına migration kurar. Boş DB, bootstrap yükseltmesi, geri dönüş ve yeniden yükseltme, PK/FK/UNIQUE/CHECK ve ORM-katalog karşılaştırması CI adımına dahildir. Fixture’lar sentetiktir ve her DML testi sonunda geri alınır. RH-002 entegrasyon testleri mevcut geliştirme servisindeki sağlık ve bağlantı davranışını doğrular. [Komutlar ve gözlemler](evidence/RH-003.md)
 
-Planlanan ürün ve bütünlük testleri ayrı kapsamdadır. Her test ayrı işlem/fixture alır. Paralel yarış testleri farklı bağlantıları kullanır. CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.
+RH-004 CI adımı, tam olarak PostgreSQL 18.6 üzerinde `tests/integrity` paketini çalıştırır. Diske yazılan geçici veritabanları her test için ayrı kurulur. Testler SQLSTATE ve kural adını, ertelenen denetimde gerçek COMMIT davranışını ve hata sonrası kalıcı durumu sınar. Yarış testleri bağımsız bağlantılar kullanır, beklemeyi `pg_blocking_pids` ile kanıtlar ve sorgu ile kilit beklemelerini süreyle sınırlar. Son durum yeni bağlantıdan sorgulanır. [Bütünlük matrisi](DATA_INTEGRITY.md) · [Windows kanıt komutları](evidence/RH-004-windows.md)
+
+CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.

@@ -11,16 +11,18 @@ RH-003, [ER diyagramı](diagrams/03-erd.mmd) ve [sözlükteki](DATA_DICTIONARY.m
 
 ## RH-003 şema sözleşmesi
 
-Proje, bağımsız veya tek fırsata bağlıdır. MVP'de bir proje kendi fırsatına bir kez başvurur. Kaynak 02 §6/11 birden çok çağrıyı önerir. MVP tek bir otoritatif ekip limiti ve daha sade onay kapsamı seçer. Çoklu çağrı desteği, kapasitenin farklı başvurularda nasıl korunacağı onaylanana dek ertelendi. `applications(project_id, opportunity_id)` çiftinin `projects(id, opportunity_id)` UNIQUE kapsam anahtarına FK olması eşleşmeyi güvenceye alır. Görevin kilometre taşı ve atanmış üyesi aynı projeye ait olmalıdır. Bileşik FK, aktiflik ve izin ise kilitli geçişle doğrulanır.
+Proje, bağımsız veya tek fırsata bağlıdır. MVP'de bir proje kendi fırsatına bir kez başvurur. Kaynak 02 §6/11 birden çok çağrıyı önerir. MVP tek bir otoritatif ekip limiti ve daha sade onay kapsamı seçer. Çoklu çağrı desteği, kapasitenin farklı başvurularda nasıl korunacağı onaylanana dek ertelendi. `applications(project_id, opportunity_id)` çiftinin `projects(id, opportunity_id)` UNIQUE kapsam anahtarına FK olması eşleşmeyi güvenceye alır. Görevin kilometre taşı ve atanmış üyesi aynı projeye ait olmalıdır. Bileşik FK kapsamı doğrular. RH-004, açık görevlerde üyelik aktifliğini proje kilidi altında denetler. Aktöre bağlı erişim kuralları RH-009 kapsamındadır.
 
-## Gelecek bütünlük ve yetkilendirme kuralları
+## RH-004 işlem bütünlüğü
 
-Projeye lider ataması, üyelik ve başlangıç denetimi atomiktir. Tam bir aktif lider için kısmi UNIQUE lider üst sınırı ve ertelenebilir bütünlük kontrolü lider alt sınırı uygulanır. Arşivleme izinleri ve proje geçmişini korur. Fiziksel silme, ebeveyn görünürlüğü ve saklama politikası belirlenmeden açılmaz. RH-003 FK’leri silmede RESTRICT, güncellemede NO ACTION kullanır. Taksonomi bağlantıları silme politikası onaylandıktan sonra CASCADE adayıdır. Denetim varlık kimliği polimorfiktir. Tür ve kimlik doğrulaması sonraki denetim kapsamındadır. NULL denetim aktörü sistem olayını gösterir.
+Proje ile ilk lider aynı işlemde oluşturulur. Kısmi UNIQUE indeks aktif lider üst sınırını, ertelenebilir kısıt tetikleyicileri de arşiv dışı projelerde işlem sonu alt sınırını uygular. Aktif üye sayısının sınırı, bağlı projede fırsattan, bağımsız projede proje satırından okunur. Bütçe tahsisi, onaylı masraf toplamının altına düşemez. Arşivleme proje geçmişini korur. FK’ler silmede RESTRICT, güncellemede NO ACTION kullanır. RH-004 kapsamındaki korumalı yazımlar READ COMMITTED ile çalışır. [Kurallar ve hata sözleşmesi](DATA_INTEGRITY.md)
+
+Başlangıç denetim olayı RH-006 komutuyla yazılır. Denetim varlık kimliği polimorfiktir. Tür ve kimlik doğrulaması sonraki denetim kapsamındadır. NULL denetim aktörü sistem olayını gösterir. Saklama ve fiziksel silme politikası ayrı karardır.
 
 RH-003 yerel kısıt örnekleri şunlardır. PK ve FK'ler, UNIQUE normalize e-posta ve DOI, görev başlığında NOT NULL, masraf için pozitif tutar CHECK, puan için 0–100 CHECK, zaman penceresinde kapanışın açılıştan sonra olması CHECK. Kapasite, statü geçişi ve bakiye çok satırlı olduğundan işlem ve kilit gerektirir. Varsayılanlar ile performans indeksleri bütünlük ölçütüne sayılmaz.
 
 Geliştirme ayrıntıları [normalizasyon](NORMALIZATION.md), [rutin sözleşmeleri](SQL_OBJECTS_PLAN.md) ve [kararlar](architecture/README.md) belgelerindedir.
 
-Görev ve kilometre taşı teslim zamanları proje başlangıcından önce olamaz. Planlama başladıktan ve görev/kilometre taşı açıldıktan sonra başlangıç tarihi doğrudan değiştirilemez. Değişiklik gerekirse ilgili tüm tarihler proje kilidi altında tek komutla yeniden doğrulanır. Alt görev hiyerarşisi, döngü ve aynı proje kapsamı kuralı tasarlandıktan sonra değerlendirilecek.
+Görev ve kilometre taşı teslim zamanları proje başlangıcından önce olamaz. Bir görev veya kilometre taşı kaydedildikten sonra proje başlangıç tarihi sabitlenir. Bu koruma çocuk yazımlarıyla aynı proje satırına kilit alır. Alt görev hiyerarşisi, döngü ve aynı proje kapsamı kuralı tasarlandıktan sonra değerlendirilecek.
 
 Kaynak 02 ve 04 proje oluşturmayı bütçe ile birleştirir. MVP önerisinde proje oluşturucu lider olur, tahsis kararı ise ayrı finans yetkisindedir. Bütçesiz proje geçerli olup Dashboard bütçe durumu bu durumda boş gösterilir.

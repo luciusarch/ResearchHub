@@ -108,6 +108,10 @@ class Expense(Base):
             'decided_at >= submitted_at',
             name="ck_expenses_decision_time",
         ),
+        sa.CheckConstraint(
+            "status <> 'approved' OR decided_by <> requester_id",
+            name="ck_expenses_no_self_approval",
+        ),
     )
 
 class Application(Base):
