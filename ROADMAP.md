@@ -7,7 +7,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-001 | Kaynak denetimi, mimari, sözlük | — | P1/L | docs/rh-001-project-foundation | 8 kaynak, 11 ADR ve 10 ölçüt belge denetimi | 01–10 |
 | RH-002 | Compose, sabit sürümler ve servis iskeletleri | RH-001 | P1/M | infra/rh-002-development-environment | VERIFIED · [Compose, Windows ve GitHub Actions doğrulaması](docs/evidence/RH-002.md) | 03/10 |
 | RH-003 | Şema ve Alembic revizyonları | RH-002 | P1/L | db/rh-003-schema | VERIFIED · [PostgreSQL 18, Windows ve GitHub Actions doğrulaması](docs/evidence/RH-003.md) | 01/02/03/04 |
-| RH-004 | Kısıtlar ve yazma bütünlüğü | RH-003 | P1/L | db/rh-004-integrity | TESTED · 13 gerçek yarış senaryosu, kısıtlar ve geçici DB’de ileri–geri migration. CI ve Windows kanıtı bekleniyor. [RH-004 doğrulaması](docs/evidence/RH-004.md) | 03/04 |
+| RH-004 | Kısıtlar ve yazma bütünlüğü | RH-003 | P1/L | db/rh-004-integrity | VERIFIED · PostgreSQL 18.6, 13 gerçek yarış senaryosu, Windows ve GitHub Actions. [RH-004 doğrulaması](docs/evidence/RH-004.md) | 03/04 |
 | RH-005 | Deterministik sentetik tohum | RH-004 | P1/M | db/rh-005-seed | İki temiz kurulum eşdeğer, kişisel veri taraması | 03/05 |
 | RH-006 | Beş prosedür | RH-004 | P1/L | db/rh-006-procedures | CALL, OUT, SQLSTATE, rollback ve yarış testleri | 03/06 |
 | RH-007 | Sekiz görünüm | RH-004 | P1/M | db/rh-007-views | Boş ve fan-out fixture. Maske ifadesi RH-008 ile tamamlanır | 07 |

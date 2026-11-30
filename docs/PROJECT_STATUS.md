@@ -6,6 +6,6 @@ RH-002 **VERIFIED**. Sabit imaj ve paketlerle Compose ortamı, PostgreSQL 18 ba�
 
 RH-003 **VERIFIED**. 20 tabloluk şema PostgreSQL 18.6 üzerinde sınandı. Windows Docker Desktop’ta bootstrap yükseltmesi, katalog, şema testleri ve servis sağlığı doğrulandı. PR #4 başı ve birleştirme commit’i için GitHub Actions başarılı. [RH-003 doğrulaması](evidence/RH-003.md) · [Windows kanıtları](evidence/RH-003/windows/README.md) · [Akademik kabul matrisi](ACCEPTANCE_MATRIX.md) · [Yol haritası](../ROADMAP.md)
 
-RH-004 **TESTED**. Proje lideri ve kapasitesi, aktif atamalar, tarihler, durum geçişleri, bütçe ve başvuru bütünlüğü PostgreSQL yazım kurallarına alındı. PostgreSQL 18.6 üzerinde 47 bütünlük testi ve mevcut 18 regresyon testi geçti. GitHub Actions ve Windows doğrulaması bekleniyor. [Test kanıtı](evidence/RH-004.md) · [Bütünlük sözleşmesi](DATA_INTEGRITY.md) · [Windows doğrulaması](evidence/RH-004-windows.md)
+RH-004 **VERIFIED**. Proje lideri ve kapasitesi, aktif atamalar, tarihler, durum geçişleri, bütçe ve başvuru bütünlüğü PostgreSQL yazım kurallarına alındı. PostgreSQL 18.6 üzerinde 47 bütünlük testi ve mevcut 18 regresyon testi geçti. Windows’ta 54 test geçti. PR #6 ve main birleştirme commit’i için GitHub Actions başarılı. [Test kanıtı](evidence/RH-004.md) · [Bütünlük sözleşmesi](DATA_INTEGRITY.md) · [Windows kanıtı](evidence/RH-004/windows/README.md)
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.
