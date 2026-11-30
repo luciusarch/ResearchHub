@@ -22,4 +22,6 @@ Yetkilendirme testleri farklı aktörle aynı bağlantıyı yeniden kullanır, h
 
 Gözlemevi yalnız yönetici ve salt okunur denetçiye açıktır. Sunucu rapor kimliğini kontrol eder, şema ve nesne izin listesine göre sınırlı katalog alanları veya sentetik ölçüm artefaktı döndürür. Serbest sorgu parametresi bulunmaz. Plan filtre sabitleri, iç sorgu parçaları ve kullanıcı verisi arayüzden önce temizlenir. Denetçi operasyon kayıtlarını ancak ayrıca yetkilendirilmiş, temizlenmiş raporda görür.
 
+RH-004’ün PL/pgSQL işlevleri çağıranın yetkileriyle, sabit arama yolu ve açık şema başvurularıyla çalışır. `row_security=off` ilgili kapsamı RLS filtreleyecekse sorguyu hata ile keser. RH-009 dar komut rolünün yetki denetiminden sonra kapasite ve finans toplamını eksiksiz gördüğünü doğrulamalıdır. Geniş yetkili geliştirme hesabı ile alınan sonuçlar iş kuralı kanıtıdır. Üretim yetkileri ve ayrıcalıklı yöneticilerin DDL erişimi ayrı güven sınırlarıdır. [Yazım ve güven sınırları](DATA_INTEGRITY.md)
+
 Öz profil ham iletişim okuması ve güncellemesi dar öz profil arayüzünden yapılır. `rh_app` temel tablodan ham iletişimi okuyamaz. Salt okunur rapor kimliğinin yazma ve CALL yetkisi yoktur. RLS politika bağımlılıkları döngüsüz kurulmalı ve komut sahiplerinin erişimi ayrı negatif testlerle doğrulanmalıdır.

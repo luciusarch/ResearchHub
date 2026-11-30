@@ -5,12 +5,14 @@ import sqlalchemy as sa
 from alembic import command
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
+from sqlalchemy.schema import CreateIndex, CreateTable
 
 from app.db import models
 from app.db.session import Base
 from .conftest import migration_config
 
-HEAD = "0008_currency_codes"
+HEAD = "0011_finance_applications"
+RH003_HEAD = "0008_currency_codes"
 BOOTSTRAP = "0001_bootstrap"
 DOMAIN_TABLES = set("""
     roles users user_roles skills user_skills recommendation_profiles
@@ -54,65 +56,146 @@ def test_fresh_install_and_downgrade_round_trip(schema_engine):
         assert revision(connection) == BOOTSTRAP
         assert sa.inspect(connection).get_table_names() == ["alembic_version"]
         connection.rollback()
+        command.upgrade(config, RH003_HEAD)
+        assert revision(connection) == RH003_HEAD
+        assert set(sa.inspect(connection).get_table_names()) == DOMAIN_TABLES | {"alembic_version"}
+        connection.rollback()
         command.upgrade(config, "head")
         assert revision(connection) == HEAD
+        assert set(sa.inspect(connection).get_table_names()) == DOMAIN_TABLES | {"alembic_version"}
+        connection.rollback()
+        command.downgrade(config, RH003_HEAD)
+        assert revision(connection) == RH003_HEAD
         assert set(sa.inspect(connection).get_table_names()) == DOMAIN_TABLES | {"alembic_version"}
 
 
 @pytest.fixture(scope="module")
 def migrated_engine(schema_engine):
     with schema_engine.connect() as connection:
-        command.upgrade(migration_config(connection), "head")
+        command.upgrade(migration_config(connection), RH003_HEAD)
     return schema_engine
 
 
 def test_schema_catalog_matches_model_contract(migrated_engine):
     with migrated_engine.connect() as connection:
-        inspection = sa.inspect(connection)
-        assert set(Base.metadata.tables) == DOMAIN_TABLES
-        assert set(inspection.get_table_names()) == DOMAIN_TABLES | {"alembic_version"}
-        for name, table in Base.metadata.tables.items():
-            expected_pk = COMPOSITE_KEYS.get(
-                name, ("user_id",) if name == "recommendation_profiles" else ("id",)
-            )
-            primary_key = inspection.get_pk_constraint(name)
-            assert primary_key["name"] == f"pk_{name}"
-            assert tuple(primary_key["constrained_columns"]) == expected_pk
+        # The baseline behavior fixtures stay on RH-003. Compare the complete
+        # model with the latest schema in a transaction that rolls back its DDL.
+        with connection.begin():
+            command.upgrade(migration_config(connection), "head")
+            assert_model_catalog(connection)
+            connection.rollback()
 
-            actual_fks = sorted(
-                (fk["name"], tuple(fk["constrained_columns"]), fk["referred_table"],
-                 tuple(fk["referred_columns"]), fk["options"])
-                for fk in inspection.get_foreign_keys(name)
-            )
-            expected_fks = sorted(
-                (fk.name, tuple(fk.column_keys), fk.referred_table.name,
-                 tuple(element.column.name for element in fk.elements), {"ondelete": "RESTRICT"})
-                for fk in table.foreign_key_constraints
-            )
-            assert actual_fks == expected_fks, name
-            assert {
-                (item["name"], tuple(item["column_names"]))
-                for item in inspection.get_unique_constraints(name)
-            } == {
-                (item.name, tuple(item.columns.keys()))
-                for item in table.constraints if isinstance(item, sa.UniqueConstraint)
-            }, name
-            assert {item["name"] for item in inspection.get_check_constraints(name)} == {
-                item.name for item in table.constraints if isinstance(item, sa.CheckConstraint)
-            }, name
-            columns = inspection.get_columns(name)
-            assert [item["name"] for item in columns] == list(table.columns.keys())
-            for actual, expected in zip(columns, table.columns, strict=True):
-                assert actual["nullable"] == expected.nullable, (name, expected.name)
-                assert actual["type"].compile(dialect=connection.dialect) == expected.type.compile(
-                    dialect=connection.dialect
-                ), (name, expected.name)
-                if expected.name == "id":
-                    assert actual["identity"]["always"] is True
-                else:
-                    assert "identity" not in actual and actual["default"] is None
 
-        command.check(migration_config(connection))
+def assert_model_catalog(connection):
+    inspection = sa.inspect(connection)
+    assert set(Base.metadata.tables) == DOMAIN_TABLES
+    assert set(inspection.get_table_names()) == DOMAIN_TABLES | {"alembic_version"}
+    for name, table in Base.metadata.tables.items():
+        expected_pk = COMPOSITE_KEYS.get(
+            name, ("user_id",) if name == "recommendation_profiles" else ("id",)
+        )
+        primary_key = inspection.get_pk_constraint(name)
+        assert primary_key["name"] == f"pk_{name}"
+        assert tuple(primary_key["constrained_columns"]) == expected_pk
+
+        actual_fks = sorted(
+            (fk["name"], tuple(fk["constrained_columns"]), fk["referred_table"],
+             tuple(fk["referred_columns"]), fk["options"])
+            for fk in inspection.get_foreign_keys(name)
+        )
+        expected_fks = sorted(
+            (fk.name, tuple(fk.column_keys), fk.referred_table.name,
+             tuple(element.column.name for element in fk.elements), {"ondelete": "RESTRICT"})
+            for fk in table.foreign_key_constraints
+        )
+        assert actual_fks == expected_fks, name
+        assert {
+            (item["name"], tuple(item["column_names"]))
+            for item in inspection.get_unique_constraints(name)
+        } == {
+            (item.name, tuple(item.columns.keys()))
+            for item in table.constraints if isinstance(item, sa.UniqueConstraint)
+        }, name
+        columns = inspection.get_columns(name)
+        assert [item["name"] for item in columns] == list(table.columns.keys())
+        for actual, expected in zip(columns, table.columns, strict=True):
+            assert actual["nullable"] == expected.nullable, (name, expected.name)
+            assert actual["type"].compile(dialect=connection.dialect) == expected.type.compile(
+                dialect=connection.dialect
+            ), (name, expected.name)
+            if expected.name == "id":
+                assert actual["identity"]["always"] is True
+            else:
+                assert "identity" not in actual and actual["default"] is None
+
+    command.check(migration_config(connection))
+    assert_check_and_index_definitions(connection)
+
+
+def check_definitions(connection, relation):
+    return dict(connection.execute(sa.text("""
+        SELECT conname, pg_get_constraintdef(oid)
+        FROM pg_catalog.pg_constraint
+        WHERE conrelid = CAST(:relation AS regclass) AND contype = 'c'
+    """), {"relation": relation}).tuples().all())
+
+
+def standalone_index_definitions(connection, relation):
+    return {
+        name: (unique, method, keys, predicate, nulls_not_distinct)
+        for name, unique, method, keys, predicate, nulls_not_distinct in connection.execute(
+            sa.text("""
+                SELECT i.relname, x.indisunique, m.amname,
+                       ARRAY(SELECT pg_get_indexdef(x.indexrelid, n, false)
+                             FROM generate_series(1, x.indnatts) AS n ORDER BY n),
+                       pg_get_expr(x.indpred, x.indrelid), x.indnullsnotdistinct
+                FROM pg_catalog.pg_index AS x
+                JOIN pg_catalog.pg_class AS i ON i.oid = x.indexrelid
+                JOIN pg_catalog.pg_am AS m ON m.oid = i.relam
+                WHERE x.indrelid = CAST(:relation AS regclass)
+                  AND NOT EXISTS (
+                      SELECT 1 FROM pg_catalog.pg_constraint AS c
+                      WHERE c.conindid = x.indexrelid AND c.conrelid = x.indrelid
+                  )
+            """), {"relation": relation}
+        )
+    }
+
+
+def assert_check_and_index_definitions(connection):
+    for table in Base.metadata.tables.values():
+        checks = [
+            sa.CheckConstraint(item.sqltext, name=item.name)
+            for item in table.constraints if isinstance(item, sa.CheckConstraint)
+        ]
+        if not checks and not table.indexes:
+            assert check_definitions(connection, f"public.{table.name}") == {}
+            assert standalone_index_definitions(connection, f"public.{table.name}") == {}
+            continue
+
+        # Let PostgreSQL parse and canonicalize the model expressions on
+        # empty temporary tables. No application tables are created here.
+        temporary = sa.Table(
+            f"metadata_{table.name}", sa.MetaData(),
+            *(sa.Column(column.name, column.type) for column in table.columns),
+            *checks, schema="pg_temp", prefixes=["TEMPORARY"],
+        )
+        connection.execute(CreateTable(temporary))
+        for index in table.indexes:
+            expressions = [
+                temporary.c[expression.name] if isinstance(expression, sa.Column) else expression
+                for expression in index.expressions
+            ]
+            expected = sa.Index(index.name, *expressions, unique=index.unique, **index.dialect_kwargs)
+            if expected.table is None:
+                temporary.append_constraint(expected)
+            connection.execute(CreateIndex(expected))
+        assert check_definitions(connection, f"public.{table.name}") == check_definitions(
+            connection, temporary.fullname
+        ), table.name
+        assert standalone_index_definitions(
+            connection, f"public.{table.name}"
+        ) == standalone_index_definitions(connection, temporary.fullname), table.name
 
 
 @pytest.fixture

@@ -70,6 +70,12 @@ class Task(Base):
             "status IN ('todo', 'in_progress', 'review', 'done', 'cancelled', 'archived')",
             name="ck_tasks_status",
         ),
+        sa.CheckConstraint(
+            "(status = 'done' AND completed_at IS NOT NULL) "
+            "OR (status NOT IN ('done', 'archived') AND completed_at IS NULL) "
+            "OR status = 'archived'",
+            name="ck_tasks_completion",
+        ),
     )
 
 class ResearchResource(Base):
