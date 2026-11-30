@@ -5,7 +5,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | Görev | Amaç / teslim | Bağımlılıklar | Öncelik / karmaşıklık | Önerilen dal | Kabul ve doğrulama | AC |
 |---|---|---|---|---|---|---|
 | RH-001 | Kaynak denetimi, mimari, sözlük | — | P1/L | docs/rh-001-project-foundation | 8 kaynak, 11 ADR ve 10 ölçüt belge denetimi | 01–10 |
-| RH-002 | Compose, sabit sürümler ve servis iskeletleri | RH-001 | P1/M | infra/rh-002-development-environment | TESTED · [Compose, PostgreSQL 18 ve servis doğrulaması](docs/evidence/RH-002.md) | 03/10 |
+| RH-002 | Compose, sabit sürümler ve servis iskeletleri | RH-001 | P1/M | infra/rh-002-development-environment | VERIFIED · [Compose, Windows ve GitHub Actions doğrulaması](docs/evidence/RH-002.md) | 03/10 |
 | RH-003 | Şema ve Alembic revizyonları | RH-002 | P1/L | db/rh-003-schema | Boş DB head ve katalogdaki anahtar ilişkileri | 01/02/03 |
 | RH-004 | Kısıtlar ve yazma bütünlüğü | RH-003 | P1/L | db/rh-004-integrity | Olumlu ve beş tür ihlal fixture'ı, çapraz proje reddi | 03/04 |
 | RH-005 | Deterministik sentetik tohum | RH-004 | P1/M | db/rh-005-seed | İki temiz kurulum eşdeğer, kişisel veri taraması | 03/05 |
