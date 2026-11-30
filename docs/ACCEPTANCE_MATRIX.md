@@ -15,4 +15,6 @@ Toplam azami 100 puan. Aşağıda tasarlanan uygulama ve kanıtlar yer alır. Du
 | AC-09 / 10 | RBAC, GRANT/REVOKE, RLS, maskeleme | Yönetim, maskeli profil | Yetkili kapsamda kısıtlı alan | Direkt tablo, farklı tenant kapsamı, PUBLIC CALL | — | Rol matrisi ve saldırı testleri | PLANNED |
 | AC-10 / 10 | Gerçek PostgreSQL destekli web | Temel iş akışları | Playwright yazılan projenin yeniden okunması | Girişsiz ve kapsam dışı istek | — | Gerçek demo ve test raporu | PLANNED |
 
+RH-005 sentetik veri kümesi daha sonraki performans, SQL nesneleri, yetki ve arayüz çalışmalarına kontrollü girdi sağlar. Bu çalışmalar kendi kabul kanıtlarıyla değerlendirilir. [Sentetik veri ve senaryolar](SEED_DATA.md)
+
 AC-01 ve AC-02’nin şema ölçütleri katalog, ER modeli ve gerçek PostgreSQL testleriyle doğrulandı. Gözlemevi ekranında sunum RH-022 kapsamındadır. [RH-003 kabul kanıtı](evidence/RH-003.md)

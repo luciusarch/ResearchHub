@@ -8,4 +8,6 @@ RH-003 **VERIFIED**. 20 tabloluk şema PostgreSQL 18.6 üzerinde sınandı. Wind
 
 RH-004 **VERIFIED**. Proje lideri ve kapasitesi, aktif atamalar, tarihler, durum geçişleri, bütçe ve başvuru bütünlüğü PostgreSQL yazım kurallarına alındı. PostgreSQL 18.6 üzerinde 47 bütünlük testi ve mevcut 18 regresyon testi geçti. Windows’ta 54 test geçti. PR #6 ve main birleştirme commit’i için GitHub Actions başarılı. [Test kanıtı](evidence/RH-004.md) · [Bütünlük sözleşmesi](DATA_INTEGRITY.md) · [Windows kanıtı](evidence/RH-004/windows/README.md)
 
+RH-005 **TESTED**. PostgreSQL 18.6 üzerinde smoke, demo ve scale profilleri, güvenli tekrar yükleme ve atomik geri alma sınandı. İki ayrı kurulum aynı mantıksal parmak izini üretti. Windows ve GitHub Actions kabulü bekleniyor. [Sentetik veri kılavuzu](SEED_DATA.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

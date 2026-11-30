@@ -4,6 +4,7 @@
 |---|---|---|
 | Gerçek PostgreSQL, kurulum ve migrations | AC-01/02/03/04 | Boş DB ve yeniden yükseltme, bozuk FK ve şema farkı |
 | Kısıt, atomiklik ve rollback | AC-03/04/06 | PK/FK/UNIQUE/NOT NULL/CHECK ihlalleri, kırılan işlemde yazı yok |
+| Sentetik veri yüklemesi | AC-03/04, RH-011 girdisi | Eşdeğer parmak izi, yeniden yükleme, kısmi hedef, hata sonrası geri alma ve eşzamanlı yükleme |
 | Prosedür | AC-06 | Gerçek CALL ve OUT, iş kuralı/SQLSTATE testleri |
 | Eşzamanlılık | AC-03/06 | İki bağlantı ve bariyer, son koltuk ve bütçe aşımı |
 | Görünümler | AC-07 | Çoklu çocuk fixture, boşlar, RLS ve sonuç doğruluğu |
@@ -18,5 +19,7 @@
 RH-003 şema testleri, gerçek PostgreSQL 18 üzerinde benzersiz, geçici bir veritabanına migration kurar. Boş DB, bootstrap yükseltmesi, geri dönüş ve yeniden yükseltme, PK/FK/UNIQUE/CHECK ve ORM-katalog karşılaştırması CI adımına dahildir. Fixture’lar sentetiktir ve her DML testi sonunda geri alınır. RH-002 entegrasyon testleri mevcut geliştirme servisindeki sağlık ve bağlantı davranışını doğrular. [Komutlar ve gözlemler](evidence/RH-003.md)
 
 RH-004 CI adımı, tam olarak PostgreSQL 18.6 üzerinde `tests/integrity` paketini çalıştırır. Diske yazılan geçici veritabanları her test için ayrı kurulur. Testler SQLSTATE ve kural adını, ertelenen denetimde gerçek COMMIT davranışını ve hata sonrası kalıcı durumu sınar. Yarış testleri bağımsız bağlantılar kullanır, beklemeyi `pg_blocking_pids` ile kanıtlar ve sorgu ile kilit beklemelerini süreyle sınırlar. Son durum yeni bağlantıdan sorgulanır. [Bütünlük matrisi](DATA_INTEGRITY.md) · [Windows kanıt komutları](evidence/RH-004-windows.md)
+
+RH-005 seed paketi PostgreSQL 18.6 üzerinde geçici veritabanları kullanır. Aynı parametrelerle temiz kurulum, farklı tohumla içerik değişimi, işlem sonrası alan kuralları, mahremiyet ve katalog eşitliği denetlenir. CI hızlı smoke kontrollerini çalıştırır. Akademik sunum boyutundaki demo profili tam seed paketiyle ayrıca sınanır. [Sentetik veri yükleme ve kanıt komutları](SEED_DATA.md)
 
 CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.

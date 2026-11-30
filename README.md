@@ -21,4 +21,6 @@ Durum ekranı `http://localhost:5173`, API belgeleri `http://localhost:8000/docs
 
 Alembic, RH-003’ün 20 alan tablosunu ve RH-004’ün PostgreSQL yazım kurallarını kurar. Compose servisleri hazır olduğunda depo kökünde `docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head` çalıştırın. [Veri sözlüğü](docs/DATA_DICTIONARY.md) · [Veritabanı bütünlüğü](docs/DATA_INTEGRITY.md) · [Windows doğrulaması](docs/evidence/RH-004-windows.md)
 
+Geliştirme için sentetik araştırma verisi ve Windows kanıt adımları [RH-005 veri kılavuzunda](docs/SEED_DATA.md) yer alır. Yükleme ayrı bir PostgreSQL veritabanında gerçekleştirilir.
+
 Lisans için [LICENSE](LICENSE) dosyasına bakın.
