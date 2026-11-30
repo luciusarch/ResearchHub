@@ -1,5 +1,6 @@
 """Check RH-001 documentation contracts without application dependencies."""
 
+from collections import Counter
 from graphlib import TopologicalSorter
 from pathlib import Path
 import re
@@ -49,9 +50,14 @@ def check_inventories():
     edges = re.findall(r'^\s+(\w+) [|o{}-]+ (\w+) : \w+$', erd, re.M)
     assert len(edges) == len(erd.splitlines()) - 2
     assert {name for edge in edges for name in edge} == tables
+    check_schema_catalog(dictionary, edges)
     diagrams = sorted(Path('docs/diagrams').glob('*.mmd'))
     assert [item.name[:2] for item in diagrams] == [f'{n:02}' for n in range(1, 11)]
-    assert all(path.read_text().startswith('%% RH-001 proposed architecture\n') for path in diagrams)
+    assert erd.startswith('%% RH-003 implemented foreign keys\n')
+    assert all(
+        path.read_text().startswith('%% RH-001 proposed architecture\n')
+        for path in diagrams if path.name != '03-erd.mmd'
+    )
 
     objects = Path('docs/SQL_OBJECTS_PLAN.md').read_text()
     counts = []
@@ -60,11 +66,36 @@ def check_inventories():
         assert len(identifiers) == len(set(identifiers)) == expected, (prefix, identifiers)
         counts.append(expected)
     matrix = Path('docs/ACCEPTANCE_MATRIX.md').read_text()
-    rows = re.findall(r'^\| (AC-\d+) / 10 \|.*\| PLANNED \|$', matrix, re.M)
+    rows = re.findall(r'^\| (AC-\d+) / 10 \|.*\| (?:PLANNED|IN_PROGRESS|IMPLEMENTED|TESTED|VERIFIED|BLOCKED) \|$', matrix, re.M)
     assert rows == [f'AC-{n:02}' for n in range(1, 11)]
     adrs = sorted(Path('docs/architecture').glob('ADR-*.md'))
     assert [p.stem for p in adrs] == [f'ADR-{n:03}' for n in range(1, 12)]
     return len(tables), len(edges), len(diagrams), counts, len(rows), len(adrs)
+
+
+def check_schema_catalog(dictionary, edges):
+    catalog = Path("docs/evidence/RH-003/catalog.txt").read_text()
+    catalog_columns = set(re.findall(
+        r"^(\w+)\|(\w+)\|([^|]+)\|(YES|NO)\|([^|]*)\|(ALWAYS|)$", catalog, re.M
+    ))
+    documented_columns = set()
+    for section in re.split(r"^## ", dictionary, flags=re.M)[1:]:
+        table = re.match(r"`(\w+)`", section)
+        if table is None:
+            continue
+        for name, data_type, nullable, default in re.findall(
+            r"^\| `(\w+)` \| `([^\n]+?)` \| (Evet|Hayır) \| (—|GENERATED ALWAYS) \|$",
+            section, re.M,
+        ):
+            documented_columns.add((
+                table[1], name, data_type, "YES" if nullable == "Evet" else "NO",
+                "", "ALWAYS" if default == "GENERATED ALWAYS" else "",
+            ))
+    assert documented_columns == catalog_columns
+    foreign_keys = re.findall(
+        r"^(\w+)\|fk_\w+\|FOREIGN KEY \([^)]+\) REFERENCES (\w+)\(", catalog, re.M
+    )
+    assert Counter((child, parent) for parent, child in edges) == Counter(foreign_keys)
 
 
 if __name__ == '__main__':
@@ -73,4 +104,4 @@ if __name__ == '__main__':
     tables, edges, diagrams, objects, criteria, adrs = check_inventories()
     print(f'{tables} tables, {edges} ER relationships, {diagrams} diagram sources')
     print(f'{objects[0]} procedures, {objects[1]} views, {objects[2]} functions')
-    print(f'{criteria} PLANNED academic criteria, {adrs} ADRs')
+    print(f'{criteria} academic criteria, {adrs} ADRs')

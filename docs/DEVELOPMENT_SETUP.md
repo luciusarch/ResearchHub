@@ -41,7 +41,7 @@ docker compose logs --tail 100 frontend
 
 ## Alembic
 
-Revizyonlar `database/migrations/versions/` altında tutulur. `0001_bootstrap` altyapı revizyonudur. İleri geçişte yalnız Alembic sürüm tablosu kullanılır. Revizyonları açıkça uygulayın.
+Revizyonlar `database/migrations/versions/` altında tutulur. `0001_bootstrap` altyapı revizyonudur. RH-003 revizyonları bootstrap üzerine 20 alan tablosu kurar. Uygulanmış revizyonu Alembic sürüm tablosu izler. Revizyonları açıkça uygulayın.
 
 ```powershell
 docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head
@@ -82,7 +82,7 @@ git diff --check
 
 `Invoke-RestMethod` yerine Linux ve macOS'te aynı URL'lerle `curl -fsS` kullanın. Entegrasyon testleri gerçek PostgreSQL ile salt okuma ve işlem yerel ayarının geri alınmasını kontrol eder. Test komutunun çıkış kodu sıfır olmalıdır.
 
-İzole geliştirme ortamında kesinti ve kalıcılığı doğrulamak için önce `upgrade head` ve `current --check-heads` çalıştırın. Sonra PowerShell'de şu adımları izleyin. `curl.exe` readiness isteği için HTTP 503 yazdırmalı. Liveness isteği `alive` dönmeli. Veritabanını geri getirdikten sonra readiness `ready`, Alembic revizyonu `0001_bootstrap (head)` olmalıdır.
+İzole geliştirme ortamında kesinti ve kalıcılığı doğrulamak için önce `upgrade head` ve `current --check-heads` çalıştırın. Sonra PowerShell'de şu adımları izleyin. `curl.exe` readiness isteği için HTTP 503 yazdırmalı. Liveness isteği `alive` dönmeli. Veritabanını geri getirdikten sonra readiness `ready`, Alembic revizyonu kurulu dalın head değeri olmalıdır. RH-002 kanıtı `0001_bootstrap`, RH-003 şemasının head değeri `0008_currency_codes` revizyonudur.
 
 ```powershell
 docker compose stop db
