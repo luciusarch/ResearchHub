@@ -1,0 +1,275 @@
+Pager usage is off.
+Output format is unaligned.
+BEGIN
+CREATE VIEW
+version
+PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+version_num
+0008_currency_codes
+(1 row)
+domain_tables
+20
+(1 row)
+columns|not_null_columns|identity_columns
+114|89|13
+(1 row)
+primary_keys|foreign_keys|unique_constraints|checks|composite_keys
+20|30|6|29|13
+(1 row)
+domain_table
+application_evaluations
+applications
+audit_logs
+budgets
+expenses
+mentor_sessions
+milestones
+opportunities
+project_advisors
+project_members
+project_skills
+projects
+recommendation_profiles
+research_resources
+roles
+skills
+tasks
+user_roles
+user_skills
+users
+(20 rows)
+domain_table|column_name|data_type|is_nullable|column_default|identity_generation
+application_evaluations|application_id|bigint|NO||
+application_evaluations|evaluator_id|bigint|NO||
+application_evaluations|score|numeric(5,2)|YES||
+application_evaluations|feedback|text|YES||
+application_evaluations|published_at|timestamp with time zone|YES||
+applications|id|bigint|NO||ALWAYS
+applications|project_id|bigint|NO||
+applications|opportunity_id|bigint|NO||
+applications|submitted_by|bigint|NO||
+applications|submitted_at|timestamp with time zone|NO||
+applications|status|text|NO||
+audit_logs|id|bigint|NO||ALWAYS
+audit_logs|actor_id|bigint|YES||
+audit_logs|action|text|NO||
+audit_logs|entity_type|text|NO||
+audit_logs|entity_id|bigint|NO||
+audit_logs|occurred_at|timestamp with time zone|NO||
+audit_logs|old_data|jsonb|YES||
+audit_logs|new_data|jsonb|YES||
+budgets|id|bigint|NO||ALWAYS
+budgets|project_id|bigint|NO||
+budgets|allocated_amount|numeric(14,2)|NO||
+budgets|currency|text|NO||
+expenses|id|bigint|NO||ALWAYS
+expenses|budget_id|bigint|NO||
+expenses|requester_id|bigint|NO||
+expenses|decided_by|bigint|YES||
+expenses|category|text|NO||
+expenses|amount|numeric(14,2)|NO||
+expenses|status|text|NO||
+expenses|submitted_at|timestamp with time zone|NO||
+expenses|decided_at|timestamp with time zone|YES||
+mentor_sessions|id|bigint|NO||ALWAYS
+mentor_sessions|project_id|bigint|NO||
+mentor_sessions|advisor_id|bigint|NO||
+mentor_sessions|scheduled_at|timestamp with time zone|NO||
+mentor_sessions|status|text|NO||
+mentor_sessions|feedback|text|YES||
+milestones|id|bigint|NO||ALWAYS
+milestones|project_id|bigint|NO||
+milestones|title|text|NO||
+milestones|due_at|timestamp with time zone|NO||
+milestones|status|text|NO||
+opportunities|id|bigint|NO||ALWAYS
+opportunities|coordinator_id|bigint|NO||
+opportunities|title|text|NO||
+opportunities|organizer|text|NO||
+opportunities|category|text|NO||
+opportunities|eligibility_text|text|NO||
+opportunities|opens_at|timestamp with time zone|NO||
+opportunities|closes_at|timestamp with time zone|NO||
+opportunities|status|text|NO||
+opportunities|max_team_size|integer|NO||
+project_advisors|project_id|bigint|NO||
+project_advisors|advisor_id|bigint|NO||
+project_advisors|assigned_at|timestamp with time zone|NO||
+project_advisors|ended_at|timestamp with time zone|YES||
+project_members|project_id|bigint|NO||
+project_members|user_id|bigint|NO||
+project_members|member_role|text|NO||
+project_members|joined_at|timestamp with time zone|NO||
+project_members|ended_at|timestamp with time zone|YES||
+project_skills|project_id|bigint|NO||
+project_skills|skill_id|bigint|NO||
+project_skills|required_level|integer|NO||
+project_skills|required_count|integer|NO||
+projects|id|bigint|NO||ALWAYS
+projects|opportunity_id|bigint|YES||
+projects|created_by|bigint|NO||
+projects|title|text|NO||
+projects|summary|text|NO||
+projects|starts_at|timestamp with time zone|NO||
+projects|target_end_at|timestamp with time zone|YES||
+projects|status|text|NO||
+projects|independent_team_limit|integer|YES||
+projects|created_at|timestamp with time zone|NO||
+recommendation_profiles|user_id|bigint|NO||
+recommendation_profiles|availability_hours|numeric|YES||
+recommendation_profiles|interest_category|text|YES||
+recommendation_profiles|experience_count|integer|YES||
+research_resources|id|bigint|NO||ALWAYS
+research_resources|project_id|bigint|NO||
+research_resources|title|text|NO||
+research_resources|doi|text|YES||
+research_resources|url|text|YES||
+research_resources|notes|text|YES||
+research_resources|created_by|bigint|NO||
+roles|id|bigint|NO||ALWAYS
+roles|code|text|NO||
+skills|id|bigint|NO||ALWAYS
+skills|code|text|NO||
+skills|label|text|NO||
+tasks|id|bigint|NO||ALWAYS
+tasks|project_id|bigint|NO||
+tasks|milestone_id|bigint|YES||
+tasks|assignee_id|bigint|YES||
+tasks|title|text|NO||
+tasks|priority|text|NO||
+tasks|status|text|NO||
+tasks|due_at|timestamp with time zone|YES||
+tasks|completed_at|timestamp with time zone|YES||
+tasks|updated_at|timestamp with time zone|NO||
+user_roles|user_id|bigint|NO||
+user_roles|role_id|bigint|NO||
+user_skills|user_id|bigint|NO||
+user_skills|skill_id|bigint|NO||
+user_skills|proficiency|integer|NO||
+users|id|bigint|NO||ALWAYS
+users|email|text|NO||
+users|phone|text|YES||
+users|display_name|text|NO||
+users|password_hash|text|NO||
+users|is_active|boolean|NO||
+users|created_at|timestamp with time zone|NO||
+(114 rows)
+domain_table|conname|definition
+application_evaluations|ck_application_evaluations_publication|CHECK (((published_at IS NULL) OR (score IS NOT NULL)))
+application_evaluations|ck_application_evaluations_score|CHECK (((score >= (0)::numeric) AND (score <= (100)::numeric)))
+application_evaluations|fk_application_evaluations_application_id_applications|FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE RESTRICT
+application_evaluations|fk_application_evaluations_evaluator_id_users|FOREIGN KEY (evaluator_id) REFERENCES users(id) ON DELETE RESTRICT
+application_evaluations|pk_application_evaluations|PRIMARY KEY (application_id, evaluator_id)
+applications|ck_applications_status|CHECK ((status = ANY (ARRAY['submitted'::text, 'under_review'::text, 'accepted'::text, 'rejected'::text, 'withdrawn'::text])))
+applications|fk_applications_project_id_opportunity_id_projects|FOREIGN KEY (project_id, opportunity_id) REFERENCES projects(id, opportunity_id) ON DELETE RESTRICT
+applications|fk_applications_submitted_by_users|FOREIGN KEY (submitted_by) REFERENCES users(id) ON DELETE RESTRICT
+applications|pk_applications|PRIMARY KEY (id)
+applications|uq_applications_project_id_opportunity_id|UNIQUE (project_id, opportunity_id)
+audit_logs|fk_audit_logs_actor_id_users|FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE RESTRICT
+audit_logs|pk_audit_logs|PRIMARY KEY (id)
+budgets|ck_budgets_allocated_amount|CHECK (((allocated_amount >= (0)::numeric) AND (allocated_amount < 'Infinity'::numeric)))
+budgets|ck_budgets_currency_iso4217|CHECK (((currency COLLATE "C") = ANY (ARRAY['AED'::text, 'AFN'::text, 'ALL'::text, 'AMD'::text, 'AOA'::text, 'ARS'::text, 'AUD'::text, 'AWG'::text, 'AZN'::text, 'BAM'::text, 'BBD'::text, 'BDT'::text, 'BHD'::text, 'BIF'::text, 'BMD'::text, 'BND'::text, 'BOB'::text, 'BOV'::text, 'BRL'::text, 'BSD'::text, 'BTN'::text, 'BWP'::text, 'BYN'::text, 'BZD'::text, 'CAD'::text, 'CDF'::text, 'CHE'::text, 'CHF'::text, 'CHW'::text, 'CLF'::text, 'CLP'::text, 'CNY'::text, 'COP'::text, 'COU'::text, 'CRC'::text, 'CUP'::text, 'CVE'::text, 'CZK'::text, 'DJF'::text, 'DKK'::text, 'DOP'::text, 'DZD'::text, 'EGP'::text, 'ERN'::text, 'ETB'::text, 'EUR'::text, 'FJD'::text, 'FKP'::text, 'GBP'::text, 'GEL'::text, 'GHS'::text, 'GIP'::text, 'GMD'::text, 'GNF'::text, 'GTQ'::text, 'GYD'::text, 'HKD'::text, 'HNL'::text, 'HTG'::text, 'HUF'::text, 'IDR'::text, 'ILS'::text, 'INR'::text, 'IQD'::text, 'IRR'::text, 'ISK'::text, 'JMD'::text, 'JOD'::text, 'JPY'::text, 'KES'::text, 'KGS'::text, 'KHR'::text, 'KMF'::text, 'KPW'::text, 'KRW'::text, 'KWD'::text, 'KYD'::text, 'KZT'::text, 'LAK'::text, 'LBP'::text, 'LKR'::text, 'LRD'::text, 'LSL'::text, 'LYD'::text, 'MAD'::text, 'MDL'::text, 'MGA'::text, 'MKD'::text, 'MMK'::text, 'MNT'::text, 'MOP'::text, 'MRU'::text, 'MUR'::text, 'MVR'::text, 'MWK'::text, 'MXN'::text, 'MXV'::text, 'MYR'::text, 'MZN'::text, 'NAD'::text, 'NGN'::text, 'NIO'::text, 'NOK'::text, 'NPR'::text, 'NZD'::text, 'OMR'::text, 'PAB'::text, 'PEN'::text, 'PGK'::text, 'PHP'::text, 'PKR'::text, 'PLN'::text, 'PYG'::text, 'QAR'::text, 'RON'::text, 'RSD'::text, 'RUB'::text, 'RWF'::text, 'SAR'::text, 'SBD'::text, 'SCR'::text, 'SDG'::text, 'SEK'::text, 'SGD'::text, 'SHP'::text, 'SLE'::text, 'SOS'::text, 'SRD'::text, 'SSP'::text, 'STN'::text, 'SVC'::text, 'SYP'::text, 'SZL'::text, 'THB'::text, 'TJS'::text, 'TMT'::text, 'TND'::text, 'TOP'::text, 'TRY'::text, 'TTD'::text, 'TWD'::text, 'TZS'::text, 'UAH'::text, 'UGX'::text, 'USD'::text, 'USN'::text, 'UYI'::text, 'UYU'::text, 'UYW'::text, 'UZS'::text, 'VED'::text, 'VES'::text, 'VND'::text, 'VUV'::text, 'WST'::text, 'XAD'::text, 'XAF'::text, 'XAG'::text, 'XAU'::text, 'XBA'::text, 'XBB'::text, 'XBC'::text, 'XBD'::text, 'XCD'::text, 'XCG'::text, 'XDR'::text, 'XOF'::text, 'XPD'::text, 'XPF'::text, 'XPT'::text, 'XSU'::text, 'XTS'::text, 'XUA'::text, 'XXX'::text, 'YER'::text, 'ZAR'::text, 'ZMW'::text, 'ZWG'::text])))
+budgets|fk_budgets_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+budgets|pk_budgets|PRIMARY KEY (id)
+budgets|uq_budgets_project_id|UNIQUE (project_id)
+expenses|ck_expenses_amount|CHECK (((amount > (0)::numeric) AND (amount < 'Infinity'::numeric)))
+expenses|ck_expenses_decision_pair|CHECK (((decided_by IS NULL) = (decided_at IS NULL)))
+expenses|ck_expenses_decision_status|CHECK ((((status = 'pending'::text) AND (decided_at IS NULL)) OR ((status = ANY (ARRAY['approved'::text, 'rejected'::text])) AND (decided_at IS NOT NULL)) OR (status = 'cancelled'::text)))
+expenses|ck_expenses_decision_time|CHECK ((decided_at >= submitted_at))
+expenses|ck_expenses_status|CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'cancelled'::text])))
+expenses|fk_expenses_budget_id_budgets|FOREIGN KEY (budget_id) REFERENCES budgets(id) ON DELETE RESTRICT
+expenses|fk_expenses_decided_by_users|FOREIGN KEY (decided_by) REFERENCES users(id) ON DELETE RESTRICT
+expenses|fk_expenses_requester_id_users|FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE RESTRICT
+expenses|pk_expenses|PRIMARY KEY (id)
+mentor_sessions|ck_mentor_sessions_status|CHECK ((status = ANY (ARRAY['scheduled'::text, 'completed'::text, 'cancelled'::text])))
+mentor_sessions|fk_mentor_sessions_project_id_advisor_id_project_advisors|FOREIGN KEY (project_id, advisor_id) REFERENCES project_advisors(project_id, advisor_id) ON DELETE RESTRICT
+mentor_sessions|pk_mentor_sessions|PRIMARY KEY (id)
+milestones|ck_milestones_status|CHECK ((status = ANY (ARRAY['open'::text, 'done'::text, 'cancelled'::text])))
+milestones|fk_milestones_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+milestones|pk_milestones|PRIMARY KEY (id)
+milestones|uq_milestones_project_id_id|UNIQUE (project_id, id)
+opportunities|ck_opportunities_max_team_size|CHECK ((max_team_size > 0))
+opportunities|ck_opportunities_status|CHECK ((status = ANY (ARRAY['draft'::text, 'open'::text, 'closed'::text])))
+opportunities|ck_opportunities_window|CHECK ((closes_at > opens_at))
+opportunities|fk_opportunities_coordinator_id_users|FOREIGN KEY (coordinator_id) REFERENCES users(id) ON DELETE RESTRICT
+opportunities|pk_opportunities|PRIMARY KEY (id)
+project_advisors|fk_project_advisors_advisor_id_users|FOREIGN KEY (advisor_id) REFERENCES users(id) ON DELETE RESTRICT
+project_advisors|fk_project_advisors_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+project_advisors|pk_project_advisors|PRIMARY KEY (project_id, advisor_id)
+project_members|ck_project_members_member_role|CHECK ((member_role = ANY (ARRAY['leader'::text, 'member'::text])))
+project_members|fk_project_members_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+project_members|fk_project_members_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+project_members|pk_project_members|PRIMARY KEY (project_id, user_id)
+project_skills|ck_project_skills_required_count|CHECK ((required_count > 0))
+project_skills|ck_project_skills_required_level|CHECK (((required_level >= 1) AND (required_level <= 5)))
+project_skills|fk_project_skills_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+project_skills|fk_project_skills_skill_id_skills|FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT
+project_skills|pk_project_skills|PRIMARY KEY (project_id, skill_id)
+projects|ck_projects_date_order|CHECK ((target_end_at >= starts_at))
+projects|ck_projects_status|CHECK ((status = ANY (ARRAY['planning'::text, 'active'::text, 'completed'::text, 'archived'::text])))
+projects|ck_projects_team_limit|CHECK ((((opportunity_id IS NULL) AND (independent_team_limit IS NOT NULL) AND (independent_team_limit > 0)) OR ((opportunity_id IS NOT NULL) AND (independent_team_limit IS NULL))))
+projects|fk_projects_created_by_users|FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT
+projects|fk_projects_opportunity_id_opportunities|FOREIGN KEY (opportunity_id) REFERENCES opportunities(id) ON DELETE RESTRICT
+projects|pk_projects|PRIMARY KEY (id)
+projects|uq_projects_id_opportunity_id|UNIQUE (id, opportunity_id)
+recommendation_profiles|ck_recommendation_profiles_availability_hours|CHECK (((availability_hours >= (0)::numeric) AND (availability_hours < 'Infinity'::numeric)))
+recommendation_profiles|ck_recommendation_profiles_experience_count|CHECK ((experience_count >= 0))
+recommendation_profiles|fk_recommendation_profiles_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+recommendation_profiles|pk_recommendation_profiles|PRIMARY KEY (user_id)
+research_resources|ck_research_resources_doi_nonblank|CHECK (((doi IS NULL) OR (btrim(doi) <> ''::text)))
+research_resources|ck_research_resources_locator|CHECK (((doi IS NOT NULL) OR (NULLIF(btrim(url), ''::text) IS NOT NULL)))
+research_resources|fk_research_resources_created_by_users|FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT
+research_resources|fk_research_resources_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+research_resources|pk_research_resources|PRIMARY KEY (id)
+roles|pk_roles|PRIMARY KEY (id)
+roles|uq_roles_code|UNIQUE (code)
+skills|pk_skills|PRIMARY KEY (id)
+skills|uq_skills_code|UNIQUE (code)
+tasks|ck_tasks_priority|CHECK ((priority = ANY (ARRAY['low'::text, 'normal'::text, 'high'::text])))
+tasks|ck_tasks_status|CHECK ((status = ANY (ARRAY['todo'::text, 'in_progress'::text, 'review'::text, 'done'::text, 'cancelled'::text, 'archived'::text])))
+tasks|fk_tasks_project_id_assignee_id_project_members|FOREIGN KEY (project_id, assignee_id) REFERENCES project_members(project_id, user_id) ON DELETE RESTRICT
+tasks|fk_tasks_project_id_milestone_id_milestones|FOREIGN KEY (project_id, milestone_id) REFERENCES milestones(project_id, id) ON DELETE RESTRICT
+tasks|fk_tasks_project_id_projects|FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT
+tasks|pk_tasks|PRIMARY KEY (id)
+user_roles|fk_user_roles_role_id_roles|FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT
+user_roles|fk_user_roles_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+user_roles|pk_user_roles|PRIMARY KEY (user_id, role_id)
+user_skills|ck_user_skills_proficiency|CHECK (((proficiency >= 1) AND (proficiency <= 5)))
+user_skills|fk_user_skills_skill_id_skills|FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT
+user_skills|fk_user_skills_user_id_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+user_skills|pk_user_skills|PRIMARY KEY (user_id, skill_id)
+users|ck_users_email_nonblank|CHECK ((btrim(email) <> ''::text))
+users|pk_users|PRIMARY KEY (id)
+(85 rows)
+domain_table|index_name|purpose|definition
+application_evaluations|pk_application_evaluations|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_application_evaluations ON public.application_evaluations USING btree (application_id, evaluator_id)
+applications|pk_applications|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_applications ON public.applications USING btree (id)
+applications|uq_applications_project_id_opportunity_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_applications_project_id_opportunity_id ON public.applications USING btree (project_id, opportunity_id)
+audit_logs|pk_audit_logs|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_audit_logs ON public.audit_logs USING btree (id)
+budgets|pk_budgets|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_budgets ON public.budgets USING btree (id)
+budgets|uq_budgets_project_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_budgets_project_id ON public.budgets USING btree (project_id)
+expenses|pk_expenses|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_expenses ON public.expenses USING btree (id)
+mentor_sessions|pk_mentor_sessions|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_mentor_sessions ON public.mentor_sessions USING btree (id)
+milestones|pk_milestones|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_milestones ON public.milestones USING btree (id)
+milestones|uq_milestones_project_id_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_milestones_project_id_id ON public.milestones USING btree (project_id, id)
+opportunities|pk_opportunities|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_opportunities ON public.opportunities USING btree (id)
+project_advisors|pk_project_advisors|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_project_advisors ON public.project_advisors USING btree (project_id, advisor_id)
+project_members|pk_project_members|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_project_members ON public.project_members USING btree (project_id, user_id)
+project_skills|pk_project_skills|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_project_skills ON public.project_skills USING btree (project_id, skill_id)
+projects|pk_projects|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_projects ON public.projects USING btree (id)
+projects|uq_projects_id_opportunity_id|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_projects_id_opportunity_id ON public.projects USING btree (id, opportunity_id)
+recommendation_profiles|pk_recommendation_profiles|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_recommendation_profiles ON public.recommendation_profiles USING btree (user_id)
+research_resources|pk_research_resources|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_research_resources ON public.research_resources USING btree (id)
+research_resources|ux_research_resources_project_doi_normalized|enforces unique index|CREATE UNIQUE INDEX ux_research_resources_project_doi_normalized ON public.research_resources USING btree (project_id, lower(btrim(doi)))
+roles|pk_roles|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_roles ON public.roles USING btree (id)
+roles|uq_roles_code|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_roles_code ON public.roles USING btree (code)
+skills|pk_skills|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_skills ON public.skills USING btree (id)
+skills|uq_skills_code|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX uq_skills_code ON public.skills USING btree (code)
+tasks|pk_tasks|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_tasks ON public.tasks USING btree (id)
+user_roles|pk_user_roles|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_user_roles ON public.user_roles USING btree (user_id, role_id)
+user_skills|pk_user_skills|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_user_skills ON public.user_skills USING btree (user_id, skill_id)
+users|pk_users|supports PK/UNIQUE constraint|CREATE UNIQUE INDEX pk_users ON public.users USING btree (id)
+users|ux_users_email_normalized|enforces unique index|CREATE UNIQUE INDEX ux_users_email_normalized ON public.users USING btree (lower(btrim(email)))
+(28 rows)
+ROLLBACK

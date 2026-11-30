@@ -19,4 +19,6 @@ Durum ekranı `http://localhost:5173`, API belgeleri `http://localhost:8000/docs
 - [Kabul matrisi](docs/ACCEPTANCE_MATRIX.md), [yol haritası](ROADMAP.md) ve [proje durumu](docs/PROJECT_STATUS.md)
 - [Araştırma denetimi](docs/RESEARCH_AUDIT.md) ve [kaynak manifestosu](docs/research/MANIFEST.md)
 
+RH-003, 20 alan tablosunu Alembic ile kurar. Compose servisleri hazır olduğunda depo kökünde `docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head` çalıştırın. [Şema ve doğrulama](docs/evidence/RH-003.md) · [Veri sözlüğü](docs/DATA_DICTIONARY.md)
+
 Lisans için [LICENSE](LICENSE) dosyasına bakın.

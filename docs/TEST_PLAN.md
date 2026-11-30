@@ -15,4 +15,6 @@
 | Performans | AC-05 | Eşdeğer sorgular, tekrarlı plan ve tampon verisi |
 | Akademik kabul | AC-01–10 | Matris satırı başına demo ve gerçek test/ölçüm çıktısı |
 
-Pytest, gerçek PostgreSQL 18 üzerine migration kurar. Her test ayrı işlem/fixture alır. Paralel yarış testleri farklı bağlantıları kullanır. CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.
+RH-003 şema testleri, gerçek PostgreSQL 18 üzerinde benzersiz, geçici bir veritabanına migration kurar. Boş DB, bootstrap yükseltmesi, geri dönüş ve yeniden yükseltme, PK/FK/UNIQUE/CHECK ve ORM-katalog karşılaştırması CI adımına dahildir. Fixture’lar sentetiktir ve her DML testi sonunda geri alınır. RH-002 entegrasyon testleri mevcut geliştirme servisindeki sağlık ve bağlantı davranışını doğrular. [Komutlar ve gözlemler](evidence/RH-003.md)
+
+Planlanan ürün ve bütünlük testleri ayrı kapsamdadır. Her test ayrı işlem/fixture alır. Paralel yarış testleri farklı bağlantıları kullanır. CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.

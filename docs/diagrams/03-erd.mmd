@@ -1,4 +1,4 @@
-%% RH-001 proposed architecture
+%% RH-003 implemented foreign keys
 erDiagram
   users ||--o{ user_roles : receives
   roles ||--o{ user_roles : grants
@@ -13,19 +13,18 @@ erDiagram
   skills ||--o{ project_skills : defines
   projects ||--o{ project_advisors : assigns
   users ||--o{ project_advisors : advises
-  project_advisors ||--o{ mentor_sessions : conducts
+  project_advisors ||--o{ mentor_sessions : advises_in_project
   projects ||--o{ milestones : plans
   projects ||--o{ tasks : contains
-  milestones o|--o{ tasks : groups
-  project_members o|--o{ tasks : accepts
+  milestones o|--o{ tasks : groups_in_project
+  project_members o|--o{ tasks : assigned_in_project
   projects ||--o{ research_resources : cites
   users ||--o{ research_resources : adds
   projects ||--o| budgets : has
   budgets ||--o{ expenses : funds
   users ||--o{ expenses : requests
   users o|--o{ expenses : decides
-  projects ||--o| applications : submits
-  opportunities ||--o{ applications : receives
+  projects ||--o| applications : matches_opportunity
   users ||--o{ applications : submits_as_lead
   applications ||--o{ application_evaluations : evaluated_by
   users ||--o{ application_evaluations : evaluates

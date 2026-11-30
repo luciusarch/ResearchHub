@@ -17,4 +17,4 @@ RH-002'nin doğrulanmış paket ve imaj sürümleri [doğrulama kaydında](evide
 
 Compose üç servis başlatır. PostgreSQL 18, API ile paylaşılan iç veri ağında ve kalıcı bir volume üzerinde çalışır. FastAPI ve Vite ayrı bir ağda haberleşir. Ana makinede yalnız API ve Vite portları loopback'e açılır. Tarayıcı durum ekranı liveness ve PostgreSQL readiness isteklerini Vite proxy'si üzerinden gönderir.
 
-Alembic, bağlantı ayarlarını API ile paylaşır ve `0001_bootstrap` revizyonunu geliştirici komutuyla uygular. `Base.metadata` sonraki tablo eşlemelerine başlangıç sağlar. [Kurulum kılavuzu](DEVELOPMENT_SETUP.md) ve [RH-002 doğrulaması](evidence/RH-002.md) sürüm pinlerini ve kontrolleri belgeler.
+Alembic, bağlantı ayarlarını API ile paylaşır. Geliştirici komutuyla önce `0001_bootstrap`, ardından RH-003 alan revizyonları uygulanır. `Base.metadata` 20 tablo eşlemesini kaydeder ve katalogla karşılaştırılır. [Kurulum kılavuzu](DEVELOPMENT_SETUP.md) ve [RH-002 doğrulaması](evidence/RH-002.md) sürüm pinlerini ve kontrolleri belgeler.
