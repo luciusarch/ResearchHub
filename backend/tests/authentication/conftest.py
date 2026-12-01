@@ -1,5 +1,6 @@
 from contextlib import ExitStack
 from datetime import timedelta
+import json
 from types import SimpleNamespace
 import secrets
 
@@ -62,12 +63,20 @@ def disposable_login_passwords():
 
 
 @pytest.fixture
-def auth_api(disposable_postgres, disposable_login_passwords):
+def auth_api(disposable_postgres, disposable_login_passwords, request, monkeypatch):
+    deployment_port = getattr(request, "param", None)
+    if deployment_port is not None:
+        monkeypatch.setenv("ALLOWED_ORIGINS", json.dumps([
+            f"http://localhost:{deployment_port}", f"http://127.0.0.1:{deployment_port}",
+        ]))
     with disposable_postgres("researchhub_seed_rh012_") as db_engine:
         with db_engine.connect() as db:
             migrate(db, "0014_business_functions")
             reference = db.exec_driver_sql("SELECT clock_timestamp()").scalar_one() - timedelta(hours=1)
-        settings = Settings(postgres_db=db_engine.url.database)
+        settings = Settings(
+            postgres_db=db_engine.url.database,
+            allowed_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        )
         manifest = run_seed(db_engine, settings, settings.postgres_db, generate("smoke", 42, reference),
                             regression_baseline=True)
         with db_engine.connect() as db:

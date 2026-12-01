@@ -72,6 +72,7 @@ def test_generic_failures_validation_and_login_throttling(auth_api):
     print("RH012_HTTP generic_failures=5 status=401 validation=422 limit=429")
 
 
+@pytest.mark.parametrize("auth_api", [None, 15127], indirect=True, ids=["default-origins", "inherited-port-15127"])
 def test_body_limit_and_explicit_cors(auth_api):
     client=auth_api.client()
     huge = client.post("/api/v1/auth/login",content=b" " * 8193,headers={"Content-Type":"application/json"})
@@ -82,6 +83,10 @@ def test_body_limit_and_explicit_cors(auth_api):
     assert allowed.status_code == 200 and allowed.headers["access-control-allow-origin"] == "http://localhost:5173"
     assert "access-control-allow-credentials" not in allowed.headers
     assert denied.status_code == 400 and "access-control-allow-origin" not in denied.headers
+    deployment = client.options(
+        "/api/v1/auth/login", headers={**request_headers, "Origin": "http://localhost:15127"},
+    )
+    assert deployment.status_code == 400 and "access-control-allow-origin" not in deployment.headers
     assert client.get("/health/live").json() == {"status":"alive"}
 
 

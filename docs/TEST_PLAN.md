@@ -33,3 +33,5 @@ CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtl
 RH-009 paketi `tests/authorization`, PostgreSQL 18.6 geçici veritabanları üzerinde çalışır. Küme rol hazırlığı yalnızca kurulumda yapılır. Test LOGIN ve geçici DB kullanımdan sonra kaldırılır. RH-006–008’in tarihsel nesne iddiaları 0014’te korunur. Şema, bütünlük, seed ve yeni yetki testleri yeni head’i denetler. [Komutlar ve sonuçlar](evidence/RH-009.md)
 
 RH-010 paketi `tests/masking_audit` ile geçici PostgreSQL 18.6 veritabanlarında çalışır. Testler rol ve sütun reddini, JSONB olay biçimini, audit ile iş satırının aynı işlemi paylaşmasını ve gerçek geçmişin migration boyunca korunmasını doğrular. RH-009’un dokuz yarış testi yeni migration başında yeniden koşulur. [Komutlar ve sonuçlar](evidence/RH-010.md)
+
+RH-012 odaklı paket, CORS ve gövde sınırı testini varsayılan ortamda ve geçerli 15127 dağıtım origin’iyle ayrı ayrı sınar. Fixture sabit test origin’i tanımlar. Her iki varyant 5173 preflight 200, izin listesi dışındaki origin’ler 400 ve aşırı gövde 413 bekler. Güncel envanter 16 odaklı test. [Kapanış regresyon kaydı](evidence/RH-012/cors-closure-results.txt)

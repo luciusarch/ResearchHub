@@ -1,0 +1,2 @@
+RH012_POOL pid=1402 role=rh_app actor_a=2 actor_b=25 rollback=409 persisted_audit=0 success=200 committed_audit=1 savepoint=22012 reused=true actor_leftover=false admin_rows=1 auditor_rows=0 student_rows=0
+RH012_POOL dirty_pid=1418 rejected=503 replacement_pid=1420 actor_leftover=false

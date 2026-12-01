@@ -42,3 +42,7 @@ Başlangıçta iki bağlantının gerçek oturum ve etkin rolü, küme ayrıcal�
 | Bağlantı zaman aşımı veya bağlantı hatası | 503, bağımlılık kullanılamıyor |
 
 İstemciye SQL, kısıt adı, parametre veya istisna zinciri verilmez. Beklenmeyen SQL hatası 500. Yeniden deneme, işlem idempotansı değerlendirildikten sonra baştan kurulmalıdır. Endpoint ve istemciye yönelik gerçek proje/komut iş akışları RH-013’te, uçtan uca kabul RH-025’te ele alınır. [Kabul kanıtı](evidence/RH-012.md) · [Windows komutları](evidence/RH-012-windows.md)
+
+## Windows ve CORS test izolasyonu
+
+Yayımlanan çalışma zamanı origin listesi Compose ortamı tarafından belirlenir. Entegrasyon fixture’ı 5173 origin’lerini açıkça seçer. 15127 dağıtım ayarı altında izinli test origin’i 200, dağıtım origin’i ve ilgisiz origin 400, aşırı gövde 413 olarak sınanır. Özgün Windows çalışması gerçek giriş, geçersiz ve süresi geçmiş bearer reddi, işlem yerel aktör ve ayrı LOGIN sınırlarını doğruladı. [Windows arşivi](evidence/RH-012/windows/README.md)
