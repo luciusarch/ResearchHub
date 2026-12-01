@@ -1,19 +1,22 @@
 # RH-007 Windows doğrulaması
 
+1 Aralık 2026 tarihli doğrulamanın sekiz özgün dosyası arşivlendi. Aşağıdaki komutlar, kanıtın alındığı commit’te aynı kontrolleri yürütür. [Windows arşivi ve sonuçları](RH-007/windows/README.md)
+
 Windows Docker Desktop çalışırken komutları ResearchHub depo kökünde yürütün. Mevcut `.env` ve PostgreSQL birimini kullanın. Geri dönüş çevrimi ayrı geçici PostgreSQL veritabanında test paketi tarafından yürütülür.
 
 ## Uygulama commit’i ve migration
 
 ```powershell
 git status --short
-git fetch origin refs/heads/db/rh-007-views:refs/remotes/origin/db/rh-007-views
-if ($LASTEXITCODE -ne 0) { throw 'Branch fetch failed.' }
-git switch db/rh-007-views
-if ($LASTEXITCODE -ne 0) { throw 'Branch checkout failed.' }
-git merge --ff-only origin/db/rh-007-views
-if ($LASTEXITCODE -ne 0) { throw 'Branch fast-forward failed.' }
+$ExpectedCommit = '80dd7cd7c9febfec132249f465051dfc0046d9e8'
+git fetch origin refs/heads/main:refs/remotes/origin/main
+if ($LASTEXITCODE -ne 0) { throw 'Main fetch failed.' }
+git merge-base --is-ancestor $ExpectedCommit origin/main
+if ($LASTEXITCODE -ne 0) { throw 'Verified commit is missing from origin/main.' }
+git switch --detach $ExpectedCommit
+if ($LASTEXITCODE -ne 0) { throw 'Verified commit checkout failed.' }
 $Commit = git rev-parse HEAD
-if ($Commit -ne (git rev-parse origin/db/rh-007-views)) { throw 'Verify the published RH-007 commit.' }
+if ($LASTEXITCODE -ne 0 -or $Commit -ne $ExpectedCommit) { throw 'Unexpected RH-007 commit.' }
 
 $Evidence = Join-Path $env:TEMP ("researchhub-rh007-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 New-Item -ItemType Directory -Path $Evidence | Out-Null
@@ -80,4 +83,4 @@ Compress-Archive -Path (Join-Path $Evidence '*.txt') -DestinationPath $Zip
 Get-FileHash -Algorithm SHA256 $Zip
 ```
 
-Katalogda sekiz `kind=v` satırı ve her biri için `public_has_privileges=f` beklenir. Test günlüğünde 16 geçen test, smoke görünüm sayımları, `fan_out` sonuçları ve ayrı commit ile rollback kayıtları bulunmalı. Fırsatın `closes_at` değeri koşudaki sentetik referansa göre değişir. ZIP, `commit.txt`, iki revizyon, Alembic kontrolü, katalog, test günlüğü, örnek sonuçlar ve sağlık çıktısını içerir. [Bulut referansı](RH-007.md)
+Katalogda sekiz `kind=v` ve `security_invoker=true` satırı, 36 çıktı sütunu ve 20 tablo bağımlılığı beklenir. Her görünüm için `public_has_privileges=f`, maske için ayrıca `security_barrier=true` olmalı. Test günlüğünde 16 geçen test, smoke sayımları, `fan_out` sonuçları ve ayrı commit ile rollback kayıtları bulunmalı. Fırsatın `closes_at` değeri koşudaki sentetik referansa göre değişir. ZIP’teki sekiz dosyayı özgün kodlamaları ve satır sonlarıyla saklayın. [Arşivlenen dosyalar](RH-007/windows/README.md)
