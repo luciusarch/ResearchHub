@@ -24,4 +24,6 @@ RH-005 seed paketi PostgreSQL 18.6 üzerinde geçici veritabanları kullanır. A
 
 RH-006 CI adımı `tests/procedures` paketini gerçek PostgreSQL 18.6 üzerinde çalıştırır. Paket başarı, giriş, kapsam, rol, durum, zaman, bütçe, denetim hatası, çağıran rollback ve katalog izinlerini kapsar. Geçici veritabanlarında boş kurulum ve `0011 → 0012 → 0011 → 0012` çevrimi denetlenir. Dokuz yarışın her birinde iki işlem ve bir gözlemci kullanılır. Gözlemci `pg_blocking_pids` ile çakışmayı, ayrı bir işlemle de commit sonrası durumu doğrular. [Çalıştırma ve gerçek sonuçlar](evidence/RH-006.md)
 
+RH-007 CI adımı `tests/views` paketini geçici PostgreSQL 18.6 veritabanlarında çalıştırır. Paket katalog, sütun türü, bağımlılık, izin, migration çevrimi, RH-005 `fan_out` doğrulaması ve zaman sınırlarını kapsar. Beş RH-006 prosedürünün rapor etkisi ayrı bağlantıdan commit ve rollback sonrasında okunur. Kısmi gider RLS’si geçici rolle sınanır. [Komutlar ve sonuçlar](evidence/RH-007.md)
+
 CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.

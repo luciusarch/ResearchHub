@@ -15,7 +15,7 @@ from app.db.session import Base
 from app.seed.dataset import GENERATOR_VERSION, TABLES as SEED_TABLE_ORDER, Dataset
 from app.seed.validation import distributions, validate_invariants
 
-HEAD = "0012_business_procedures"
+HEAD = "0013_reporting_views"
 LOCAL_HOSTS = {"db", "localhost", "127.0.0.1", "::1"}
 TARGET_NAME = re.compile(r"researchhub_seed_[a-z0-9_]+")
 # The generator order also represents business dependencies outside the FK

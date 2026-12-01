@@ -11,7 +11,7 @@ from app.db import models
 from app.db.session import Base
 from .conftest import migration_config
 
-HEAD = "0012_business_procedures"
+HEAD = "0013_reporting_views"
 RH003_HEAD = "0008_currency_codes"
 BOOTSTRAP = "0001_bootstrap"
 DOMAIN_TABLES = set("""

@@ -1,6 +1,6 @@
 # PostgreSQL nesne sözleşmeleri
 
-Tipler veri sözlüğüne uyar. Prosedürler RH-006 ile uygulandı. Görünüm ve iş fonksiyonu arayüzleri plan aşamasındadır. Aktör, `researchhub.actor_id` işlem bağlamından alınır. Çağıran işlem sahibidir ve başarılı komut izin listeli `audit_logs` olayı ekler. Hata halinde işlem veya ilgili SAVEPOINT geri alınır. Yarış testleri ayrı bağlantılar ve PostgreSQL kilit gözlemi kullanır. [Veri sözlüğü](DATA_DICTIONARY.md) · [Uygulanan CALL imzaları](STORED_PROCEDURES.md)
+Tipler veri sözlüğüne uyar. Prosedürler RH-006, görünümler RH-007 ile uygulandı. İş fonksiyonu arayüzleri plan aşamasındadır. Aktör, `researchhub.actor_id` işlem bağlamından alınır. Çağıran işlem sahibidir ve başarılı komut izin listeli `audit_logs` olayı ekler. Hata halinde işlem veya ilgili SAVEPOINT geri alınır. Yarış testleri ayrı bağlantılar ve PostgreSQL kilit gözlemi kullanır. [Veri sözlüğü](DATA_DICTIONARY.md) · [Uygulanan CALL imzaları](STORED_PROCEDURES.md)
 
 RH-006 komutlarında RH-004 kilit sıraları ve durum geçişleri geçerlidir. İç tetikleyici ve yetki fonksiyonları ilgili komutların altyapısıdır. Bağımsız proje masraf onayı, yetki kararı açık olduğu sürece reddedilir. [Bütünlük ve SQLSTATE sözleşmesi](DATA_INTEGRITY.md)
 
@@ -16,18 +16,18 @@ RH-006 komutlarında RH-004 kilit sıraları ve durum geçişleri geçerlidir. �
 
 ## Görünümler
 
-Genel raporlar security_invoker adayıdır. İlgili güvenli sütunlara doğrudan SELECT ve satır politikası gerekir. Ayrı çocuk kümeleri önce kendi anahtarında gruplanır. Kayıt sayısı sıfıra çevrilir, veri yokken ortalama NULL kalır. Maskeli görünüm bu modele kontrollü bir istisnadır.
+Yedi genel rapor `security_invoker=true` kullanır. `PUBLIC` ayrıcalıkları geri alındı. Çocuk kümeleri kendi anahtarında gruplanır, boş sayımlar sıfır ve boş ortalama NULL döner. Maske önizlemesi sabit redaksiyon, invoker ve güvenlik bariyeriyle kuruldu. Aşağıdaki rol ve RLS kapsamı RH-009 ve RH-010 için planı gösterir. [Uygulanan sütun tipleri, kapsam ve NULL davranışı](DATABASE_VIEWS.md)
 
 | Görünüm | Girdiler ve beklenen sütunlar | Kapsam, rol ve RLS | Toplulaştırma, performans, ekran ve doğrulama |
 |---|---|---|---|
 | v_project_progress | projects, tasks → project_id, eligible_count, done_count, progress_pct | Görünür projede tutarlı görev kapsamı, rh_app | Tek görev ön toplamı, boşta 0%; (project_id,status) adayı, Dashboard; iptal/boş ve çapraz proje testi |
 | v_student_skills | users, roles, user_roles, user_skills, skills → user_id, skill_id, skill_label, proficiency | Aktif öğrenci, öz profil veya izinli adaylar; rh_app, yalnız güvenli sütunlar | Beceri başına satır, becerisiz öğrenci için NULL beceri; user_skills PK, ekip ekranı; özel sütun yok ve görünürlük testi |
-| v_team_workload | projects, project_members, tasks → project_id, user_id, open_count, done_count | Görünür proje ve aktif üyelikler, rh_app | Atanan görevler (project_id,assignee_id) bazında; boş görevde 0, üyesiz projede üye satırı yok; Kanban ve çapraz çoğalma testi |
-| v_active_opportunities | opportunities → opportunity_id, title, organizer, category, closes_at, max_team_size | Açık ve zaman penceresindeki görünür fırsat, rh_app | Toplam yok, (status,closes_at,id) adayı; fırsat listesi ve açılış/kapanış sınırı testi |
-| v_mentor_workload | project_advisors, mentor_sessions → advisor_id, active_project_count, upcoming_session_count | Danışmanın kendi ilişkileri veya yetkili koordinatör, rh_app | Atama ve görüşmeyi bağımsız grupla; ataması olmayan danışman için satır yok, görüşme yoksa 0; mentor ekranı ve iki ilişkiyle çoğalma testi |
-| v_project_budget_summary | budgets, expenses → project_id, currency, allocated_amount, approved_amount, pending_amount, remaining_amount, utilization_pct | Finans görme yetkisi olan proje, rh_app | Masraf yoksa 0 onay/istek ve bakiye tahsis, sıfır tahsiste oran 0; bütçesiz proje satırı yok; (budget_id,status) adayı; bütçe, parallel approve ve iptal testi |
+| v_team_workload | project_members, tasks → project_id, user_id, open_count, done_count | Görünür proje ve aktif üyelikler, rh_app | Atanan görevler (project_id,assignee_id) bazında toplanır. Açık `todo/in_progress/review`, tamamlanan `done`. Boş görevde 0, üyesiz projede satır yok. |
+| v_active_opportunities | opportunities → opportunity_id, title, organizer, category, closes_at, max_team_size | Açık ve zaman penceresindeki görünür fırsat, rh_app | `open` ve `[opens_at, closes_at)` penceresi `statement_timestamp()` ile denetlenir. |
+| v_mentor_workload | project_advisors, mentor_sessions → advisor_id, active_project_count, upcoming_session_count | Danışmanın kendi ilişkileri veya yetkili koordinatör, rh_app | Aktif atama ve aynı kapsamdaki gelecekteki `scheduled` görüşmeler ayrı gruplarda sayılır. Aktif atama yoksa satır yok, görüşme yoksa 0. |
+| v_project_budget_summary | budgets, expenses → project_id, currency, allocated_amount, approved_amount, pending_amount, remaining_amount, utilization_pct | Finans görme yetkisi olan proje, rh_app. Gider RLS’si etkinse yetki kapsamı doğrulanana dek sonuç kapalı. | Yalnız onaylı gider bakiyeyi azaltır. Bekleyen toplam `numeric`. Masrafsız bütçede bakiye tahsis, sıfır tahsiste oran 0. |
 | v_project_success_stats | projects, applications, application_evaluations → project_id, application_count, accepted_count, published_avg_score | Yetkili proje ve yayımlanmış skor politikası, rh_app | Önce başvuru başına yayın ortalaması, sonra proje; başvuru yoksa 0 ve skor NULL, değerlendirme yoksa NULL; Analytics ve iki değerlendiriciyle sayım testi |
-| v_masked_student_profiles | users, roles, user_roles → user_id, display_name, masked_email, masked_phone | Aktif, yetkili aday/üye bağlamı; rh_app yalnız görünüm, rh_mask sahip ve RLS'ye tabi | Tek öğrenci satırı, güvenli ifade, başta maske; aday paneli ve görünmeyen satır, NULL, filtre ve doğrudan taban bypass testleri |
+| v_masked_student_profiles | users, roles, user_roles → user_id, display_name, masked_email, masked_phone | Uygulama rolüne kapalı. RH-010’da yetkili aday veya üye kapsamı ve `rh_mask` sahipliği. | Aktif öğrenci başına tek satır, dolu iletişimde `***`, NULL korunur. Kanonik `fn_mask_email` RH-008 kapsamındadır. |
 
 ## Fonksiyonlar
 
