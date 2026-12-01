@@ -7,6 +7,7 @@
 | Yükleme ve doğrulama | Checkpoint `c6ef837fcd046762c3575972de4f3bca5cdaf29c` uzak dala gönderildi. Başvuruya liderden önce yazma düzeltildi. Test kancası doğrulamadan önceye alındı ve bağlantı yönlendirmeleri reddedildi. |
 | Regresyon | `pytest -q tests/seed`, 19 geçti. Birim, entegrasyon, şema, RH-004 ve frontend ile toplam 84 geçti. `alembic current --check-heads` ve `alembic check` başarılı. |
 | Demo ve dokümantasyon | `python -m app.seed --profile demo --seed 42 --reference-time 2026-01-01T00:00:00Z`, yeni ve açıkça seçilmiş geçici hedefle çalıştı. 5.279 satır ve 79 sıfır ihlal. Aynı fingerprint ile tekrar, validate-only ve dry-run tamamlandı. Geçici hedef kaldırıldı. |
-| Kalan kabul | RH-005 TESTED. PR/CI ve gerçek Windows kanıtı bekliyor. |
+| Windows | PR #8’in birleştirme commit’inde demo 20 tabloda 5.279 kayıt üretti, 79 SQL denetiminde ihlal bulunmadı ve 19 seed testi 12,16 saniyede geçti. Altı özgün dosya doğrulandı. [Windows kanıtı](windows/README.md) |
+| Kapanış | PR #8 başı ve main birleştirme commit’i için Development checks başarılı. RH-005 **VERIFIED**. Kapanış belgeleri `docs/rh-005-windows-verification` dalında teslim edilir. |
 
 [Komutlar ve kanıt](../RH-005.md) · [Demo manifesti](demo-manifest.json) · [Test sonuçları](validation-results.txt)

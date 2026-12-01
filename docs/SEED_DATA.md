@@ -134,4 +134,4 @@ Compress-Archive -Path (Join-Path $Evidence '*') -DestinationPath "$Evidence.zip
 "$Evidence.zip"
 ```
 
-Windows doğrulaması proje sahibinin çalıştırmasını bekliyor. Paylaşmadan önce ZIP içeriğini gözden geçirin. Pakette commit, migration revizyonu, manifest, doğrulama, test ve servis sağlık çıktıları bulunmalıdır. Sağlık uçları çalışan uygulama servisinin durumunu gösterir. Demo hedefinin içeriği ayrı manifest ve doğrulama çıktısıyla ölçülür.
+Windows doğrulama çıktıları kanıt arşivinde yer alır. [Windows kanıtı](evidence/RH-005/windows/README.md) Paylaşmadan önce ZIP içeriğini gözden geçirin. Pakette commit, migration revizyonu, manifest, doğrulama, test ve servis sağlık çıktıları bulunmalıdır. Sağlık uçları çalışan uygulama servisinin durumunu gösterir. Demo hedefinin içeriği ayrı manifest ve doğrulama çıktısıyla ölçülür.
