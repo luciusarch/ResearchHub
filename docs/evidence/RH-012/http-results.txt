@@ -1,0 +1,11 @@
+RH012_HTTP fan_out progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 cross_scope=404 spoof_body=422
+RH012_HTTP member_closed=404 advisor_closed=404 evaluator=404 coordinator=404 admin=404
+RH012_HTTP login=200 me=200 runtime=rh_app credential=rh_credential_reader inactive=401 live_roles=true
+RH012_HTTP generic_failures=5 status=401 validation=422 limit=429
+RH012_HTTP invalid_bearers=36 rejection=401 stale_roles_ignored=true
+RH012_RUNTIME login=200 me=200 spoof_headers_ignored=true invalid_bearer=401 bootstrap_login=false
+RH012_RUNTIME backend_live=alive backend_ready=ready frontend_proxy=ready
+RH012_RUNTIME expired_bearer=401
+RH012_RUNTIME safe_logging=true accepted_event=true
+RH012_RUNTIME db_unavailable=true live=200 ready=503 login=503
+RH012_RUNTIME db_recovered=true ready=200

@@ -71,6 +71,10 @@ jobs:
         timeout-minutes: 3
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/performance
 
+      - name: Verify RH-012 Argon2id, restricted PostgreSQL logins, HTTP and transaction isolation
+        timeout-minutes: 5
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/authentication
+
       - name: Run frontend type checks, tests and production build
         run: |
           docker compose exec -T frontend npm run typecheck

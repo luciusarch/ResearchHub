@@ -126,7 +126,7 @@ docker compose exec -T backend alembic -c ../database/alembic.ini current --chec
 
 ## Kısıtlı çalışma kimliği
 
-Mevcut Compose çalışma şekli, yönetim/yükseltme ve sentetik seed için bootstrap bağlantısını korur. Uygulama bağlantısını yerelde ayrıca doğrulamak için PostgreSQL yöneticisi `rh_app` rolüne LOGIN verir ve interaktif `psql` oturumunda `\password rh_app` ile parolayı ayarlar. Parolayı Git dışından `RH_APP_PASSWORD` olarak sağlayın. Ardından `docker compose -f compose.yaml -f compose.runtime.yaml up -d --no-deps backend` çalıştırın. Yükseltme ve seed komutlarını yönetim kimliğiyle, temel Compose dosyasından ayrı tek seferlik `docker compose run --rm --no-deps backend …` işlemleri olarak çalıştırın. Uygulama sürecinde yönetim sırrı kullanmayın. Normal servis sağlığı yalnız `SELECT 1` gerektirir. [Windows kanıtı](evidence/RH-009-windows.md)
+Mevcut Compose çalışma şekli, yönetim/yükseltme ve sentetik seed için bootstrap bağlantısını korur. Kısıtlı çalışma için `rh_app` ve `rh_credential_reader` LOGIN parolaları ile JWT anahtarı Git dışında sağlanır. `compose.runtime.yaml` ikisini ayrı bağlantı havuzlarında kullanır. İleri migration ve başlangıç doğrulamaları için RH-012 kılavuzundaki sırayı izleyin. Yükseltme ve seed komutlarını yönetim kimliğiyle, temel Compose dosyasından ayrı tek seferlik `docker compose run --rm --no-deps backend …` işlemleri olarak çalıştırın. Uygulama sürecinde yönetim sırrı kullanmayın. Yetkili çalışmada readiness iki havuzun bağlantısını sınar. [Rol hazırlama ve Windows kanıt kılavuzu](evidence/RH-012-windows.md)
 
 ## RH-011 ölçüm ve indeks kataloğu
 

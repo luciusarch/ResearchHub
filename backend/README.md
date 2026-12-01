@@ -1,9 +1,11 @@
 # Backend
 
-FastAPI uygulaması liveness, PostgreSQL readiness ve uygulama bilgisi uçlarını sağlar. Bağımlılıklar `requirements.in` dosyasında sabitlenir. Hash'li kilit dosyasını depo kökünden aşağıdaki komutla güncelleyin, ardından Compose imajını tekrar derleyip testleri çalıştırın.
+FastAPI uygulaması liveness, PostgreSQL readiness, uygulama bilgisi ve kısıtlı çalışma modunda giriş ile öz kimlik uçlarını sağlar. Bağımlılıklar `requirements.in` dosyasında sabitlenir. Hash'li kilit dosyasını depo kökünden aşağıdaki komutla güncelleyin, ardından Compose imajını tekrar derleyip testleri çalıştırın.
 
 ```sh
 uv pip compile backend/requirements.in --python-version 3.12 --universal --generate-hashes -o backend/requirements.txt
 ```
 
 [Kapsayıcı, yapılandırma ve test komutları](../docs/DEVELOPMENT_SETUP.md)
+
+RH-012 için `compose.runtime.yaml` ayrı `rh_app` ve `rh_credential_reader` bağlantıları ile dışarıdan sağlanan imzalama anahtarını kullanır. `APP_ENV=testing python -m pytest -q -s tests/authentication` yalnız geçici DB’ler ve yapılandırılmamış rollerle çalışır. [Kimlik sözleşmesi](../docs/AUTHENTICATION.md) · [Windows komutları](../docs/evidence/RH-012-windows.md)

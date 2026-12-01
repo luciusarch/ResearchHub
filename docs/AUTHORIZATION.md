@@ -18,7 +18,7 @@ Uygulama rolleri (`roles`, `user_roles`) iş yetkisini, PostgreSQL rolleri bağl
 | `rh_mask` | NOLOGIN, RH-010 maskeli görünümünün sahibi. Ham temas sütunları yalnız kapsamlı maskeli projeksiyon için okunur. |
 | `rh_observer` | Dışarıdan sağlanan giriş bilgileri, izin listeli şema metaverisi okuması. |
 
-İç kapsam işlevleri özel şemada sabit arama yolu ve nitelikli başvurularla çalışır. Ayrı yordam rolünün politika bağımlılıkları başka aktör politikalarını çağırmaz. Uygulama ve gözlemci, sahiplik rollerini üstlenemez. Hesap yönetimi, kimlik doğrulama amaçlı dar hash erişimi ve ham öz iletişim için ileride ayrı arayüz gerekir.
+İç kapsam işlevleri özel şemada sabit arama yolu ve nitelikli başvurularla çalışır. Ayrı yordam rolünün politika bağımlılıkları başka aktör politikalarını çağırmaz. Uygulama ve gözlemci, sahiplik rollerini üstlenemez. RH-012 dar hash erişimini ayrı `rh_credential_owner` ve `rh_credential_reader` sınırında açar. Hesap yönetimi RH-023’e, ürün uçları ve kullanıcı akışları RH-013/RH-025’e bağlıdır. [Kimlik doğrulama ve ACL](AUTHENTICATION.md)
 
 Komutlar kendi yetki denetimlerini ve kilit sıralarını korur. Komut rolünün görünürlüğü kısıtlı çağıranın aldığı satır kümesinden bağımsızdır. Denetim eklemesi komutla aynı işlemdedir. RH-010 olay doğrulamasını ve yetkili temizlenmiş audit okumasını uygular. Rapor rolü uygulamaya görev içeriklerini, gider satırlarını veya taslak değerlendirme puanlarını açmadan ilgili yetkili üst kaydın tüm uygun çocuklarını toplar.
 
