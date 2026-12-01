@@ -1,6 +1,6 @@
 """Run RH-009 with the disposable PostgreSQL 18.6 database harness."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
@@ -23,16 +23,22 @@ def migrate(connection, revision="head", *, downgrade=False):
 
 
 @pytest.fixture
-def authorization_engine(disposable_postgres):
+def authorization_dataset(disposable_postgres):
     with disposable_postgres("researchhub_seed_rh009_") as engine:
         with engine.connect() as connection:
             migrate(connection, BASELINE)
         settings = Settings(postgres_db=engine.url.database)
-        reference = datetime.now(timezone.utc).replace(microsecond=0) - timedelta(hours=1)
-        run_seed(engine, settings, settings.postgres_db, generate("smoke", 42, reference))
+        with engine.connect() as connection:
+            reference = connection.exec_driver_sql("SELECT clock_timestamp()").scalar_one() - timedelta(hours=1)
+        manifest = run_seed(engine, settings, settings.postgres_db, generate("smoke", 42, reference))
         with engine.connect() as connection:
             migrate(connection)
-        yield engine
+        yield engine, manifest
+
+
+@pytest.fixture
+def authorization_engine(authorization_dataset):
+    return authorization_dataset[0]
 
 
 def actor(connection, identity, *, role="rh_app"):

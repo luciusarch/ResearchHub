@@ -6,8 +6,11 @@ Taban `25121bc`, PR #15 ve `3e34375611a7c6a24cf96fb9bf2f7860e2c44c77` birleşimi
 |---|---|---|
 | A | Güven sınırı, rol ayrımı ve tekrar çalıştırılabilir küme hazırlığı | `git log --grep='checkpoint A'` |
 | B | PostgreSQL 18.6: rol hazırlığı iki kez çalıştı, boş DB 0016’ya yükseldi ve 9 gerçek rol/RLS testi geçti | `git log --grep="checkpoint B"` |
-| C–F | Bekliyor | Var olan çalışmayı koru ve ilk eksik adımdan devam et. |
+| C | 5 gerçek `rh_app` CALL sonucu ve 11 kapsam/bütünlük reddi iki testte doğrulandı | `git log --grep="checkpoint C"` |
+| D–F | Bekliyor | Var olan çalışmayı koru ve ilk eksik adımdan devam et. |
 
 Tasarım ve ortam kimlikleri [yetkilendirme belgesinde](../../AUTHORIZATION.md). Küme rolleri ve veritabanı yerel nesneleri ayrı yaşam döngülerine sahiptir. Açık geliştirme servisleri korunmuştur.
 
 A commit: `e1a2802`. Test DB’si için doğrulanmış PostgreSQL imajı ve ayrı geçici Docker kümesi kullanıldı.
+
+B commit: `8ff8946`. Komutlar için güncellenen tetikleyiciler READ COMMITTED, önceki kilit sırası ve mevcut iş kurallarını korur. İşlem sonu kontrolleri, rol değiştirmeden commit eden gerçek `rh_app` yollarıyla çalıştırıldı.
