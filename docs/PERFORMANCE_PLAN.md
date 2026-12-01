@@ -24,3 +24,7 @@ Her iş yükünün baseline ve ilişkili tekil aday deneyi eşit parametre ve ba
 Önceden belirlenen seçim ölçütü büyük ölçekte ilgili iş yükünün medyanında en az %15 ve 0,05 ms azalma, baseline IQR’sinin yarısını aşan mutlak fark ve aşağıdaki iki sinyalden biri: gerçek indeks erişim yolu veya azalan üst düğüm shared hit/read toplamı. Diğer dağılımda aynı aday belirgin bir regresyon (%15 ve 0,05 ms birlikte) üretirse tutma kararı verilmez. Mantıksal eşdeğerlik zorunludur. Eşiği geçen benzer indekslerin yalnız ölçüme göre tamamlayıcı en küçük kümesi tutulur. Bu eşikler CI hız hedefi değildir.
 
 Yazma ölçümü sıcak proje üzerinde tek geçerli görev güncellemesi ve yedi geri alınan örnek kullanır. Zamanlama yalnız EXPLAIN ANALYZE içinde. Önce ve birleşik koşullar aynı satırı hedefler. Rollback fiziksel ölü satır ve önbellek etkisi bırakabilir. İşlem süresi veya throughput iddiası yapılmaz.
+
+## Gerçekleşen deney
+
+11 adayın tamamı tekil olarak ölçüldü. 0021 için dört B-tree seçildi. Diğer yedi adayın ret gerekçeleri ve birleşik yapılandırmanın önce/sonra planları yayımlandı. `--phase full` günlük CI’dan ayrı çalışır. Aynı iş yükünü yetkili yol ve açık SQL kapsamıyla ölçen Q01R ve Q04R, sonuç eşdeğerliğiyle birlikte yorumlanır. [Ölçüm raporu](PERFORMANCE_BENCHMARKS.md) · [Adaylar](evidence/RH-011/index-decisions.md) · [Kayıt ve komutlar](evidence/RH-011.md)
