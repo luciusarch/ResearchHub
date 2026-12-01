@@ -1,0 +1,6 @@
+small/balanced: 40 blocks, 4369e790cb6e781e9c6b27c42a63472a7eddb2de7398de3bc8bb178ac2f0a4db
+small/skewed: 40 blocks, b7bbd2c8d270f8f1a1c0474b80a64e7ab7c0f8ffd6515e382974825a73f4a8b2
+medium/balanced: 40 blocks, fd6d459e304cefaa3a464da356197407475709e23d794f607ffd4b4bd0e6060e
+medium/skewed: 40 blocks, a576b0e68cc53ebc11a4edfefe6b0343231b93ce10637e174efd4f8c40738b83
+large/balanced: 40 blocks, 45fa6b372a80bdb59d4fb3ee6e90f32858883cc8525af853681c2e2b5c28a517
+large/skewed: 40 blocks, 0bf8b2383191925b508b9485927112d0d7a76eee340f9e631877f8a8fbb0d433

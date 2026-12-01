@@ -20,6 +20,6 @@ RH-009 **VERIFIED**. PostgreSQL 18.6 üzerinde 7 rol, 20 FORCE RLS tablosu, 68 p
 
 RH-010 **VERIFIED**. PostgreSQL 18.6 üzerinde maske ve audit katalogları, beş olay, yönetici metadata raporu ve dokuz yarışın sonuçları Windows ve bulutta eşleşti. Windows’ta 29 maske/audit ve 9 yarış testi, bulutta 214 benzersiz test geçti. PR #18 ve main CI başarılı. AC-09 **TESTED**, doğrulanmış API aktör bağlamı RH-012 kapsamında. [RH-010 kanıtı](evidence/RH-010.md) · [Özgün Windows arşivi](evidence/RH-010/windows/README.md)
 
-RH-011 **TESTED**. PostgreSQL 18.6 üzerinde 1.000, 10.000 ve 100.000 görev için iki dağılım ölçüldü. Altı kümede 240 okuma bloğu ve 12 geri alınan yazma bloğu. `0021_performance_indexes` dört isteğe bağlı indeks ekliyor. Bulutta 226 benzersiz test, baş ve drift kontrolü, üç servis sağlık kontrolü geçti. AC-05 **TESTED**. Windows ve GitHub Actions bekliyor. [Ölçüm raporu](PERFORMANCE_BENCHMARKS.md) · [Kanıt](evidence/RH-011.md)
+RH-011 **VERIFIED**. PostgreSQL 18.6 üzerinde üç ölçek ve iki dağılım Windows ve bulutta tamamlandı. Altı veri kümesi, 240 okuma ve 12 yazma bloğu bağımsız olarak doğrulandı. `0021_performance_indexes` ile 29 zorunlu ve dört isteğe bağlı indeks katalogda eşleşti. Bulutta 226 benzersiz test, Windows’ta 12 odaklı test, PR #20 ve main CI başarılı. AC-05 **VERIFIED**. [Ölçüm raporu](PERFORMANCE_BENCHMARKS.md) · [Windows karşılaştırması](evidence/RH-011/windows-comparison.md)
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

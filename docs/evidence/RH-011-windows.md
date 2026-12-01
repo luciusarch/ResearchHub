@@ -1,8 +1,8 @@
 # RH-011 · Windows yeniden üretimi
 
-PowerShell’i `C:\Dev\ResearchHub` içinde açın. Docker Desktop Linux konteynerleri kullanır. Tam deney için Docker’a en az dört mantıksal CPU ve 8 GiB bellek ayırın. WSL 2 arka ucunda mevcut `%USERPROFILE%\.wslconfig` dosyasının `[wsl2]` bölümünde `processors=4` ve `memory=8GB` ayarlarını kullanabilirsiniz. WSL yeniden başlatması açık oturumları durdurduğu için bu ayarı deneyden önce yapın. Aynı Windows çalışmasındaki önce/sonra oranlarını değerlendirin. [Bulut metodolojisi](../PERFORMANCE_BENCHMARKS.md)
+PowerShell’i `C:\Dev\ResearchHub` içinde açın. Docker Desktop Linux konteynerleri kullanır. Tam deney için başlangıç önerisi dört mantıksal CPU ve 8 GiB Docker belleği. Doğrulanan Windows koşusu 16 CPU ve yaklaşık 3,69 GiB Docker VM belleğiyle altı veri kümesini tamamladı. WSL 2 arka ucunda mevcut `%USERPROFILE%\.wslconfig` dosyasının `[wsl2]` bölümünde `processors=4` ve `memory=8GB` ayarlarını kullanabilirsiniz. WSL yeniden başlatması açık oturumları durdurduğu için bu ayarı deneyden önce yapın. Aynı Windows çalışmasındaki önce/sonra oranlarını değerlendirin. [Bulut metodolojisi](../PERFORMANCE_BENCHMARKS.md)
 
-Dalın son push edilen commit’ini başlangıçta sabitleyin. Doğrulanan şema yaşam döngüsünü içeren D commit’i `4abcd8af5c64897c006af2d00001e86c255989b2` bu commit’in atası olmalıdır. Mevcut Compose volume’u ve `.env` dosyası korunur. Aktif geliştirme DB’sine yalnız ileri revizyon uygulanır. Smoke testi, ölçüm ve geri alma ayrı geçici DB’lerde çalışır.
+Özgün kapanış koşusu `1cfe8a4f06afa7c24aa3d870198c0a759474d25a` üzerinde kaydedildi. Yeniden üretimde uygulama dalının doğrulanacak commit’ini başlangıçta sabitleyin. Doğrulanan şema yaşam döngüsünü içeren D commit’i `4abcd8af5c64897c006af2d00001e86c255989b2` bu commit’in atası olmalıdır. Mevcut Compose volume’u ve `.env` dosyası korunur. Aktif geliştirme DB’sine yalnız ileri revizyon uygulanır. Smoke testi, ölçüm ve geri alma ayrı geçici DB’lerde çalışır.
 
 ```powershell
 Set-Location C:\Dev\ResearchHub
@@ -127,4 +127,4 @@ Compress-Archive -Path (Join-Path $evidence "*") -DestinationPath $zip
 Get-FileHash -Algorithm SHA256 $zip
 ```
 
-JSON ve gzip planlarını runner doğrudan yazar. PowerShell yalnız metin kayıtlarını UTF-8’e çevirir. Ölçüm ve ZIP başarılı olduktan sonra geçici kanıt klasörünü silmek isteğe bağlıdır. Normal Compose hizmetlerini kapatmak için `docker compose stop` kullanılabilir. [Bulut ölçüm paketi](RH-011/manifest.json)
+JSON ve gzip planlarını runner doğrudan yazar. PowerShell yalnız metin kayıtlarını UTF-8’e çevirir. Ölçüm ve ZIP başarılı olduktan sonra geçici kanıt klasörünü silmek isteğe bağlıdır. Normal Compose hizmetlerini kapatmak için `docker compose stop` kullanılabilir. Özgün Windows kaydında iki revizyon çıktısı da `0021_performance_indexes (head)`. Geri alma ve yeniden yükseltme ayrı geçici DB testlerindedir. [Özgün Windows arşivi](RH-011/windows/README.md) · [Bağımsız karşılaştırma](RH-011/windows-comparison.md) · [Bulut ölçüm paketi](RH-011/manifest.json)
