@@ -24,7 +24,8 @@ BEGIN
            OR EXISTS (
                SELECT FROM pg_catalog.pg_auth_members
                WHERE member = role_record.oid
-                  OR (roleid = role_record.oid AND role_name NOT IN ('rh_app', 'rh_observer'))
+                  OR (roleid = role_record.oid AND
+                      (admin_option OR role_name NOT IN ('rh_app', 'rh_observer')))
            )
         THEN
             RAISE EXCEPTION 'Unexpected role attributes or membership for %', role_name;

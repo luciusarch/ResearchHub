@@ -41,7 +41,7 @@ Boşluk, kontrol karakteri, birden çok ayraç, boş parça, tırnaklı yerel b�
 
 Migration dört işlev için `PUBLIC EXECUTE` yetkisini geri alır. İşlevi çağırma izni ve kaynak satırları okuma izni ayrı denetlenir. Yetkili rol için satırın kapsam dışında kalması NULL, nesne izninin eksikliği PostgreSQL `42501` sonucudur. [Aktör güven sınırı](architecture/ADR-003.md)
 
-`row_security_active`, görevlerde veya başvuru ve değerlendirme tablolarında çağırana RLS uygulandığında ilgili hesap işlevini NULL’a indirger. Bütçe işlevi, gider RLS’si altında satır vermeyen RH-007 görünümünü kullanır. Bu koruma, yetkili kümenin eksiksizliğini SQL işlevinin kendi başına kanıtlayamadığı durumu kapsar. RH-009, görev, gider ve yayın kapsamının tamamını gerçek üretim rolleriyle doğrulayacak. [Rapor yetki sınırı](DATABASE_VIEWS.md#yetkilendirme-sınırı)
+0014’te `row_security_active` koruması kısmi toplamı bastırdı. RH-009, eksiksiz satır kümelerini `rh_report` görünüm sahibi ve aktör kapsamı ile denetler. Üç kanonik işlev INVOKER olarak bu görünümleri okur. Yetkisiz veya destekleyici kaydı bulunmayan kapsamda ilgili işlev NULL üretir. `fn_mask_email` aynı saf dönüşümü korur ve uygulama erişimi RH-010’a kadar kapalıdır. [Rapor yetki sınırı](DATABASE_VIEWS.md#yetkilendirme-sınırı)
 
 Maske görünümünde etkin öğrenci ve tek satır sözleşmesi, sütun sırası, `security_invoker=true`, `security_barrier=true` ve kapalı `PUBLIC` ACL korunur. Telefon sabit `***` veya NULL verir. RH-010, dar maske sahibi ve görünüm erişimini tanımlayacak. [Güvenlik planı](SECURITY.md)
 

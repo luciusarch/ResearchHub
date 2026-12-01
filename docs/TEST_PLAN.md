@@ -9,7 +9,7 @@
 | Eşzamanlılık | AC-03/06 | İki bağlantı ve bariyer, son koltuk ve bütçe aşımı |
 | Görünümler | AC-07 | Çoklu çocuk fixture, boşlar, RLS ve sonuç doğruluğu |
 | Fonksiyonlar | AC-08 | Kanonik görünüm eşitliği, NULL, ondalık sınırlar, maskeleme, yetki reddi ve işlem görünürlüğü |
-| RLS ve maske | AC-09 | Kapsam geçişi, doğrudan erişim, rol ve bağlantı havuzu |
+| RLS ve maske | AC-09 | Gerçek kısıtlı LOGIN, FORCE RLS, sütun reddi, havuz, beş CALL, rapor toplamları ve dokuz kilit yarışı. RH-010 maskesi ayrıca sınanacak. |
 | API kimlik ve doğrulama | AC-09/10 | JWT süresi/issuer/rol, hatalı alan ve yetkisiz yazma |
 | Vitest bileşenleri | AC-10 | Yüklenme, erişilebilir boş/hata/başarı durumları |
 | Playwright uçtan uca | AC-09/10 | Gerçek DB destekli proje, başvuru ve gider. İkinci rol kapsam dışı |
@@ -29,3 +29,5 @@ RH-007 CI adımı `tests/views` paketini geçici PostgreSQL 18.6 veritabanların
 RH-008 CI adımı `tests/functions` paketini geçici PostgreSQL 18.6 veritabanlarında çalıştırır. Sonuçlar bağımsız hesaplarla ve kaynak görünümlerle karşılaştırılır. Yetki reddi, kısmi RLS, geçici ilişkiler, Unicode ve `0013 → 0014 → 0013 → 0014` çevrimi sınanır. İki RH-006 çağrısındaki commit ve rollback gözlemleri ayrı fiziksel bağlantıdan alınır. [Komutlar ve sonuçlar](evidence/RH-008.md)
 
 CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.
+
+RH-009 paketi `tests/authorization`, PostgreSQL 18.6 geçici veritabanları üzerinde çalışır. Küme rol hazırlığı yalnızca kurulumda yapılır. Test LOGIN ve geçici DB kullanımdan sonra kaldırılır. RH-006–008’in tarihsel nesne iddiaları 0014’te korunur. Şema, bütünlük, seed ve yeni yetki testleri yeni head’i denetler. [Komutlar ve sonuçlar](evidence/RH-009.md)

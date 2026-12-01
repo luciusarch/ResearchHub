@@ -1,0 +1,315 @@
+Pager usage is off.
+Output format is unaligned.
+Null display is "[null]".
+postgresql|inspector
+18.6 (Debian 18.6-1.pgdg12+2)|researchhub
+(1 row)
+revision
+0018_authorized_reports
+(1 row)
+Role attributes
+rolname|rolcanlogin|rolinherit|rolsuper|rolcreatedb|rolcreaterole|rolreplication|rolbypassrls
+rh_app|f|f|f|f|f|f|f
+rh_authz|f|f|f|f|f|f|f
+rh_command|f|f|f|f|f|f|f
+rh_mask|f|f|f|f|f|f|f
+rh_observer|f|f|f|f|f|f|f
+rh_owner|f|f|f|f|f|f|f
+rh_report|f|f|f|f|f|f|f
+(7 rows)
+Memberships
+granted_role|member|inherit_option|set_option|admin_option
+(0 rows)
+Schema ownership and access
+nspname|owner|nspacl
+public|rh_owner|{rh_owner=UC/rh_owner,rh_app=U/rh_owner,rh_authz=U/rh_owner,rh_command=U/rh_owner,rh_report=U/rh_owner}
+rh_observation|rh_owner|{rh_owner=UC/rh_owner,rh_observer=U/rh_owner}
+rh_private|rh_owner|{rh_owner=UC/rh_owner,rh_authz=U/rh_owner,rh_command=U/rh_owner,rh_report=U/rh_owner}
+(3 rows)
+Table and policy counts
+domain_tables|rls|forced|policies
+20|20|20|68
+(1 row)
+Relations, views and sequence privileges
+nspname|relname|relkind|owner|relrowsecurity|relforcerowsecurity|reloptions|relacl
+public|applications_id_seq|S|rh_owner|f|f|[null]|[null]
+public|audit_logs_id_seq|S|rh_owner|f|f|[null]|[null]
+public|budgets_id_seq|S|rh_owner|f|f|[null]|[null]
+public|expenses_id_seq|S|rh_owner|f|f|[null]|[null]
+public|mentor_sessions_id_seq|S|rh_owner|f|f|[null]|[null]
+public|milestones_id_seq|S|rh_owner|f|f|[null]|[null]
+public|opportunities_id_seq|S|rh_owner|f|f|[null]|[null]
+public|projects_id_seq|S|rh_owner|f|f|[null]|[null]
+public|research_resources_id_seq|S|rh_owner|f|f|[null]|[null]
+public|roles_id_seq|S|rh_owner|f|f|[null]|[null]
+public|skills_id_seq|S|rh_owner|f|f|[null]|[null]
+public|tasks_id_seq|S|rh_owner|f|f|[null]|[null]
+public|users_id_seq|S|rh_owner|f|f|[null]|[null]
+public|alembic_version|r|researchhub|f|f|[null]|[null]
+public|application_evaluations|r|rh_owner|t|t|[null]|[null]
+public|applications|r|rh_owner|t|t|[null]|[null]
+public|audit_logs|r|rh_owner|t|t|[null]|[null]
+public|budgets|r|rh_owner|t|t|[null]|[null]
+public|expenses|r|rh_owner|t|t|[null]|[null]
+public|mentor_sessions|r|rh_owner|t|t|[null]|[null]
+public|milestones|r|rh_owner|t|t|[null]|[null]
+public|opportunities|r|rh_owner|t|t|[null]|[null]
+public|project_advisors|r|rh_owner|t|t|[null]|[null]
+public|project_members|r|rh_owner|t|t|[null]|[null]
+public|project_skills|r|rh_owner|t|t|[null]|[null]
+public|projects|r|rh_owner|t|t|[null]|[null]
+public|recommendation_profiles|r|rh_owner|t|t|[null]|[null]
+public|research_resources|r|rh_owner|t|t|[null]|[null]
+public|roles|r|rh_owner|t|t|[null]|[null]
+public|skills|r|rh_owner|t|t|[null]|[null]
+public|tasks|r|rh_owner|t|t|[null]|[null]
+public|user_roles|r|rh_owner|t|t|[null]|[null]
+public|user_skills|r|rh_owner|t|t|[null]|[null]
+public|users|r|rh_owner|t|t|[null]|[null]
+public|v_active_opportunities|v|rh_report|f|f|{security_invoker=false,security_barrier=true}|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}
+public|v_masked_student_profiles|v|rh_owner|f|f|{security_invoker=true,security_barrier=true}|{rh_owner=arwdDxtm/rh_owner}
+public|v_mentor_workload|v|rh_report|f|f|{security_invoker=false,security_barrier=true}|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}
+public|v_project_budget_summary|v|rh_report|f|f|{security_invoker=false,security_barrier=true}|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}
+public|v_project_progress|v|rh_report|f|f|{security_invoker=false,security_barrier=true}|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}
+public|v_project_success_stats|v|rh_report|f|f|{security_invoker=false,security_barrier=true}|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}
+public|v_student_skills|v|rh_report|f|f|{security_invoker=false,security_barrier=true}|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}
+public|v_team_workload|v|rh_report|f|f|{security_invoker=false,security_barrier=true}|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}
+rh_observation|authorization_inventory|v|rh_owner|f|f|{security_barrier=true}|{rh_owner=arwdDxtm/rh_owner,rh_observer=r/rh_owner}
+(43 rows)
+Column ACLs
+relname|attname|attacl
+application_evaluations|application_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_report=r/rh_owner}
+application_evaluations|evaluator_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner}
+application_evaluations|score|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+application_evaluations|feedback|{rh_app=r/rh_owner}
+application_evaluations|published_at|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+applications|id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+applications|project_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_report=r/rh_owner}
+applications|opportunity_id|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+applications|submitted_by|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+applications|submitted_at|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+applications|status|{rh_app=r/rh_owner,rh_command=a/rh_owner,rh_report=r/rh_owner}
+audit_logs|actor_id|{rh_command=a/rh_owner}
+audit_logs|action|{rh_command=a/rh_owner}
+audit_logs|entity_type|{rh_command=a/rh_owner}
+audit_logs|entity_id|{rh_command=a/rh_owner}
+audit_logs|occurred_at|{rh_command=a/rh_owner}
+audit_logs|old_data|{rh_command=a/rh_owner}
+audit_logs|new_data|{rh_command=a/rh_owner}
+budgets|id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+budgets|project_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+budgets|allocated_amount|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+budgets|currency|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+expenses|id|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+expenses|budget_id|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+expenses|requester_id|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+expenses|decided_by|{rh_app=r/rh_owner,rh_command=w/rh_owner}
+expenses|category|{rh_app=r/rh_owner}
+expenses|amount|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+expenses|status|{rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+expenses|submitted_at|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+expenses|decided_at|{rh_app=r/rh_owner,rh_command=w/rh_owner}
+mentor_sessions|id|{rh_app=r/rh_owner}
+mentor_sessions|project_id|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+mentor_sessions|advisor_id|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+mentor_sessions|scheduled_at|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+mentor_sessions|status|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+mentor_sessions|feedback|{rh_app=r/rh_owner}
+milestones|id|{rh_app=r/rh_owner}
+milestones|project_id|{rh_app=r/rh_owner}
+milestones|title|{rh_app=r/rh_owner}
+milestones|due_at|{rh_app=r/rh_owner}
+milestones|status|{rh_app=r/rh_owner}
+opportunities|id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+opportunities|coordinator_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner}
+opportunities|title|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+opportunities|organizer|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+opportunities|category|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+opportunities|eligibility_text|{rh_app=r/rh_owner}
+opportunities|opens_at|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+opportunities|closes_at|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+opportunities|status|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+opportunities|max_team_size|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+project_advisors|project_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+project_advisors|advisor_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+project_advisors|assigned_at|{rh_app=r/rh_owner}
+project_advisors|ended_at|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+project_members|project_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_report=r/rh_owner}
+project_members|user_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_report=r/rh_owner}
+project_members|member_role|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=arw/rh_owner}
+project_members|joined_at|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+project_members|ended_at|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+project_skills|project_id|{rh_app=r/rh_owner}
+project_skills|skill_id|{rh_app=r/rh_owner}
+project_skills|required_level|{rh_app=r/rh_owner}
+project_skills|required_count|{rh_app=r/rh_owner}
+projects|id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+projects|opportunity_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|created_by|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+projects|title|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+projects|summary|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+projects|starts_at|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|target_end_at|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+projects|status|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|independent_team_limit|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|created_at|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+research_resources|id|{rh_app=r/rh_owner}
+research_resources|project_id|{rh_app=r/rh_owner}
+research_resources|title|{rh_app=r/rh_owner}
+research_resources|doi|{rh_app=r/rh_owner}
+research_resources|url|{rh_app=r/rh_owner}
+research_resources|notes|{rh_app=r/rh_owner}
+research_resources|created_by|{rh_app=r/rh_owner}
+roles|id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+roles|code|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+skills|id|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+skills|code|{rh_app=r/rh_owner}
+skills|label|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+tasks|id|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+tasks|project_id|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+tasks|milestone_id|{rh_app=r/rh_owner}
+tasks|assignee_id|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+tasks|title|{rh_app=r/rh_owner}
+tasks|priority|{rh_app=r/rh_owner}
+tasks|status|{rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+tasks|due_at|{rh_app=r/rh_owner}
+tasks|completed_at|{rh_app=r/rh_owner,rh_command=rw/rh_owner}
+tasks|updated_at|{rh_app=r/rh_owner,rh_command=w/rh_owner}
+user_roles|user_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+user_roles|role_id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+user_skills|user_id|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+user_skills|skill_id|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+user_skills|proficiency|{rh_app=r/rh_owner,rh_report=r/rh_owner}
+users|id|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+users|display_name|{rh_app=r/rh_owner}
+users|is_active|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+users|created_at|{rh_app=r/rh_owner}
+(106 rows)
+Explicit policy targets, actions and predicates
+tablename|policyname|permissive|roles|cmd|qual|with_check
+application_evaluations|rh_app_read|PERMISSIVE|{rh_app}|SELECT|((evaluator_id = rh_private.actor_id()) AND rh_private.has_role('evaluator'::text))|[null]
+application_evaluations|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+application_evaluations|rh_report_read|PERMISSIVE|{rh_report}|SELECT|((published_at IS NOT NULL) AND (rh_private.report_application(application_id) OR rh_private.maintenance_context()))|[null]
+applications|rh_app_read|PERMISSIVE|{rh_app}|SELECT|(rh_private.project_access(project_id, 'success'::text) OR rh_private.assigned_evaluator(id))|[null]
+applications|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+applications|rh_command_insert|PERMISSIVE|{rh_command}|INSERT|[null]|((submitted_by = rh_private.actor_id()) AND (status = 'submitted'::text) AND rh_private.member_of(project_id, true))
+applications|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+applications|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(rh_private.project_access(project_id, 'success'::text) OR rh_private.maintenance_context())|[null]
+audit_logs|rh_command_insert|PERMISSIVE|{rh_command}|INSERT|[null]|((actor_id = rh_private.actor_id()) AND (action = ANY (ARRAY['project_created'::text, 'application_submitted'::text, 'member_added'::text, 'task_status_changed'::text, 'expense_approved'::text])))
+budgets|rh_app_read|PERMISSIVE|{rh_app}|SELECT|rh_private.project_access(project_id, 'finance'::text)|[null]
+budgets|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+budgets|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+budgets|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|false
+budgets|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(rh_private.project_access(project_id, 'finance'::text) OR rh_private.maintenance_context())|[null]
+expenses|rh_app_read|PERMISSIVE|{rh_app}|SELECT|rh_private.own_expense(budget_id, requester_id)|[null]
+expenses|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+expenses|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|((decided_by = rh_private.actor_id()) AND (status = 'approved'::text))
+expenses|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(rh_private.report_budget(budget_id) OR rh_private.maintenance_context())|[null]
+mentor_sessions|rh_app_read|PERMISSIVE|{rh_app}|SELECT|((advisor_id = rh_private.actor_id()) AND rh_private.advisor_of(project_id))|[null]
+mentor_sessions|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+mentor_sessions|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(((advisor_id = rh_private.actor_id()) AND rh_private.has_role('advisor'::text)) OR rh_private.project_access(project_id, 'coordination'::text) OR rh_private.maintenance_context())|[null]
+milestones|rh_app_read|PERMISSIVE|{rh_app}|SELECT|rh_private.project_access(project_id, 'work'::text)|[null]
+opportunities|rh_app_read|PERMISSIVE|{rh_app}|SELECT|rh_private.coordinator_of(id)|[null]
+opportunities|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+opportunities|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+opportunities|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|false
+opportunities|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(rh_private.has_role('student'::text) OR rh_private.has_role('coordinator'::text) OR rh_private.maintenance_context())|[null]
+project_advisors|rh_app_read|PERMISSIVE|{rh_app}|SELECT|((ended_at IS NULL) AND rh_private.project_access(project_id, 'work'::text))|[null]
+project_advisors|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+project_advisors|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+project_advisors|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(((advisor_id = rh_private.actor_id()) AND rh_private.has_role('advisor'::text)) OR rh_private.project_access(project_id, 'coordination'::text) OR rh_private.maintenance_context())|[null]
+project_members|rh_app_read|PERMISSIVE|{rh_app}|SELECT|((ended_at IS NULL) AND rh_private.project_access(project_id, 'work'::text))|[null]
+project_members|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+project_members|rh_command_insert|PERMISSIVE|{rh_command}|INSERT|[null]|((ended_at IS NULL) AND (((member_role = 'leader'::text) AND (user_id = rh_private.actor_id())) OR ((member_role = 'member'::text) AND rh_private.member_of(project_id, true))))
+project_members|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+project_members|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|((ended_at IS NULL) AND (member_role = 'member'::text) AND rh_private.member_of(project_id, true))
+project_members|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(rh_private.project_access(project_id, 'work'::text) OR rh_private.maintenance_context())|[null]
+project_skills|rh_app_read|PERMISSIVE|{rh_app}|SELECT|rh_private.project_access(project_id, 'work'::text)|[null]
+projects|rh_app_read|PERMISSIVE|{rh_app}|SELECT|rh_private.project_access(id, 'work'::text)|[null]
+projects|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+projects|rh_command_insert|PERMISSIVE|{rh_command}|INSERT|[null]|((created_by = rh_private.actor_id()) AND (status = 'planning'::text))
+projects|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+projects|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|false
+projects|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(rh_private.project_access(id, 'work'::text) OR rh_private.maintenance_context())|[null]
+research_resources|rh_app_read|PERMISSIVE|{rh_app}|SELECT|rh_private.project_access(project_id, 'work'::text)|[null]
+roles|rh_app_read|PERMISSIVE|{rh_app}|SELECT|(rh_private.actor_id() IS NOT NULL)|[null]
+roles|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+roles|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+roles|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|false
+roles|rh_report_read|PERMISSIVE|{rh_report}|SELECT|((rh_private.actor_id() IS NOT NULL) OR rh_private.maintenance_context())|[null]
+skills|rh_app_read|PERMISSIVE|{rh_app}|SELECT|(rh_private.actor_id() IS NOT NULL)|[null]
+skills|rh_report_read|PERMISSIVE|{rh_report}|SELECT|((rh_private.actor_id() IS NOT NULL) OR rh_private.maintenance_context())|[null]
+tasks|rh_app_read|PERMISSIVE|{rh_app}|SELECT|(rh_private.project_access(project_id, 'coordination'::text) OR rh_private.advisor_of(project_id) OR rh_private.member_of(project_id, true) OR ((assignee_id = rh_private.actor_id()) AND rh_private.member_of(project_id, false)))|[null]
+tasks|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+tasks|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|(rh_private.member_of(project_id, true) OR ((assignee_id = rh_private.actor_id()) AND rh_private.member_of(project_id, false)))
+tasks|rh_report_read|PERMISSIVE|{rh_report}|SELECT|(rh_private.project_access(project_id, 'work'::text) OR rh_private.maintenance_context())|[null]
+user_roles|rh_app_read|PERMISSIVE|{rh_app}|SELECT|(user_id = rh_private.actor_id())|[null]
+user_roles|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+user_roles|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+user_roles|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|false
+user_roles|rh_report_read|PERMISSIVE|{rh_report}|SELECT|((user_id = rh_private.actor_id()) OR rh_private.maintenance_context())|[null]
+user_skills|rh_app_read|PERMISSIVE|{rh_app}|SELECT|(user_id = rh_private.actor_id())|[null]
+user_skills|rh_report_read|PERMISSIVE|{rh_report}|SELECT|((user_id = rh_private.actor_id()) OR rh_private.maintenance_context())|[null]
+users|rh_app_read|PERMISSIVE|{rh_app}|SELECT|(id = rh_private.actor_id())|[null]
+users|rh_authz_scope|PERMISSIVE|{rh_authz}|SELECT|true|[null]
+users|rh_command_read|PERMISSIVE|{rh_command}|SELECT|true|[null]
+users|rh_command_update|PERMISSIVE|{rh_command}|UPDATE|true|false
+users|rh_report_read|PERMISSIVE|{rh_report}|SELECT|((id = rh_private.actor_id()) OR rh_private.maintenance_context())|[null]
+(68 rows)
+Routine security and grants
+nspname|proname|arguments|prokind|owner|prosecdef|proconfig|proacl
+public|fn_calculate_project_eval_score|project_id bigint|f|rh_owner|f|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner,rh_app=X/rh_owner}
+public|fn_calculate_project_progress|project_id bigint|f|rh_owner|f|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner,rh_app=X/rh_owner}
+public|fn_get_remaining_budget|project_id bigint|f|rh_owner|f|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner,rh_app=X/rh_owner}
+public|fn_mask_email|email text|f|rh_owner|f|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner}
+public|rh004_assert_active_leader|target_project bigint|f|rh_owner|f|{search_path=pg_catalog,row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh004_assert_budget_limit|target_budget bigint, allocation numeric|f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh004_assert_team_capacity|target_project bigint|f|rh_owner|f|{search_path=pg_catalog,row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh004_check_membership_capacity||f|rh_owner|f|{search_path=pg_catalog,row_security=on}|{rh_owner=X/rh_owner}
+public|rh004_check_required_leader||f|rh_command|t|{search_path=pg_catalog,row_security=on}|{rh_command=X/rh_command}
+public|rh004_guard_advisor_assignment||f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=off}|{rh_owner=X/rh_owner}
+public|rh004_guard_application||f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner}
+public|rh004_guard_budget||f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=off}|{rh_owner=X/rh_owner}
+public|rh004_guard_expense||f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner}
+public|rh004_guard_mentor_session||f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=off}|{rh_owner=X/rh_owner}
+public|rh004_guard_milestone||f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=off}|{rh_owner=X/rh_owner}
+public|rh004_guard_opportunity||f|rh_owner|f|{search_path=pg_catalog,row_security=off}|{rh_owner=X/rh_owner}
+public|rh004_guard_project||f|rh_owner|f|{search_path=pg_catalog,row_security=on}|{rh_owner=X/rh_owner}
+public|rh004_guard_task||f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner}
+public|rh004_lock_membership_write||f|rh_owner|f|{search_path=pg_catalog,row_security=on}|{rh_owner=X/rh_owner}
+public|rh004_lock_team|target_project bigint|f|rh_owner|f|{search_path=pg_catalog,row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh004_lock_work_project|work_project_id bigint, foreign_key_name text|f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh004_reject_truncate||f|rh_owner|f|{search_path=pg_catalog,row_security=off}|{rh_owner=X/rh_owner}
+public|rh004_require_read_committed||f|rh_owner|f|{search_path=pg_catalog,row_security=off}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh004_validate_relationship_activity||f|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_command=X/rh_command}
+public|rh004_verify_expense_total||f|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_command=X/rh_command}
+public|rh006_actor_id|lock_account boolean|f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh006_has_role|subject_id bigint, accepted_codes text[], lock_grant boolean|f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|rh006_lock_led_project|target_project bigint, actor bigint|f|rh_owner|f|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}
+public|sp_add_project_member|IN project_id bigint, IN candidate_id bigint, OUT member_user_id bigint|p|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_command=X/rh_command,rh_app=X/rh_command}
+public|sp_approve_expense|IN expense_id bigint, OUT expense_status text, OUT remaining_amount numeric|p|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_command=X/rh_command,rh_app=X/rh_command}
+public|sp_create_project|IN title text, IN summary text, IN starts_at timestamp with time zone, IN target_end_at timestamp with time zone, IN opportunity_id bigint, IN independent_team_limit integer, OUT project_id bigint|p|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_command=X/rh_command,rh_app=X/rh_command}
+public|sp_submit_application|IN project_id bigint, OUT application_id bigint|p|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_command=X/rh_command,rh_app=X/rh_command}
+public|sp_update_task_status|IN task_id bigint, IN expected_status text, IN new_status text, OUT applied_status text|p|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_command=X/rh_command,rh_app=X/rh_command}
+rh_private|actor_id||f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz,rh_command=X/rh_authz,rh_report=X/rh_authz}
+rh_private|advisor_of|project bigint|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz}
+rh_private|assigned_evaluator|application bigint|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz}
+rh_private|coordinator_of|opportunity bigint|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz}
+rh_private|has_role|role_code text|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz,rh_report=X/rh_authz}
+rh_private|maintenance_context||f|rh_authz|f|{"search_path=pg_catalog, pg_temp"}|{rh_authz=X/rh_authz,rh_report=X/rh_authz,rh_app=X/rh_authz}
+rh_private|member_of|project bigint, leader_only boolean|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz,rh_command=X/rh_authz}
+rh_private|own_expense|budget bigint, requester bigint|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz}
+rh_private|project_access|project bigint, capability text|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_app=X/rh_authz,rh_report=X/rh_authz}
+rh_private|report_application|application bigint|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_report=X/rh_authz,rh_app=X/rh_authz}
+rh_private|report_budget|budget bigint|f|rh_authz|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_report=X/rh_authz,rh_app=X/rh_authz}
+(44 rows)
+Default ACLs for managed roles
+owner|nspname|defaclobjtype|defaclacl
+rh_app|[null]|f|{rh_app=X/rh_app}
+rh_authz|[null]|f|{rh_authz=X/rh_authz}
+rh_command|[null]|f|{rh_command=X/rh_command}
+rh_mask|[null]|f|{rh_mask=X/rh_mask}
+rh_observer|[null]|f|{rh_observer=X/rh_observer}
+rh_owner|[null]|f|{rh_owner=X/rh_owner}
+rh_report|[null]|f|{rh_report=X/rh_report}
+(7 rows)

@@ -137,6 +137,17 @@ def test_upgrade_rejects_unrelated_objects_without_reassigning_them(disposable_p
                 FROM pg_class c WHERE c.oid = 'public.unrelated_evidence'::regclass
             """).scalar_one()
 
+        with engine.begin() as db:
+            db.exec_driver_sql("DROP TABLE public.unrelated_evidence")
+            db.exec_driver_sql("ALTER DEFAULT PRIVILEGES FOR ROLE rh_owner REVOKE EXECUTE ON ROUTINES FROM PUBLIC")
+        with engine.connect() as db, pytest.raises(DBAPIError, match="Review nonstandard default ACLs"):
+            migrate(db)
+        with engine.connect() as db:
+            assert revision(db) == BASELINE
+            assert db.exec_driver_sql("""
+                SELECT count(*) FROM pg_default_acl WHERE defaclrole = 'rh_owner'::regrole
+            """).scalar_one() == 1
+
 
 def test_provisioning_rejects_existing_members_of_privileged_roles(disposable_postgres):
     role_script = (ROOT / "database" / "provision_roles.sql").read_text(encoding="utf-8")

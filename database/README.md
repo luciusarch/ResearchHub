@@ -24,3 +24,16 @@ RH-008, `0014_business_functions` ile dört kanonik işlev kurar ve maskeli öğ
 Katalog betiği oturumluk görünüm kullanır ve işlemi geri alır. Sürüm tablosunu ayrı gösterir. Alan tablolarının kolonlarını, kısıtlarını ve indekslerini, yerel tetikleyicileri ve iç bütünlük işlevlerini listeler. Katalog incelemesi geliştirici erişimiyle yürütülür.
 
 Şema ve bütünlük testleri yetkili geliştirme bağlantısıyla `template0` üzerinden benzersiz geçici veritabanları oluşturur. Geri dönüş ve sentetik test yazımları bu veritabanlarında çalışır. RH-004 revizyonları mevcut veriyi önceden denetler ve ihlal durumunda hata ile geri alınır. Düzeltilecek veriyi ve ilgili kuralı inceleyip yeniden yükseltin. RH-004’ten RH-003’e dönüş tetikleyici, fonksiyon, ek CHECK ve kısmi indeksi kaldırır. Daha eski tablolama revizyonlarına dönüş ilgili tablolardaki veriyi de kaldırabilir. Normal geliştirme veritabanında yalnız ileri geçişi uygulayın.
+
+
+## RH-009 yetki kurulumu
+
+Küme düzeyindeki roller `provision_roles.sql` ile bir kez oluşturulur ve her çalıştırmada nitelikleri doğrulanır. Şema mülkiyeti, politika, ACL, komut ve rapor tanımları Alembic’te `0015_authorization_roles → 0016_row_security → 0017_authorized_commands → 0018_authorized_reports` sırasındadır. Başlangıç rolü, ileri geçiş ve seed için ayrı yönetim bağlantısıdır. Temel Compose hizmetleri açıkken aşağıdaki komutlar kullanılır.
+
+```bash
+docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/provision_roles.sql
+docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head
+docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/inspect_authorization.sql
+```
+
+0014’e geri geçiş yalnız geçici DB’de sınandı. Küme rolleri diğer veritabanlarına ait olabileceği için kaldırılmaz. Kısıtlı uygulama, seed ve küme yöneticisi için farklı kimlik sözleşmesini izleyin. [Güvenlik ve izinler](../docs/AUTHORIZATION.md) · [Kurulum](../docs/DEVELOPMENT_SETUP.md)

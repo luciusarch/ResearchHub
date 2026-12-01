@@ -1,0 +1,6 @@
+# Optional local verification overlay. Provision rh_app LOGIN outside Git.
+services:
+  backend:
+    environment:
+      POSTGRES_USER: rh_app
+      POSTGRES_PASSWORD: ${RH_APP_PASSWORD:?Provision rh_app and set RH_APP_PASSWORD outside Git}

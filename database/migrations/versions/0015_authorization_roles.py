@@ -29,7 +29,8 @@ BEGIN
            OR EXISTS (
                SELECT FROM pg_catalog.pg_auth_members
                WHERE member = r.oid
-                  OR (roleid = r.oid AND expected.name NOT IN ('rh_app', 'rh_observer'))
+                  OR (roleid = r.oid AND
+                      (admin_option OR expected.name NOT IN ('rh_app', 'rh_observer')))
            )
            OR pg_catalog.has_database_privilege(r.oid, current_database(), 'CREATE')
     ) THEN
@@ -92,9 +93,20 @@ BEGIN
             OR EXISTS (
                 SELECT FROM pg_catalog.aclexplode(n.nspacl) AS acl
                 WHERE NOT (acl.grantee = n.nspowner OR (acl.grantee = 0 AND acl.privilege_type = 'USAGE'))
+            ) OR NOT EXISTS (
+                SELECT FROM pg_catalog.aclexplode(n.nspacl) AS acl
+                WHERE acl.grantee = 0 AND acl.privilege_type = 'USAGE' AND NOT acl.is_grantable
             ))
     ) THEN
         RAISE EXCEPTION 'Review nonstandard public schema ownership or grants before RH-009';
+    END IF;
+    IF EXISTS (
+        SELECT FROM pg_catalog.pg_default_acl AS d
+        JOIN pg_catalog.pg_roles AS r ON r.oid = d.defaclrole
+        WHERE r.rolname IN ('rh_owner', 'rh_app', 'rh_authz', 'rh_command', 'rh_report', 'rh_mask', 'rh_observer')
+           OR (r.rolname = current_user AND d.defaclnamespace IN (0, 'public'::pg_catalog.regnamespace))
+    ) THEN
+        RAISE EXCEPTION 'Review nonstandard default ACLs before RH-009';
     END IF;
     IF EXISTS (
         SELECT FROM pg_catalog.pg_class AS c

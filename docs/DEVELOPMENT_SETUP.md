@@ -31,19 +31,21 @@ docker compose logs --tail 100 frontend
 |---|---|
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Geliştirme veritabanı ve ilk kurulum kimliği. Örnek parola yerel geliştirmeye özeldir. |
 | `POSTGRES_HOST`, `POSTGRES_PORT` | Compose, API'ye `db:5432` adresini verir. Pydantic Settings, bağlantı adresini SQLAlchemy `URL.create` ile ayrı alanlardan kurar. |
-| `APP_ENV` | Normal çalışma için `development`, entegrasyon komutu için `testing`. `production` ayarı ilerideki dağıtımlar için ortam adıdır. |
+| `APP_ENV` | Normal çalışma için `development`, entegrasyon komutu için `testing`. `production` API süreci için `POSTGRES_USER=rh_app` gerekir. |
 | `BACKEND_PORT`, `FRONTEND_PORT` | Ana makinenin loopback bağlantı noktaları. Varsayılanlar 8000 ve 5173. Kapsayıcı portları sabittir. |
 | `ALLOWED_ORIGINS` | API'nin CORS izin listesi. JSON dizi biçiminde şema, ana makine ve portu belirtin. Örnek dosya Vite portunu kullanır. |
 | `API_PROXY_TARGET` | Vite sunucusunun hedefi. Compose içinde `http://backend:8000` olarak ayarlanır. |
 | `VITE_API_BASE_URL` | Tarayıcıya açık API kökü. Boşken Vite aynı origin üzerinden `/health` ve `/api` isteklerini aktarır. Doğrudan API erişimi için tarayıcının ulaşabildiği adresi ve uygun CORS izin listesini kullanın. |
 
-`.env` dosyası Git dışında kalır. Vite değişkenlerine sır koymayın. Smoke testi dışındaki paylaşımlı testlerde ayrı bir PostgreSQL 18 veritabanı ve ayrı kimlik kullanın. İlerideki dağıtımlar kendi gizli değer yönetimi, TLS, kısıtlı roller ve açık origin listesi gerektirir. Bu geliştirme imajlarında yerel OpenAPI ve Vite geliştirme sunucusu açıktır. Docker'ın ilk DB kurulum hesabı bootstrap yetkisine sahiptir. RH-009 ve RH-010 kapsamındaki kısıtlı çalışma kimlikleri ve politikalar sonraki aşamalara aittir.
+`.env` dosyası Git dışında kalır. Vite değişkenlerine sır koymayın. Smoke testi dışındaki paylaşımlı testlerde ayrı bir PostgreSQL 18 veritabanı ve ayrı kimlik kullanın. İlerideki dağıtımlar kendi gizli değer yönetimi, TLS, kısıtlı roller ve açık origin listesi gerektirir. Bu geliştirme imajlarında yerel OpenAPI ve Vite geliştirme sunucusu açıktır. Docker'ın ilk DB kurulum hesabı bootstrap yetkisine sahiptir. RH-009, kısıtlı `rh_app` rolünü bootstrap hesabından ayırır. RH-010 üretim maske ve audit kapsamını tamamlayacak. [Rol sınırları](AUTHORIZATION.md)
 
 ## Alembic
 
 Revizyonlar `database/migrations/versions/` altında tutulur. `0001_bootstrap` altyapı revizyonudur. RH-003 revizyonları bootstrap üzerine 20 alan tablosu kurar. Uygulanmış revizyonu Alembic sürüm tablosu izler. Revizyonları açıkça uygulayın.
 
 ```powershell
+Get-Content -Raw database/provision_roles.sql | docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+if ($LASTEXITCODE -ne 0) { throw "Role provisioning failed" }
 docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head
 docker compose exec -T backend alembic -c ../database/alembic.ini current --check-heads
 docker compose exec -T backend alembic -c ../database/alembic.ini history
@@ -120,3 +122,8 @@ docker compose exec -T backend alembic -c ../database/alembic.ini current --chec
 - İmaj derlemesi bir HTTPS proxy'sinin CA'sında duruyorsa güvenilen kurum CA'sını Docker ve paket araçları için yapılandırın. TLS doğrulamasını etkin tutun.
 
 [RH-002 doğrulama kaydı](evidence/RH-002.md)
+
+
+## Kısıtlı çalışma kimliği
+
+Mevcut Compose çalışma şekli, yönetim/yükseltme ve sentetik seed için bootstrap bağlantısını korur. Uygulama bağlantısını yerelde ayrıca doğrulamak için PostgreSQL yöneticisi `rh_app` rolüne LOGIN verir ve interaktif `psql` oturumunda `\password rh_app` ile parolayı ayarlar. Parolayı Git dışından `RH_APP_PASSWORD` olarak sağlayın. Ardından `docker compose -f compose.yaml -f compose.runtime.yaml up -d --no-deps backend` çalıştırın. Yükseltme ve seed komutlarını yönetim kimliğiyle, temel Compose dosyasından ayrı tek seferlik `docker compose run --rm --no-deps backend …` işlemleri olarak çalıştırın. Uygulama sürecinde yönetim sırrı kullanmayın. Normal servis sağlığı yalnız `SELECT 1` gerektirir. [Windows kanıtı](evidence/RH-009-windows.md)
