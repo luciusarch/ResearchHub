@@ -1,0 +1,130 @@
+"""Establish database-local ownership and close default privileges."""
+
+from alembic import op
+
+revision = "0015_authorization_roles"
+down_revision = "0014_business_functions"
+branch_labels = None
+depends_on = None
+
+ROLES = ("rh_owner", "rh_app", "rh_authz", "rh_command", "rh_report", "rh_mask", "rh_observer")
+
+PREFLIGHT = """
+DO $migration$
+BEGIN
+    IF NOT EXISTS (
+        SELECT FROM pg_catalog.pg_roles WHERE rolname = current_user AND rolsuper
+    ) THEN
+        RAISE EXCEPTION 'RH-009 requires the separate bootstrap/migration administrator';
+    END IF;
+    IF EXISTS (
+        SELECT FROM (VALUES
+            ('rh_owner'), ('rh_app'), ('rh_authz'), ('rh_command'),
+            ('rh_report'), ('rh_mask'), ('rh_observer')
+        ) AS expected(name)
+        LEFT JOIN pg_catalog.pg_roles AS r ON r.rolname = expected.name
+        WHERE r.oid IS NULL OR r.rolsuper OR r.rolcreatedb OR r.rolcreaterole
+           OR r.rolreplication OR r.rolbypassrls OR r.rolinherit
+           OR (r.rolcanlogin AND expected.name NOT IN ('rh_app', 'rh_observer'))
+           OR EXISTS (SELECT FROM pg_catalog.pg_auth_members WHERE member = r.oid)
+    ) THEN
+        RAISE EXCEPTION 'Provision and validate cluster roles using database/provision_roles.sql first';
+    END IF;
+    IF EXISTS (
+        SELECT FROM pg_catalog.pg_class AS c
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v', 'S')
+          AND c.relowner <> current_user::pg_catalog.regrole
+    ) OR EXISTS (
+        SELECT FROM pg_catalog.pg_proc AS p
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
+        WHERE n.nspname = 'public' AND p.proowner <> current_user::pg_catalog.regrole
+    ) THEN
+        RAISE EXCEPTION 'Apply RH-009 as the original database migration administrator';
+    END IF;
+    IF EXISTS (
+        SELECT FROM pg_catalog.pg_namespace AS n
+        WHERE n.nspname = 'public' AND (n.nspowner <> 'pg_database_owner'::pg_catalog.regrole
+            OR EXISTS (
+                SELECT FROM pg_catalog.aclexplode(n.nspacl) AS acl
+                WHERE NOT (acl.grantee = n.nspowner OR (acl.grantee = 0 AND acl.privilege_type = 'USAGE'))
+            ))
+    ) THEN
+        RAISE EXCEPTION 'Review nonstandard public schema ownership or grants before RH-009';
+    END IF;
+    IF EXISTS (
+        SELECT FROM pg_catalog.pg_class AS c
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+        CROSS JOIN LATERAL pg_catalog.aclexplode(c.relacl) AS acl
+        WHERE n.nspname = 'public' AND acl.grantee <> c.relowner
+    ) OR EXISTS (
+        SELECT FROM pg_catalog.pg_attribute AS a
+        JOIN pg_catalog.pg_class AS c ON c.oid = a.attrelid
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public' AND a.attacl IS NOT NULL
+    ) OR EXISTS (
+        SELECT FROM pg_catalog.pg_proc AS p
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
+        CROSS JOIN LATERAL pg_catalog.aclexplode(p.proacl) AS acl
+        WHERE n.nspname = 'public' AND acl.grantee <> p.proowner
+    ) THEN
+        RAISE EXCEPTION 'Review nonstandard protected object ACLs before RH-009';
+    END IF;
+END
+$migration$;
+"""
+
+# Identity sequences follow the owner of their table automatically.
+TRANSFER_OBJECTS = """
+DO $ownership$
+DECLARE
+    object_record record;
+BEGIN
+    FOR object_record IN
+        SELECT c.relname, CASE c.relkind WHEN 'v' THEN 'VIEW' ELSE 'TABLE' END AS kind
+        FROM pg_catalog.pg_class AS c
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v')
+          AND c.relname <> 'alembic_version'
+    LOOP
+        EXECUTE pg_catalog.format(
+            'ALTER %s public.%I OWNER TO %I', object_record.kind, object_record.relname, {owner}
+        );
+    END LOOP;
+    FOR object_record IN
+        SELECT p.proname, p.prokind, pg_catalog.pg_get_function_identity_arguments(p.oid) AS arguments
+        FROM pg_catalog.pg_proc AS p
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
+        WHERE n.nspname = 'public'
+    LOOP
+        EXECUTE pg_catalog.format(
+            'ALTER %s public.%I(%s) OWNER TO %I',
+            CASE object_record.prokind WHEN 'p' THEN 'PROCEDURE' ELSE 'FUNCTION' END,
+            object_record.proname, object_record.arguments, {owner}
+        );
+    END LOOP;
+END
+$ownership$;
+"""
+
+
+def upgrade() -> None:
+    op.execute(PREFLIGHT)
+    op.execute(TRANSFER_OBJECTS.format(owner="'rh_owner'"))
+    op.execute("ALTER SCHEMA public OWNER TO rh_owner")
+    op.execute("REVOKE USAGE, CREATE ON SCHEMA public FROM PUBLIC")
+    op.execute("CREATE SCHEMA rh_private AUTHORIZATION rh_owner")
+    op.execute("CREATE SCHEMA rh_observation AUTHORIZATION rh_owner")
+    op.execute("REVOKE ALL ON SCHEMA rh_private, rh_observation FROM PUBLIC")
+    for role in ROLES:
+        op.execute(f"ALTER DEFAULT PRIVILEGES FOR ROLE {role} REVOKE EXECUTE ON ROUTINES FROM PUBLIC")
+
+
+def downgrade() -> None:
+    for role in reversed(ROLES):
+        op.execute(f"ALTER DEFAULT PRIVILEGES FOR ROLE {role} GRANT EXECUTE ON ROUTINES TO PUBLIC")
+    op.execute("DROP SCHEMA rh_observation")
+    op.execute("DROP SCHEMA rh_private")
+    op.execute("GRANT USAGE ON SCHEMA public TO PUBLIC")
+    op.execute("ALTER SCHEMA public OWNER TO pg_database_owner")
+    op.execute(TRANSFER_OBJECTS.format(owner="current_user"))
