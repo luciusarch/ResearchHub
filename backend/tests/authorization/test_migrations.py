@@ -48,9 +48,13 @@ def test_forward_preserves_dataset_and_exact_historical_rollback(disposable_post
             migrate(db)
             assert revision(db) == HEAD
             after = public_inventory(db)
-            assert before[2] == after[2]
-            assert [row[:2] for row in before[0]] == [row[:2] for row in after[0]]
-            assert sorted(p[0] for p in before[1]) == sorted(p[0] for p in after[1])
+            assert [r for r in after[2] if not r[1].startswith("rh010_")] == before[2]
+            assert {r[1] for r in after[2] if r[1].startswith("rh010_")} == {
+                "rh010_append_only", "rh010_validate_audit",
+            }
+            assert [r[:2] for r in after[0] if r[0] != "v_audit_events"] == [r[:2] for r in before[0]]
+            assert [(r[0], r[1]) for r in after[0] if r[0] == "v_audit_events"] == [("v_audit_events", "v")]
+            assert sorted(p[0] for p in after[1]) == sorted([*(p[0] for p in before[1]), "fn_mask_phone"])
         validated = run_seed(engine, settings, settings.postgres_db, dataset, validate_only=True)
         assert validated["outcome"] == "validated" and validated["alembic_revision"] == HEAD
         assert validated["fingerprint"] == seeded["fingerprint"]
@@ -113,7 +117,7 @@ def test_fresh_head_catalog_separates_ownership_and_revokes_public(disposable_po
                 SELECT relowner::regrole::text, count(*) FROM pg_class
                 WHERE relnamespace = 'public'::regnamespace AND relkind = 'v'
                 GROUP BY 1 ORDER BY 1
-            """).all() == [("rh_owner", 1), ("rh_report", 7)]
+            """).all() == [("rh_mask", 1), ("rh_report", 8)]
             assert db.exec_driver_sql("""
                 SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND 'public' = ANY (roles)
             """).scalar_one() == 0

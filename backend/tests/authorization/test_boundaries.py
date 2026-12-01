@@ -144,6 +144,11 @@ def test_command_write_policies_reject_wrong_actor_and_lock_only_updates(authori
         deny(connection, f"""
             INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, occurred_at)
             VALUES ({subject}, 'unsupported', 'project', {project}, statement_timestamp())
+        """, "23514")
+        deny(connection, f"""
+            INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, occurred_at, new_data)
+            VALUES ({subject + 1}, 'project_created', 'project', {project}, statement_timestamp(),
+                    '{{"status":"planning","opportunity_id":null}}')
         """)
         deny(connection, f"""
             UPDATE public.project_members SET member_role = 'member'
