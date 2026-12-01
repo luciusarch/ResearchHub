@@ -1,5 +1,8 @@
 """Route five business CALLs through a non-login, RLS-bound command owner."""
 
+from pathlib import Path
+from runpy import run_path
+
 from alembic import op
 
 revision = "0017_authorized_commands"
@@ -102,7 +105,37 @@ UPDATE = {
 SCOPE_HELPERS = ("rh_private.actor_id()", "rh_private.member_of(bigint, boolean)")
 
 
+# Check discoverability before waiting for a row lock. The historical
+# post-lock checks still distinguish a visible opportunity that closes in flight.
+CREATE_PROJECT_SCOPE = """
+    IF opportunity_id IS NOT NULL THEN
+"""
+CREATE_PROJECT_SCOPED = """
+    IF opportunity_id IS NOT NULL THEN
+        IF NOT EXISTS (
+            SELECT FROM public.opportunities AS o
+            WHERE o.id = sp_create_project.opportunity_id AND (
+                (o.coordinator_id = actor AND public.rh006_has_role(actor, ARRAY['coordinator']))
+                OR (is_student AND o.status = 'open'
+                    AND o.opens_at <= statement_timestamp() AND statement_timestamp() < o.closes_at)
+            )
+        ) THEN
+            RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Opportunity scope is not accessible';
+        END IF;
+"""
+
+
+def set_project_creation(*, authorized: bool) -> None:
+    historical = run_path(str(Path(__file__).with_name("0012_business_procedures.py")))["CREATE_PROJECT"]
+    if authorized:
+        if historical.count(CREATE_PROJECT_SCOPE) != 1:
+            raise ValueError("Unexpected historical project creation definition")
+        historical = historical.replace(CREATE_PROJECT_SCOPE, CREATE_PROJECT_SCOPED)
+    op.execute(historical.replace("CREATE PROCEDURE", "CREATE OR REPLACE PROCEDURE", 1))
+
+
 def upgrade() -> None:
+    set_project_creation(authorized=True)
     op.execute("GRANT USAGE ON SCHEMA public, rh_private TO rh_command")
     op.execute(f"GRANT EXECUTE ON FUNCTION {', '.join(SCOPE_HELPERS)} TO rh_command")
     for table, columns in READ.items():
@@ -140,6 +173,7 @@ def downgrade() -> None:
         op.execute(f"ALTER PROCEDURE public.{procedure} SET row_security = off")
         op.execute(f"ALTER PROCEDURE public.{procedure} SECURITY INVOKER")
         op.execute(f"ALTER PROCEDURE public.{procedure} OWNER TO rh_owner")
+    set_project_creation(authorized=False)
     for function in reversed(DEFERRED):
         op.execute(f"ALTER FUNCTION public.{function} SECURITY INVOKER")
         op.execute(f"ALTER FUNCTION public.{function} OWNER TO rh_owner")

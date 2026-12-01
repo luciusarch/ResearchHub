@@ -30,7 +30,7 @@ def authorization_dataset(disposable_postgres):
         settings = Settings(postgres_db=engine.url.database)
         with engine.connect() as connection:
             reference = connection.exec_driver_sql("SELECT clock_timestamp()").scalar_one() - timedelta(hours=1)
-        manifest = run_seed(engine, settings, settings.postgres_db, generate("smoke", 42, reference))
+        manifest = run_seed(engine, settings, settings.postgres_db, generate("smoke", 42, reference), regression_baseline=True)
         with engine.connect() as connection:
             migrate(connection)
         yield engine, manifest

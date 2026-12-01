@@ -120,3 +120,22 @@ def test_restricted_command_denials_and_existing_business_errors(authorization_d
     with engine.connect() as connection:
         assert audit_count(connection) == 0
         assert approved_total(connection, finance["budget"]) == Decimal("57.75")
+
+
+def test_unlisted_opportunity_and_unknown_id_return_identical_denial(authorization_dataset):
+    engine, manifest = authorization_dataset
+    with engine.begin() as connection:
+        opportunity = fixture_id(connection, manifest, "application_ready", "opportunity_id")
+        subject = fixture_id(connection, manifest, "project_creator", "user_id")
+        owner = execute(connection, """
+            UPDATE public.opportunities SET status = 'closed' WHERE id = :id RETURNING coordinator_id
+        """, id=opportunity).scalar_one()
+        actor(connection, subject)
+        args = PROJECT_INPUTS | {"independent_team_limit": None}
+        del args["opportunity_id"]
+        closed = reject(connection, "sp_create_project", "42501", opportunity_id=opportunity, **args)
+        absent = reject(connection, "sp_create_project", "42501", opportunity_id=9223372036854775807, **args)
+        assert absent == closed == "Opportunity scope is not accessible"
+        reject(connection, "sp_create_project", "P2001", actor=owner, opportunity_id=opportunity,
+               constraint="rh006_project_window", **args)
+        print("REVIEW closed_unlisted_and_absent=42501 owned_closed=P2001")

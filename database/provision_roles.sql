@@ -21,7 +21,11 @@ BEGIN
         IF role_record.rolsuper OR role_record.rolcreatedb OR role_record.rolcreaterole
            OR role_record.rolreplication OR role_record.rolbypassrls OR role_record.rolinherit
            OR (role_record.rolcanlogin AND role_name NOT IN ('rh_app', 'rh_observer'))
-           OR EXISTS (SELECT FROM pg_catalog.pg_auth_members WHERE member = role_record.oid)
+           OR EXISTS (
+               SELECT FROM pg_catalog.pg_auth_members
+               WHERE member = role_record.oid
+                  OR (roleid = role_record.oid AND role_name NOT IN ('rh_app', 'rh_observer'))
+           )
         THEN
             RAISE EXCEPTION 'Unexpected role attributes or membership for %', role_name;
         END IF;
