@@ -162,7 +162,14 @@ def test_upgrade_downgrade_and_reupgrade_preserve_rh004_rh006_and_data(view_engi
         migrate(connection)
         with connection.begin():
             assert_catalog(connection)
-            assert protected_objects(connection) == before
+            head_objects = protected_objects(connection)
+            assert [row for row in head_objects if row in before] == before
+            assert [(row.kind, row.name) for row in head_objects if row not in before] == [
+                ("f", "fn_calculate_project_eval_score"),
+                ("f", "fn_calculate_project_progress"),
+                ("f", "fn_get_remaining_budget"),
+                ("f", "fn_mask_email"),
+            ]
             assert execute(connection, """
                 SELECT eligible_count, done_count, progress_pct
                 FROM public.v_project_progress WHERE project_id = :id
@@ -178,5 +185,5 @@ def test_upgrade_downgrade_and_reupgrade_preserve_rh004_rh006_and_data(view_engi
 
         migrate(connection)
         assert_catalog(connection)
-        assert protected_objects(connection) == before
+        assert protected_objects(connection) == head_objects
         assert execute(connection, "SELECT version_num FROM public.alembic_version").scalar_one() == HEAD

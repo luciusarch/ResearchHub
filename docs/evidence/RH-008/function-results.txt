@@ -1,0 +1,23 @@
+RH008_REVIEW {"case": "actual_role_permissions", "denied_functions": 4, "masked_view_denied": true, "missing_relation_permission_sqlstate": "42501"}
+RH008_MIGRATION {"downgrade": "0013_reporting_views", "placeholder_restored": true, "reupgrade_mask": "r***", "upgrade": "0014_business_functions"}
+RH008_MASK {"ascii": "F***", "characters": 4, "null": null, "supplementary": "\ud801\udc00***", "unicode": "\u015e***"}
+RH008_MASK {"max_supported_octets": 254, "unsupported": "****", "unsupported_cases": 34}
+RH008_REVIEW {"case": "unicode_classification", "masked": "\u015e***", "under_c": false, "under_unicode": true}
+RH008_MASK {"active_multirole_rows": 1, "inactive_rows": 0, "masked_email": "\u015e***", "masked_phone": null, "view": "v_masked_student_profiles"}
+RH008_DYNAMIC {"before": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "final": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "inside": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "outcome": "commit"}
+RH008_DYNAMIC {"before": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "final": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "inside": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "outcome": "rollback"}
+RH008_RESULT {"currency": "TRY", "fixture": "fan_out", "project_id": 2, "values": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}}
+RH008_RESULT {"currency": null, "fixture": "empty_progress", "project_id": 1, "values": {"progress": "0.00", "published_score": null, "remaining_budget": null}}
+RH008_RESULT {"currency": "TRY", "fixture": "expense_free_budget", "project_id": 6, "values": {"progress": "25.00", "published_score": null, "remaining_budget": "125.00"}}
+RH008_RESULT {"currency": "TRY", "fixture": "fully_consumed_budget", "project_id": 7, "values": {"progress": "33.33", "published_score": "87.50", "remaining_budget": "0.00"}}
+RH008_RESULT {"currency": "TRY", "fixture": "zero_allocation", "project_id": 5, "values": {"progress": "0.00", "published_score": null, "remaining_budget": "0.00"}}
+RH008_RESULT {"fixture": "null_project", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+RH008_RESULT {"fixture": "missing_project", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+RH008_RESULT {"excluded_tasks": 2, "fixture": "complete_progress", "progress": "100.00"}
+RH008_RESULT {"eur_approved": "28.75", "eur_cancelled": "30.00", "fixture": "currency_and_cancellation", "try_unchanged": "42.25"}
+RH008_RESULT {"draft_only": null, "fixture": "evaluation_boundaries", "maximum": "100.00", "minimum": "0.00", "rounded_published_mean": "50.01"}
+RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "25.00", "relation": "tasks", "unguarded_value": "100.00", "view_value": "100.00"}
+RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "85.00", "relation": "applications", "unguarded_value": "85.00", "view_value": "85.00"}
+RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "85.00", "relation": "application_evaluations", "unguarded_value": "80.00", "view_value": "80.00"}
+RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "42.25", "relation": "expenses", "unguarded_value": "100.00", "view_value": null}
+RH008_REVIEW {"case": "inaccessible_rows", "values": {"progress": null, "published_score": null, "remaining_budget": null}}

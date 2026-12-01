@@ -8,7 +8,7 @@
 | Prosedür | AC-06 | Gerçek CALL ve OUT, iş kuralı/SQLSTATE testleri |
 | Eşzamanlılık | AC-03/06 | İki bağlantı ve bariyer, son koltuk ve bütçe aşımı |
 | Görünümler | AC-07 | Çoklu çocuk fixture, boşlar, RLS ve sonuç doğruluğu |
-| Fonksiyonlar | AC-08 | NULL, sınır, gizli proje, deterministik öneri |
+| Fonksiyonlar | AC-08 | Kanonik görünüm eşitliği, NULL, ondalık sınırlar, maskeleme, yetki reddi ve işlem görünürlüğü |
 | RLS ve maske | AC-09 | Kapsam geçişi, doğrudan erişim, rol ve bağlantı havuzu |
 | API kimlik ve doğrulama | AC-09/10 | JWT süresi/issuer/rol, hatalı alan ve yetkisiz yazma |
 | Vitest bileşenleri | AC-10 | Yüklenme, erişilebilir boş/hata/başarı durumları |
@@ -25,5 +25,7 @@ RH-005 seed paketi PostgreSQL 18.6 üzerinde geçici veritabanları kullanır. A
 RH-006 CI adımı `tests/procedures` paketini gerçek PostgreSQL 18.6 üzerinde çalıştırır. Paket başarı, giriş, kapsam, rol, durum, zaman, bütçe, denetim hatası, çağıran rollback ve katalog izinlerini kapsar. Geçici veritabanlarında boş kurulum ve `0011 → 0012 → 0011 → 0012` çevrimi denetlenir. Dokuz yarışın her birinde iki işlem ve bir gözlemci kullanılır. Gözlemci `pg_blocking_pids` ile çakışmayı, ayrı bir işlemle de commit sonrası durumu doğrular. [Çalıştırma ve gerçek sonuçlar](evidence/RH-006.md)
 
 RH-007 CI adımı `tests/views` paketini geçici PostgreSQL 18.6 veritabanlarında çalıştırır. Paket katalog, sütun türü, bağımlılık, izin, migration çevrimi, RH-005 `fan_out` doğrulaması ve zaman sınırlarını kapsar. Beş RH-006 prosedürünün rapor etkisi ayrı bağlantıdan commit ve rollback sonrasında okunur. Kısmi gider RLS’si geçici rolle sınanır. [Komutlar ve sonuçlar](evidence/RH-007.md)
+
+RH-008 CI adımı `tests/functions` paketini geçici PostgreSQL 18.6 veritabanlarında çalıştırır. Sonuçlar bağımsız hesaplarla ve kaynak görünümlerle karşılaştırılır. Yetki reddi, kısmi RLS, geçici ilişkiler, Unicode ve `0013 → 0014 → 0013 → 0014` çevrimi sınanır. İki RH-006 çağrısındaki commit ve rollback gözlemleri ayrı fiziksel bağlantıdan alınır. [Komutlar ve sonuçlar](evidence/RH-008.md)
 
 CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.

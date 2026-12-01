@@ -1,6 +1,6 @@
 # PostgreSQL nesne sözleşmeleri
 
-Tipler veri sözlüğüne uyar. Prosedürler RH-006, görünümler RH-007 ile uygulandı. İş fonksiyonu arayüzleri plan aşamasındadır. Aktör, `researchhub.actor_id` işlem bağlamından alınır. Çağıran işlem sahibidir ve başarılı komut izin listeli `audit_logs` olayı ekler. Hata halinde işlem veya ilgili SAVEPOINT geri alınır. Yarış testleri ayrı bağlantılar ve PostgreSQL kilit gözlemi kullanır. [Veri sözlüğü](DATA_DICTIONARY.md) · [Uygulanan CALL imzaları](STORED_PROCEDURES.md)
+Tipler veri sözlüğüne uyar. Prosedürler RH-006, görünümler RH-007 ve dört işlev RH-008 ile uygulandı. Aktör, `researchhub.actor_id` işlem bağlamından alınır. Çağıran işlem sahibidir ve başarılı komut izin listeli `audit_logs` olayı ekler. Hata halinde işlem veya ilgili SAVEPOINT geri alınır. Yarış testleri ayrı bağlantılar ve PostgreSQL kilit gözlemi kullanır. [Veri sözlüğü](DATA_DICTIONARY.md) · [Uygulanan CALL imzaları](STORED_PROCEDURES.md) · [İşlev sözleşmeleri](USER_DEFINED_FUNCTIONS.md)
 
 RH-006 komutlarında RH-004 kilit sıraları ve durum geçişleri geçerlidir. İç tetikleyici ve yetki fonksiyonları ilgili komutların altyapısıdır. Bağımsız proje masraf onayı, yetki kararı açık olduğu sürece reddedilir. [Bütünlük ve SQLSTATE sözleşmesi](DATA_INTEGRITY.md)
 
@@ -16,7 +16,7 @@ RH-006 komutlarında RH-004 kilit sıraları ve durum geçişleri geçerlidir. �
 
 ## Görünümler
 
-Yedi genel rapor `security_invoker=true` kullanır. `PUBLIC` ayrıcalıkları geri alındı. Çocuk kümeleri kendi anahtarında gruplanır, boş sayımlar sıfır ve boş ortalama NULL döner. Maske önizlemesi sabit redaksiyon, invoker ve güvenlik bariyeriyle kuruldu. Aşağıdaki rol ve RLS kapsamı RH-009 ve RH-010 için planı gösterir. [Uygulanan sütun tipleri, kapsam ve NULL davranışı](DATABASE_VIEWS.md)
+Sekiz görünüm `security_invoker=true` kullanır ve `PUBLIC` ayrıcalıkları kapalıdır. Çocuk kümeleri kendi anahtarında gruplanır, boş sayımlar sıfır ve boş ortalama NULL döner. Maskeli görünümde güvenlik bariyeri, kanonik e-posta maskesi ve sabit telefon redaksiyonu vardır. Aşağıdaki rol ve RLS kapsamı RH-009 ve RH-010 için planı gösterir. [Uygulanan sütun tipleri, kapsam ve NULL davranışı](DATABASE_VIEWS.md)
 
 | Görünüm | Girdiler ve beklenen sütunlar | Kapsam, rol ve RLS | Toplulaştırma, performans, ekran ve doğrulama |
 |---|---|---|---|
@@ -27,17 +27,17 @@ Yedi genel rapor `security_invoker=true` kullanır. `PUBLIC` ayrıcalıkları ge
 | v_mentor_workload | project_advisors, mentor_sessions → advisor_id, active_project_count, upcoming_session_count | Danışmanın kendi ilişkileri veya yetkili koordinatör, rh_app | Aktif atama ve aynı kapsamdaki gelecekteki `scheduled` görüşmeler ayrı gruplarda sayılır. Aktif atama yoksa satır yok, görüşme yoksa 0. |
 | v_project_budget_summary | budgets, expenses → project_id, currency, allocated_amount, approved_amount, pending_amount, remaining_amount, utilization_pct | Finans görme yetkisi olan proje, rh_app. Gider RLS’si etkinse yetki kapsamı doğrulanana dek sonuç kapalı. | Yalnız onaylı gider bakiyeyi azaltır. Bekleyen toplam `numeric`. Masrafsız bütçede bakiye tahsis, sıfır tahsiste oran 0. |
 | v_project_success_stats | projects, applications, application_evaluations → project_id, application_count, accepted_count, published_avg_score | Yetkili proje ve yayımlanmış skor politikası, rh_app | Önce başvuru başına yayın ortalaması, sonra proje; başvuru yoksa 0 ve skor NULL, değerlendirme yoksa NULL; Analytics ve iki değerlendiriciyle sayım testi |
-| v_masked_student_profiles | users, roles, user_roles → user_id, display_name, masked_email, masked_phone | Uygulama rolüne kapalı. RH-010’da yetkili aday veya üye kapsamı ve `rh_mask` sahipliği. | Aktif öğrenci başına tek satır, dolu iletişimde `***`, NULL korunur. Kanonik `fn_mask_email` RH-008 kapsamındadır. |
+| v_masked_student_profiles | users, roles, user_roles → user_id, display_name, masked_email, masked_phone | Uygulama rolüne kapalı. RH-010’da yetkili aday veya üye kapsamı ve `rh_mask` sahipliği. | Aktif öğrenci başına tek satır. E-posta `fn_mask_email` kullanır. Dolu telefonda `***`, NULL korunur. |
 
 ## Fonksiyonlar
 
 | CREATE FUNCTION imzası | Kural, NULL ve sınırlar | Volatilite, bağlam, bağımlılık ve test |
 |---|---|---|
-| fn_calculate_project_progress(project_id) → numeric | Uygun görevler içinde done yüzdesi, boşta 0, NULL/görünmeyen proje NULL; iptal/arşiv hariç | STABLE INVOKER, v_project_progress; boş, tamamı done ve görünmeyen proje |
+| fn_calculate_project_progress(project_id) → numeric | Uygun görevler içinde done yüzdesi, boşta 0, NULL/görünmeyen proje veya görev girdilerinde RLS varsa NULL | STABLE STRICT INVOKER, v_project_progress. Boş, tümü done ve görünmeyen proje. |
 | fn_calculate_team_compatibility(project_id, candidate_id) → bileşenler ve total_score | Filtrelenemeyen adayda NULL, mevcut üyeler hariç; eksik sinyal 0; 0–100 ve açıklama | Katman 2, RH-019. STABLE INVOKER; project_skills, project_members, user_skills, recommendation_profiles, opportunities; eksik, eşik, gizli ve rızası çekilmiş aday |
-| fn_get_remaining_budget(project_id) → numeric | Tahsis eksi approved toplamı, 0 masraf geçerli, bütçe yok/gizli veya NULL girdi NULL | STABLE INVOKER, v_project_budget_summary; sıfır, iptal ve gizli bütçe |
-| fn_calculate_project_eval_score(project_id) → numeric | Başvuru ortalamalarının ortalaması, yalnız yayımlanmış değer, veri yok veya görünmezse NULL | STABLE INVOKER, v_project_success_stats; karma veri, sınır 0/100, görünmeyen taslak |
-| fn_mask_email(email) → text | NULL → NULL, bozuk biçim → sabit maske; geçerli biçim ilk karakter dışında tüm adresi maskeler | IMMUTABLE STRICT INVOKER, saf metin işlemi; tek harf, Unicode, bozuk giriş, NULL |
+| fn_get_remaining_budget(project_id) → numeric | Tahsis eksi approved toplamı, 0 masraf geçerli, bütçe yok/gizli, gider RLS’si veya NULL girdi NULL | STABLE STRICT INVOKER, v_project_budget_summary. Sıfır, iptal ve gizli bütçe. |
+| fn_calculate_project_eval_score(project_id) → numeric | Başvuru ortalamalarının ortalaması, yalnız yayımlanmış değer. Veri yoksa, görünmezse veya girdi kümesinde RLS varsa NULL. | STABLE STRICT INVOKER, v_project_success_stats. Karma veri, sınır 0/100 ve görünmeyen taslak. |
+| fn_mask_email(email) → text | NULL → NULL. Desteklenen biçimde ilk yerel kod noktası ve `***`. Diğer metinlerde `****`. | IMMUTABLE STRICT INVOKER, saf metin işlemi. Tek harf, Unicode, bozuk giriş, NULL. |
 | fn_recommend_team_members(project_id, max_results) → user_id, score, açıklama | 1–50 limit; NULL kimlik/erişimsiz proje boş, geçersiz limit 22023. Filtreleme ve sıralama yapar, puan formülünü çoğaltmaz | Katman 2, RH-019. STABLE INVOKER, uyumluluk hesabı ve rızalı profiller; eşitlik, limit, rıza, mevcut üye |
 
 RH-008 dört MVP işlevini teslim eder. `recommendation_profiles` yalnız kullanıcı, uygunluk saati, ilgi kategorisi ve deneyim adedini taşır. Açık rızanın hangi işlemde verildiğini, halen geçerli olduğunu ve ne zaman geri çekildiğini doğrulayan bir yaşam döngüsü henüz tanımlı değildir. İki öneri işlevi RH-019’da açık rıza ve yetkili aday kapsamı ile birlikte ele alınacaktır. Beceri açığı, ağırlıklar ve deterministik sıralama ADR-007’de tanımlıdır. [Uyumluluk kararı](architecture/ADR-007.md) · [Profil şeması](DATA_DICTIONARY.md#recommendation_profiles)
