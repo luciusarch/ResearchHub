@@ -16,3 +16,7 @@ PostgreSQL 18.6 üzerinde geçici DB, `0022_authentication_access`, 1 işlev, 1 
 ## C · Gerçek giriş ve JWT
 
 8 odaklı test geçti (11,91 sn). Kısıtlı `rh_credential_reader` ile giriş 200, `rh_app` ile `me` 200. Beş eşdeğer 401, canlı rol ekleme/kaldırma, pasif hesap reddi, token türü ve zaman/subject denetimleri, CORS, gövde sınırı ve hız kısıtlaması sınandı. Geçici kümede gerçek LOGIN kimlikleri kullanıldı. C commit’i `git log --grep='checkpoint C'`. Havuz PID/rollback, iş prosedürü ve geniş yetki sınırları sırada.
+
+## D · İşlem yerel aktör ve gerçek HTTP kapsamı
+
+Tek bağlantılı havuzda iki sentetik aktör aynı fiziksel PID ile ayrı kapsamda yürüdü. Başarısız CALL HTTP 409 ile geri alındı ve audit satırı kalmadı. Başarılı CALL ile durum ve tek audit satırı birlikte commit oldu. Savepoint `22012` sonrası aktör işlem içinde doğru kaldı ve havuzda temizlendi. Rol/kimlik üstbilgileri işlem aktörünü değiştirmedi. Üyelik, danışman ataması, finans, maske ve yönetici audit kapsamları sınandı. D commit’i `git log --grep='checkpoint D'`. Son ölçülen PID ve durumlar teslim kanıtına aktarılacak.

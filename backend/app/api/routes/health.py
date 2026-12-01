@@ -32,8 +32,13 @@ def live() -> Liveness:
 )
 def ready(request: Request, response: Response) -> Readiness:
     try:
-        with request.app.state.engine.connect() as connection:
-            connection.execute(text("SELECT 1"))
+        engines = [request.app.state.engine]
+        credentials = getattr(request.app.state, "credentials_engine", None)
+        if credentials is not None:
+            engines.append(credentials)
+        for engine in engines:
+            with engine.connect() as connection:
+                connection.execute(text("SELECT 1"))
     except SQLAlchemyError:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
         return Readiness(status="unavailable")
