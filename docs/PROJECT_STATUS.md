@@ -14,6 +14,6 @@ RH-006 **VERIFIED**. PostgreSQL 18.6 üzerinde beş prosedür, beş denetim olay
 
 RH-007 **VERIFIED**. PostgreSQL 18.6 üzerinde sekiz görünümün katalog, `fan_out`, commit ve rollback sonuçları Windows ve bulutta eşleşti. Bulutta 133 test, Windows’ta 16 görünüm testi geçti. PR #12 ve `main` birleştirmesinin GitHub Actions koşuları başarılı. [RH-007 kanıtı](evidence/RH-007.md) · [Windows arşivi](evidence/RH-007/windows/README.md)
 
-RH-008 **TESTED**. `0014_business_functions` ile üç kanonik hesap okuyucusu ve `fn_mask_email` kuruldu. Bulutta 133 mevcut regresyon ve 20 işlev testi geçti. Windows ve GitHub Actions kabulü bekleniyor. Açık rıza yaşam döngüsüne bağlı iki öneri işlevi RH-019 kapsamında. [İşlev sözleşmeleri](USER_DEFINED_FUNCTIONS.md) · [RH-008 doğrulaması](evidence/RH-008.md)
+RH-008 **VERIFIED**. PostgreSQL 18.6 üzerinde dört işlevin katalog ve 23 sonuç kaydı Windows ve bulutta eşleşti. Bulutta 153 test, Windows’ta 20 işlev testi geçti. PR #14 ve `main` birleştirmesinin GitHub Actions koşuları başarılı. Açık rıza yaşam döngüsüne bağlı iki öneri işlevi RH-019 kapsamında. [RH-008 doğrulaması](evidence/RH-008.md) · [Windows arşivi](evidence/RH-008/windows/README.md)
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

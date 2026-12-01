@@ -1,19 +1,22 @@
 # RH-008 Windows doğrulaması
 
+1 Aralık 2026 tarihli doğrulamanın sekiz özgün dosyası arşivlendi. Aşağıdaki komutlar, kanıtın alındığı commit’te aynı kontrolleri yürütür. [Windows arşivi ve sonuçları](RH-008/windows/README.md)
+
 Komutları Docker Desktop çalışırken ResearchHub depo kökünde yürütün. Mevcut `.env` ve PostgreSQL birimini kullanın. Geri dönüş ve ileri geçiş çevrimini test paketi ayrı geçici veritabanlarında sınar.
 
 ## Dal ve migration
 
 ```powershell
 git status --short
-git fetch origin refs/heads/db/rh-008-functions:refs/remotes/origin/db/rh-008-functions
-if ($LASTEXITCODE -ne 0) { throw 'Branch fetch failed.' }
-git switch db/rh-008-functions
-if ($LASTEXITCODE -ne 0) { throw 'Branch checkout failed.' }
-git merge --ff-only origin/db/rh-008-functions
-if ($LASTEXITCODE -ne 0) { throw 'Branch fast-forward failed.' }
+$ExpectedCommit = '34bcaeb410042879ebe8dc724d0eaf615ec11fdb'
+git fetch origin refs/heads/main:refs/remotes/origin/main
+if ($LASTEXITCODE -ne 0) { throw 'Main fetch failed.' }
+git merge-base --is-ancestor $ExpectedCommit origin/main
+if ($LASTEXITCODE -ne 0) { throw 'Verified commit is missing from origin/main.' }
+git switch --detach $ExpectedCommit
+if ($LASTEXITCODE -ne 0) { throw 'Verified commit checkout failed.' }
 $Commit = git rev-parse HEAD
-if ($Commit -ne (git rev-parse origin/db/rh-008-functions)) { throw 'Verify the published RH-008 commit.' }
+if ($LASTEXITCODE -ne 0 -or $Commit -ne $ExpectedCommit) { throw 'Unexpected RH-008 commit.' }
 
 $Stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $Evidence = Join-Path $env:TEMP ("researchhub-rh008-" + $Stamp)
@@ -88,4 +91,4 @@ Compress-Archive -Path (Join-Path $Evidence '*.txt') -DestinationPath $Zip -Erro
 Get-FileHash -LiteralPath $Zip -Algorithm SHA256
 ```
 
-Katalogda dört `kind=f` satırı, üç işlev–görünüm bağımlılığı ve maskeli görünümün `fn_mask_email` bağımlılığı beklenir. Her işlevde `public_execute=f` olmalı. Test günlüğünde 20 geçen test, `fan_out` sonuçları, bağımsız commit ve rollback kayıtları ve RLS koruma sonuçları yer almalı. ZIP, mevcut Windows Masaüstü konumuna yazılır. Sekiz özgün dosyayı kodlamaları ve satır sonlarıyla saklayın. [Bulut referansı](RH-008.md)
+Katalogda dört `kind=f` satırı, üç işlev–görünüm bağımlılığı ve maskeli görünümün `fn_mask_email` bağımlılığı beklenir. Her işlevde `public_execute=f` olmalı. Test günlüğünde 20 geçen test ve 23 sonuç kaydı yer almalı. ZIP, mevcut Windows Masaüstü konumuna yazılır. Sekiz özgün dosyayı kodlamaları ve satır sonlarıyla saklayın. [Arşivlenen dosyalar](RH-008/windows/README.md)
