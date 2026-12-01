@@ -84,3 +84,5 @@ ROLLBACK;
 ```
 
 Katalog ve test komutlarının PowerShell karşılıkları da hazırdır. [Windows doğrulaması](evidence/RH-006-windows.md)
+
+RH-010, beş olay sözleşmesine ortak JSONB doğrulayıcısı, aktör ve hedef bağlamı, salt ekleme ve yönetici metadata raporu ekledi. Başarılı iş değişikliği ve audit olayı aynı çağıran işlemindedir. Doğrulayıcı reddi iş değişikliğini de geri alır. Bu denetim önceki kilit sırasına yeni satır kilidi eklemez. [Olay ve hata sözleşmesi](MASKING_AND_AUDIT.md)

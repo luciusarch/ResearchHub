@@ -85,10 +85,13 @@ def test_fan_out_complete_under_partial_source_visibility(authorization_dataset)
         assert execute(connection, "SELECT public.fn_calculate_project_eval_score(:id)", id=project).scalar_one() == success[2]
         for function in ("fn_calculate_project_progress", "fn_get_remaining_budget", "fn_calculate_project_eval_score"):
             assert execute(connection, f"SELECT public.{function}(:id)", id=outsider_project).scalar_one() is None
-        for view, column in (("v_masked_student_profiles", "masked_email"), ("users", "email")):
-            with pytest.raises(DBAPIError) as failure, connection.begin_nested():
-                connection.exec_driver_sql(f"SELECT {column} FROM public.{view}")
-            assert failure.value.orig.sqlstate == "42501"
+        with pytest.raises(DBAPIError) as failure, connection.begin_nested():
+            connection.exec_driver_sql("SELECT email FROM public.users")
+        assert failure.value.orig.sqlstate == "42501"
+        # RH-010 opens only the masked projection, including the actor's own profile.
+        assert execute(connection, """
+            SELECT user_id FROM public.v_masked_student_profiles WHERE user_id = :id
+        """, id=lead).scalar_one() == lead
         print(f"REPORT effective=rh_app actor={lead} project={project} direct_expenses={seen_expenses} budget={tuple(budget)} success={tuple(success)}")
 
 

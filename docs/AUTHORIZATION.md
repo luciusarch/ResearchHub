@@ -15,12 +15,12 @@ Uygulama rolleri (`roles`, `user_roles`) iş yetkisini, PostgreSQL rolleri bağl
 | `rh_authz` | NOLOGIN, döngüsüz kapsam kararı için gerekli kimlik ve ilişki alanlarını okur. |
 | `rh_command` | NOLOGIN, beş komut ve işlem sonunda çalışan iç tetikleyiciler. Doğrulama ve kilitlerden sonra bütünlük için tam satır kümeleri. |
 | `rh_report` | NOLOGIN, güvenlik bariyerli raporların sahibi. Yalnız gerekli sütunlar ve rapor kapsamına uygun tam çocuk kümeleri. |
-| `rh_mask` | NOLOGIN, RH-010’a ayrılmış. Ham iletişim ve maskeli profil erişimi henüz kapalı. |
+| `rh_mask` | NOLOGIN, RH-010 maskeli görünümünün sahibi. Ham temas sütunları yalnız kapsamlı maskeli projeksiyon için okunur. |
 | `rh_observer` | Dışarıdan sağlanan giriş bilgileri, izin listeli şema metaverisi okuması. |
 
 İç kapsam işlevleri özel şemada sabit arama yolu ve nitelikli başvurularla çalışır. Ayrı yordam rolünün politika bağımlılıkları başka aktör politikalarını çağırmaz. Uygulama ve gözlemci, sahiplik rollerini üstlenemez. Hesap yönetimi, kimlik doğrulama amaçlı dar hash erişimi ve ham öz iletişim için ileride ayrı arayüz gerekir.
 
-Komutlar kendi yetki denetimlerini ve kilit sıralarını korur. Komut rolünün görünürlüğü kısıtlı çağıranın aldığı satır kümesinden bağımsızdır. Denetim eklemesi komutla aynı işlemdedir. Olay filtreleme ve yetkili temizlenmiş audit okuması RH-010 kapsamındadır. Rapor rolü uygulamaya görev içeriklerini, gider satırlarını veya taslak değerlendirme puanlarını açmadan ilgili yetkili üst kaydın tüm uygun çocuklarını toplar.
+Komutlar kendi yetki denetimlerini ve kilit sıralarını korur. Komut rolünün görünürlüğü kısıtlı çağıranın aldığı satır kümesinden bağımsızdır. Denetim eklemesi komutla aynı işlemdedir. RH-010 olay doğrulamasını ve yetkili temizlenmiş audit okumasını uygular. Rapor rolü uygulamaya görev içeriklerini, gider satırlarını veya taslak değerlendirme puanlarını açmadan ilgili yetkili üst kaydın tüm uygun çocuklarını toplar.
 
 ## Kurulum yaşam döngüsü
 
@@ -61,7 +61,7 @@ Beş CALL `rh_command` sahipli SECURITY DEFINER olarak çalışır. Varsayılan 
 
 Yedi görünüm `rh_report` sahipli `security_barrier` ve owner-context kullanır. `rh_report` kaynaklarda tablo sahibi değildir, BYPASSRLS yetkisi yoktur ve yalnız gereken sütunları okur. İlerleme ve iş yükü görünen projenin tam görev ve aktif üyelik kümesini kullanır. Finans lider ve koordinatör kapsamına, başarı özeti aynı kapsam ve yayımlanmış skorlara bağlıdır. Öğrenci becerileri öz kapsamla sınırlıdır. Danışman öz atamalarını, koordinatör ilgili proje atamalarının ve görüşmelerinin toplamını görür. Açık fırsatlar öğrenci ve koordinatör için anlık kabul penceresine bağlıdır. Yetkisiz satır adı geçen görünümde görünmez. Üç skaler okuyucu aynı görünümleri kullanır ve kapsam dışı proje için NULL döndürür. Ayrı bootstrap süper kullanıcı oturumu bakım çıktısının tamamını okuyabilir. `SET ROLE rh_app` sonrası bakım kapsamı kapalıdır. [Görünüm sözleşmeleri](DATABASE_VIEWS.md)
 
-Maskeli görünümün kanonik e-posta hesaplaması ve telefon redaksiyonu korunur. `rh_app`, `rh_observer` ve ayrılmış `rh_mask` için görünüm erişimi kapalıdır. Gözlemci yalnız `rh_observation.authorization_inventory` üzerinden izin listeli tablo adlarını ve RLS bayraklarını görür. Katalog, paylaşılan PostgreSQL üstverisi ve kullanıcıya ait geçici nesneler sunucunun ayrı idari katmanıdır. Serbest SQL arayüzü sunulmaz.
+RH-010, `rh_mask` sahipli maskeli görünümü aktif öğrenci öz ve aktif proje kapsamına açar. `rh_app` ham temas sütunlarını okuyamaz. `rh_observer` profil ve audit olaylarını okuyamaz. Audit metadata raporu yalnız aktif yönetici aktörüne açık. RH-010 ile 68 RH-009 politikasına iki ayrı okuma politikası eklendi. Gözlemci yalnız `rh_observation.authorization_inventory` üzerinden izin listeli tablo adlarını ve RLS bayraklarını görür. Katalog, paylaşılan PostgreSQL üstverisi ve kullanıcıya ait geçici nesneler sunucunun ayrı idari katmanıdır. Serbest SQL arayüzü sunulmaz. [Güncel maske ve audit izinleri](MASKING_AND_AUDIT.md)
 
 ## Hata ve işletim sözleşmesi
 
@@ -69,4 +69,4 @@ Eksik, boş, biçimsiz, sıfır, negatif, bigint taşması, bilinmeyen ve pasif 
 
 Linux ve Windows kurulumunda başlangıçta servis rolleri NOLOGIN. Küme yöneticisi `rh_app` ve gerekirse `rh_observer` için LOGIN ve parola işlerini Git dışından ayarlar. Diğer beş rol için LOGIN ve üyelik kapalıdır. Yönetim/seed başlatıcısı ve üretim API süreci farklı ortam sırları kullanır. Kurulum veya yükseltme özgün Alembic yöneticisiyle yapılır. Standart dışı `public` ACL, sahiplik, ek nesne veya ayrıcalıklı rol üyeliği varsa yükseltme bunları incelemek için durur. Geri alma yalnız geçici veritabanında sınandı ve küme rollerini bırakır.
 
-Üretim maskesi, audit olay alanı filtreleri ve salt ekleme sözleşmesi RH-010 kapsamındadır. Hesap/parola doğrulama kimliği, oturum ve doğrulanmış API aktör bağlamı RH-012’ye aittir. Hesap ve rol yönetim işlemleri RH-023’te dar arayüzle tanımlanır. Bağımsız proje gider onayı kapalıdır. [Test kanıtı](evidence/RH-009.md)
+RH-010 üretim maskesi, audit olay alanı filtreleri ve salt eklemeyi uygular. Hesap/parola doğrulama kimliği, oturum ve doğrulanmış API aktör bağlamı RH-012’ye aittir. Hesap ve rol yönetim işlemleri RH-023’te dar arayüzle tanımlanır. Bağımsız proje gider onayı kapalıdır. [Test kanıtı](evidence/RH-009.md)
