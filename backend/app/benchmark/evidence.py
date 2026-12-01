@@ -6,6 +6,7 @@ import gzip
 from hashlib import sha256
 import json
 import math
+import re
 from pathlib import Path
 from statistics import median
 
@@ -48,6 +49,8 @@ def read_plan(document):
     if not isinstance(document, list) or len(document) != 1:
         raise ValueError("Expected one PostgreSQL EXPLAIN JSON document")
     root = document[0]
+    if not isinstance(root, dict):
+        raise ValueError("EXPLAIN document is not an object")
     for field in ("Planning Time", "Execution Time"):
         value = root.get(field)
         if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
@@ -59,8 +62,10 @@ def read_plan(document):
 
 def sample(document):
     root = read_plan(document)
-    return {"execution_ms": root["Execution Time"], "planning_ms": root["Planning Time"],
-            "root": {k: root["Plan"].get(k) for k in METRICS}}
+    buffers = {k: root["Plan"].get(k) for k in METRICS}
+    if any(value is not None and (type(value) is not int or value < 0) for value in buffers.values()):
+        raise ValueError("Invalid EXPLAIN buffer or WAL counter")
+    return {"execution_ms": root["Execution Time"], "planning_ms": root["Planning Time"], "root": buffers}
 
 
 def safe_plan(node):
@@ -117,7 +122,7 @@ def validate(directory):
     names = set()
     for artifact in inventory["artifacts"]:
         name = artifact["path"]
-        if Path(name).name != name or name in names or name == "manifest.json":
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name) or name in names or name == "manifest.json":
             raise ValueError("Invalid evidence artifact path")
         path = directory / name
         if path.is_symlink() or sha256(path.read_bytes()).hexdigest() != artifact["sha256"]:
@@ -133,11 +138,28 @@ def validate(directory):
     actual_cases = [[d["scale"], d["distribution"]] for d in runs["datasets"]]
     if runs.get("expected_cases", actual_cases) != actual_cases:
         raise ValueError("Incomplete benchmark cases")
+    if len({tuple(case) for case in actual_cases}) != len(actual_cases):
+        raise ValueError("Duplicate experiment case")
     for dataset in runs["datasets"]:
         blocks = dataset["experiments"]
         if not blocks and runs["phase"] != "prepare":
             raise ValueError("Missing experiment blocks")
+        seen = set()
+        baseline = {b["workload"]: b for b in blocks if b["configuration"] == "baseline"}
         for block in blocks:
+            key = (block["configuration"], block["workload"])
+            if key in seen or block["signature"]["rows"] <= 0 or not re.fullmatch(
+                r"[0-9a-f]{64}", block["signature"]["sha256"]
+            ):
+                raise ValueError("Invalid or duplicate measured workload")
+            seen.add(key)
+            before = baseline.get(block["workload"])
+            if before is not None:
+                for field in ("signature", "role", "actor", "parameter_fingerprint", "security_scope"):
+                    if block[field] != before[field]:
+                        raise ValueError("Benchmark context or result mismatch")
+                if effect(before["statistics"], block["statistics"]) != block["effect"]:
+                    raise ValueError("Invalid derived performance effect")
             reference = block["raw"]
             if reference not in names or not block["equivalent"]:
                 raise ValueError("Missing raw evidence or unproven equivalence")
@@ -146,4 +168,12 @@ def validate(directory):
                 raise ValueError("Missing measured repetitions")
             if statistics([sample(p) for p in actual]) != block["statistics"]:
                 raise ValueError("Summary does not match original observations")
+            if safe_plan(read_plan(actual[0])["Plan"]) != block["node_summary"]:
+                raise ValueError("Plan summary does not match the original observation")
+        for write in dataset["writes"].values():
+            if write["raw"] not in names or write["rows"] != 1:
+                raise ValueError("Missing isolated write evidence")
+            plans = read_json(directory / write["raw"])
+            if len(plans) != runs["repetitions"] or statistics([sample(p) for p in plans]) != write["statistics"]:
+                raise ValueError("Invalid isolated write observations")
     return sum(len(d["experiments"]) for d in runs["datasets"])

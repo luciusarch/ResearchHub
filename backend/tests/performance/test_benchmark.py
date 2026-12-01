@@ -10,7 +10,9 @@ import pytest
 
 from app.benchmark.__main__ import run
 from app.benchmark.dataset import DISTRIBUTIONS, SCALES, allocation, seed_base
-from app.benchmark.evidence import effect, read_json, read_plan, result_signature, safe_plan, sample, statistics, validate
+from app.benchmark.evidence import (
+    effect, manifest, read_json, read_plan, result_signature, safe_plan, sample, statistics, validate, write_json,
+)
 from app.benchmark.registry import CANDIDATES, WORKLOADS
 from app.benchmark.targets import connect, target, validate_target
 from app.core.config import Settings
@@ -103,7 +105,9 @@ def test_real_postgres_smoke_equivalence_artifacts_and_authorization(tmp_path: P
         output=output, compare=None, reuse=False, keep_database=False, git_commit="a" * 40, retain=[],
     ))
     assert validate(output) == len(WORKLOADS) + sum(len(w.candidates) for w in WORKLOADS.values())
-    results = read_json(output / "benchmark-results.json")["datasets"][0]
+    results_file = output / "benchmark-results.json"
+    benchmark = read_json(results_file)
+    results = benchmark["datasets"][0]
     assert results["data"]["counts"]["tasks"] == 1000 and results["data"]["counts"]["audit_logs"] > 10
     assert all(r["equivalent"] and r["signature"]["rows"] > 0 for r in results["experiments"])
     assert results["security"]["outsider_task_rows"] == 0 and results["security"]["protected_column_sqlstate"] == "42501"
@@ -112,6 +116,15 @@ def test_real_postgres_smoke_equivalence_artifacts_and_authorization(tmp_path: P
         indexes = results["inventories"][label]["indexes"]
         assert set(indexes) - set(results["inventories"]["baseline"]["indexes"]) == {candidate.name}
     assert all(r["equivalent"] for r in results["reference_comparisons"].values())
+    original = results_file.read_bytes()
+    candidate = next(block for block in results["experiments"] if block["configuration"] == "page")
+    candidate["actor"] = "different_actor"
+    write_json(results_file, benchmark)
+    manifest(output)
+    with pytest.raises(ValueError, match="context or result mismatch"):
+        validate(output)
+    results_file.write_bytes(original)
+    manifest(output)
     path = output / results["experiments"][0]["raw"]
     path.write_bytes(path.read_bytes() + b"tampered")
     with pytest.raises(ValueError, match="integrity"):

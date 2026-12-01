@@ -168,6 +168,10 @@ def summaries(output):
     rows = []
     equivalence = []
     for dataset in data["datasets"]:
+        baselines = {b["workload"]: b["statistics"]["median_ms"] for b in dataset["experiments"]
+                     if b["configuration"] == "baseline"}
+        optimized = {b["workload"]: b["statistics"]["median_ms"] for b in dataset["experiments"]
+                     if b["configuration"] == "optimized"}
         for record in dataset["experiments"]:
             workload = WORKLOADS[record["workload"]]
             label = record["configuration"]
@@ -175,7 +179,12 @@ def summaries(output):
                 "workload": record["workload"], "description": workload.description,
                 "scale": dataset["scale"], "distribution": dataset["distribution"], "configuration": label,
                 "statistics": record["statistics"], "effect": record["effect"],
-                "selected_indexes": dataset["inventories"][label]["storage"],
+                "baseline_median_ms": baselines.get(record["workload"]),
+                "optimized_median_ms": optimized.get(record["workload"]),
+                "selected_indexes": {
+                    CANDIDATES[key].name: {"relation": CANDIDATES[key].table, **size}
+                    for key, size in dataset["inventories"][label]["storage"].items()
+                },
                 "plan": record["node_summary"], "equivalent": record["equivalent"],
             })
             equivalence.append({k: record[k] for k in ("workload", "configuration", "signature", "equivalent")})

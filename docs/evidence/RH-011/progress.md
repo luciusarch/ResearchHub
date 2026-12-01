@@ -8,7 +8,8 @@ Taban `e6942aa6b7c8e093cea00d6964aaca89a6ed2df1`, PR #19 ve RH-010 Windows kapan
 | B | 11 odaklı test geçti. Küçük dengeli smoke verisinde 1.000 görev, 134 audit olayı ve aynı mantıksal parmak izi görüldü. | `git log --grep="checkpoint B"` |
 | C | 6 veri kümesi, 156 okuma bloğu, 1.092 ölçüm, 6 baseline yazma bloğu. Örnek planlar ve SHA-256 envanteri yayımlandı. | `git log --grep="checkpoint C"` |
 | D | Birleşik 84 okuma bloğu ve altı geri alınan yazma bloğu ölçüldü. Dört indeks seçildi, 0021 ve katalog doğrulandı. | `git log --grep="checkpoint D"` |
-| E–F | Kanıt incelemesi ve teslimat sürüyor | Ölçümler yayın dizininde, tam regresyon günlüğü yerel `/tmp/rh011/regression.txt`. |
+| E | 240 blok sıkılaştırılmış kanıt denetimini geçti. Aynı kontrol toplamlarıyla değiştirilen ölçüm aktörü artık reddediliyor. Yetki sınırları ve makine çıktısında mahremiyet incelendi. | `git log --grep="checkpoint E"` |
+| F | Belge ve teslimat hazırlığı | 222 backend ve 4 frontend testi. Windows ve CI kanıtı bekleniyor. |
 
 Küme ayrı bir geçici PostgreSQL 18.6 konteyneridir. Canlı geliştirme veritabanı ve Docker volume’ları korunur.
 
@@ -24,3 +25,5 @@ B commit’i `918656b`. C artefaktları aynı dizinde `benchmark-results.json`, 
 | medium / skewed | 10000 | `a576b0e68cc53ebc11a4edfefe6b0343231b93ce10637e174efd4f8c40738b83` |
 | large / balanced | 100000 | `45fa6b372a80bdb59d4fb3ee6e90f32858883cc8525af853681c2e2b5c28a517` |
 | large / skewed | 100000 | `0bf8b2383191925b508b9485927112d0d7a76eee340f9e631877f8a8fbb0d433` |
+
+C commit’i `4a772f6ac48aa0f4860eb08919a331241f059ee0`. D commit’i `4abcd8af5c64897c006af2d00001e86c255989b2`. Birleşik sonuçlarda toplam 240 okuma bloğu (1.680 ölçüm) ve 12 yazma bloğu (84 ölçüm). [SHA-256 envanteri](manifest.json) · [Aday kararları](index-decisions.md)
