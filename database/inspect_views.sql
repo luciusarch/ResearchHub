@@ -3,6 +3,8 @@
 \pset format unaligned
 \pset fieldsep ' | '
 
+SET search_path = pg_catalog;
+
 SELECT current_setting('server_version') AS postgres, version_num AS alembic
 FROM public.alembic_version;
 
