@@ -1,0 +1,205 @@
+Pager usage is off.
+Output format is unaligned.
+Field separator is " | ".
+SET
+postgres | alembic
+18.6 (Debian 18.6-1.pgdg12+2) | 0013_reporting_views
+(1 row)
+view | kind | options | owner | acl | public_has_privileges
+v_active_opportunities | v | {security_invoker=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+v_masked_student_profiles | v | {security_invoker=true,security_barrier=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+v_mentor_workload | v | {security_invoker=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+v_project_budget_summary | v | {security_invoker=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+v_project_progress | v | {security_invoker=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+v_project_success_stats | v | {security_invoker=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+v_student_skills | v | {security_invoker=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+v_team_workload | v | {security_invoker=true} | researchhub | {researchhub=arwdDxtm/researchhub} | f
+(8 rows)
+view | ordinal | column | type
+v_active_opportunities | 1 | opportunity_id | bigint
+v_active_opportunities | 2 | title | text
+v_active_opportunities | 3 | organizer | text
+v_active_opportunities | 4 | category | text
+v_active_opportunities | 5 | closes_at | timestamp with time zone
+v_active_opportunities | 6 | max_team_size | integer
+v_masked_student_profiles | 1 | user_id | bigint
+v_masked_student_profiles | 2 | display_name | text
+v_masked_student_profiles | 3 | masked_email | text
+v_masked_student_profiles | 4 | masked_phone | text
+v_mentor_workload | 1 | advisor_id | bigint
+v_mentor_workload | 2 | active_project_count | bigint
+v_mentor_workload | 3 | upcoming_session_count | bigint
+v_project_budget_summary | 1 | project_id | bigint
+v_project_budget_summary | 2 | currency | text
+v_project_budget_summary | 3 | allocated_amount | numeric(14,2)
+v_project_budget_summary | 4 | approved_amount | numeric(14,2)
+v_project_budget_summary | 5 | pending_amount | numeric
+v_project_budget_summary | 6 | remaining_amount | numeric(14,2)
+v_project_budget_summary | 7 | utilization_pct | numeric(5,2)
+v_project_progress | 1 | project_id | bigint
+v_project_progress | 2 | eligible_count | bigint
+v_project_progress | 3 | done_count | bigint
+v_project_progress | 4 | progress_pct | numeric(5,2)
+v_project_success_stats | 1 | project_id | bigint
+v_project_success_stats | 2 | application_count | bigint
+v_project_success_stats | 3 | accepted_count | bigint
+v_project_success_stats | 4 | published_avg_score | numeric(5,2)
+v_student_skills | 1 | user_id | bigint
+v_student_skills | 2 | skill_id | bigint
+v_student_skills | 3 | skill_label | text
+v_student_skills | 4 | proficiency | integer
+v_team_workload | 1 | project_id | bigint
+v_team_workload | 2 | user_id | bigint
+v_team_workload | 3 | open_count | bigint
+v_team_workload | 4 | done_count | bigint
+(36 rows)
+view | referenced_schema | referenced_relation | referenced_columns
+v_active_opportunities | public | opportunities | {id,title,organizer,category,opens_at,closes_at,status,max_team_size}
+v_masked_student_profiles | public | roles | {id,code}
+v_masked_student_profiles | public | user_roles | {user_id,role_id}
+v_masked_student_profiles | public | users | {id,email,phone,display_name,is_active}
+v_mentor_workload | public | mentor_sessions | {project_id,advisor_id,scheduled_at,status}
+v_mentor_workload | public | project_advisors | {project_id,advisor_id,ended_at}
+v_project_budget_summary | public | budgets | {id,project_id,allocated_amount,currency}
+v_project_budget_summary | public | expenses | {budget_id,amount,status}
+v_project_progress | public | projects | {id}
+v_project_progress | public | tasks | {project_id,status}
+v_project_success_stats | public | application_evaluations | {application_id,score,published_at}
+v_project_success_stats | public | applications | {id,project_id,status}
+v_project_success_stats | public | projects | {id}
+v_student_skills | public | roles | {id,code}
+v_student_skills | public | skills | {id,label}
+v_student_skills | public | user_roles | {user_id,role_id}
+v_student_skills | public | user_skills | {user_id,skill_id,proficiency}
+v_student_skills | public | users | {id,is_active}
+v_team_workload | public | project_members | {project_id,user_id,ended_at}
+v_team_workload | public | tasks | {project_id,assignee_id,status}
+(20 rows)
+view | definition
+v_active_opportunities |  SELECT id AS opportunity_id,
+    title,
+    organizer,
+    category,
+    closes_at,
+    max_team_size
+   FROM public.opportunities o
+  WHERE status = 'open'::text AND opens_at <= statement_timestamp() AND statement_timestamp() < closes_at;
+v_masked_student_profiles |  SELECT id AS user_id,
+    display_name,
+        CASE
+            WHEN email IS NOT NULL THEN '***'::text
+            ELSE NULL::text
+        END AS masked_email,
+        CASE
+            WHEN phone IS NOT NULL THEN '***'::text
+            ELSE NULL::text
+        END AS masked_phone
+   FROM public.users u
+  WHERE is_active AND (EXISTS ( SELECT 1
+           FROM public.user_roles ur
+             JOIN public.roles r ON r.id = ur.role_id
+          WHERE ur.user_id = u.id AND r.code = 'student'::text));
+v_mentor_workload |  WITH active_assignments AS (
+         SELECT a_1.project_id,
+            a_1.advisor_id
+           FROM public.project_advisors a_1
+          WHERE a_1.ended_at IS NULL
+        ), assignments AS (
+         SELECT a_1.advisor_id,
+            count(*) AS active_project_count
+           FROM active_assignments a_1
+          GROUP BY a_1.advisor_id
+        ), sessions AS (
+         SELECT s_1.advisor_id,
+            count(*) AS upcoming_session_count
+           FROM public.mentor_sessions s_1
+             JOIN active_assignments a_1 ON a_1.project_id = s_1.project_id AND a_1.advisor_id = s_1.advisor_id
+          WHERE s_1.status = 'scheduled'::text AND s_1.scheduled_at > statement_timestamp()
+          GROUP BY s_1.advisor_id
+        )
+ SELECT a.advisor_id,
+    a.active_project_count,
+    COALESCE(s.upcoming_session_count, 0::bigint) AS upcoming_session_count
+   FROM assignments a
+     LEFT JOIN sessions s ON s.advisor_id = a.advisor_id;
+v_project_budget_summary |  WITH expense_totals AS (
+         SELECT e_1.budget_id,
+            sum(e_1.amount) FILTER (WHERE e_1.status = 'approved'::text) AS approved_amount,
+            sum(e_1.amount) FILTER (WHERE e_1.status = 'pending'::text) AS pending_amount
+           FROM public.expenses e_1
+          WHERE e_1.status = ANY (ARRAY['approved'::text, 'pending'::text])
+          GROUP BY e_1.budget_id
+        )
+ SELECT b.project_id,
+    b.currency,
+    b.allocated_amount,
+    COALESCE(e.approved_amount, 0.00)::numeric(14,2) AS approved_amount,
+    COALESCE(e.pending_amount, 0.00) AS pending_amount,
+    (b.allocated_amount - COALESCE(e.approved_amount, 0.00))::numeric(14,2) AS remaining_amount,
+    COALESCE(100.00 * e.approved_amount / NULLIF(b.allocated_amount, 0::numeric), 0::numeric)::numeric(5,2) AS utilization_pct
+   FROM public.budgets b
+     LEFT JOIN expense_totals e ON e.budget_id = b.id
+  WHERE NOT row_security_active('public.expenses'::regclass::oid);
+v_project_progress |  WITH task_totals AS (
+         SELECT t_1.project_id,
+            count(*) AS eligible_count,
+            count(*) FILTER (WHERE t_1.status = 'done'::text) AS done_count
+           FROM public.tasks t_1
+          WHERE t_1.status = ANY (ARRAY['todo'::text, 'in_progress'::text, 'review'::text, 'done'::text])
+          GROUP BY t_1.project_id
+        )
+ SELECT p.id AS project_id,
+    COALESCE(t.eligible_count, 0::bigint) AS eligible_count,
+    COALESCE(t.done_count, 0::bigint) AS done_count,
+    COALESCE(100.00 * t.done_count::numeric / NULLIF(t.eligible_count, 0)::numeric, 0::numeric)::numeric(5,2) AS progress_pct
+   FROM public.projects p
+     LEFT JOIN task_totals t ON t.project_id = p.id;
+v_project_success_stats |  WITH published_scores AS (
+         SELECT e.application_id,
+            avg(e.score) AS application_score
+           FROM public.application_evaluations e
+          WHERE e.published_at IS NOT NULL
+          GROUP BY e.application_id
+        ), application_totals AS (
+         SELECT a_1.project_id,
+            count(*) AS application_count,
+            count(*) FILTER (WHERE a_1.status = 'accepted'::text) AS accepted_count,
+            avg(s.application_score)::numeric(5,2) AS published_avg_score
+           FROM public.applications a_1
+             LEFT JOIN published_scores s ON s.application_id = a_1.id
+          GROUP BY a_1.project_id
+        )
+ SELECT p.id AS project_id,
+    COALESCE(a.application_count, 0::bigint) AS application_count,
+    COALESCE(a.accepted_count, 0::bigint) AS accepted_count,
+    a.published_avg_score
+   FROM public.projects p
+     LEFT JOIN application_totals a ON a.project_id = p.id;
+v_student_skills |  SELECT u.id AS user_id,
+    s.id AS skill_id,
+    s.label AS skill_label,
+    us.proficiency
+   FROM public.users u
+     LEFT JOIN (public.user_skills us
+     JOIN public.skills s ON s.id = us.skill_id) ON us.user_id = u.id
+  WHERE u.is_active AND (EXISTS ( SELECT 1
+           FROM public.user_roles ur
+             JOIN public.roles r ON r.id = ur.role_id
+          WHERE ur.user_id = u.id AND r.code = 'student'::text));
+v_team_workload |  WITH task_totals AS (
+         SELECT t_1.project_id,
+            t_1.assignee_id,
+            count(*) FILTER (WHERE t_1.status = ANY (ARRAY['todo'::text, 'in_progress'::text, 'review'::text])) AS open_count,
+            count(*) FILTER (WHERE t_1.status = 'done'::text) AS done_count
+           FROM public.tasks t_1
+          WHERE t_1.assignee_id IS NOT NULL AND (t_1.status = ANY (ARRAY['todo'::text, 'in_progress'::text, 'review'::text, 'done'::text]))
+          GROUP BY t_1.project_id, t_1.assignee_id
+        )
+ SELECT m.project_id,
+    m.user_id,
+    COALESCE(t.open_count, 0::bigint) AS open_count,
+    COALESCE(t.done_count, 0::bigint) AS done_count
+   FROM public.project_members m
+     LEFT JOIN task_totals t ON t.project_id = m.project_id AND t.assignee_id = m.user_id
+  WHERE m.ended_at IS NULL;
+(8 rows)

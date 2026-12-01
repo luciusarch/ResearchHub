@@ -17,6 +17,8 @@ RH-005, Alembic head uygulanmış ayrı bir `researchhub_seed_` hedefinde sentet
 
 RH-006, `0012_business_procedures` ile beş iş prosedürü kurar. `inspect_procedures.sql` gerçek imzaları, yetkileri ve tanımları sorgular. `tests/procedures` paketi geçici PostgreSQL veritabanında CALL ve migration çevrimini sınar. [Sözleşme ve komutlar](../docs/STORED_PROCEDURES.md)
 
+RH-007, `0013_reporting_views` ile sekiz raporlama görünümü kurar. `inspect_views.sql` sütun türlerini, bağımlılıkları, ACL’leri ve SQL tanımlarını sorgular. `tests/views` geçici veritabanında kurulum, geri dönüş, görünüm greni ve işlem görünürlüğünü sınar. [Rapor sözleşmeleri ve komutlar](../docs/DATABASE_VIEWS.md)
+
 Katalog betiği oturumluk görünüm kullanır ve işlemi geri alır. Sürüm tablosunu ayrı gösterir. Alan tablolarının kolonlarını, kısıtlarını ve indekslerini, yerel tetikleyicileri ve iç bütünlük işlevlerini listeler. Katalog incelemesi geliştirici erişimiyle yürütülür.
 
 Şema ve bütünlük testleri yetkili geliştirme bağlantısıyla `template0` üzerinden benzersiz geçici veritabanları oluşturur. Geri dönüş ve sentetik test yazımları bu veritabanlarında çalışır. RH-004 revizyonları mevcut veriyi önceden denetler ve ihlal durumunda hata ile geri alınır. Düzeltilecek veriyi ve ilgili kuralı inceleyip yeniden yükseltin. RH-004’ten RH-003’e dönüş tetikleyici, fonksiyon, ek CHECK ve kısmi indeksi kaldırır. Daha eski tablolama revizyonlarına dönüş ilgili tablolardaki veriyi de kaldırabilir. Normal geliştirme veritabanında yalnız ileri geçişi uygulayın.

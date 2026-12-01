@@ -12,4 +12,6 @@ RH-005 **VERIFIED**. PostgreSQL 18.6 üzerinde smoke, demo ve scale profilleri, 
 
 RH-006 **VERIFIED**. PostgreSQL 18.6 üzerinde beş prosedür, beş denetim olayı ve dokuz eşzamanlılık sonucu Windows ve bulutta doğrulandı. Bulutta 117 test, Windows’ta 33 prosedür testi geçti. PR #10 ve `main` birleştirmesinin GitHub Actions koşuları başarılı. [RH-006 kanıtı](evidence/RH-006.md) · [Windows arşivi](evidence/RH-006/windows/README.md)
 
+RH-007 **TESTED**. `0013_reporting_views` ile sekiz yerel PostgreSQL görünümü kuruldu. Bulutta 16 görünüm testi ve 117 mevcut regresyon testi geçti. `fan_out` ve beş RH-006 çağrısının commit ve rollback sonuçları doğrulandı. Windows ve GitHub Actions kabulü bekleniyor. [Görünüm sözleşmeleri](DATABASE_VIEWS.md) · [RH-007 kanıtı](evidence/RH-007.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.
