@@ -11,7 +11,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-005 | Deterministik sentetik tohum | RH-004 | P1/M | db/rh-005-seed | VERIFIED · 5.279 demo kaydı, Linux ve Windows’ta eşleşen mantıksal parmak izi, GitHub Actions. [RH-005 doğrulaması](docs/evidence/RH-005.md) | 03/05 |
 | RH-006 | Beş prosedür | RH-004 | P1/L | db/rh-006-procedures | VERIFIED · PostgreSQL 18.6 üzerinde beş CALL ve dokuz yarış. Windows ve GitHub Actions doğrulandı. [RH-006 kanıtı](docs/evidence/RH-006.md) | 03/06 |
 | RH-007 | Sekiz görünüm | RH-004 | P1/M | db/rh-007-views | VERIFIED · PostgreSQL 18.6 katalog, fan-out ve commit/rollback Windows ve bulutta doğrulandı. GitHub Actions başarılı. [RH-007 kanıtı](docs/evidence/RH-007.md) | 07 |
-| RH-008 | Kanonik UDF'ler | RH-004 | P1/M | db/rh-008-functions | Önce saf maskeyi yayımla, RH-007 raporlarıyla skalerleri bağla; sınır ve null testleri | 08 |
+| RH-008 | Dört kanonik işlev | RH-007 | P1/M | db/rh-008-functions | TESTED · PostgreSQL 18.6 üzerinde sonuçlar, maske ve yetki sınırı doğrulandı. Windows ve CI bekleniyor. [RH-008 kanıtı](docs/evidence/RH-008.md) | 08 |
 | RH-009 | Roller, RLS ve işlem bağlamı | RH-006, RH-007, RH-008 | P1/L | db/rh-009-authorization | Gerçek rollerde RLS ret ve izin, havuz yeniden kullanım testi | 09 |
 | RH-010 | Maske, denetim ve ayrı sahipler | RH-009 | P1/M | db/rh-010-masking-audit | Ham alan reddi, audit salt ekleme ve redaksiyon | 09 |
 | RH-011 | Benchmarks ve isteğe bağlı indeksler | RH-005, RH-009 | P1/M | perf/rh-011-benchmarks | 3 ölçek, eşdeğer sorgu ve ölçüm JSON'u | 05 |
@@ -22,7 +22,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-016 | Fırsat ve başvuru | RH-013, RH-014 | P1/M | web/rh-016-opportunities-applications | Başvuru ve mükerrer/kapalı çağrı akışları | 03/06/10 |
 | RH-017 | Proje ve temel Kanban | RH-013, RH-014 | P1/L | web/rh-017-workspace | Üye ve görev yazma DB'den geri okunur | 03/06/10 |
 | RH-018 | Bütçe ekranı | RH-013, RH-014 | P1/M | web/rh-018-budget | Onay, ret ve aynı bakiye değerinin görünümü | 06/07/10 |
-| RH-019 | Açıklanabilir ekip önerisi | RH-024 | P2/L | feat/rh-019-team-builder | Rıza, deterministik sıra, açıklama ve ekran | 08/10 |
+| RH-019 | Açıklanabilir ekip önerisi | RH-024 | P2/L | feat/rh-019-team-builder | Doğrulanabilir açık rıza ve geri çekme, yetkili aday kapsamı, iki öneri işlevi, deterministik sıra ve ekran | 08/10 |
 | RH-020 | Kaynak ve danışman | RH-024 | P2/M | feat/rh-020-library-mentor | DOI tekilliği, atanmış danışman ve görünür not | 03/07/10 |
 | RH-021 | Gelişmiş analitik | RH-024 | P2/M | feat/rh-021-analytics | Grafikler gerçek rapor satırlarıyla eşleşir | 07/10 |
 | RH-022 | Güvenli Gözlemevi | RH-011, RH-013, RH-014 | P1/M | feat/rh-022-observatory | Envanter ve temiz planlar, izin dışı senaryo 4xx | 01/04/05/09/10 |

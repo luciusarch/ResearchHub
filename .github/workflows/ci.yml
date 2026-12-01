@@ -51,6 +51,9 @@ jobs:
       - name: Verify RH-007 PostgreSQL reporting views and transactional consistency
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/views
 
+      - name: Verify RH-008 PostgreSQL business functions, masking and privileges
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/functions
+
       - name: Run frontend type checks, tests and production build
         run: |
           docker compose exec -T frontend npm run typecheck

@@ -112,7 +112,8 @@ def test_smoke_row_grains_and_fan_out(seeded):
         skills_report = report_row(connection, "v_student_skills", user_id=student)
         assert skills_report == {"user_id": student, "skill_id": None, "skill_label": None, "proficiency": None}
         masked_report = report_row(connection, "v_masked_student_profiles", user_id=student)
-        assert masked_report["masked_email"] == "***" and masked_report["masked_phone"] is None
+        student_email = manifest["fixtures"]["student_without_skills"]["lookups"]["user_id"]["email"]
+        assert masked_report["masked_email"] == student_email[0] + "***" and masked_report["masked_phone"] is None
         opportunity_report = report_row(connection, "v_active_opportunities", opportunity_id=opportunity)
         assert opportunity_report is not None and opportunity in opportunities
         mentor_report = report_row(connection, "v_mentor_workload", advisor_id=advisor)
@@ -145,7 +146,7 @@ def test_progress_empty_eligible_sets_and_exact_rounding(seeded):
             assert result["progress_pct"].as_tuple().exponent == -2
 
 
-def test_student_roles_actual_skills_inactive_and_constant_redaction(seeded):
+def test_student_roles_actual_skills_inactive_and_canonical_redaction(seeded):
     engine, manifest = seeded
     with engine.begin() as connection:
         no_skills = fixture_id(connection, manifest, "masking_profile", "user_id")
@@ -179,7 +180,7 @@ def test_student_roles_actual_skills_inactive_and_constant_redaction(seeded):
         """, u=student_with_skills).one()
         masked = report_row(connection, "v_masked_student_profiles", user_id=student_with_skills)
         assert masked == {"user_id": student_with_skills, "display_name": contact.display_name,
-                          "masked_email": "***", "masked_phone": "***"}
+                          "masked_email": contact.email[0] + "***", "masked_phone": "***"}
         assert contact.email not in masked.values() and contact.phone not in masked.values()
         assert report_row(connection, "v_masked_student_profiles", user_id=no_skills)["masked_phone"] is None
         outsider = account_with_role(connection, "coordinator")

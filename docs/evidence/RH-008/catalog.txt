@@ -1,0 +1,65 @@
+Pager usage is off.
+Output format is unaligned.
+Field separator is " | ".
+SET
+postgres | alembic
+18.6 (Debian 18.6-1.pgdg12+2) | 0014_business_functions
+(1 row)
+function | kind | language | arguments | result | volatility | strict | security_definer | parallel | settings | owner | acl | public_execute
+fn_calculate_project_eval_score | f | sql | project_id bigint | numeric | s | t | f | r | {"search_path=pg_catalog, pg_temp"} | researchhub | {researchhub=X/researchhub} | f
+fn_calculate_project_progress | f | sql | project_id bigint | numeric | s | t | f | r | {"search_path=pg_catalog, pg_temp"} | researchhub | {researchhub=X/researchhub} | f
+fn_get_remaining_budget | f | sql | project_id bigint | numeric | s | t | f | r | {"search_path=pg_catalog, pg_temp"} | researchhub | {researchhub=X/researchhub} | f
+fn_mask_email | f | sql | email text | text | i | t | f | s | {"search_path=pg_catalog, pg_temp"} | researchhub | {researchhub=X/researchhub} | f
+(4 rows)
+function | view_schema | referenced_view
+fn_calculate_project_eval_score | public | v_project_success_stats
+fn_calculate_project_progress | public | v_project_progress
+fn_get_remaining_budget | public | v_project_budget_summary
+(3 rows)
+view | referenced_function | arguments
+v_masked_student_profiles | fn_mask_email | email text
+(1 row)
+view | options | acl | public_has_privileges | definition
+v_masked_student_profiles | {security_invoker=true,security_barrier=true} | {researchhub=arwdDxtm/researchhub} | f |  SELECT id AS user_id,
+    display_name,
+    public.fn_mask_email(email) AS masked_email,
+        CASE
+            WHEN phone IS NOT NULL THEN '***'::text
+            ELSE NULL::text
+        END AS masked_phone
+   FROM public.users u
+  WHERE is_active AND (EXISTS ( SELECT 1
+           FROM public.user_roles ur
+             JOIN public.roles r ON r.id = ur.role_id
+          WHERE ur.user_id = u.id AND r.code = 'student'::text));
+(1 row)
+function | definition
+fn_calculate_project_eval_score | CREATE OR REPLACE FUNCTION public.fn_calculate_project_eval_score(project_id bigint)
+ RETURNS numeric
+ LANGUAGE sql
+ STABLE PARALLEL RESTRICTED STRICT
+ SET search_path TO 'pg_catalog', 'pg_temp'
+RETURN (SELECT s.published_avg_score FROM public.v_project_success_stats s WHERE ((s.project_id = fn_calculate_project_eval_score.project_id) AND (NOT row_security_active(('public.applications'::regclass)::oid)) AND (NOT row_security_active(('public.application_evaluations'::regclass)::oid))))
+
+fn_calculate_project_progress | CREATE OR REPLACE FUNCTION public.fn_calculate_project_progress(project_id bigint)
+ RETURNS numeric
+ LANGUAGE sql
+ STABLE PARALLEL RESTRICTED STRICT
+ SET search_path TO 'pg_catalog', 'pg_temp'
+RETURN (SELECT p.progress_pct FROM public.v_project_progress p WHERE ((p.project_id = fn_calculate_project_progress.project_id) AND (NOT row_security_active(('public.tasks'::regclass)::oid))))
+
+fn_get_remaining_budget | CREATE OR REPLACE FUNCTION public.fn_get_remaining_budget(project_id bigint)
+ RETURNS numeric
+ LANGUAGE sql
+ STABLE PARALLEL RESTRICTED STRICT
+ SET search_path TO 'pg_catalog', 'pg_temp'
+RETURN (SELECT b.remaining_amount FROM public.v_project_budget_summary b WHERE (b.project_id = fn_get_remaining_budget.project_id))
+
+fn_mask_email | CREATE OR REPLACE FUNCTION public.fn_mask_email(email text)
+ RETURNS text
+ LANGUAGE sql
+ IMMUTABLE PARALLEL SAFE STRICT
+ SET search_path TO 'pg_catalog', 'pg_temp'
+RETURN CASE WHEN (octet_length(email) > 254) THEN '****'::text WHEN ((octet_length(split_part(email, '@'::text, 1)) <= 64) AND ((email COLLATE pg_unicode_fast) ~ (('^[[:alnum:]_+%-]+([.][[:alnum:]_+%-]+)*@'::text || '[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?'::text) || '([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$'::text))) THEN ("left"(email, 1) || '***'::text) ELSE '****'::text END
+
+(4 rows)

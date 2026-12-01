@@ -11,7 +11,7 @@ from app.seed.dataset import generate
 from app.seed.loader import run_seed
 
 BASELINE = "0012_business_procedures"
-HEAD = "0013_reporting_views"
+HEAD = "0014_business_functions"
 PREFIX = "researchhub_seed_rh007_"
 ALEMBIC_INI = Path(__file__).resolve().parents[3] / "database" / "alembic.ini"
 
