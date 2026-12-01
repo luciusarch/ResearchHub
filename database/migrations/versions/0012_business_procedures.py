@@ -153,19 +153,24 @@ BEGIN
         created_on := clock_timestamp();
     END IF;
 
-    INSERT INTO public.projects (
-        opportunity_id, created_by, title, summary, starts_at, target_end_at,
-        status, independent_team_limit, created_at
+    -- Both rows must exist at the end of the statement when the caller
+    -- chooses immediate checking for the RH-004 leader constraint.
+    WITH created_project AS (
+        INSERT INTO public.projects (
+            opportunity_id, created_by, title, summary, starts_at, target_end_at,
+            status, independent_team_limit, created_at
+        )
+        VALUES (
+            sp_create_project.opportunity_id, actor, sp_create_project.title, sp_create_project.summary,
+            sp_create_project.starts_at, sp_create_project.target_end_at,
+            'planning', sp_create_project.independent_team_limit, created_on
+        )
+        RETURNING id
     )
-    VALUES (
-        sp_create_project.opportunity_id, actor, sp_create_project.title, sp_create_project.summary,
-        sp_create_project.starts_at, sp_create_project.target_end_at,
-        'planning', sp_create_project.independent_team_limit, created_on
-    )
-    RETURNING id INTO project_id;
+    INSERT INTO public.project_members AS m (project_id, user_id, member_role, joined_at)
+    SELECT p.id, actor, 'leader', created_on FROM created_project p
+    RETURNING m.project_id INTO project_id;
 
-    INSERT INTO public.project_members (project_id, user_id, member_role, joined_at)
-    VALUES (sp_create_project.project_id, actor, 'leader', created_on);
     INSERT INTO public.audit_logs (actor_id, action, entity_type, entity_id, occurred_at, new_data)
     VALUES (
         actor, 'project_created', 'project', project_id, created_on,
