@@ -6,8 +6,20 @@ Taban `e6942aa6b7c8e093cea00d6964aaca89a6ed2df1`, PR #19 ve RH-010 Windows kapan
 |---|---|---|
 | A | Deney protokolü, zorunlu indeks envanteri ve aday hipotezleri | `git log --grep='checkpoint A'` |
 | B | 11 odaklı test geçti. Küçük dengeli smoke verisinde 1.000 görev, 134 audit olayı ve aynı mantıksal parmak izi görüldü. | `git log --grep="checkpoint B"` |
-| C–F | Bekliyor | Son checkpoint ve geçerli ölçüm dosyalarını kontrol edin. |
+| C | 6 veri kümesi, 156 okuma bloğu, 1.092 ölçüm, 6 baseline yazma bloğu. Örnek planlar ve SHA-256 envanteri yayımlandı. | `git log --grep="checkpoint C"` |
+| D–F | Bekliyor | Son checkpoint ve geçerli ölçüm dosyalarını kontrol edin. |
 
 Küme ayrı bir geçici PostgreSQL 18.6 konteyneridir. Canlı geliştirme veritabanı ve Docker volume’ları korunur.
 
 A commit’i `4fe10322b4265ea0f28287e2db2a2854be822606`. Başlangıç kataloğunda 29 zorunlu indeks var. Smoke parmak izi `4369e790cb6e781e9c6b27c42a63472a7eddb2de7398de3bc8bb178ac2f0a4db`. Yerelde `/tmp/rh011/results/smoke` önceki sınırlı koşumun ayrı kanıtı. Tam koşuda 6 ayrı ölçek/dağılım ve her blokta 2+7 sorgu kullanılacak.
+
+B commit’i `918656b`. C artefaktları aynı dizinde `benchmark-results.json`, `plans-*.json.gz` ve `manifest.json`. Yerel `/tmp/rh011/results/candidates` veritabanı kimliklerini ve D için tekrar kullanılabilecek altı geçici DB kaydını içerir.
+
+| Ölçek / dağılım | Görev | Mantıksal parmak izi |
+|---|---:|---|
+| small / balanced | 1000 | `4369e790cb6e781e9c6b27c42a63472a7eddb2de7398de3bc8bb178ac2f0a4db` |
+| small / skewed | 1000 | `b7bbd2c8d270f8f1a1c0474b80a64e7ab7c0f8ffd6515e382974825a73f4a8b2` |
+| medium / balanced | 10000 | `fd6d459e304cefaa3a464da356197407475709e23d794f607ffd4b4bd0e6060e` |
+| medium / skewed | 10000 | `a576b0e68cc53ebc11a4edfefe6b0343231b93ce10637e174efd4f8c40738b83` |
+| large / balanced | 100000 | `45fa6b372a80bdb59d4fb3ee6e90f32858883cc8525af853681c2e2b5c28a517` |
+| large / skewed | 100000 | `0bf8b2383191925b508b9485927112d0d7a76eee340f9e631877f8a8fbb0d433` |
