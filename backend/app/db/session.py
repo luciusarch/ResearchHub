@@ -16,7 +16,10 @@ class Base(DeclarativeBase):
 def build_engine(settings: Settings) -> Engine:
     return create_engine(
         settings.database_url,
+        pool_size=settings.postgres_pool_size,
+        max_overflow=settings.postgres_max_overflow,
         pool_pre_ping=True,
+        pool_reset_on_return="rollback",
         pool_timeout=3,
         connect_args={"connect_timeout": 3, "options": "-c statement_timeout=2000"},
         hide_parameters=True,

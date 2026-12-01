@@ -1,6 +1,9 @@
-# Optional local verification overlay. Provision rh_app LOGIN outside Git.
+# Prepare these isolated logins with the cluster administrator outside Git.
 services:
   backend:
     environment:
       POSTGRES_USER: rh_app
-      POSTGRES_PASSWORD: ${RH_APP_PASSWORD:?Provision rh_app and set RH_APP_PASSWORD outside Git}
+      POSTGRES_PASSWORD: ${RH_APP_PASSWORD:?Provision rh_app and supply RH_APP_PASSWORD}
+      AUTH_ENABLED: "true"
+      AUTH_CREDENTIALS_PASSWORD: ${RH_CREDENTIALS_PASSWORD:?Provision rh_credential_reader and supply its password}
+      AUTH_SIGNING_KEY: ${RH_AUTH_SIGNING_KEY:?Supply a generated RH_AUTH_SIGNING_KEY}

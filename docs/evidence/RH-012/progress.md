@@ -12,3 +12,7 @@ A commit’i `git log --grep='checkpoint A'` ile bulunur. Sonraki adım parola h
 ## B · Parola ve kimlik bilgisi erişimi
 
 PostgreSQL 18.6 üzerinde geçici DB, `0022_authentication_access`, 1 işlev, 1 FORCE RLS politikası ve iki dar küme rolü. Argon2id, e-posta eşleşmesi ve rol kapsamı 3 odaklı testte geçti (3,87 sn). Test, bu aşamada izin denetimi için `SET LOCAL ROLE` kullandı. Gerçek LOGIN ve HTTP aşamaları sonraki kontrol noktalarında. Paket kilidi uv ile üretildi. B commit’i `git log --grep='checkpoint B'` ile bulunur.
+
+## C · Gerçek giriş ve JWT
+
+8 odaklı test geçti (11,91 sn). Kısıtlı `rh_credential_reader` ile giriş 200, `rh_app` ile `me` 200. Beş eşdeğer 401, canlı rol ekleme/kaldırma, pasif hesap reddi, token türü ve zaman/subject denetimleri, CORS, gövde sınırı ve hız kısıtlaması sınandı. Geçici kümede gerçek LOGIN kimlikleri kullanıldı. C commit’i `git log --grep='checkpoint C'`. Havuz PID/rollback, iş prosedürü ve geniş yetki sınırları sırada.
