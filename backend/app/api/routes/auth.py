@@ -16,7 +16,7 @@ from app.auth.runtime import CREDENTIAL_ROLE, RuntimeIdentityError, check_identi
 from app.auth.unit_of_work import AuthenticatedWork, Identity
 
 router = APIRouter(prefix="/api/v1/auth", tags=["authentication"])
-log = logging.getLogger(__name__)
+log = logging.getLogger("uvicorn.error.researchhub.auth")
 MAX_LOGIN_BODY = 8192
 
 

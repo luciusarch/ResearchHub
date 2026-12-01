@@ -42,6 +42,7 @@ def test_login_uses_live_postgresql_credential_and_safe_projection(auth_api, cap
         with a.db.begin() as db:
             db.execute(text("UPDATE public.users SET is_active=false WHERE id=:user"), {"user": a.user})
         assert client.get("/api/v1/auth/me", headers=bearer(token)).status_code == 401
+    assert "auth_login_accepted" in caplog.text
     assert a.password not in caplog.text and token not in caplog.text and a.email not in caplog.text
     print("RH012_HTTP login=200 me=200 runtime=rh_app credential=rh_credential_reader inactive=401 live_roles=true")
 

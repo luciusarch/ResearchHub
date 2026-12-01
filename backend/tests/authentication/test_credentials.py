@@ -32,3 +32,25 @@ def test_credential_function_returns_only_active_exact_email_match(disposable_po
             with pytest.raises(DBAPIError) as failure, db.begin_nested():
                 db.exec_driver_sql("SELECT id FROM public.projects")
             assert failure.value.orig.sqlstate == "42501"
+
+
+def test_demo_provisioning_works_on_empty_migrated_database(disposable_postgres, monkeypatch, capsys):
+    import sys
+
+    from app.auth import provision_demo
+    from app.core.config import Settings
+
+    with disposable_postgres("researchhub_auth_demo_") as engine:
+        with engine.connect() as db:
+            migrate(db, "0022_authentication_access")
+        password = secrets.token_urlsafe(24)
+        monkeypatch.setattr(sys, "argv", ["provision_demo", "--database", engine.url.database])
+        monkeypatch.setattr(provision_demo, "getpass", lambda _: password)
+        monkeypatch.setattr(provision_demo, "Settings", lambda: Settings(postgres_db=engine.url.database))
+        provision_demo.main()
+        capture = capsys.readouterr()
+        assert "Provisioned synthetic student" in capture.out and password not in capture.out
+        with engine.begin() as db:
+            assert db.exec_driver_sql("SELECT code FROM public.roles").scalars().all() == ["student"]
+            db.exec_driver_sql("SET LOCAL ROLE rh_credential_reader")
+            assert verify(lookup(db, "auth-demo@example.invalid"), password) is not None

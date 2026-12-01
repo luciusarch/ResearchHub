@@ -20,3 +20,7 @@ PostgreSQL 18.6 üzerinde geçici DB, `0022_authentication_access`, 1 işlev, 1 
 ## D · İşlem yerel aktör ve gerçek HTTP kapsamı
 
 Tek bağlantılı havuzda iki sentetik aktör aynı fiziksel PID ile ayrı kapsamda yürüdü. Başarısız CALL HTTP 409 ile geri alındı ve audit satırı kalmadı. Başarılı CALL ile durum ve tek audit satırı birlikte commit oldu. Savepoint `22012` sonrası aktör işlem içinde doğru kaldı ve havuzda temizlendi. Rol/kimlik üstbilgileri işlem aktörünü değiştirmedi. Üyelik, danışman ataması, finans, maske ve yönetici audit kapsamları sınandı. D commit’i `git log --grep='checkpoint D'`. Son ölçülen PID ve durumlar teslim kanıtına aktarılacak.
+
+## E · Güvenlik ve migration incelemesi
+
+15 odaklı PostgreSQL/HTTP testi (40,56 sn). Ayrı LOGIN rollerinin 42501 sınırları, geçici tablonun kimlik kaynağını gölgeleyememesi, eski politikanın korunması, 33 indeks ve 71 politika doğrulandı. Dolu DB’de `0021 → 0022 → 0021 → 0022` geçişi veri parmak izini ve audit durumunu korudu. Eski PID’de kalıcı GUC işaretlenen test isteği 503 ile reddedildi ve yeni PID açıldı. Bağımsız Compose kontrolünde boş migrasyonlu DB’de öğrenci rolü bulunmadığı için demo CLI başarısız oldu. CLI artık yalnız sabit öğrenci rolünü gerektiğinde ekliyor, test boş DB’de sonucu yeniden doğruladı. Konsol gizli girdi sağlayamazsa CLI reddeder. E commit’i `git log --grep='checkpoint E'`. F için ağ üzerinden Compose HTTP ve CI teslimi sürüyor.

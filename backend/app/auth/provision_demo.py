@@ -1,8 +1,10 @@
 """Create one synthetic student in an explicitly selected disposable local database."""
 
 import argparse
-from getpass import getpass
+from getpass import GetPassWarning, getpass
+import os
 import re
+import warnings
 
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
@@ -21,15 +23,21 @@ def main() -> None:
     if (
         settings.app_env not in {"development", "testing"}
         or settings.postgres_host not in LOCAL_HOSTS
+        or any(os.environ.get(key) for key in ("PGHOSTADDR", "PGSERVICE"))
         or options.database != settings.postgres_db
         or re.fullmatch(r"researchhub_auth_demo_[a-z0-9_]{1,32}", options.database) is None
     ):
         parser.error("Select a local disposable researchhub_auth_demo_ database explicitly.")
-    password = getpass("Synthetic student password: ")
-    if not bounded_password(password) or len(password) < 12:
-        parser.error("Use 12 or more characters and at most 1024 UTF-8 bytes.")
-    if password != getpass("Repeat synthetic student password: "):
-        parser.error("Passwords differ.")
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", GetPassWarning)
+            password = getpass("Synthetic student password: ")
+            if not bounded_password(password) or len(password) < 12:
+                parser.error("Use 12 or more characters and at most 1024 UTF-8 bytes.")
+            if password != getpass("Repeat synthetic student password: "):
+                parser.error("Passwords differ.")
+    except (GetPassWarning, EOFError):
+        parser.error("Use a terminal that supports hidden password input.")
     encoded = hash_password(password)
     engine = build_engine(settings)
     try:
@@ -41,6 +49,7 @@ def main() -> None:
                 VALUES ('auth-demo@example.invalid', 'Synthetic Demo Student', :encoded, true, pg_catalog.clock_timestamp())
                 RETURNING id
             """), {"encoded": encoded})
+            db.execute(text("INSERT INTO public.roles (code) VALUES ('student') ON CONFLICT (code) DO NOTHING"))
             role_id = db.execute(text("SELECT id FROM public.roles WHERE code = 'student'")).scalar_one()
             db.execute(text("INSERT INTO public.user_roles (user_id, role_id) VALUES (:user, :role)"),
                        {"user": user_id, "role": role_id})

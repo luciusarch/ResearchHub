@@ -29,6 +29,10 @@ def _token_service(settings: Settings) -> AccessTokens | None:
     reader_password = settings.auth_credentials_password.get_secret_value()
     if not reader_password or not app_password or reader_password == app_password:
         raise ValueError("Database identities require distinct credentials.")
+    if settings.app_env == "production" and any(
+        len(value) < 24 or len(set(value)) < 10 for value in (app_password, reader_password)
+    ):
+        raise ValueError("Production requires independently generated database credentials.")
     for origin in settings.allowed_origins:
         url = urlsplit(origin)
         schemes = {"https"} if settings.app_env == "production" else {"http", "https"}
@@ -47,16 +51,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        with_engines = [build_engine(settings)]
-        app.state.engine = with_engines[0]
+        engines = [build_engine(settings)]
+        app.state.engine = engines[0]
         try:
             if tokens is not None:
                 reader = settings.model_copy(update={
                     "postgres_user": CREDENTIAL_ROLE,
                     "postgres_password": settings.auth_credentials_password,
                 })
-                with_engines.append(build_engine(reader))
-                app.state.credentials_engine = with_engines[1]
+                engines.append(build_engine(reader))
+                app.state.credentials_engine = engines[1]
                 app.state.tokens = tokens
                 app.state.login_gate = auth.LoginGate()
                 try:
@@ -66,7 +70,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     raise RuntimeError("Required restricted PostgreSQL authentication connections unavailable.") from None
             yield
         finally:
-            for engine in reversed(with_engines):
+            for engine in reversed(engines):
                 engine.dispose()
 
     app = FastAPI(title="ResearchHub", version="0.1.0", lifespan=lifespan)
