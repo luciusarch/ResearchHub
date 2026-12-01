@@ -1,0 +1,3 @@
+﻿..REPORT effective=rh_app actor=5 project=2 direct_task_rows=1 full_progress=(4, 1, Decimal('25.00'))
+REPORT effective=rh_app actor=5 project=2 direct_expenses=0 budget=('TRY', Decimal('100.00'), Decimal('57.75'), Decimal('80.00'), Decimal('42.25')) success=(1, 1, Decimal('85.00'))
+..REPORT expense_commit actor=17 project=2 approved=77.75 remaining=22.25 rollback=42.25

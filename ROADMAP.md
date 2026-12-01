@@ -12,7 +12,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-006 | Beş prosedür | RH-004 | P1/L | db/rh-006-procedures | VERIFIED · PostgreSQL 18.6 üzerinde beş CALL ve dokuz yarış. Windows ve GitHub Actions doğrulandı. [RH-006 kanıtı](docs/evidence/RH-006.md) | 03/06 |
 | RH-007 | Sekiz görünüm | RH-004 | P1/M | db/rh-007-views | VERIFIED · PostgreSQL 18.6 katalog, fan-out ve commit/rollback Windows ve bulutta doğrulandı. GitHub Actions başarılı. [RH-007 kanıtı](docs/evidence/RH-007.md) | 07 |
 | RH-008 | Dört kanonik işlev | RH-007 | P1/M | db/rh-008-functions | VERIFIED · PostgreSQL 18.6 katalog, maske, işlem ve yetki kanıtları Windows ve bulutta eşleşti. GitHub Actions başarılı. [RH-008 kanıtı](docs/evidence/RH-008.md) | 08 |
-| RH-009 | Roller, RLS ve işlem bağlamı | RH-006, RH-007, RH-008 | P1/L | db/rh-009-authorization | TESTED · PostgreSQL 18.6, 20 FORCE RLS tablosu, beş kısıtlı CALL, tam raporlar ve dokuz kilit yarışı. CI ve Windows bekleniyor. [RH-009 kanıtı](docs/evidence/RH-009.md) | 09 |
+| RH-009 | Roller, RLS ve işlem bağlamı | RH-006, RH-007, RH-008 | P1/L | db/rh-009-authorization | VERIFIED · PostgreSQL 18.6, 20 FORCE RLS tablosu, beş kısıtlı CALL, tam raporlar ve dokuz kilit yarışı. Windows kanıtı ve PR #16/main CI doğrulandı. [RH-009 kanıtı](docs/evidence/RH-009.md) | 09 |
 | RH-010 | Maske, denetim ve ayrı sahipler | RH-009 | P1/M | db/rh-010-masking-audit | Ham alan reddi, audit salt ekleme ve redaksiyon | 09 |
 | RH-011 | Benchmarks ve isteğe bağlı indeksler | RH-005, RH-009 | P1/M | perf/rh-011-benchmarks | 3 ölçek, eşdeğer sorgu ve ölçüm JSON'u | 05 |
 | RH-012 | FastAPI ve kimlik | RH-003 | P1/M | api/rh-012-authentication | Gerçek giriş ve geçersiz/eskimiş JWT reddi; RH-009 sözleşmesi | 09/10 |
