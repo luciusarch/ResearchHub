@@ -1,0 +1,19 @@
+RH-005 | 1 Aralık 2026 | Codex Linux + Docker Compose
+PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) | Alembic 0011_finance_applications
+Demo: seed=42, reference=2026-01-01T00:00:00Z
+CLI outcomes: loaded, unchanged, validated, dry-run
+Logical SHA-256: 5f76aaaa20ee506c819b96a7da24b5d4feb9652b6e8feae231806962597bd807
+Observed rows: 5279 in 20 domain tables (including empty tables).
+SQL validation: 79 independent counters, 0 violations.
+
+Backend pytest outputs, from the rebuilt service:
+tests/unit: 4 passed in 0.20s
+tests/integration: 3 passed in 0.23s
+tests/schema: 7 passed in 1.11s
+tests/integrity: 47 passed in 14.80s
+tests/seed: 19 passed in 14.33s
+
+Frontend npm run typecheck and npm run build: success.
+Tests  4 passed (4)
+✓ 1801 modules transformed.
+✓ built in 3.92s

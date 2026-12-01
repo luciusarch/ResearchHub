@@ -13,6 +13,8 @@ docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/sche
 docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/integrity
 ```
 
+RH-005, Alembic head uygulanmış ayrı bir `researchhub_seed_` hedefinde sentetik alan verisi yükler. Şema kurulumunu Alembic yönetir. [Yükleme, doğrulama ve Windows kanıtı](../docs/SEED_DATA.md)
+
 Katalog betiği oturumluk görünüm kullanır ve işlemi geri alır. Sürüm tablosunu ayrı gösterir. Alan tablolarının kolonlarını, kısıtlarını ve indekslerini, yerel tetikleyicileri ve iç bütünlük işlevlerini listeler. Katalog incelemesi geliştirici erişimiyle yürütülür.
 
 Şema ve bütünlük testleri yetkili geliştirme bağlantısıyla `template0` üzerinden benzersiz geçici veritabanları oluşturur. Geri dönüş ve sentetik test yazımları bu veritabanlarında çalışır. RH-004 revizyonları mevcut veriyi önceden denetler ve ihlal durumunda hata ile geri alınır. Düzeltilecek veriyi ve ilgili kuralı inceleyip yeniden yükseltin. RH-004’ten RH-003’e dönüş tetikleyici, fonksiyon, ek CHECK ve kısmi indeksi kaldırır. Daha eski tablolama revizyonlarına dönüş ilgili tablolardaki veriyi de kaldırabilir. Normal geliştirme veritabanında yalnız ileri geçişi uygulayın.

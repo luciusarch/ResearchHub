@@ -1,0 +1,466 @@
+{
+  "alembic_revision": "0011_finance_applications",
+  "distributions": {
+    "applications": {
+      "accepted": 12,
+      "rejected": 12,
+      "submitted": 12,
+      "under_review": 12,
+      "withdrawn": 12
+    },
+    "currencies": {
+      "EUR": 6,
+      "TRY": 74
+    },
+    "expenses": {
+      "approved": 156,
+      "cancelled": 155,
+      "pending": 112,
+      "rejected": 77
+    },
+    "projects": {
+      "active": 53,
+      "archived": 16,
+      "completed": 16,
+      "planning": 15
+    },
+    "roles": {
+      "admin": 3,
+      "advisor": 35,
+      "auditor": 3,
+      "coordinator": 15,
+      "evaluator": 7,
+      "student": 250
+    },
+    "tasks": {
+      "archived": 167,
+      "cancelled": 167,
+      "done": 166,
+      "in_progress": 167,
+      "review": 166,
+      "todo": 167
+    }
+  },
+  "expected_counts": {
+    "application_evaluations": 100,
+    "applications": 60,
+    "audit_logs": 0,
+    "budgets": 80,
+    "expenses": 500,
+    "mentor_sessions": 180,
+    "milestones": 250,
+    "opportunities": 40,
+    "project_advisors": 80,
+    "project_members": 350,
+    "project_skills": 300,
+    "projects": 100,
+    "recommendation_profiles": 0,
+    "research_resources": 300,
+    "roles": 6,
+    "skills": 60,
+    "tasks": 1000,
+    "user_roles": 313,
+    "user_skills": 1250,
+    "users": 310
+  },
+  "fingerprint": "5f76aaaa20ee506c819b96a7da24b5d4feb9652b6e8feae231806962597bd807",
+  "fixtures": {
+    "advisor_without_sessions": {
+      "advisor_id": 285,
+      "lookups": {
+        "advisor_id": {
+          "email": "seed-advisor-0035@researchhub.example",
+          "table": "users"
+        }
+      },
+      "session_count": 0
+    },
+    "application_ready": {
+      "leader_id": 3,
+      "lookups": {
+        "leader_id": {
+          "email": "seed-student-0003@researchhub.example",
+          "table": "users"
+        },
+        "opportunity_id": {
+          "table": "opportunities",
+          "title": "[Kurgu] TÜBİTAK 2209-B — Araştırma çağrısı 002"
+        },
+        "project_id": {
+          "table": "projects",
+          "title": "Kampüs enerji tüketiminde zaman serisi incelemesi — Kurgu Proje 003"
+        }
+      },
+      "opportunity_id": 2,
+      "project_id": 3
+    },
+    "application_without_evaluations": {
+      "application_id": 2,
+      "evaluation_count": 0,
+      "lookups": {
+        "application_id": {
+          "project_title": "Sentetik olay günlüklerinde anomali tespiti — Kurgu Proje 004",
+          "table": "applications"
+        }
+      }
+    },
+    "archived_task": {
+      "has_completed_at": true,
+      "lookups": {
+        "task_id": {
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "tasks",
+          "title": "Yazılım mühendisliği · Eski deneme kaydını arşivle (06)"
+        }
+      },
+      "status": "archived",
+      "task_id": 6
+    },
+    "budget_overflow": {
+      "amount": "60.00",
+      "available": "42.25",
+      "budget_id": 1,
+      "currency": "TRY",
+      "expense_id": 4,
+      "lookups": {
+        "budget_id": {
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "budgets"
+        },
+        "expense_id": {
+          "amount": "60.00",
+          "category": "Ulaşım",
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "expenses"
+        }
+      }
+    },
+    "cross_project_access": {
+      "lookups": {
+        "member_project_id": {
+          "table": "projects",
+          "title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002"
+        },
+        "outside_project_id": {
+          "table": "projects",
+          "title": "Türkçe araştırma notlarının konu sınıflandırması — Kurgu Proje 001"
+        },
+        "user_id": {
+          "email": "seed-student-0002@researchhub.example",
+          "table": "users"
+        }
+      },
+      "member_project_id": 2,
+      "outside_project_id": 1,
+      "user_id": 2
+    },
+    "empty_progress": {
+      "budget_count": 0,
+      "lookups": {
+        "project_id": {
+          "table": "projects",
+          "title": "Türkçe araştırma notlarının konu sınıflandırması — Kurgu Proje 001"
+        }
+      },
+      "progress_percent": "0.00",
+      "project_id": 1,
+      "task_count": 0
+    },
+    "expense_approval": {
+      "amount": "20.00",
+      "available": "42.25",
+      "budget_id": 1,
+      "currency": "TRY",
+      "expense_id": 3,
+      "lookups": {
+        "budget_id": {
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "budgets"
+        },
+        "expense_id": {
+          "amount": "20.00",
+          "category": "Araştırma malzemesi",
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "expenses"
+        }
+      }
+    },
+    "expense_free_budget": {
+      "allocated": "125.00",
+      "budget_id": 5,
+      "currency": "TRY",
+      "expense_count": 0,
+      "lookups": {
+        "budget_id": {
+          "project_title": "Benzetimde mobil robot rota planlaması — Kurgu Proje 006",
+          "table": "budgets"
+        },
+        "project_id": {
+          "table": "projects",
+          "title": "Benzetimde mobil robot rota planlaması — Kurgu Proje 006"
+        }
+      },
+      "project_id": 6
+    },
+    "fan_out": {
+      "active_members": 3,
+      "allocated": "100.00",
+      "application_id": 1,
+      "approved_total": "57.75",
+      "budget_id": 1,
+      "currency": "TRY",
+      "done_tasks": 1,
+      "eligible_tasks": 4,
+      "evaluations": 3,
+      "expenses": 5,
+      "lookups": {
+        "application_id": {
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "applications"
+        },
+        "budget_id": {
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "budgets"
+        },
+        "project_id": {
+          "table": "projects",
+          "title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002"
+        }
+      },
+      "milestones": 3,
+      "progress_percent": "25.00",
+      "project_id": 2,
+      "published_average_score": "85.00",
+      "published_evaluations": 2,
+      "remaining": "42.25",
+      "resources": 3,
+      "sessions": 2,
+      "tasks": 6,
+      "total_members": 4
+    },
+    "full_team": {
+      "active_members": 3,
+      "candidate_id": 250,
+      "capacity": 3,
+      "lookups": {
+        "candidate_id": {
+          "email": "seed-student-0250@researchhub.example",
+          "table": "users"
+        },
+        "project_id": {
+          "table": "projects",
+          "title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002"
+        }
+      },
+      "project_id": 2
+    },
+    "fully_consumed_budget": {
+      "allocated": "95.70",
+      "budget_id": 6,
+      "currency": "TRY",
+      "expense_count": 7,
+      "lookups": {
+        "budget_id": {
+          "project_title": "Kampüs atık toplama rotalarının analizi — Kurgu Proje 007",
+          "table": "budgets"
+        },
+        "project_id": {
+          "table": "projects",
+          "title": "Kampüs atık toplama rotalarının analizi — Kurgu Proje 007"
+        }
+      },
+      "project_id": 7
+    },
+    "masking_profile": {
+      "lookups": {
+        "user_id": {
+          "email": "seed-student-0250@researchhub.example",
+          "table": "users"
+        }
+      },
+      "phone_is_null": true,
+      "user_id": 250
+    },
+    "project_creator": {
+      "lookups": {
+        "user_id": {
+          "email": "seed-student-0250@researchhub.example",
+          "table": "users"
+        }
+      },
+      "user_id": 250
+    },
+    "spare_team": {
+      "active_members": 3,
+      "candidate_id": 250,
+      "capacity": 5,
+      "lookups": {
+        "candidate_id": {
+          "email": "seed-student-0250@researchhub.example",
+          "table": "users"
+        },
+        "project_id": {
+          "table": "projects",
+          "title": "Kampüs enerji tüketiminde zaman serisi incelemesi — Kurgu Proje 003"
+        }
+      },
+      "project_id": 3
+    },
+    "student_without_skills": {
+      "lookups": {
+        "user_id": {
+          "email": "seed-student-0250@researchhub.example",
+          "table": "users"
+        }
+      },
+      "skill_count": 0,
+      "user_id": 250
+    },
+    "task_update": {
+      "lookups": {
+        "task_id": {
+          "project_title": "Açık kaynak projelerde test kapsamı görselleştirmesi — Kurgu Proje 002",
+          "table": "tasks",
+          "title": "Yazılım mühendisliği · Kaynakları sınıflandır (01)"
+        }
+      },
+      "status": "todo",
+      "task_id": 1
+    },
+    "zero_allocation": {
+      "allocated": "0.00",
+      "budget_id": 4,
+      "currency": "TRY",
+      "expense_count": 7,
+      "lookups": {
+        "budget_id": {
+          "project_title": "Yapay EKG sinyallerinde gürültü azaltma — Kurgu Proje 005",
+          "table": "budgets"
+        },
+        "project_id": {
+          "table": "projects",
+          "title": "Yapay EKG sinyallerinde gürültü azaltma — Kurgu Proje 005"
+        }
+      },
+      "project_id": 5
+    }
+  },
+  "generator_version": "1",
+  "intentionally_empty_tables": [
+    "audit_logs",
+    "recommendation_profiles"
+  ],
+  "load_interval": {
+    "closes_at_exclusive": "2030-12-31T00:00:00Z",
+    "opens_at": "2026-01-01T00:00:00Z"
+  },
+  "observed_counts": {
+    "application_evaluations": 100,
+    "applications": 60,
+    "audit_logs": 0,
+    "budgets": 80,
+    "expenses": 500,
+    "mentor_sessions": 180,
+    "milestones": 250,
+    "opportunities": 40,
+    "project_advisors": 80,
+    "project_members": 350,
+    "project_skills": 300,
+    "projects": 100,
+    "recommendation_profiles": 0,
+    "research_resources": 300,
+    "roles": 6,
+    "skills": 60,
+    "tasks": 1000,
+    "user_roles": 313,
+    "user_skills": 1250,
+    "users": 310
+  },
+  "outcome": "loaded",
+  "postgresql_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "profile": "demo",
+  "reference_time": "2026-01-01T00:00:00Z",
+  "scale": 1,
+  "seed": 42,
+  "validation": {
+    "active_leaders": 0,
+    "active_mentor_advisors": 0,
+    "active_task_assignees": 0,
+    "application_submission_dates": 0,
+    "approved_expense_totals": 0,
+    "ck_application_evaluations_publication": 0,
+    "ck_application_evaluations_score": 0,
+    "ck_applications_status": 0,
+    "ck_budgets_allocated_amount": 0,
+    "ck_budgets_currency_iso4217": 0,
+    "ck_expenses_amount": 0,
+    "ck_expenses_decision_pair": 0,
+    "ck_expenses_decision_status": 0,
+    "ck_expenses_decision_time": 0,
+    "ck_expenses_no_self_approval": 0,
+    "ck_expenses_status": 0,
+    "ck_mentor_sessions_status": 0,
+    "ck_milestones_status": 0,
+    "ck_opportunities_max_team_size": 0,
+    "ck_opportunities_status": 0,
+    "ck_opportunities_window": 0,
+    "ck_project_advisors_interval": 0,
+    "ck_project_members_interval": 0,
+    "ck_project_members_member_role": 0,
+    "ck_project_skills_required_count": 0,
+    "ck_project_skills_required_level": 0,
+    "ck_projects_date_order": 0,
+    "ck_projects_status": 0,
+    "ck_projects_team_limit": 0,
+    "ck_recommendation_profiles_availability_hours": 0,
+    "ck_recommendation_profiles_experience_count": 0,
+    "ck_research_resources_doi_nonblank": 0,
+    "ck_research_resources_locator": 0,
+    "ck_tasks_completion": 0,
+    "ck_tasks_priority": 0,
+    "ck_tasks_status": 0,
+    "ck_user_skills_proficiency": 0,
+    "ck_users_email_nonblank": 0,
+    "fk_application_evaluations_application_id_applications": 0,
+    "fk_application_evaluations_evaluator_id_users": 0,
+    "fk_applications_project_id_opportunity_id_projects": 0,
+    "fk_applications_submitted_by_users": 0,
+    "fk_audit_logs_actor_id_users": 0,
+    "fk_budgets_project_id_projects": 0,
+    "fk_expenses_budget_id_budgets": 0,
+    "fk_expenses_decided_by_users": 0,
+    "fk_expenses_requester_id_users": 0,
+    "fk_mentor_sessions_project_id_advisor_id_project_advisors": 0,
+    "fk_milestones_project_id_projects": 0,
+    "fk_opportunities_coordinator_id_users": 0,
+    "fk_project_advisors_advisor_id_users": 0,
+    "fk_project_advisors_project_id_projects": 0,
+    "fk_project_members_project_id_projects": 0,
+    "fk_project_members_user_id_users": 0,
+    "fk_project_skills_project_id_projects": 0,
+    "fk_project_skills_skill_id_skills": 0,
+    "fk_projects_created_by_users": 0,
+    "fk_projects_opportunity_id_opportunities": 0,
+    "fk_recommendation_profiles_user_id_users": 0,
+    "fk_research_resources_created_by_users": 0,
+    "fk_research_resources_project_id_projects": 0,
+    "fk_tasks_project_id_assignee_id_project_members": 0,
+    "fk_tasks_project_id_milestone_id_milestones": 0,
+    "fk_tasks_project_id_projects": 0,
+    "fk_user_roles_role_id_roles": 0,
+    "fk_user_roles_user_id_users": 0,
+    "fk_user_skills_skill_id_skills": 0,
+    "fk_user_skills_user_id_users": 0,
+    "milestone_project_dates": 0,
+    "normalized_doi_duplicates": 0,
+    "normalized_email_duplicates": 0,
+    "privacy_audit_logs": 0,
+    "privacy_free_text": 0,
+    "privacy_opportunities": 0,
+    "privacy_recommendation_profiles": 0,
+    "privacy_resources": 0,
+    "privacy_users": 0,
+    "task_project_dates": 0,
+    "team_capacity": 0
+  }
+}
