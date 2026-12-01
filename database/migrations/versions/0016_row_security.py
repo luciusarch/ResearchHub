@@ -134,7 +134,7 @@ HELPERS = (
         RETURN EXISTS (
             SELECT FROM public.budgets AS b
             WHERE b.id = budget AND (
-                rh_private.project_access(b.project_id, 'finance')
+                rh_private.project_access(b.project_id, 'coordination')
                 OR (requester = rh_private.actor_id() AND rh_private.member_of(b.project_id, false))
             )
         )
