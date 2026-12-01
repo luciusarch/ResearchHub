@@ -7,7 +7,8 @@ Taban `e6942aa6b7c8e093cea00d6964aaca89a6ed2df1`, PR #19 ve RH-010 Windows kapan
 | A | Deney protokolü, zorunlu indeks envanteri ve aday hipotezleri | `git log --grep='checkpoint A'` |
 | B | 11 odaklı test geçti. Küçük dengeli smoke verisinde 1.000 görev, 134 audit olayı ve aynı mantıksal parmak izi görüldü. | `git log --grep="checkpoint B"` |
 | C | 6 veri kümesi, 156 okuma bloğu, 1.092 ölçüm, 6 baseline yazma bloğu. Örnek planlar ve SHA-256 envanteri yayımlandı. | `git log --grep="checkpoint C"` |
-| D–F | Bekliyor | Son checkpoint ve geçerli ölçüm dosyalarını kontrol edin. |
+| D | Birleşik 84 okuma bloğu ve altı geri alınan yazma bloğu ölçüldü. Dört indeks seçildi, 0021 ve katalog doğrulandı. | `git log --grep="checkpoint D"` |
+| E–F | Kanıt incelemesi ve teslimat sürüyor | Ölçümler yayın dizininde, tam regresyon günlüğü yerel `/tmp/rh011/regression.txt`. |
 
 Küme ayrı bir geçici PostgreSQL 18.6 konteyneridir. Canlı geliştirme veritabanı ve Docker volume’ları korunur.
 

@@ -44,6 +44,9 @@ class Task(Base):
     updated_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
 
     __table_args__ = (
+        sa.Index("ix_rh011_tasks_project_updated", "project_id", sa.text("updated_at DESC"), sa.text("id DESC")),
+        sa.Index("ix_rh011_tasks_member_state", "project_id", "assignee_id", "status"),
+        sa.Index("ix_rh011_tasks_kanban", "project_id", "status", "due_at", "id"),
         sa.ForeignKeyConstraint(
             ['project_id'],
             ['projects.id'],
