@@ -1,6 +1,6 @@
 # RH-012 · Windows doğrulaması
 
-PowerShell’i `C:\Dev\ResearchHub` içinde açın. Komutlar benzersiz bir Compose projesi, sentetik bir DB ve yalnız PowerShell oturumunda tutulan sırlar kullanır. Önceki `.env` ve Compose volume’ları korunur. Docker Desktop Linux konteynerleri ve 18012/15127 boş yerel portları gerekir.
+PowerShell’i `C:\Dev\ResearchHub` içinde açın. Komutlar benzersiz bir Compose projesi, sentetik bir DB ve yalnız PowerShell oturumunda tutulan sırlar kullanır. Önceki `.env` ve Compose volume’ları korunur. Docker Desktop Linux konteynerleri ve 18012/15127 boş yerel portları gerekir. Aşağıdaki dal CORS test izolasyonunu içerir. Dal main’e alındıktan sonra fetch satırında `refs/heads/main` kullanılabilir.
 
 ```powershell
 Set-Location C:\Dev\ResearchHub
@@ -23,7 +23,7 @@ function New-RandomSecret {
 }
 
 git status --short
-git fetch origin refs/heads/api/rh-012-authentication
+git fetch origin refs/heads/docs/rh-012-windows-verification
 Check-Native "Fetch"
 git switch --detach FETCH_HEAD
 Check-Native "Checkout"
@@ -65,12 +65,12 @@ Check-Native "Alembic check"
 Write-Evidence "alembic-check.txt" $check
 ```
 
-Odaklı testler kendi geçici DB’leri ve geçici giriş parolalarıyla yürür. Bunu rol parolalarını ayarlamadan önce çalıştırın. Ham test çıktısı ZIP’e eklenmez. Yalnız izin listeli sentetik sonuç satırları ve test sayısı kaydedilir.
+Odaklı testler kendi geçici DB’leri ve geçici giriş parolalarıyla yürür. Bunu rol parolalarını ayarlamadan önce çalıştırın. Ham test çıktısı ZIP’e eklenmez. Yalnız izin listeli sentetik sonuç satırları ve test sayısı kaydedilir. Fixture test origin’lerini açıkça ayarlar ve 15127 ortamını ayrı varyant olarak sınar. PowerShell üzerinden Docker’a JSON değerli origin argümanı aktarmaya gerek yoktur. [Özgün 15 testlik Windows koşusu](RH-012/windows/README.md)
 
 ```powershell
 $results = docker @base exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/authentication
 Check-Native "Authentication tests"
-$summary = @($results | Where-Object { $_ -match '^15 passed' })
+$summary = @($results | Where-Object { $_ -match '^16 passed' })
 if ($summary.Count -ne 1) { throw "Unexpected authentication test count" }
 Write-Evidence "test-summary.txt" $summary
 foreach ($group in @(
@@ -192,3 +192,19 @@ Check-Native "Disposable project cleanup"
 ```
 
 JWT süresi dolmuş imzalı örneğin 401 sonucu, bütün diğer bearer sınıfları ve çapraz proje reddi `http-results.txt` kapsamındadır. ZIP’te parola, hash, token, imzalama anahtarı veya bağlantı URL’si bulunmamalıdır. [Bulut kabul kaydı](RH-012.md)
+
+Özgün uygulama commit’indeki 15 testlik koşuyu yeniden üretmek gerektiğinde, geçerli JSON’u Python test sürecinde oluşturun. Bu komut yalnız tarihsel uygulama commit’inin test workaround’udur. Güncel sürüm için yukarıdaki 16 testlik komut kullanılır.
+
+```powershell
+@'
+import json
+import os
+import pytest
+
+os.environ["ALLOWED_ORIGINS"] = json.dumps([
+    "http://localhost:5173", "http://127.0.0.1:5173"
+])
+raise SystemExit(pytest.main(["-q", "-s", "--tb=short", "tests/authentication"]))
+'@ | docker @base exec -T -e APP_ENV=testing backend python -
+Check-Native "Historical test-only origin override"
+```

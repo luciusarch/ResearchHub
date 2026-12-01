@@ -1,0 +1,2 @@
+RH012_SECURITY app_raw=42501 app_lookup=42501 ddl=42501 audit_write=42501 reader_business=42501 owner_assumption=42501 observer_lookup=42501 public_execute=false temp_shadow=false bootstrap_rejected=true
+RH012_SECURITY lifecycle=0021-0022-0021-0022 fingerprint_preserved=true indexes=33 force_rls=20 policies=71

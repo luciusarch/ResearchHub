@@ -1,0 +1,17 @@
+Derived closure regression. Original Windows records are under windows/.
+Repository base: 705d335cd07b01929207b594cec9db72d0b6986b
+Database: PostgreSQL 18.6, disposable database, real restricted LOGIN roles.
+
+Original test, valid inherited 15127 origins:
+test_body_limit_and_explicit_cors: HTTP 400 with expected HTTP 200
+1 failed, 1 warning in 1.48s
+
+Fixed test, default environment:
+test_body_limit_and_explicit_cors[default-origins]
+1 passed, 1 warning in 1.39s
+
+Fixed full tests/authentication suite, valid inherited 15127 origins:
+Both CORS variants passed: explicit test origin HTTP 200, deployment and unrelated origins HTTP 400, oversized body HTTP 413.
+16 passed, 1 warning in 23.31s
+
+The warning is Starlette TestClient's HTTPX deprecation notice.

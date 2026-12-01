@@ -22,6 +22,6 @@ RH-010 **VERIFIED**. PostgreSQL 18.6 üzerinde maske ve audit katalogları, beş
 
 RH-011 **VERIFIED**. PostgreSQL 18.6 üzerinde üç ölçek ve iki dağılım Windows ve bulutta tamamlandı. Altı veri kümesi, 240 okuma ve 12 yazma bloğu bağımsız olarak doğrulandı. `0021_performance_indexes` ile 29 zorunlu ve dört isteğe bağlı indeks katalogda eşleşti. Bulutta 226 benzersiz test, Windows’ta 12 odaklı test, PR #20 ve main CI başarılı. AC-05 **VERIFIED**. [Ölçüm raporu](PERFORMANCE_BENCHMARKS.md) · [Windows karşılaştırması](evidence/RH-011/windows-comparison.md)
 
-RH-012 **TESTED**. Ayrı kısıtlı PostgreSQL LOGIN’ler, Argon2id, imzalı JWT, canlı rol ve hesap denetimi, fiziksel bağlantı yeniden kullanımı ve HTTP–RLS kapsamı doğrulandı. `0022_authentication_access` 33 indeksi ve 20 FORCE RLS alan tablosunu koruyor. Bulutta 226 önceki ve 15 yeni test geçti. Windows kabulü açık. AC-09 **TESTED**, ürün ve uygulama uçtan uca kabulü RH-013/RH-025 kapsamındadır. [Bulut kanıtı](evidence/RH-012.md)
+RH-012 **VERIFIED**. Windows ve bulutta ayrı kısıtlı PostgreSQL LOGIN’ler, gerçek HTTP giriş, canlı hesap/rol, fiziksel bağlantı ve migration doğrulandı. Özgün Windows’ta 15 test, kapanışta CORS fixture düzeltmesiyle 16 odaklı test geçti. AC-09 **TESTED**. RH-013 ürün rotaları ve RH-025 uçtan uca kabulü açık. [Windows ve bulut kanıtı](evidence/RH-012.md)
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

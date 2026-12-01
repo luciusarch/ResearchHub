@@ -1,0 +1,10 @@
+{
+    "expired_bearer":  401,
+    "invalid_bearer":  401,
+    "login":  200,
+    "frontend_proxy":  "ready",
+    "backend_ready":  "ready",
+    "me":  200,
+    "spoof_headers_ignored":  true,
+    "backend_live":  "alive"
+}
