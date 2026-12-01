@@ -1,5 +1,7 @@
 # RH-010 · Windows doğrulaması
 
+Kapanışa temel olan özgün arşiv 1 Aralık 2026’da `b0b32332073d98108a71ca0de78de09a649dcc0a` üzerinde alındı. İlk arşivde terminal kodlaması iki maske değerini bozdu ve audit özetinde beş satır eksik kaldı. Aşağıdaki kılavuz sonraki koşumda kodlama ve kayıt sayısı denetimleri içerir. [Özgün kanıt ve karşılaştırma](RH-010/windows/README.md)
+
 Docker Desktop ve PowerShell ile depo kökünde çalıştırın. Mevcut `.env` ve PostgreSQL volume korunur. İleri Alembic yükseltmesi geliştirme veritabanına uygulanır. Geri alma, geçici test veritabanında yürütülür. Tarihsel audit ön denetimi hata verirse sınıf ve adetleri kaydedin ve ilerlemeyi durdurun. [Tarihsel veri sözleşmesi](../MASKING_AND_AUDIT.md)
 
 ```powershell
@@ -41,21 +43,40 @@ if ($LASTEXITCODE -ne 0) { throw "Catalog failed" }
 Dal yerelde varsa `git switch db/rh-010-masking-audit` ve `git pull --ff-only` kullanın. Testler sentetik verileri kullanır. Kanıt arşivine yalnız oluşturulan dosyaları ekleyin.
 
 ```powershell
+# Decode native process output as UTF-8 before storing PowerShell evidence.
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = [Console]::OutputEncoding
+
 $results = Join-Path $evidence "test-results.txt"
 $races = Join-Path $evidence "concurrency-results.txt"
-docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/masking_audit 2>&1 |
+docker compose exec -T -e APP_ENV=testing -e PYTHONIOENCODING=utf-8 backend python -m pytest -q -s tests/masking_audit 2>&1 |
     Set-Content -Encoding Unicode $results
 if ($LASTEXITCODE -ne 0) { throw "Privacy tests failed" }
-docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/authorization/test_concurrency.py 2>&1 |
+docker compose exec -T -e APP_ENV=testing -e PYTHONIOENCODING=utf-8 backend python -m pytest -q -s tests/authorization/test_concurrency.py 2>&1 |
     Set-Content -Encoding Unicode $races
 if ($LASTEXITCODE -ne 0) { throw "Concurrency tests failed" }
+$testLines = Get-Content -LiteralPath $results
+$maskLines = $testLines -creplace '^\.+', ''
+foreach ($codePoint in @(0x015E, 0x10400)) {
+    $expected = "MASK email='" + [char]::ConvertFromUtf32($codePoint) + "***'"
+    if ($maskLines -cnotcontains $expected) { throw "Unicode mask evidence failed" }
+}
 foreach ($group in @(
-    @{ File = "masking-results.txt"; Pattern = '^\.*(MASK|PROFILE) ' },
-    @{ File = "audit-results.txt"; Pattern = '^\.*AUDIT(_[A-Z]+)? ' },
-    @{ File = "security-results.txt"; Pattern = '^\.*BOUNDARY ' }
+    @{ File = "masking-results.txt"; Pattern = '^\.*(MASK|PROFILE) '; Expected = 17 },
+    @{ File = "audit-results.txt"; Pattern = '^\.*AUDIT(_[A-Z]+)? '; Expected = 25 },
+    @{ File = "security-results.txt"; Pattern = '^\.*BOUNDARY '; Expected = 48 }
 )) {
-    Select-String -Path $results -Pattern $group.Pattern | ForEach-Object { $_.Line } |
-        Set-Content -Encoding $utf8Bom (Join-Path $evidence $group.File)
+    $rows = @(Select-String -LiteralPath $results -CaseSensitive -Pattern $group.Pattern |
+        ForEach-Object { $_.Line })
+    if ($rows.Count -ne $group.Expected) {
+        throw "Unexpected extracted count in $($group.File): $($rows.Count)"
+    }
+    $rows | Set-Content -Encoding $utf8Bom (Join-Path $evidence $group.File)
+}
+
+if (@(Select-String -LiteralPath $races -CaseSensitive -Pattern '^\.*RH006_RACE ').Count -ne 9 -or
+    @(Select-String -LiteralPath $races -CaseSensitive -Pattern '^\.*RH009_WRITER ').Count -ne 14) {
+    throw "Incomplete concurrency evidence"
 }
 
 $backendPort = if ($env:BACKEND_PORT) { $env:BACKEND_PORT } else { 8000 }

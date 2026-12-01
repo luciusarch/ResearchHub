@@ -1,0 +1,48 @@
+﻿BOUNDARY sqlstate=42501 statement=SELECT old_data, new_data FROM public.audit_logs
+BOUNDARY sqlstate=42703 statement=SELECT old_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT new_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT phone FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT password_hash FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT token FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SELECT * FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_report
+.BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+.BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+BOUNDARY sqlstate=42501 statement=SELECT email FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT phone FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT password_hash FROM public.users
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p JOIN public.users u ON u.email = p.masked_email
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p WHERE EXISTS (SELECT 1 FROM public.users u WHERE u.phone = p.masked_phone)
+BOUNDARY sqlstate=42501 statement=SELECT rh_private.can_mask_student(1)
+BOUNDARY sqlstate=42501 statement=SELECT user_id FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
