@@ -1,20 +1,23 @@
 # RH-006 Windows doğrulaması
 
+1 Aralık 2026 tarihli Windows koşumunun dokuz özgün dosyası arşivlendi. Aşağıdaki komutlar, kanıtın alındığı RH-006 commit’inde aynı kontrolleri yürütür. [Arşiv ve doğrulanan sonuçlar](RH-006/windows/README.md)
+
 Komutları Docker Desktop çalışırken ResearchHub depo kökünde yürütün. Mevcut `.env` ve PostgreSQL birimini kullanın. Geri dönüş çevrimini test paketindeki geçici veritabanı çalıştırır. Kurulum adımları yerel geliştirme veritabanını ileri yükseltir.
 
 ## Dal ve migration
 
 ```powershell
 git status --short
-git fetch origin refs/heads/db/rh-006-procedures:refs/remotes/origin/db/rh-006-procedures
-if ($LASTEXITCODE -ne 0) { throw 'Branch fetch failed.' }
-git switch db/rh-006-procedures
-if ($LASTEXITCODE -ne 0) { throw 'Branch checkout failed.' }
-git merge --ff-only origin/db/rh-006-procedures
-if ($LASTEXITCODE -ne 0) { throw 'Branch fast-forward failed.' }
+$ExpectedCommit = 'aaba55d017e3517dcb7b175b5fcb6bf372714011'
+git fetch origin refs/heads/main:refs/remotes/origin/main
+if ($LASTEXITCODE -ne 0) { throw 'Main fetch failed.' }
+git merge-base --is-ancestor $ExpectedCommit origin/main
+if ($LASTEXITCODE -ne 0) { throw 'Verified commit is missing from origin/main.' }
+git switch --detach $ExpectedCommit
+if ($LASTEXITCODE -ne 0) { throw 'Verified commit checkout failed.' }
 $Commit = git rev-parse HEAD
-if ($Commit -ne (git rev-parse origin/db/rh-006-procedures)) {
-    throw 'Verify the exact published commit.'
+if ($LASTEXITCODE -ne 0 -or $Commit -ne $ExpectedCommit) {
+    throw 'Unexpected RH-006 commit.'
 }
 
 $Evidence = Join-Path $env:TEMP ("researchhub-rh006-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -83,4 +86,4 @@ if ($Live.status -ne 'alive' -or $Ready.status -ne 'ready' -or $Proxy.status -ne
 $Evidence
 ```
 
-Kanıtta PostgreSQL `18.6`, `0012_business_procedures`, `kind=p` olan beş satır ve bunların her birinde `public_execute=f` beklenir. Test çıktısında beş CALL sonucu, izin listeli denetim olayları, dokuz `RH006_RACE` satırı ve 33 geçen test yer almalı. Her yarış satırında A, B ve gözlemci PID’leri ile commit sonrası durum görülebilir. Akademik teslim için `commit.txt`, revizyonlar, katalog, testler, yarışlar ve sağlık dosyasını saklayın. Ekran görüntüsü alınacaksa parola ve bağlantı ayarları ekranda kapalı olmalı. [Bulut referansı](RH-006.md)
+Kanıtta PostgreSQL `18.6`, `0012_business_procedures`, `kind=p` olan beş prosedür ve `kind=f` olan üç yardımcı beklenir. Sekizinde de `security_definer=f` ve `public_execute=f` olmalı. Test çıktısında beş CALL sonucu, beş denetim olayı, dokuz `RH006_RACE` satırı ve 33 geçen test yer almalı. Her yarış satırında A, B ve gözlemci PID’leri ile commit sonrası durum görülebilir. Akademik teslim için dokuz özgün dosyayı BOM ve CRLF ile saklayın. [Arşivlenen dosyalar](RH-006/windows/README.md)

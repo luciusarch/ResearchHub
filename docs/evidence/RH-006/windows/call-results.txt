@@ -1,0 +1,11 @@
+﻿RH006_CALL {"out": {"project_id": 13}, "procedure": "sp_create_project"}
+RH006_CALL {"out": {"application_id": 6}, "procedure": "sp_submit_application"}
+RH006_CALL {"out": {"member_user_id": 12}, "procedure": "sp_add_project_member"}
+RH006_CALL {"out": {"applied_status": "in_progress"}, "procedure": "sp_update_task_status"}
+RH006_CALL {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "procedure": "sp_approve_expense"}
+RH006_AUDIT {"action": "project_created", "actor_id": 12, "entity_id": 13, "entity_type": "project", "new_data": {"opportunity_id": null, "status": "planning"}, "old_data": null}
+RH006_AUDIT {"action": "application_submitted", "actor_id": 3, "entity_id": 6, "entity_type": "application", "new_data": {"opportunity_id": 2, "project_id": 3, "status": "submitted"}, "old_data": null}
+RH006_AUDIT {"action": "member_added", "actor_id": 3, "entity_id": 3, "entity_type": "project", "new_data": {"member_user_id": 12, "reactivated": false}, "old_data": null}
+RH006_AUDIT {"action": "task_status_changed", "actor_id": 2, "entity_id": 1, "entity_type": "task", "new_data": {"status": "in_progress"}, "old_data": {"status": "todo"}}
+RH006_AUDIT {"action": "expense_approved", "actor_id": 17, "entity_id": 3, "entity_type": "expense", "new_data": {"budget_id": 1, "status": "approved"}, "old_data": {"status": "pending"}}
+RH006_BUDGET {"approved_total": "57.75", "error": "Expense exceeds the available allocation", "expense_status": "pending", "rejected_amount": "60.00"}
