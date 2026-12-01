@@ -1,5 +1,7 @@
 """The optional migration may change indexes only."""
 
+import pytest
+
 from app.benchmark.dataset import BASE, migrate, prepare, snapshot
 from app.benchmark.measure import check_security, inventory, structure
 from app.benchmark.registry import CANDIDATES, parameters
@@ -54,6 +56,8 @@ def test_index_upgrade_rollback_and_reupgrade_preserve_data_and_security():
             params = parameters(db, reference)
             assert len(baseline) == 29 and len(catalog[1]) == 70 and len(catalog[3]) == 9
         authorized = check_security(engine, params)
+        with pytest.raises(ValueError, match="Student benchmark actor can view audit events"):
+            check_security(engine, {**params, "fanout_leader": params["admin"]})
         for revision, downgrade in ((FINAL, False), (BASE, True), (FINAL, False)):
             with engine.connect() as db:
                 migrate(db, revision, downgrade=downgrade)

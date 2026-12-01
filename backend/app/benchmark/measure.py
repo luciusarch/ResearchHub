@@ -122,15 +122,21 @@ def check_security(engine, params):
 
     with engine.begin() as db:
         activate(db, params["fanout_leader"])
-        assert db.exec_driver_sql("SELECT progress_pct FROM public.v_project_progress WHERE project_id=2").scalar_one() == Decimal("25.00")
-        assert db.exec_driver_sql("""
+        progress = db.exec_driver_sql("""
+            SELECT progress_pct FROM public.v_project_progress WHERE project_id=2
+        """).scalar_one()
+        budget = db.exec_driver_sql("""
             SELECT approved_amount,pending_amount,remaining_amount
             FROM public.v_project_budget_summary WHERE project_id=2
-        """).one() == (Decimal("57.75"), Decimal("80.00"), Decimal("42.25"))
-        assert db.exec_driver_sql("""
+        """).one()
+        score = db.exec_driver_sql("""
             SELECT published_avg_score FROM public.v_project_success_stats WHERE project_id=2
-        """).scalar_one() == Decimal("85.00")
-        assert db.exec_driver_sql("SELECT count(*) FROM public.v_audit_events").scalar_one() == 0
+        """).scalar_one()
+        if (progress, *budget, score) != tuple(map(Decimal, ("25.00", "57.75", "80.00", "42.25", "85.00"))):
+            raise ValueError("The fan_out reporting fixture changed")
+        student_audit = db.exec_driver_sql("SELECT count(*) FROM public.v_audit_events").scalar_one()
+        if student_audit != 0:
+            raise ValueError("Student benchmark actor can view audit events")
         for sql in ("SELECT email,phone,password_hash FROM public.users", "SELECT new_data FROM public.audit_logs"):
             try:
                 with db.begin_nested():
@@ -149,12 +155,17 @@ def check_security(engine, params):
         """).scalar_one()
     with engine.begin() as db:
         activate(db, outsider)
-        assert db.exec_driver_sql("SELECT count(*) FROM public.tasks WHERE project_id=3").scalar_one() == 0
-        assert db.exec_driver_sql("SELECT user_id FROM public.v_masked_student_profiles").scalars().all() == [outsider]
+        outsider_tasks = db.exec_driver_sql("SELECT count(*) FROM public.tasks WHERE project_id=3").scalar_one()
+        profiles = db.exec_driver_sql("SELECT user_id FROM public.v_masked_student_profiles").scalars().all()
+        if outsider_tasks != 0 or profiles != [outsider]:
+            raise ValueError("Outsider benchmark actor has unexpected visibility")
     with engine.begin() as db:
         activate(db, params["admin"])
-        assert db.exec_driver_sql("SELECT count(*) FROM public.v_audit_events").scalar_one() > 0
-    return {"progress": "25.00", "approved_try": "57.75", "pending_try": "80.00",
-            "remaining_try": "42.25", "published_score": "85.00",
-            "student_audit_rows": 0, "outsider_task_rows": 0, "outsider_profile_rows": 1,
-            "protected_column_sqlstate": "42501", "admin_audit_visible": True}
+        admin_audit = db.exec_driver_sql("SELECT count(*) FROM public.v_audit_events").scalar_one()
+        if admin_audit <= 0:
+            raise ValueError("Administrator benchmark actor cannot view the audit fixture")
+    return {"progress": str(progress), "approved_try": str(budget.approved_amount),
+            "pending_try": str(budget.pending_amount), "remaining_try": str(budget.remaining_amount),
+            "published_score": str(score), "student_audit_rows": student_audit,
+            "outsider_task_rows": outsider_tasks, "outsider_profile_rows": len(profiles),
+            "protected_column_sqlstate": "42501", "admin_audit_visible": admin_audit > 0}
