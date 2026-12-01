@@ -1,0 +1,5 @@
+{
+    "frontend_proxy":  "ready",
+    "backend_ready":  "ready",
+    "backend_live":  "alive"
+}
