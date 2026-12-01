@@ -21,10 +21,10 @@ function Save-Evidence([string]$name, $lines) {
 }
 
 git status --short
-git fetch origin
-Confirm-Native "Git fetch"
 $branch = "perf/rh-011-benchmarks"
-$gitHead = git rev-parse "origin/$branch"
+git fetch origin "refs/heads/$branch"
+Confirm-Native "Git fetch"
+$gitHead = git rev-parse FETCH_HEAD
 Confirm-Native "Resolve commit"
 $commit = $gitHead.Trim()
 git merge-base --is-ancestor 4abcd8af5c64897c006af2d00001e86c255989b2 $commit
