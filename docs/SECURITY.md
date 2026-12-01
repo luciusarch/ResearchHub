@@ -1,6 +1,6 @@
 # Güvenlik ve yetki
 
-RH-012’de FastAPI Argon2id ile parola doğrulayacak. JWT imzası, issuer, audience, süre ve hesap durumu doğrulanır. Aktör doğrulanmış subject'ten gelir. İstemci rolü, aktör kimliği ve JWT içindeki eski rol bilgisi yetki vermez. Her işlemde sunucu rol ve üyelik bağlamını veritabanından çözer. Hatalar kişisel veri, SQL ve belirteç içermez.
+RH-012’de FastAPI Argon2id ile parola doğrular. JWT imzası, issuer, audience, süre ve hesap durumu doğrulanır. Aktör doğrulanmış subject'ten gelir. İstemci rolü, aktör kimliği ve JWT içindeki eski rol bilgisi yetki vermez. Her işlemde sunucu rol ve üyelik bağlamını veritabanından çözer. Hatalar kişisel veri, SQL ve belirteç içermez.
 
 | Uygulama rolü | Kaynak ve izin | Satır / sütun kapsamı | Veritabanı yolu | Engellenen örnek |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ RH-012’de FastAPI Argon2id ile parola doğrulayacak. JWT imzası, issuer, audi
 
 Küresel katalogda admin, koordinatör, danışman, öğrenci, değerlendirici ve denetçi bulunur. Team Leader yetkisi `project_members` ilişkisinden gelir. Öğrenci ve akademisyen gibi kullanıcılar birden fazla küresel role sahip olabilir. Bir rol, proje kapsamını otomatik genişletmez.
 
-RH-009, `rh_owner`, `rh_app`, `rh_authz`, `rh_command`, `rh_report`, `rh_mask` ve `rh_observer` rollerini kurar. Ayrı bootstrap kimliği Alembic’i ve izinleri yönetir. Tüm alan tablolarına FORCE RLS uygulanır. Uygulama ve gözlem rolü sahiplik yetkisi, BYPASSRLS veya ayrıcalıklı grup üyeliği almaz. Üretim kimlik doğrulama arayüzü RH-012 kapsamındadır. [Rol ve politika envanteri](AUTHORIZATION.md)
+RH-009, `rh_owner`, `rh_app`, `rh_authz`, `rh_command`, `rh_report`, `rh_mask` ve `rh_observer` rollerini kurar. Ayrı bootstrap kimliği Alembic’i ve izinleri yönetir. Tüm alan tablolarına FORCE RLS uygulanır. Uygulama ve gözlem rolü sahiplik yetkisi, BYPASSRLS veya ayrıcalıklı grup üyeliği almaz. RH-012 ayrı LOGIN kimliği ve NOLOGIN işlev sahibiyle dar parola doğrulama arayüzü kurar. [HTTP kimlik sözleşmesi](AUTHENTICATION.md) [Rol ve politika envanteri](AUTHORIZATION.md)
 
 RH-006 komutları açık işlemde `set_config('researchhub.actor_id', aktor_kimligi, true)` ile kurulan bağlamı kullanır. Havuza yalnız commit veya rollback sonrası bağlantı döner. Eksik bağlam varsayılan ret üretir. Bağlam, sunucu ile veritabanı arasındaki güven sınırının içindedir. Ele geçirilmiş uygulama DB kimliği ve keyfi SQL çalıştırma, özel değişkeni taklit edebilir. Parametrik sorgular, ağ ayrımı, dar GRANT, ayrı servis kimlikleri ve denetim etkiyi sınırlar. [ADR-003](architecture/ADR-003.md) · [RH-006 güvenlik sözleşmesi](STORED_PROCEDURES.md)
 

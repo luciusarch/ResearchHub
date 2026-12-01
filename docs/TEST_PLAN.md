@@ -10,7 +10,7 @@
 | Görünümler | AC-07 | Çoklu çocuk fixture, boşlar, RLS ve sonuç doğruluğu |
 | Fonksiyonlar | AC-08 | Kanonik görünüm eşitliği, NULL, ondalık sınırlar, maskeleme, yetki reddi ve işlem görünürlüğü |
 | RLS ve maske | AC-09 | Gerçek kısıtlı LOGIN, FORCE RLS, sütun reddi, havuz, beş CALL, rapor toplamları ve dokuz kilit yarışı. RH-010 kapsamlı maske, salt eklemeli audit, yönetici raporu ve geçmiş olay geçişi sınanır. |
-| API kimlik ve doğrulama | AC-09/10 | JWT süresi/issuer/rol, hatalı alan ve yetkisiz yazma |
+| API kimlik ve doğrulama | AC-09/10 | Gerçek Argon2id ve JWT, iki kısıtlı LOGIN, canlı rol, fiziksel PID, rollback ve HTTP–RLS kapsamı. [RH-012 kanıtı](evidence/RH-012.md) |
 | Vitest bileşenleri | AC-10 | Yüklenme, erişilebilir boş/hata/başarı durumları |
 | Playwright uçtan uca | AC-09/10 | Gerçek DB destekli proje, başvuru ve gider. İkinci rol kapsam dışı |
 | Performans | AC-05 | Geçici PostgreSQL 18.6, altı veri kümesi, iki ısınma ve yedi ölçüm, eşdeğer sonuç ve yetki bağlamı, plan/tampon/WAL ve indeks boyutları. CI için 12 odaklı test. [Kanıt](evidence/RH-011.md) |
