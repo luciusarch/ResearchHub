@@ -22,4 +22,6 @@ RH-004 CI adımı, tam olarak PostgreSQL 18.6 üzerinde `tests/integrity` paketi
 
 RH-005 seed paketi PostgreSQL 18.6 üzerinde geçici veritabanları kullanır. Aynı parametrelerle temiz kurulum, farklı tohumla içerik değişimi, işlem sonrası alan kuralları, mahremiyet ve katalog eşitliği denetlenir. CI hızlı smoke kontrollerini çalıştırır. Akademik sunum boyutundaki demo profili tam seed paketiyle ayrıca sınanır. [Sentetik veri yükleme ve kanıt komutları](SEED_DATA.md)
 
+RH-006 CI adımı `tests/procedures` paketini gerçek PostgreSQL 18.6 üzerinde çalıştırır. Paket başarı, giriş, kapsam, rol, durum, zaman, bütçe, denetim hatası, çağıran rollback ve katalog izinlerini kapsar. Geçici veritabanlarında boş kurulum ve `0011 → 0012 → 0011 → 0012` çevrimi denetlenir. Dokuz yarışın her birinde iki işlem ve bir gözlemci kullanılır. Gözlemci `pg_blocking_pids` ile çakışmayı, ayrı bir işlemle de commit sonrası durumu doğrular. [Çalıştırma ve gerçek sonuçlar](evidence/RH-006.md)
+
 CI pozitif, negatif, atlanan ve başarısız sonuçları ayrı raporlar. Kanıtlar test girdileri, komut, commit, sürüm ve sonuçla saklanır. RH-001 doğrulaması belge ile sınırlıdır.

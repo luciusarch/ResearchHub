@@ -8,10 +8,9 @@ from alembic import command
 from alembic.config import Config
 
 from app.core.config import Settings
-from app.seed.loader import run_seed
+from app.seed.loader import HEAD, run_seed
 
 PREFIX = "researchhub_seed_test_"
-HEAD = "0011_finance_applications"
 
 
 @dataclass(frozen=True)

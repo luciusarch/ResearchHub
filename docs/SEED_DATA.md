@@ -20,7 +20,7 @@ Başvuru tarihi referans UTC anına sabitlenir. İlk yazım aralığı referans 
 
 ## Güvenli yükleme ve doğrulama
 
-`--target` değeri `researchhub_seed_` önekli ayrı bir geliştirme veritabanı olmalı ve `POSTGRES_DB` ile eşleşmelidir. Önekten sonra küçük ASCII harf, rakam ve alt çizgi kabul edilir. Toplam ad uzunluğu en fazla 63 karakterdir. Komut `db`, `localhost`, `127.0.0.1` veya `::1` adresine, geliştirme ya da test ortamında bağlanır. Doğrudan bağlantı kullanılır. URL sorgu parametreleri ile `PGHOSTADDR` ve `PGSERVICE` bağlantı yönlendirmeleri reddedilir. Sunucu sürümü (PostgreSQL 18.6), gerçek veritabanı adı ve Alembic `0011_finance_applications` revizyonu denetlenir.
+`--target` değeri `researchhub_seed_` önekli ayrı bir geliştirme veritabanı olmalı ve `POSTGRES_DB` ile eşleşmelidir. Önekten sonra küçük ASCII harf, rakam ve alt çizgi kabul edilir. Toplam ad uzunluğu en fazla 63 karakterdir. Komut `db`, `localhost`, `127.0.0.1` veya `::1` adresine, geliştirme ya da test ortamında bağlanır. Doğrudan bağlantı kullanılır. URL sorgu parametreleri ile `PGHOSTADDR` ve `PGSERVICE` bağlantı yönlendirmeleri reddedilir. Sunucu sürümü (PostgreSQL 18.6), gerçek veritabanı adı ve güncel Alembic `0012_business_procedures` revizyonu denetlenir.
 
 İlk yükleme boş bir alan şemasında READ COMMITTED işleminde yapılır. Yirmi alan tablosu ve Alembic revizyon tablosu sıralı `SHARE ROW EXCLUSIVE` ile kilitlenir. Bu kilitler eşzamanlı veri yükleyicilerini ve alan yazımlarını sıraya alır. PostgreSQL kısıtları yükleme boyunca geçerlidir. Bağımsız SQL denetimleri ve DB kayıtlarından hesaplanan parmak izi, oluşturulan verinin doğrulanmasında kullanılır. Yükleme hatası alan satırlarının tamamını geri alır. Başarısız işlemlerde kimlik dizilerinde boşluk kalabilir.
 
