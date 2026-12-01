@@ -34,13 +34,13 @@ Yedi genel rapor `security_invoker=true` kullanır. `PUBLIC` ayrıcalıkları ge
 | CREATE FUNCTION imzası | Kural, NULL ve sınırlar | Volatilite, bağlam, bağımlılık ve test |
 |---|---|---|
 | fn_calculate_project_progress(project_id) → numeric | Uygun görevler içinde done yüzdesi, boşta 0, NULL/görünmeyen proje NULL; iptal/arşiv hariç | STABLE INVOKER, v_project_progress; boş, tamamı done ve görünmeyen proje |
-| fn_calculate_team_compatibility(project_id, candidate_id) → bileşenler ve total_score | Filtrelenemeyen adayda NULL, mevcut üyeler hariç; eksik sinyal 0; 0–100 ve açıklama | STABLE INVOKER; project_skills, project_members, user_skills, recommendation_profiles, opportunities; eksik, eşik, gizli ve rızası çekilmiş aday |
+| fn_calculate_team_compatibility(project_id, candidate_id) → bileşenler ve total_score | Filtrelenemeyen adayda NULL, mevcut üyeler hariç; eksik sinyal 0; 0–100 ve açıklama | Katman 2, RH-019. STABLE INVOKER; project_skills, project_members, user_skills, recommendation_profiles, opportunities; eksik, eşik, gizli ve rızası çekilmiş aday |
 | fn_get_remaining_budget(project_id) → numeric | Tahsis eksi approved toplamı, 0 masraf geçerli, bütçe yok/gizli veya NULL girdi NULL | STABLE INVOKER, v_project_budget_summary; sıfır, iptal ve gizli bütçe |
 | fn_calculate_project_eval_score(project_id) → numeric | Başvuru ortalamalarının ortalaması, yalnız yayımlanmış değer, veri yok veya görünmezse NULL | STABLE INVOKER, v_project_success_stats; karma veri, sınır 0/100, görünmeyen taslak |
 | fn_mask_email(email) → text | NULL → NULL, bozuk biçim → sabit maske; geçerli biçim ilk karakter dışında tüm adresi maskeler | IMMUTABLE STRICT INVOKER, saf metin işlemi; tek harf, Unicode, bozuk giriş, NULL |
-| fn_recommend_team_members(project_id, max_results) → user_id, score, açıklama | 1–50 limit; NULL kimlik/erişimsiz proje boş, geçersiz limit 22023. Filtreleme ve sıralama yapar, puan formülünü çoğaltmaz | STABLE INVOKER, uyumluluk hesabı ve rızalı profiller; eşitlik, limit, rıza, mevcut üye. Katman 2 |
+| fn_recommend_team_members(project_id, max_results) → user_id, score, açıklama | 1–50 limit; NULL kimlik/erişimsiz proje boş, geçersiz limit 22023. Filtreleme ve sıralama yapar, puan formülünü çoğaltmaz | Katman 2, RH-019. STABLE INVOKER, uyumluluk hesabı ve rızalı profiller; eşitlik, limit, rıza, mevcut üye |
 
-MVP'nin beş fonksiyon hedefi için ekip uyumluluğu sözleşmesi tasarlanmıştır. Rıza ve profil tablosu Katman 2'de kalırsa MVP'de dört fonksiyonla akademik asgari iki fonksiyon karşılanır. Sıralama sarmalayıcısı ve profil tablosu aynı aşamada teslim edilir. Liste toplulaştırmaları görünüm üzerinden set tabanlıdır. ID başına çağrı büyük listelerde kullanılmaz.
+RH-008 dört MVP işlevini teslim eder. `recommendation_profiles` yalnız kullanıcı, uygunluk saati, ilgi kategorisi ve deneyim adedini taşır. Açık rızanın hangi işlemde verildiğini, halen geçerli olduğunu ve ne zaman geri çekildiğini doğrulayan bir yaşam döngüsü henüz tanımlı değildir. İki öneri işlevi RH-019’da açık rıza ve yetkili aday kapsamı ile birlikte ele alınacaktır. Beceri açığı, ağırlıklar ve deterministik sıralama ADR-007’de tanımlıdır. [Uyumluluk kararı](architecture/ADR-007.md) · [Profil şeması](DATA_DICTIONARY.md#recommendation_profiles)
 
 ## Türler ve hata eşlemesi
 

@@ -22,7 +22,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-016 | Fırsat ve başvuru | RH-013, RH-014 | P1/M | web/rh-016-opportunities-applications | Başvuru ve mükerrer/kapalı çağrı akışları | 03/06/10 |
 | RH-017 | Proje ve temel Kanban | RH-013, RH-014 | P1/L | web/rh-017-workspace | Üye ve görev yazma DB'den geri okunur | 03/06/10 |
 | RH-018 | Bütçe ekranı | RH-013, RH-014 | P1/M | web/rh-018-budget | Onay, ret ve aynı bakiye değerinin görünümü | 06/07/10 |
-| RH-019 | Açıklanabilir ekip önerisi | RH-024 | P2/L | feat/rh-019-team-builder | Rıza, deterministik sıra, açıklama ve ekran | 08/10 |
+| RH-019 | Açıklanabilir ekip önerisi | RH-024 | P2/L | feat/rh-019-team-builder | Doğrulanabilir açık rıza ve geri çekme, yetkili aday kapsamı, iki öneri işlevi, deterministik sıra ve ekran | 08/10 |
 | RH-020 | Kaynak ve danışman | RH-024 | P2/M | feat/rh-020-library-mentor | DOI tekilliği, atanmış danışman ve görünür not | 03/07/10 |
 | RH-021 | Gelişmiş analitik | RH-024 | P2/M | feat/rh-021-analytics | Grafikler gerçek rapor satırlarıyla eşleşir | 07/10 |
 | RH-022 | Güvenli Gözlemevi | RH-011, RH-013, RH-014 | P1/M | feat/rh-022-observatory | Envanter ve temiz planlar, izin dışı senaryo 4xx | 01/04/05/09/10 |
