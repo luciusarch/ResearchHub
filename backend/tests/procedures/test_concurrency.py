@@ -23,6 +23,11 @@ from .fixtures import (
 )
 
 
+@pytest.fixture
+def invoke():
+    return call
+
+
 def writer_pid(connection):
     connection.exec_driver_sql("SET LOCAL lock_timeout = '8s'")
     connection.exec_driver_sql("SET LOCAL statement_timeout = '10s'")
@@ -111,7 +116,7 @@ def applications_for(connection, project):
     """, p=project).all()
 
 
-def test_opportunity_close_blocks_linked_project_creation(seeded):
+def test_opportunity_close_blocks_linked_project_creation(seeded, invoke):
     engine, manifest = seeded
     with engine.connect() as connection:
         _, opportunity, _ = application_fixture(connection, manifest)
@@ -127,17 +132,17 @@ def test_opportunity_close_blocks_linked_project_creation(seeded):
 
     race(engine, scenario="opportunity_close_vs_project_creation",
          first=lambda c: close_opportunity(c, opportunity),
-         second=lambda c: call(c, "sp_create_project", actor, **params),
+         second=lambda c: invoke(c, "sp_create_project", actor, **params),
          rejected="P2001", constraint="rh006_project_window", inspect=inspect)
 
 
-def test_duplicate_application_submission(seeded):
+def test_duplicate_application_submission(seeded, invoke):
     engine, manifest = seeded
     with engine.connect() as connection:
         project, _, actor = application_fixture(connection, manifest)
 
     def submit(connection):
-        return call(connection, "sp_submit_application", actor, project_id=project)
+        return invoke(connection, "sp_submit_application", actor, project_id=project)
 
     def inspect(connection, first_output):
         applications = applications_for(connection, project)
@@ -150,7 +155,7 @@ def test_duplicate_application_submission(seeded):
          rejected="23505", constraint="uq_applications_project_id_opportunity_id", inspect=inspect)
 
 
-def test_opportunity_close_blocks_application_admission(seeded):
+def test_opportunity_close_blocks_application_admission(seeded, invoke):
     engine, manifest = seeded
     with engine.connect() as connection:
         project, opportunity, actor = application_fixture(connection, manifest)
@@ -164,11 +169,11 @@ def test_opportunity_close_blocks_application_admission(seeded):
 
     race(engine, scenario="opportunity_close_vs_application",
          first=lambda c: close_opportunity(c, opportunity),
-         second=lambda c: call(c, "sp_submit_application", actor, project_id=project),
+         second=lambda c: invoke(c, "sp_submit_application", actor, project_id=project),
          rejected="P2001", constraint="rh006_application_window", inspect=inspect)
 
 
-def test_competing_candidates_for_final_team_slot(seeded):
+def test_competing_candidates_for_final_team_slot(seeded, invoke):
     engine, manifest = seeded
     with engine.begin() as connection:
         project = fixture_id(connection, manifest, "spare_team", "project_id")
@@ -190,7 +195,7 @@ def test_competing_candidates_for_final_team_slot(seeded):
         """, limit=count + 1, p=project)
 
     def add_member(connection, candidate):
-        return call(connection, "sp_add_project_member", actor, project_id=project, candidate_id=candidate)
+        return invoke(connection, "sp_add_project_member", actor, project_id=project, candidate_id=candidate)
 
     def inspect(connection, first_output):
         members = execute(connection, """
@@ -212,7 +217,7 @@ def test_competing_candidates_for_final_team_slot(seeded):
          rejected="P2001", constraint="rh004_team_capacity", inspect=inspect)
 
 
-def test_competing_task_updates_with_same_expected_state(seeded):
+def test_competing_task_updates_with_same_expected_state(seeded, invoke):
     engine, manifest = seeded
     with engine.connect() as connection:
         task = fixture_id(connection, manifest, "task_update", "task_id")
@@ -220,7 +225,7 @@ def test_competing_task_updates_with_same_expected_state(seeded):
         actor = leader(connection, project)
 
     def update(connection, status):
-        return call(connection, "sp_update_task_status", actor, task_id=task, expected_status="todo", new_status=status)
+        return invoke(connection, "sp_update_task_status", actor, task_id=task, expected_status="todo", new_status=status)
 
     def inspect(connection, first_output):
         state = execute(connection, "SELECT status, completed_at FROM public.tasks WHERE id = :t", t=task).one()
@@ -236,7 +241,7 @@ def test_competing_task_updates_with_same_expected_state(seeded):
 
 
 @pytest.mark.parametrize("duplicate", [True, False], ids=["duplicate", "shared-budget"])
-def test_competing_expense_approvals(seeded, duplicate):
+def test_competing_expense_approvals(seeded, duplicate, invoke):
     engine, manifest = seeded
     with engine.begin() as connection:
         finance = approval_fixture(connection, manifest)
@@ -248,7 +253,7 @@ def test_competing_expense_approvals(seeded, duplicate):
         assert approved_total(connection, finance["budget"]) == Decimal("57.75")
 
     def approve(connection, expense):
-        return call(connection, "sp_approve_expense", finance["actor"], expense_id=expense)
+        return invoke(connection, "sp_approve_expense", finance["actor"], expense_id=expense)
 
     def inspect(connection, first_output):
         decision = execute(connection, """
@@ -276,7 +281,7 @@ def test_competing_expense_approvals(seeded, duplicate):
          rejected="P2001", constraint=constraint, inspect=inspect)
 
 
-def test_actor_deactivation_while_application_waits(seeded):
+def test_actor_deactivation_while_application_waits(seeded, invoke):
     engine, manifest = seeded
     with engine.connect() as connection:
         project, opportunity, actor = application_fixture(connection, manifest)
@@ -296,11 +301,11 @@ def test_actor_deactivation_while_application_waits(seeded):
         return {"actor_active": active, "applications": len(applications), "audit_events": audits}
 
     race(engine, scenario="actor_deactivation_while_waiting", first=deactivate,
-         second=lambda c: call(c, "sp_submit_application", actor, project_id=project),
+         second=lambda c: invoke(c, "sp_submit_application", actor, project_id=project),
          rejected="42501", inspect=inspect)
 
 
-def test_clock_expires_while_application_waits(seeded):
+def test_clock_expires_while_application_waits(seeded, invoke):
     engine, manifest = seeded
     with engine.begin() as connection:
         project, opportunity, actor = application_fixture(connection, manifest)
@@ -329,6 +334,6 @@ def test_clock_expires_while_application_waits(seeded):
                 "applications": len(applications), "audit_events": audits}
 
     race(engine, scenario="application_window_expires_while_waiting", first=hold_opportunity,
-         second=lambda c: call(c, "sp_submit_application", actor, project_id=project),
+         second=lambda c: invoke(c, "sp_submit_application", actor, project_id=project),
          rejected="P2001", constraint="rh006_application_window", inspect=inspect,
          after_overlap=expire_after_observed_overlap)

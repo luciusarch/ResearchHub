@@ -22,7 +22,8 @@ def view_engine(disposable_postgres):
         yield engine
 
 
-def migrate(connection, revision="head", *, downgrade=False):
+# Keep the existing historical object inventory assertions on the verified baseline.
+def migrate(connection, revision=HEAD, *, downgrade=False):
     assert connection.engine.url.database.startswith(PREFIX)
     config = Config(str(ALEMBIC_INI))
     config.attributes["connection"] = connection
@@ -36,5 +37,5 @@ def seeded(view_engine):
         migrate(connection)
         reference = connection.scalar(sa.text("SELECT clock_timestamp()")) - timedelta(days=1)
     settings = Settings(postgres_db=view_engine.url.database)
-    manifest = run_seed(view_engine, settings, settings.postgres_db, generate("smoke", 42, reference))
+    manifest = run_seed(view_engine, settings, settings.postgres_db, generate("smoke", 42, reference), regression_baseline=True)
     return view_engine, manifest

@@ -27,11 +27,9 @@ Sütunlar katalogdaki sırayla verilmiştir. Tüm kimlikler ve sayımlar `bigint
 
 ## Yetkilendirme sınırı
 
-Sekiz görünüm `security_invoker=true` kullanır ve `PUBLIC` ayrıcalıkları kapalıdır. Maskeli görünüm ayrıca `security_barrier=true` kullanır. E-posta sütunu RH-008’de kanonik `fn_mask_email` çağrısına bağlandı. Uygulama rolü erişimi ve dar `rh_mask` owner-context yapılandırması RH-010 kapsamında. [İşlev sözleşmesi](USER_DEFINED_FUNCTIONS.md) · [ADR-004](architecture/ADR-004.md)
+RH-007’nin sekiz görünümü başlangıçta `security_invoker=true` kullandı. `0018_authorized_reports`, yedi görünümü `rh_report` sahipli owner-context ve `security_barrier=true` ile yetkili okumalara açtı. Her projeye ait uygun görev, gider ve yayımlanmış değerlendirme kümesi kendi RLS politikasından tam okunur. Üç kanonik işlev bu görünümleri kullanır. Kapsam dışı üst kayıt görünmez ve skaler sonucu NULL olur. `PUBLIC` için sorgu kapalıdır. [Tam rapor kapsamı](AUTHORIZATION.md#komutlar-ve-raporlar) · [Sonuçlar](evidence/RH-009/report-visibility-results.txt)
 
-`v_project_budget_summary`, çağıran için gider RLS’si etkin olduğunda satır döndürmez. RH-009 yetkili bütçenin bütün giderlerinin görünür olduğunu doğrulayıp bu korumayı değerlendirecek. İlerleme ve iş yükü için proje, görev ve üyelik politikaları ilgili kayıtların tamamını görünür kılmalı. RH-009 bu kapsama, en dar sütun izinlerine ve yetkisiz erişim testlerine dayanarak rapor erişimini açacak. Bugünkü katalog ve testler geliştirme sahibinin sorgu doğruluğunu, `PUBLIC` reddini ve dar test rolü sınırını gösterir. [Güvenlik planı](SECURITY.md)
-
-RH-008 skaler ilerleme ve değerlendirme okuyucuları, ilgili görev veya değerlendirme girdilerinde çağırana RLS etkin olduğunda NULL verir. Doğrudan görünüm erişiminde yetkili toplam kapsamının eksiksizliği RH-009 kapsamında doğrulanacak. [İşlev yetkileri](USER_DEFINED_FUNCTIONS.md#yetki-ve-görünürlük)
+Maskeli görünüm `security_invoker=true`, güvenlik bariyeri, kanonik e-posta ve sabit telefon redaksiyonuyla korunur. Uygulama ve gözlem rolü ACL’si kapalıdır. RH-010, dar `rh_mask` sahipliği ile izinli aday veya üye kapsamını kuracak. [İşlev sözleşmesi](USER_DEFINED_FUNCTIONS.md) · [ADR-004](architecture/ADR-004.md)
 
 ## Tekrar üretme
 

@@ -16,4 +16,6 @@ RH-007 **VERIFIED**. PostgreSQL 18.6 üzerinde sekiz görünümün katalog, `fan
 
 RH-008 **VERIFIED**. PostgreSQL 18.6 üzerinde dört işlevin katalog ve 23 sonuç kaydı Windows ve bulutta eşleşti. Bulutta 153 test, Windows’ta 20 işlev testi geçti. PR #14 ve `main` birleştirmesinin GitHub Actions koşuları başarılı. Açık rıza yaşam döngüsüne bağlı iki öneri işlevi RH-019 kapsamında. [RH-008 doğrulaması](evidence/RH-008.md) · [Windows arşivi](evidence/RH-008/windows/README.md)
 
+RH-009 **TESTED**. PostgreSQL 18.6 üzerinde 7 rol, 20 FORCE RLS tablosu ve 68 politika gözlendi. Bulutta 153 regresyon ve 32 yetki testi geçti. PR CI ve Windows kanıtı bekleniyor. AC-09 için üretim maskesi, audit ve doğrulanmış API aktör bağlamı açık. [RH-009 kanıtı](evidence/RH-009.md) · [Windows kılavuzu](evidence/RH-009-windows.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

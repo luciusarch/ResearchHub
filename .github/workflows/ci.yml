@@ -22,6 +22,9 @@ jobs:
           cp .env.example .env
           docker compose config --quiet
 
+      - name: Validate documentation
+        run: python3 docs/tools/validate_foundation.py
+
       - name: Install locked dependencies and start PostgreSQL 18, API and web
         run: docker compose up --build -d --wait --wait-timeout 90
 
@@ -33,8 +36,10 @@ jobs:
       - name: Run PostgreSQL integration tests and verify migrations
         run: |
           docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/integration
+          docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/provision_roles.sql
           docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head
           docker compose exec -T backend alembic -c ../database/alembic.ini current --check-heads
+          docker compose exec -T backend alembic -c ../database/alembic.ini check
 
       - name: Verify RH-003 schema and migration lifecycle on a disposable PostgreSQL database
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/schema
@@ -53,6 +58,10 @@ jobs:
 
       - name: Verify RH-008 PostgreSQL business functions, masking and privileges
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/functions
+
+      - name: Verify RH-009 restricted logins, policies, commands, reports and lock races
+        timeout-minutes: 4
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/authorization
 
       - name: Run frontend type checks, tests and production build
         run: |

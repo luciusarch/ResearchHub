@@ -1,0 +1,85 @@
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_owner
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_command
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_report
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+BOUNDARY sqlstate=42501 statement=CREATE ROLE rh009_must_not_exist
+BOUNDARY sqlstate=42501 statement=GRANT rh_command TO "rh009_login_<disposable>"
+BOUNDARY sqlstate=42501 statement=CREATE TABLE public.rh009_must_not_exist (id bigint)
+BOUNDARY sqlstate=42501 statement=ALTER TABLE public.users DISABLE ROW LEVEL SECURITY
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.roles(code) VALUES ('rh009_invalid')
+BOUNDARY sqlstate=42501 statement=UPDATE public.tasks SET project_id = 1 WHERE id = 1
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.project_members
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.projects
+BOUNDARY sqlstate=42501 statement=SELECT a.old_data FROM public.audit_logs a
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(actor_id) VALUES (1)
+BOUNDARY sqlstate=42501 statement=SELECT u.id FROM public.users u WHERE u.email IS NOT NULL
+BOUNDARY sqlstate=42501 statement=SELECT u.id FROM public.users u JOIN public.user_roles r ON r.user_id = u.id AND u.phone IS NOT NULL
+BOUNDARY sqlstate=42501 statement=SELECT (SELECT password_hash FROM public.users LIMIT 1)
+BOUNDARY sqlstate=42501 statement=SELECT public.rh006_has_role(1, ARRAY['admin'], false)
+BOUNDARY sqlstate=42501 statement=SELECT rh_private.report_budget(1)
+BOUNDARY sqlstate=42501 statement=SELECT * FROM public.recommendation_profiles
+POOL direct_login=rh009_login_* effective=restricted actor_a=1 actor_b=2 reused_pid=1479
+.BOUNDARY sqlstate=42501 statement=SELECT id FROM public.users
+.BOUNDARY sqlstate=42501 statement=UPDATE public.user_roles SET user_id = user_id WHERE user_id = 12
+BOUNDARY sqlstate=42501 statement=
+            INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, occurred_at)
+            VALUES (12, 'unsupported', 'project', 2, statement_timestamp())
+
+BOUNDARY sqlstate=42501 statement=
+            UPDATE public.project_members SET member_role = 'member'
+            WHERE project_id = 2
+
+..CALL role=rh_app actor=12 command=sp_create_project committed output={'project_id': 13}
+CALL role=rh_app actor=3 command=sp_submit_application committed output={'application_id': 6}
+CALL role=rh_app actor=3 command=sp_add_project_member committed output={'member_user_id': 12}
+CALL role=rh_app actor=2 command=sp_update_task_status committed output={'applied_status': 'in_progress'}
+CALL role=rh_app actor=17 command=sp_approve_expense committed output={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+.DENIED role=rh_app actor=16 command=sp_add_project_member state=42501 message=Project scope is not accessible
+DENIED role=rh_app actor=3 command=sp_add_project_member state=P0002 message=Eligible candidate is unavailable
+DENIED role=rh_app actor=2 command=sp_add_project_member state=23505 message=The project already has this active member
+DENIED role=rh_app actor=2 command=sp_add_project_member state=P2001 message=Active team exceeds its capacity
+DENIED role=rh_app actor=12 command=sp_submit_application state=42501 message=Project scope is not accessible
+DENIED role=rh_app actor=3 command=sp_submit_application state=P2001 message=Application must be submitted within the open opportunity window
+DENIED role=rh_app actor=23 command=sp_update_task_status state=42501 message=Task scope is not accessible
+DENIED role=rh_app actor=18 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=P2001 message=Expense exceeds the available allocation
+.REVIEW closed_unlisted_and_absent=42501 owned_closed=P2001
+.RH009_WRITER pid=1524 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"actor_active": false, "applications": 0, "audit_events": 0}, "overlap": {"b_blocked_by": [1523], "observer_pid": 1518}, "scenario": "actor_deactivation_while_waiting", "transaction_a": {"out": {"is_active": false}, "pid": 1523, "result": "committed"}, "transaction_b": {"constraint": null, "pid": 1524, "result": "rolled_back", "sqlstate": "42501"}}
+.RH009_WRITER pid=1532 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "open", "window_expired": true}, "overlap": {"b_blocked_by": [1531], "observer_pid": 1526}, "scenario": "application_window_expires_while_waiting", "transaction_a": {"out": {"status": "open"}, "pid": 1531, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1532, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1540 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH009_WRITER pid=1541 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH006_RACE {"committed_state": {"active_members": 4, "audit_events": 1, "capacity": 4, "second_candidate_added": false}, "overlap": {"b_blocked_by": [1540], "observer_pid": 1535}, "scenario": "final_team_slot", "transaction_a": {"out": {"member_user_id": 12}, "pid": 1540, "result": "committed"}, "transaction_b": {"constraint": "rh004_team_capacity", "pid": 1541, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1548 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=1549 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "approved", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1548], "observer_pid": 1543}, "scenario": "duplicate_expense_approval", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1548, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_state", "pid": 1549, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1556 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=1557 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "pending", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1556], "observer_pid": 1551}, "scenario": "shared_budget_overflow", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1556, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_insufficient_budget", "pid": 1557, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1564 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH009_WRITER pid=1565 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH006_RACE {"committed_state": {"audit_events": 1, "completed_at": null, "status": "in_progress"}, "overlap": {"b_blocked_by": [1564], "observer_pid": 1559}, "scenario": "same_expected_task_status", "transaction_a": {"out": {"applied_status": "in_progress"}, "pid": 1564, "result": "committed"}, "transaction_b": {"constraint": "rh006_stale_task_status", "pid": 1565, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1572 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH009_WRITER pid=1573 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 1, "audit_events": 1, "status": "submitted"}, "overlap": {"b_blocked_by": [1572], "observer_pid": 1567}, "scenario": "duplicate_application", "transaction_a": {"out": {"application_id": 6}, "pid": 1572, "result": "committed"}, "transaction_b": {"constraint": "uq_applications_project_id_opportunity_id", "pid": 1573, "result": "rolled_back", "sqlstate": "23505"}}
+.RH009_WRITER pid=1581 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1580], "observer_pid": 1575}, "scenario": "opportunity_close_vs_application", "transaction_a": {"out": {"status": "closed"}, "pid": 1580, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1581, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1589 session=researchhub effective=rh_app actor=12 call=sp_create_project
+RH006_RACE {"committed_state": {"audit_events": 0, "created_projects": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1588], "observer_pid": 1583}, "scenario": "opportunity_close_vs_project_creation", "transaction_a": {"out": {"status": "closed"}, "pid": 1588, "result": "committed"}, "transaction_b": {"constraint": "rh006_project_window", "pid": 1589, "result": "rolled_back", "sqlstate": "P2001"}}
+.MIGRATION 0014_business_functions -> 0018_authorized_reports -> 0014_business_functions -> 0018_authorized_reports rows=402 fingerprint_preserved=True
+....context=None effective=rh_app users=0 projects=0
+.context='' effective=rh_app users=0 projects=0
+.context='01' effective=rh_app users=0 projects=0
+.context='-1' effective=rh_app users=0 projects=0
+.context='0' effective=rh_app users=0 projects=0
+.context='NaN' effective=rh_app users=0 projects=0
+.context='9223372036854775808' effective=rh_app users=0 projects=0
+.context=9223372036854775807 effective=rh_app users=0 projects=0
+..REPORT effective=rh_app actor=5 project=2 direct_task_rows=1 full_progress=(4, 1, Decimal('25.00'))
+REPORT effective=rh_app actor=5 project=2 direct_expenses=0 budget=('TRY', Decimal('100.00'), Decimal('57.75'), Decimal('80.00'), Decimal('42.25')) success=(1, 1, Decimal('85.00'))
+..REPORT expense_commit actor=17 project=2 approved=77.75 remaining=22.25 rollback=42.25
+.
+32 passed in 31.26s

@@ -15,7 +15,8 @@ from app.db.session import Base
 from app.seed.dataset import GENERATOR_VERSION, TABLES as SEED_TABLE_ORDER, Dataset
 from app.seed.validation import distributions, validate_invariants
 
-HEAD = "0014_business_functions"
+HEAD = "0018_authorized_reports"
+REGRESSION_REVISION = "0014_business_functions"
 LOCAL_HOSTS = {"db", "localhost", "127.0.0.1", "::1"}
 TARGET_NAME = re.compile(r"researchhub_seed_[a-z0-9_]+")
 # The generator order also represents business dependencies outside the FK
@@ -124,7 +125,7 @@ def _confirm_target(engine, settings, target):
         raise SeedError("Seed operations require a direct connection without endpoint overrides.")
 
 
-def _lock_and_check(connection, target):
+def _lock_and_check(connection, target, expected_revision):
     connection.exec_driver_sql("SET LOCAL search_path = pg_catalog, public, pg_temp")
     connection.exec_driver_sql("SET LOCAL TIME ZONE 'UTC'")
     connection.exec_driver_sql("SET LOCAL row_security = off")
@@ -143,7 +144,7 @@ def _lock_and_check(connection, target):
         f"LOCK TABLE {LOCK_LIST}, public.alembic_version IN SHARE ROW EXCLUSIVE MODE"
     )
     revisions = connection.execute(sa.text("SELECT version_num FROM public.alembic_version")).scalars()
-    if list(revisions) != [HEAD]:
+    if list(revisions) != [expected_revision]:
         raise SeedError(f"Apply Alembic head {HEAD} in the target database before seeding.")
 
     public_tables = set(connection.execute(sa.text("""
@@ -226,16 +227,22 @@ def _verify(connection, rows, expected_fingerprint):
     return violations
 
 
-def run_seed(engine, settings, target, dataset: Dataset, *, validate_only=False, before_commit=None):
+def run_seed(
+    engine, settings, target, dataset: Dataset, *,
+    validate_only=False, before_commit=None, regression_baseline=False,
+):
     """Atomically load an empty target, or verify an existing complete dataset."""
     _confirm_target(engine, settings, target)
+    if regression_baseline and settings.app_env != "testing":
+        raise SeedError("The historical regression revision requires testing mode.")
+    expected_revision = REGRESSION_REVISION if regression_baseline else HEAD
     manifest = describe(dataset)
     expected_counts = manifest["expected_counts"]
     expected_fingerprint = manifest["fingerprint"]
 
     with engine.connect().execution_options(isolation_level="READ COMMITTED") as connection:
         with connection.begin():
-            _lock_and_check(connection, target)
+            _lock_and_check(connection, target, expected_revision)
             rows = _snapshot(connection, expected_counts, allow_empty=not validate_only)
             if rows is None:
                 now = connection.scalar(sa.text("SELECT clock_timestamp()"))
@@ -253,12 +260,12 @@ def run_seed(engine, settings, target, dataset: Dataset, *, validate_only=False,
     # Reacquire locks in a new transaction and compare the committed contents.
     with engine.connect().execution_options(isolation_level="READ COMMITTED") as connection:
         with connection.begin():
-            _lock_and_check(connection, target)
+            _lock_and_check(connection, target, expected_revision)
             rows = _snapshot(connection, expected_counts)
             manifest.update(
                 outcome=outcome,
                 postgresql_version=connection.scalar(sa.text("SHOW server_version")),
-                alembic_revision=HEAD,
+                alembic_revision=expected_revision,
                 observed_counts=_counts(rows),
                 validation=_verify(connection, rows, expected_fingerprint),
                 distributions=distributions(connection),

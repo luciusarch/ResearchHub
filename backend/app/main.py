@@ -10,6 +10,8 @@ from app.db.session import build_engine
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings if settings is not None else Settings()
+    if settings.app_env == "production" and settings.postgres_user != "rh_app":
+        raise ValueError("Production API requires the restricted rh_app database login.")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
