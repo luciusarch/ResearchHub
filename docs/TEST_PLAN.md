@@ -13,7 +13,7 @@
 | API kimlik ve doğrulama | AC-09/10 | JWT süresi/issuer/rol, hatalı alan ve yetkisiz yazma |
 | Vitest bileşenleri | AC-10 | Yüklenme, erişilebilir boş/hata/başarı durumları |
 | Playwright uçtan uca | AC-09/10 | Gerçek DB destekli proje, başvuru ve gider. İkinci rol kapsam dışı |
-| Performans | AC-05 | Eşdeğer sorgular, tekrarlı plan ve tampon verisi |
+| Performans | AC-05 | Geçici PostgreSQL 18.6, altı veri kümesi, iki ısınma ve yedi ölçüm, eşdeğer sonuç ve yetki bağlamı, plan/tampon/WAL ve indeks boyutları. CI için 12 odaklı test. [Kanıt](evidence/RH-011.md) |
 | Akademik kabul | AC-01–10 | Matris satırı başına demo ve gerçek test/ölçüm çıktısı |
 
 RH-003 şema testleri, gerçek PostgreSQL 18 üzerinde benzersiz, geçici bir veritabanına migration kurar. Boş DB, bootstrap yükseltmesi, geri dönüş ve yeniden yükseltme, PK/FK/UNIQUE/CHECK ve ORM-katalog karşılaştırması CI adımına dahildir. Fixture’lar sentetiktir ve her DML testi sonunda geri alınır. RH-002 entegrasyon testleri mevcut geliştirme servisindeki sağlık ve bağlantı davranışını doğrular. [Komutlar ve gözlemler](evidence/RH-003.md)

@@ -70,6 +70,7 @@ class Expense(Base):
     decided_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
 
     __table_args__ = (
+        sa.Index("ix_rh011_expense_budget_state", "budget_id", "status"),
         sa.ForeignKeyConstraint(
             ['budget_id'],
             ['budgets.id'],

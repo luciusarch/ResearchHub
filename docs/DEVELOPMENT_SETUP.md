@@ -127,3 +127,7 @@ docker compose exec -T backend alembic -c ../database/alembic.ini current --chec
 ## Kısıtlı çalışma kimliği
 
 Mevcut Compose çalışma şekli, yönetim/yükseltme ve sentetik seed için bootstrap bağlantısını korur. Uygulama bağlantısını yerelde ayrıca doğrulamak için PostgreSQL yöneticisi `rh_app` rolüne LOGIN verir ve interaktif `psql` oturumunda `\password rh_app` ile parolayı ayarlar. Parolayı Git dışından `RH_APP_PASSWORD` olarak sağlayın. Ardından `docker compose -f compose.yaml -f compose.runtime.yaml up -d --no-deps backend` çalıştırın. Yükseltme ve seed komutlarını yönetim kimliğiyle, temel Compose dosyasından ayrı tek seferlik `docker compose run --rm --no-deps backend …` işlemleri olarak çalıştırın. Uygulama sürecinde yönetim sırrı kullanmayın. Normal servis sağlığı yalnız `SELECT 1` gerektirir. [Windows kanıtı](evidence/RH-009-windows.md)
+
+## RH-011 ölçüm ve indeks kataloğu
+
+PostgreSQL 18.6 üzerinde `0021_performance_indexes` için ileri Alembic yükseltmesi ve katalog komutu [Windows kılavuzunda](evidence/RH-011-windows.md). `docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/performance` odaklı kontroldür. Runner yalnız kendi oluşturduğu geçici DB’leri ölçer ve varsayılan olarak bunları kaldırır. Normal geliştirme volume’u korunur. [Tam deney komutları](evidence/RH-011.md)

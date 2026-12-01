@@ -1,0 +1,36 @@
+Output format is unaligned.
+Null display is "[null]".
+version_num
+0020_audit_enforcement
+(1 row)
+index|relation|method|definition|predicate|expression|indisunique|indisprimary|conname|indisvalid|indisready|index_bytes|idx_scan
+pk_application_evaluations|application_evaluations|btree|CREATE UNIQUE INDEX pk_application_evaluations ON public.application_evaluations USING btree (application_id, evaluator_id)|[null]|[null]|t|t|pk_application_evaluations|t|t|8192|0
+pk_applications|applications|btree|CREATE UNIQUE INDEX pk_applications ON public.applications USING btree (id)|[null]|[null]|t|t|pk_applications|t|t|8192|0
+uq_applications_project_id_opportunity_id|applications|btree|CREATE UNIQUE INDEX uq_applications_project_id_opportunity_id ON public.applications USING btree (project_id, opportunity_id)|[null]|[null]|t|f|uq_applications_project_id_opportunity_id|t|t|8192|0
+pk_audit_logs|audit_logs|btree|CREATE UNIQUE INDEX pk_audit_logs ON public.audit_logs USING btree (id)|[null]|[null]|t|t|pk_audit_logs|t|t|8192|0
+pk_budgets|budgets|btree|CREATE UNIQUE INDEX pk_budgets ON public.budgets USING btree (id)|[null]|[null]|t|t|pk_budgets|t|t|8192|0
+uq_budgets_project_id|budgets|btree|CREATE UNIQUE INDEX uq_budgets_project_id ON public.budgets USING btree (project_id)|[null]|[null]|t|f|uq_budgets_project_id|t|t|8192|0
+pk_expenses|expenses|btree|CREATE UNIQUE INDEX pk_expenses ON public.expenses USING btree (id)|[null]|[null]|t|t|pk_expenses|t|t|8192|0
+pk_mentor_sessions|mentor_sessions|btree|CREATE UNIQUE INDEX pk_mentor_sessions ON public.mentor_sessions USING btree (id)|[null]|[null]|t|t|pk_mentor_sessions|t|t|8192|0
+pk_milestones|milestones|btree|CREATE UNIQUE INDEX pk_milestones ON public.milestones USING btree (id)|[null]|[null]|t|t|pk_milestones|t|t|8192|0
+uq_milestones_project_id_id|milestones|btree|CREATE UNIQUE INDEX uq_milestones_project_id_id ON public.milestones USING btree (project_id, id)|[null]|[null]|t|f|uq_milestones_project_id_id|t|t|8192|0
+pk_opportunities|opportunities|btree|CREATE UNIQUE INDEX pk_opportunities ON public.opportunities USING btree (id)|[null]|[null]|t|t|pk_opportunities|t|t|8192|0
+pk_project_advisors|project_advisors|btree|CREATE UNIQUE INDEX pk_project_advisors ON public.project_advisors USING btree (project_id, advisor_id)|[null]|[null]|t|t|pk_project_advisors|t|t|8192|0
+pk_project_members|project_members|btree|CREATE UNIQUE INDEX pk_project_members ON public.project_members USING btree (project_id, user_id)|[null]|[null]|t|t|pk_project_members|t|t|8192|0
+ux_project_members_active_leader|project_members|btree|CREATE UNIQUE INDEX ux_project_members_active_leader ON public.project_members USING btree (project_id) WHERE ((ended_at IS NULL) AND (member_role = 'leader'::text))|((ended_at IS NULL) AND (member_role = 'leader'::text))|[null]|t|f|[null]|t|t|8192|0
+pk_project_skills|project_skills|btree|CREATE UNIQUE INDEX pk_project_skills ON public.project_skills USING btree (project_id, skill_id)|[null]|[null]|t|t|pk_project_skills|t|t|8192|0
+pk_projects|projects|btree|CREATE UNIQUE INDEX pk_projects ON public.projects USING btree (id)|[null]|[null]|t|t|pk_projects|t|t|8192|0
+uq_projects_id_opportunity_id|projects|btree|CREATE UNIQUE INDEX uq_projects_id_opportunity_id ON public.projects USING btree (id, opportunity_id)|[null]|[null]|t|f|uq_projects_id_opportunity_id|t|t|8192|1
+pk_recommendation_profiles|recommendation_profiles|btree|CREATE UNIQUE INDEX pk_recommendation_profiles ON public.recommendation_profiles USING btree (user_id)|[null]|[null]|t|t|pk_recommendation_profiles|t|t|8192|0
+pk_research_resources|research_resources|btree|CREATE UNIQUE INDEX pk_research_resources ON public.research_resources USING btree (id)|[null]|[null]|t|t|pk_research_resources|t|t|8192|0
+ux_research_resources_project_doi_normalized|research_resources|btree|CREATE UNIQUE INDEX ux_research_resources_project_doi_normalized ON public.research_resources USING btree (project_id, lower(btrim(doi)))|[null]|lower(btrim(doi))|t|f|[null]|t|t|8192|0
+pk_roles|roles|btree|CREATE UNIQUE INDEX pk_roles ON public.roles USING btree (id)|[null]|[null]|t|t|pk_roles|t|t|8192|0
+uq_roles_code|roles|btree|CREATE UNIQUE INDEX uq_roles_code ON public.roles USING btree (code)|[null]|[null]|t|f|uq_roles_code|t|t|8192|0
+pk_skills|skills|btree|CREATE UNIQUE INDEX pk_skills ON public.skills USING btree (id)|[null]|[null]|t|t|pk_skills|t|t|8192|0
+uq_skills_code|skills|btree|CREATE UNIQUE INDEX uq_skills_code ON public.skills USING btree (code)|[null]|[null]|t|f|uq_skills_code|t|t|8192|0
+pk_tasks|tasks|btree|CREATE UNIQUE INDEX pk_tasks ON public.tasks USING btree (id)|[null]|[null]|t|t|pk_tasks|t|t|8192|0
+pk_user_roles|user_roles|btree|CREATE UNIQUE INDEX pk_user_roles ON public.user_roles USING btree (user_id, role_id)|[null]|[null]|t|t|pk_user_roles|t|t|8192|0
+pk_user_skills|user_skills|btree|CREATE UNIQUE INDEX pk_user_skills ON public.user_skills USING btree (user_id, skill_id)|[null]|[null]|t|t|pk_user_skills|t|t|8192|0
+pk_users|users|btree|CREATE UNIQUE INDEX pk_users ON public.users USING btree (id)|[null]|[null]|t|t|pk_users|t|t|8192|0
+ux_users_email_normalized|users|btree|CREATE UNIQUE INDEX ux_users_email_normalized ON public.users USING btree (lower(btrim(email)))|[null]|lower(btrim(email))|t|f|[null]|t|t|8192|0
+(29 rows)

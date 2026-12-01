@@ -67,6 +67,10 @@ jobs:
         timeout-minutes: 4
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/masking_audit
 
+      - name: Verify RH-011 performance smoke and optional-index migration
+        timeout-minutes: 3
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/performance
+
       - name: Run frontend type checks, tests and production build
         run: |
           docker compose exec -T frontend npm run typecheck

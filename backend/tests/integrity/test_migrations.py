@@ -7,7 +7,7 @@ from .fixtures import (
     execute, expect_error,
 )
 
-HEAD = "0020_audit_enforcement"
+HEAD = "0021_performance_indexes"
 
 
 def native_objects(connection):
