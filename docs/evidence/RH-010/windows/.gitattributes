@@ -1,0 +1,2 @@
+# Preserve the original PowerShell evidence bytes on checkout.
+*.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

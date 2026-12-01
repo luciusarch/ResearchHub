@@ -1,0 +1,29 @@
+TÜRETİLMİŞ KAYIT — test-results.txt içinden 25 satır
+Kaynak SHA-256: e7b933937708b21363a6f948b13fc49e1065a86e78df197986c0521c207838fd
+Seçim: ^\.*AUDIT(_[A-Z]+)?[ ]
+
+AUDIT_REPORT actor_role=admin rows=1
+AUDIT_REPORT actor_role=auditor rows=0
+AUDIT_REPORT actor_role=student rows=0
+AUDIT_REPORT actor_role=coordinator rows=0
+AUDIT_REPORT actor_role=missing rows=0
+AUDIT_LOCK role=rh_app mutation_sqlstate=42501
+AUDIT_LOCK role=rh_observer mutation_sqlstate=42501
+AUDIT_LOCK role=rh_report mutation_sqlstate=42501
+AUDIT_LOCK role=rh_mask mutation_sqlstate=42501
+AUDIT_LOCK role=rh_command mutation_sqlstate=42501
+.AUDIT_VALIDATION variants=22 classifications={'action': 1, 'entity_type': 1, 'entity_id': 1, 'new_object': 2, 'unexpected_old': 1, 'new_keys': 2, 'payload_id': 5, 'status': 4, 'payload_size': 1, 'boolean': 2, 'old_object': 1, 'old_keys': 1}
+.AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+.AUDIT_TRANSACTION caller_rollback=5 savepoint_rollback=1 invalid_call=22023 unauthorized=42501
+.AUDIT_TRANSACTION validator_failure=23514 committed_business_rows=0 committed_audit_rows=0
+.AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+AUDIT_MIGRATION 0018->0020->0018->0020 preserved_rows=5
+.AUDIT_PREFLIGHT rejected=3 unchanged_history=True categories=action,new_keys,entity_missing

@@ -1,0 +1,20 @@
+﻿AUDIT_REPORT actor_role=admin rows=1
+AUDIT_REPORT actor_role=auditor rows=0
+AUDIT_REPORT actor_role=student rows=0
+AUDIT_REPORT actor_role=coordinator rows=0
+AUDIT_REPORT actor_role=missing rows=0
+AUDIT_LOCK role=rh_app mutation_sqlstate=42501
+AUDIT_LOCK role=rh_observer mutation_sqlstate=42501
+AUDIT_LOCK role=rh_report mutation_sqlstate=42501
+AUDIT_LOCK role=rh_mask mutation_sqlstate=42501
+AUDIT_LOCK role=rh_command mutation_sqlstate=42501
+.AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+.AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
