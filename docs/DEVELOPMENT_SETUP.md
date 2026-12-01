@@ -37,7 +37,7 @@ docker compose logs --tail 100 frontend
 | `API_PROXY_TARGET` | Vite sunucusunun hedefi. Compose içinde `http://backend:8000` olarak ayarlanır. |
 | `VITE_API_BASE_URL` | Tarayıcıya açık API kökü. Boşken Vite aynı origin üzerinden `/health` ve `/api` isteklerini aktarır. Doğrudan API erişimi için tarayıcının ulaşabildiği adresi ve uygun CORS izin listesini kullanın. |
 
-`.env` dosyası Git dışında kalır. Vite değişkenlerine sır koymayın. Smoke testi dışındaki paylaşımlı testlerde ayrı bir PostgreSQL 18 veritabanı ve ayrı kimlik kullanın. İlerideki dağıtımlar kendi gizli değer yönetimi, TLS, kısıtlı roller ve açık origin listesi gerektirir. Bu geliştirme imajlarında yerel OpenAPI ve Vite geliştirme sunucusu açıktır. Docker'ın ilk DB kurulum hesabı bootstrap yetkisine sahiptir. RH-009, kısıtlı `rh_app` rolünü bootstrap hesabından ayırır. RH-010 üretim maske ve audit kapsamını tamamlayacak. [Rol sınırları](AUTHORIZATION.md)
+`.env` dosyası Git dışında kalır. Vite değişkenlerine sır koymayın. Smoke testi dışındaki paylaşımlı testlerde ayrı bir PostgreSQL 18 veritabanı ve ayrı kimlik kullanın. İlerideki dağıtımlar kendi gizli değer yönetimi, TLS, kısıtlı roller ve açık origin listesi gerektirir. Bu geliştirme imajlarında yerel OpenAPI ve Vite geliştirme sunucusu açıktır. Docker'ın ilk DB kurulum hesabı bootstrap yetkisine sahiptir. RH-009, kısıtlı `rh_app` rolünü bootstrap hesabından ayırır. RH-010 kapsamlı maske ve salt eklemeli audit denetimini uygular. [Rol sınırları](AUTHORIZATION.md) · [Audit ön denetimi](MASKING_AND_AUDIT.md)
 
 ## Alembic
 

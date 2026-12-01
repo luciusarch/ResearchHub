@@ -37,3 +37,7 @@ docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
 0014’e geri geçiş yalnız geçici DB’de sınandı. Küme rolleri diğer veritabanlarına ait olabileceği için kaldırılmaz. Kısıtlı uygulama, seed ve küme yöneticisi için farklı kimlik sözleşmesini izleyin. [Güvenlik ve izinler](../docs/AUTHORIZATION.md) · [Kurulum](../docs/DEVELOPMENT_SETUP.md)
+
+## RH-010 maske ve audit
+
+`0019_production_masking` kanonik maske görünümünü ve kaynak politikasını, `0020_audit_enforcement` geçmiş audit ön denetimini, iki tetikleyiciyi ve yönetici metadata raporunu ekler. Küme rol hazırlığı ve ileri Alembic akışı aynıdır. Katalog için `database/inspect_masking_audit.sql` kullanılır. Geri alma, geçici DB’de önceki tanım ve ACL’leri geri yükler ve mevcut audit satırlarını korur. Tarihsel ihlal durumunda önce ayrı kopyada sınıf ve adedi inceleyin. [Windows komutları](../docs/evidence/RH-010-windows.md) · [Olay sözleşmesi](../docs/MASKING_AND_AUDIT.md)

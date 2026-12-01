@@ -16,7 +16,7 @@ RH-006 komutlarında RH-004 kilit sıraları ve durum geçişleri geçerlidir. �
 
 ## Görünümler
 
-RH-009 yedi raporu `rh_report` sahibi ve FORCE RLS ile sunar. Maskeli görünüm `security_invoker=true` kalır. `PUBLIC` ayrıcalıkları kapalıdır. Çocuk kümeleri kendi anahtarında gruplanır, boş sayımlar sıfır ve boş ortalama NULL döner. Maskeli görünümde güvenlik bariyeri, kanonik e-posta maskesi ve sabit telefon redaksiyonu vardır. Maskeli erişimin kapsamı RH-010’da tamamlanır. [Uygulanan sütun tipleri, kapsam ve NULL davranışı](DATABASE_VIEWS.md)
+RH-009 yedi raporu `rh_report` sahibi ve FORCE RLS ile sunar. RH-010 maskeli görünümü `rh_mask` sahipli ve FORCE RLS ile sunar. `PUBLIC` ayrıcalıkları kapalıdır. Çocuk kümeleri kendi anahtarında gruplanır, boş sayımlar sıfır ve boş ortalama NULL döner. Maskeli görünümde güvenlik bariyeri, kanonik e-posta ve telefon maskeleri vardır. Olay metadata’sı için RH-010 ayrıca `v_audit_events` yönetim görünümünü sağlar. [Uygulanan sütun tipleri, kapsam ve NULL davranışı](DATABASE_VIEWS.md)
 
 | Görünüm | Girdiler ve beklenen sütunlar | Kapsam, rol ve RLS | Toplulaştırma, performans, ekran ve doğrulama |
 |---|---|---|---|
@@ -27,7 +27,7 @@ RH-009 yedi raporu `rh_report` sahibi ve FORCE RLS ile sunar. Maskeli görünüm
 | v_mentor_workload | project_advisors, mentor_sessions → advisor_id, active_project_count, upcoming_session_count | Danışmanın kendi ilişkileri veya yetkili koordinatör, rh_app | Aktif atama ve aynı kapsamdaki gelecekteki `scheduled` görüşmeler ayrı gruplarda sayılır. Aktif atama yoksa satır yok, görüşme yoksa 0. |
 | v_project_budget_summary | budgets, expenses → project_id, currency, allocated_amount, approved_amount, pending_amount, remaining_amount, utilization_pct | Aktif lider veya fırsat koordinatörü. `rh_report` projenin bütün onaylı ve bekleyen giderlerini okur. | Yalnız onaylı gider bakiyeyi azaltır. Bekleyen toplam `numeric`. Masrafsız bütçede bakiye tahsis, sıfır tahsiste oran 0. |
 | v_project_success_stats | projects, applications, application_evaluations → project_id, application_count, accepted_count, published_avg_score | Yetkili proje ve yayımlanmış skor politikası, rh_app | Önce başvuru başına yayın ortalaması, sonra proje; başvuru yoksa 0 ve skor NULL, değerlendirme yoksa NULL; Analytics ve iki değerlendiriciyle sayım testi |
-| v_masked_student_profiles | users, roles, user_roles → user_id, display_name, masked_email, masked_phone | Uygulama rolüne kapalı. RH-010’da yetkili aday veya üye kapsamı ve `rh_mask` sahipliği. | Aktif öğrenci başına tek satır. E-posta `fn_mask_email` kullanır. Dolu telefonda `***`, NULL korunur. |
+| v_masked_student_profiles | users, roles, user_roles → user_id, display_name, masked_email, masked_phone | Öz profil veya aktif projeden yetkili üye kapsamı. `rh_mask` sahipliği ve FORCE RLS. | Öğrenci başına tek satır. `fn_mask_email` ve `fn_mask_phone`, NULL korunur. |
 
 ## Fonksiyonlar
 
@@ -38,6 +38,7 @@ RH-009 yedi raporu `rh_report` sahibi ve FORCE RLS ile sunar. Maskeli görünüm
 | fn_get_remaining_budget(project_id) → numeric | Tahsis eksi approved toplamı, 0 masraf geçerli, bütçe yok/gizli veya NULL girdi NULL | STABLE STRICT INVOKER, v_project_budget_summary. Sıfır, iptal ve gizli bütçe. |
 | fn_calculate_project_eval_score(project_id) → numeric | Başvuru ortalamalarının ortalaması, yalnız yayımlanmış değer. Yayımlanmış veri yoksa veya proje görünmezse NULL. | STABLE STRICT INVOKER, v_project_success_stats. Karma veri, sınır 0/100 ve görünmeyen taslak. |
 | fn_mask_email(email) → text | NULL → NULL. Desteklenen biçimde ilk yerel kod noktası ve `***`. Diğer metinlerde `****`. | IMMUTABLE STRICT INVOKER, saf metin işlemi. Tek harf, Unicode, bozuk giriş, NULL. |
+| fn_mask_phone(phone) → text | NULL → NULL. 7–15 ASCII rakam ve izinli ayırıcılarla son iki rakam, uygunsuz girişte `****`. | IMMUTABLE STRICT INVOKER PARALLEL SAFE. RH-010 kanonik telefon maskesi. |
 | fn_recommend_team_members(project_id, max_results) → user_id, score, açıklama | 1–50 limit; NULL kimlik/erişimsiz proje boş, geçersiz limit 22023. Filtreleme ve sıralama yapar, puan formülünü çoğaltmaz | Katman 2, RH-019. STABLE INVOKER, uyumluluk hesabı ve rızalı profiller; eşitlik, limit, rıza, mevcut üye |
 
 RH-008 dört MVP işlevini teslim eder. `recommendation_profiles` yalnız kullanıcı, uygunluk saati, ilgi kategorisi ve deneyim adedini taşır. Açık rızanın hangi işlemde verildiğini, halen geçerli olduğunu ve ne zaman geri çekildiğini doğrulayan bir yaşam döngüsü henüz tanımlı değildir. İki öneri işlevi RH-019’da açık rıza ve yetkili aday kapsamı ile birlikte ele alınacaktır. Beceri açığı, ağırlıklar ve deterministik sıralama ADR-007’de tanımlıdır. [Uyumluluk kararı](architecture/ADR-007.md) · [Profil şeması](DATA_DICTIONARY.md#recommendation_profiles)

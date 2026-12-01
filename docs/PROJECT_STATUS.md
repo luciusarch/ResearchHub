@@ -18,4 +18,6 @@ RH-008 **VERIFIED**. PostgreSQL 18.6 üzerinde dört işlevin katalog ve 23 sonu
 
 RH-009 **VERIFIED**. PostgreSQL 18.6 üzerinde 7 rol, 20 FORCE RLS tablosu, 68 politika, beş kısıtlı CALL ve dokuz kilit yarışı Windows ve bulutta doğrulandı. Bulutta 153 regresyon ve 32 yetki testi, Windows’ta 32 yetki testi geçti. PR #16 ve main birleştirme koşularının RH-009 adımı başarılı. AC-09, üretim maskesi, audit ve doğrulanmış API aktör bağlamı için **TESTED**. [RH-009 kanıtı](evidence/RH-009.md) · [Windows arşivi](evidence/RH-009/windows/README.md)
 
+RH-010 **TESTED**. PostgreSQL 18.6 üzerinde kapsamlı maskeli profil, beş audit olayı ve yönetici metadata raporu doğrulandı. Bulutta 185 mevcut ve 29 yeni test geçti. CI ve Windows kanıtı bekleniyor. AC-09 için doğrulanmış API aktör bağlamı RH-012 kapsamında. [RH-010 kanıtı](evidence/RH-010.md) · [Windows kılavuzu](evidence/RH-010-windows.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

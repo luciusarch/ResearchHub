@@ -41,9 +41,9 @@ Boşluk, kontrol karakteri, birden çok ayraç, boş parça, tırnaklı yerel b�
 
 Migration dört işlev için `PUBLIC EXECUTE` yetkisini geri alır. İşlevi çağırma izni ve kaynak satırları okuma izni ayrı denetlenir. Yetkili rol için satırın kapsam dışında kalması NULL, nesne izninin eksikliği PostgreSQL `42501` sonucudur. [Aktör güven sınırı](architecture/ADR-003.md)
 
-0014’te `row_security_active` koruması kısmi toplamı bastırdı. RH-009, eksiksiz satır kümelerini `rh_report` görünüm sahibi ve aktör kapsamı ile denetler. Üç kanonik işlev INVOKER olarak bu görünümleri okur. Yetkisiz veya destekleyici kaydı bulunmayan kapsamda ilgili işlev NULL üretir. `fn_mask_email` aynı saf dönüşümü korur ve uygulama erişimi RH-010’a kadar kapalıdır. [Rapor yetki sınırı](DATABASE_VIEWS.md#yetkilendirme-sınırı)
+0014’te `row_security_active` koruması kısmi toplamı bastırdı. RH-009, eksiksiz satır kümelerini `rh_report` görünüm sahibi ve aktör kapsamı ile denetler. Üç kanonik işlev INVOKER olarak bu görünümleri okur. Yetkisiz veya destekleyici kaydı bulunmayan kapsamda ilgili işlev NULL üretir. `fn_mask_email` aynı saf dönüşümü korur. RH-010 görünüm değerlendirmesi için gerekli EXECUTE yetkisini verir. [Rapor yetki sınırı](DATABASE_VIEWS.md#yetkilendirme-sınırı)
 
-Maske görünümünde etkin öğrenci ve tek satır sözleşmesi, sütun sırası, `security_invoker=true`, `security_barrier=true` ve kapalı `PUBLIC` ACL korunur. Telefon sabit `***` veya NULL verir. RH-010, dar maske sahibi ve görünüm erişimini tanımlayacak. [Güvenlik planı](SECURITY.md)
+RH-010 `fn_mask_phone(text) RETURNS text` işlevini ekler. 7–15 ASCII rakamı ve belgelenmiş ayırıcıları kabul eden saf IMMUTABLE STRICT INVOKER işlevi son iki rakamı, uygunsuz girdide sabit `****`, NULL girdide NULL döndürür. Maskeli görünüm `rh_mask` owner-context ve güvenlik bariyeriyle çalışır. `PUBLIC EXECUTE` kapalı. [Telefon grameri ve kapsam](MASKING_AND_AUDIT.md) [Güvenlik planı](SECURITY.md)
 
 ## Ekip önerisi kapsamı
 

@@ -61,7 +61,7 @@ def check_inventories():
 
     objects = Path('docs/SQL_OBJECTS_PLAN.md').read_text()
     counts = []
-    for prefix, expected in [('sp', 5), ('v', 8), ('fn', 6)]:
+    for prefix, expected in [('sp', 5), ('v', 8), ('fn', 7)]:
         identifiers = re.findall(rf'^\| ({prefix}_[a-z_]+)', objects, re.M)
         assert len(identifiers) == len(set(identifiers)) == expected, (prefix, identifiers)
         counts.append(expected)

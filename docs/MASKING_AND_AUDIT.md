@@ -33,7 +33,7 @@ Bir öğrenciyi birden çok rol veya ilişki görünür kılsa bile `users` tabl
 | `task_status_changed / task` | `status` görev değerlerinden biri | `status` önceki değerden farklı izinli görev değeri |
 | `expense_approved / expense` | `status=pending` | `status=approved`, `budget_id` pozitif bigint |
 
-İzinli görev değerleri `todo`, `in_progress`, `review`, `done`, `cancelled`, `archived`. İş kuralı geçişlerini önceki tetikleyiciler uygular. Yükler tam anahtar kümesi ve izinli skaler türlerle doğrulanır. JSONB nesne anahtarları dizi ve iç içe nesne kabul etmez. Pozitif kimliğin JSON sayısı olarak bigint aralığında kanonik tamsayı olması gerekir. SQL NULL ve JSON null ayrı ele alınır. İki yük birlikte en çok 512 UTF-8 baytlık JSONB metni tutar. Alanlarda serbest metin, ham iletişim veya sır bulunmaz.
+İzinli görev değerleri `todo`, `in_progress`, `review`, `done`, `cancelled`, `archived`. İş kuralı geçişlerini önceki tetikleyiciler uygular. Yükler tam anahtar kümesi ve izinli skaler türlerle doğrulanır. JSONB nesne anahtarları dizi ve iç içe nesne kabul etmez. Pozitif kimliğin JSON sayısı olarak bigint aralığında kanonik tamsayı olması gerekir. SQL NULL ve JSON null ayrı ele alınır. İki yük birlikte en çok 512 baytlık JSONB metni tutar. Alanlarda serbest metin, ham iletişim veya sır bulunmaz.
 
 `rh_command`, FORCE RLS altında açıkça izinli sütunlara INSERT yapar. Komutun aktörü, olay ve gerçek iş kaydı karşılaştırılır. Mevcut kilit sırası korunur. Olay tetikleyicisi yeni satır kilidi almaz. Uygun olaylarda satırdaki işlem zamanı prosedürün PostgreSQL saatiyle ürettiği zamanla eşleşir. Geçmiş üyeliği açan komut, ilk `joined_at` değerini korur. İş değişikliği ile audit satırı aynı commit, rollback veya savepoint sonucunu paylaşır.
 

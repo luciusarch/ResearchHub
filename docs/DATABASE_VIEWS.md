@@ -15,7 +15,7 @@ Sütunlar katalogdaki sırayla verilmiştir. Tüm kimlikler ve sayımlar `bigint
 | `v_mentor_workload` | En az bir aktif ataması olan danışman başına bir satır | `advisor_id bigint`, `active_project_count bigint`, `upcoming_session_count bigint` | Aktif ataması var ve nitelikli görüşmesi yoksa sıfır görüşme. Yalnız geçmiş ataması olan danışman kapsam dışı. |
 | `v_project_budget_summary` | Bütçesi olan proje başına bir satır | `project_id bigint`, `currency text`, `allocated_amount numeric(14,2)`, `approved_amount numeric(14,2)`, `pending_amount numeric`, `remaining_amount numeric(14,2)`, `utilization_pct numeric(5,2)` | Boş bütçede iki gider toplamı sıfır ve bakiye tahsis. Sıfır tahsiste kullanım `0.00`. |
 | `v_project_success_stats` | Proje başına bir satır | `project_id bigint`, `application_count bigint`, `accepted_count bigint`, `published_avg_score numeric(5,2)` | Başvuru yoksa iki sayaç sıfır. Yayımlanmış puan yoksa ortalama NULL. |
-| `v_masked_student_profiles` | Aktif öğrenci başına bir satır | `user_id bigint`, `display_name text`, `masked_email text`, `masked_phone text` | RH-008 e-posta için `fn_mask_email` kullanır. Telefon doluysa `***`, NULL ise NULL. |
+| `v_masked_student_profiles` | Aktif öğrenci başına bir satır | `user_id bigint`, `display_name text`, `masked_email text`, `masked_phone text` | RH-010 yetkili aktif öğrenci kapsamını `fn_mask_email` ve `fn_mask_phone` ile gösterir. NULL korunur. |
 
 ## Hesaplar ve zaman
 
@@ -29,7 +29,7 @@ Sütunlar katalogdaki sırayla verilmiştir. Tüm kimlikler ve sayımlar `bigint
 
 RH-007’nin sekiz görünümü başlangıçta `security_invoker=true` kullandı. `0018_authorized_reports`, yedi görünümü `rh_report` sahipli owner-context ve `security_barrier=true` ile yetkili okumalara açtı. Her projeye ait uygun görev, gider ve yayımlanmış değerlendirme kümesi kendi RLS politikasından tam okunur. Üç kanonik işlev bu görünümleri kullanır. Kapsam dışı üst kayıt görünmez ve skaler sonucu NULL olur. `PUBLIC` için sorgu kapalıdır. [Tam rapor kapsamı](AUTHORIZATION.md#komutlar-ve-raporlar) · [Sonuçlar](evidence/RH-009/report-visibility-results.txt)
 
-Maskeli görünüm `security_invoker=true`, güvenlik bariyeri, kanonik e-posta ve sabit telefon redaksiyonuyla korunur. Uygulama ve gözlem rolü ACL’si kapalıdır. RH-010, dar `rh_mask` sahipliği ile izinli aday veya üye kapsamını kuracak. [İşlev sözleşmesi](USER_DEFINED_FUNCTIONS.md) · [ADR-004](architecture/ADR-004.md)
+RH-010 maskeli görünümü `rh_mask` sahipli, `security_invoker=false` ve güvenlik bariyerli çalıştırır. FORCE RLS aktif öğrenci öz profil ve aktif proje ilişkisini denetler. `v_audit_events`, RH-007 envanterine ek yönetim görünümüdür. Altı metadata alanı yalnız geçerli yönetici aktörüne açılır. [Kapsam matrisi](MASKING_AND_AUDIT.md) [İşlev sözleşmesi](USER_DEFINED_FUNCTIONS.md) · [ADR-004](architecture/ADR-004.md)
 
 ## Tekrar üretme
 

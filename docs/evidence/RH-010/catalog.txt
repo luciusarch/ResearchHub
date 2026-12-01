@@ -1,0 +1,167 @@
+Pager usage is off.
+Output format is unaligned.
+Null display is "[null]".
+postgresql|inspector
+18.6 (Debian 18.6-1.pgdg12+2)|researchhub
+(1 row)
+revision
+0020_audit_enforcement
+(1 row)
+Managed owners and role attributes
+rolname|rolcanlogin|rolinherit|rolsuper|rolbypassrls|rolcreatedb|rolcreaterole|rolreplication
+rh_app|f|f|f|f|f|f|f
+rh_authz|f|f|f|f|f|f|f
+rh_command|f|f|f|f|f|f|f
+rh_mask|f|f|f|f|f|f|f
+rh_observer|f|f|f|f|f|f|f
+rh_owner|f|f|f|f|f|f|f
+rh_report|f|f|f|f|f|f|f
+(7 rows)
+Managed memberships
+granted_role|member|inherit_option|set_option|admin_option
+(0 rows)
+RLS totals and policy targets
+domain_tables|rls|forced
+20|20|20
+(1 row)
+roles|count
+{rh_app}|18
+{rh_authz}|10
+{rh_command}|25
+{rh_mask}|1
+{rh_report}|16
+(5 rows)
+tablename|policyname|roles|cmd|qual|with_check
+audit_logs|rh_command_insert|{rh_command}|INSERT|[null]|((actor_id = rh_private.actor_id()) AND (action = ANY (ARRAY['project_created'::text, 'application_submitted'::text, 'member_added'::text, 'task_status_changed'::text, 'expense_approved'::text])))
+audit_logs|rh_report_audit_read|{rh_report}|SELECT|rh_private.has_role('admin'::text)|[null]
+users|rh_app_read|{rh_app}|SELECT|(id = rh_private.actor_id())|[null]
+users|rh_authz_scope|{rh_authz}|SELECT|true|[null]
+users|rh_command_read|{rh_command}|SELECT|true|[null]
+users|rh_command_update|{rh_command}|UPDATE|true|false
+users|rh_mask_read|{rh_mask}|SELECT|(is_active AND rh_private.can_mask_student(id))|[null]
+users|rh_report_read|{rh_report}|SELECT|((id = rh_private.actor_id()) OR rh_private.maintenance_context())|[null]
+(8 rows)
+Protected relations and views
+relname|owner|reloptions|relrowsecurity|relforcerowsecurity|relacl|definition
+audit_logs|rh_owner|[null]|t|t|[null]|[null]
+audit_logs_id_seq|rh_owner|[null]|f|f|[null]|[null]
+users|rh_owner|[null]|t|t|[null]|[null]
+v_audit_events|rh_report|{security_barrier=true}|f|f|{rh_report=arwdDxtm/rh_report,rh_app=r/rh_report}| SELECT id,
+    actor_id,
+    action,
+    entity_type,
+    entity_id,
+    occurred_at
+   FROM audit_logs;
+v_masked_student_profiles|rh_mask|{security_invoker=false,security_barrier=true}|f|f|{rh_mask=arwdDxtm/rh_mask,rh_app=r/rh_mask}| SELECT id AS user_id,
+    display_name,
+    fn_mask_email(email) AS masked_email,
+    fn_mask_phone(phone) AS masked_phone
+   FROM users u;
+(5 rows)
+Exact view columns and relevant explicit source ACLs
+attrelid|attname|format_type|attacl
+applications|id|bigint|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+applications|project_id|bigint|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_report=r/rh_owner}
+applications|opportunity_id|bigint|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+applications|submitted_by|bigint|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+applications|submitted_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+applications|status|text|{rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_report=r/rh_owner}
+audit_logs|id|bigint|{rh_report=r/rh_owner}
+audit_logs|actor_id|bigint|{rh_command=a/rh_owner,rh_report=r/rh_owner}
+audit_logs|action|text|{rh_command=a/rh_owner,rh_report=r/rh_owner}
+audit_logs|entity_type|text|{rh_command=a/rh_owner,rh_report=r/rh_owner}
+audit_logs|entity_id|bigint|{rh_command=a/rh_owner,rh_report=r/rh_owner}
+audit_logs|occurred_at|timestamp with time zone|{rh_command=a/rh_owner,rh_report=r/rh_owner}
+audit_logs|old_data|jsonb|{rh_command=a/rh_owner}
+audit_logs|new_data|jsonb|{rh_command=a/rh_owner}
+expenses|id|bigint|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+expenses|budget_id|bigint|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+expenses|requester_id|bigint|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+expenses|decided_by|bigint|{rh_app=r/rh_owner,rh_command=rw/rh_owner}
+expenses|category|text|{rh_app=r/rh_owner}
+expenses|amount|numeric(14,2)|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+expenses|status|text|{rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+expenses|submitted_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+expenses|decided_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=rw/rh_owner}
+project_members|project_id|bigint|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_report=r/rh_owner}
+project_members|user_id|bigint|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_report=r/rh_owner}
+project_members|member_role|text|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=arw/rh_owner}
+project_members|joined_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+project_members|ended_at|timestamp with time zone|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+projects|id|bigint|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+projects|opportunity_id|bigint|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|created_by|bigint|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|title|text|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+projects|summary|text|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+projects|starts_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|target_end_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=a/rh_owner}
+projects|status|text|{rh_app=r/rh_owner,rh_command=ar/rh_owner,rh_authz=r/rh_owner}
+projects|independent_team_limit|integer|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+projects|created_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=ar/rh_owner}
+tasks|id|bigint|{rh_app=r/rh_owner,rh_command=r/rh_owner}
+tasks|project_id|bigint|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+tasks|milestone_id|bigint|{rh_app=r/rh_owner}
+tasks|assignee_id|bigint|{rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner}
+tasks|title|text|{rh_app=r/rh_owner}
+tasks|priority|text|{rh_app=r/rh_owner}
+tasks|status|text|{rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner}
+tasks|due_at|timestamp with time zone|{rh_app=r/rh_owner}
+tasks|completed_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=rw/rh_owner}
+tasks|updated_at|timestamp with time zone|{rh_app=r/rh_owner,rh_command=rw/rh_owner}
+users|id|bigint|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=rw/rh_owner,rh_report=r/rh_owner,rh_mask=r/rh_owner}
+users|email|text|{rh_mask=r/rh_owner}
+users|phone|text|{rh_mask=r/rh_owner}
+users|display_name|text|{rh_app=r/rh_owner,rh_mask=r/rh_owner}
+users|is_active|boolean|{rh_authz=r/rh_owner,rh_app=r/rh_owner,rh_command=r/rh_owner,rh_report=r/rh_owner,rh_mask=r/rh_owner}
+users|created_at|timestamp with time zone|{rh_app=r/rh_owner}
+v_audit_events|id|bigint|[null]
+v_audit_events|actor_id|bigint|[null]
+v_audit_events|action|text|[null]
+v_audit_events|entity_type|text|[null]
+v_audit_events|entity_id|bigint|[null]
+v_audit_events|occurred_at|timestamp with time zone|[null]
+v_masked_student_profiles|user_id|bigint|[null]
+v_masked_student_profiles|display_name|text|[null]
+v_masked_student_profiles|masked_email|text|[null]
+v_masked_student_profiles|masked_phone|text|[null]
+(64 rows)
+Canonical mask dependencies
+view_name|routine
+v_masked_student_profiles|fn_mask_email(text)
+v_masked_student_profiles|fn_mask_phone(text)
+(2 rows)
+Mask and internal routine properties
+nspname|proname|arguments|owner|provolatile|proisstrict|prosecdef|proparallel|proconfig|proacl|public_execute
+public|fn_mask_email|email text|rh_owner|i|t|f|s|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner,rh_mask=X/rh_owner,rh_app=X/rh_owner}|f
+public|fn_mask_phone|phone text|rh_owner|i|t|f|s|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner,rh_mask=X/rh_owner,rh_app=X/rh_owner}|f
+rh_private|audit_positive_id|value jsonb|rh_owner|i|t|f|s|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}|f
+rh_private|audit_violation|event_action text, event_entity text, actor bigint, entity bigint, event_time timestamp with time zone, before_data jsonb, after_data jsonb|rh_owner|i|f|f|u|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner,rh_command=X/rh_owner}|f
+rh_private|can_mask_student|subject_id bigint|rh_authz|s|t|t|u|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_authz=X/rh_authz,rh_mask=X/rh_authz,rh_app=X/rh_authz}|f
+rh_private|guard_audit_insert||rh_owner|v|f|f|u|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_owner=X/rh_owner}|f
+rh_private|reject_audit_mutation||rh_owner|v|f|f|u|{"search_path=pg_catalog, pg_temp"}|{rh_owner=X/rh_owner}|f
+(7 rows)
+Audit constraints and validation triggers
+conname|definition
+audit_logs_action_not_null|NOT NULL action
+audit_logs_entity_id_not_null|NOT NULL entity_id
+audit_logs_entity_type_not_null|NOT NULL entity_type
+audit_logs_id_not_null|NOT NULL id
+audit_logs_occurred_at_not_null|NOT NULL occurred_at
+fk_audit_logs_actor_id_users|FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE RESTRICT
+pk_audit_logs|PRIMARY KEY (id)
+(7 rows)
+tgname|definition
+rh010_append_only|CREATE TRIGGER rh010_append_only BEFORE DELETE OR UPDATE OR TRUNCATE ON public.audit_logs FOR EACH STATEMENT EXECUTE FUNCTION rh_private.reject_audit_mutation()
+rh010_validate_audit|CREATE TRIGGER rh010_validate_audit BEFORE INSERT ON public.audit_logs FOR EACH ROW EXECUTE FUNCTION rh_private.guard_audit_insert()
+(2 rows)
+Managed default ACLs
+owner|defaclnamespace|defaclobjtype|defaclacl
+rh_app|0|f|{rh_app=X/rh_app}
+rh_authz|0|f|{rh_authz=X/rh_authz}
+rh_command|0|f|{rh_command=X/rh_command}
+rh_mask|0|f|{rh_mask=X/rh_mask}
+rh_observer|0|f|{rh_observer=X/rh_observer}
+rh_owner|0|f|{rh_owner=X/rh_owner}
+rh_report|0|f|{rh_report=X/rh_report}
+(7 rows)

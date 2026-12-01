@@ -1,0 +1,73 @@
+BOUNDARY sqlstate=42501 statement=SELECT old_data, new_data FROM public.audit_logs
+BOUNDARY sqlstate=42703 statement=SELECT old_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT new_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT phone FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT password_hash FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT token FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SELECT * FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_report
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+BOUNDARY sqlstate=42501 statement=SELECT email FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT phone FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT password_hash FROM public.users
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p JOIN public.users u ON u.email = p.masked_email
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p WHERE EXISTS (SELECT 1 FROM public.users u WHERE u.phone = p.masked_phone)
+BOUNDARY sqlstate=42501 statement=SELECT rh_private.can_mask_student(1)
+BOUNDARY sqlstate=42501 statement=SELECT user_id FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+RH009_WRITER pid=1387 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"actor_active": false, "applications": 0, "audit_events": 0}, "overlap": {"b_blocked_by": [1386], "observer_pid": 1381}, "scenario": "actor_deactivation_while_waiting", "transaction_a": {"out": {"is_active": false}, "pid": 1386, "result": "committed"}, "transaction_b": {"constraint": null, "pid": 1387, "result": "rolled_back", "sqlstate": "42501"}}
+RH009_WRITER pid=1395 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "open", "window_expired": true}, "overlap": {"b_blocked_by": [1394], "observer_pid": 1389}, "scenario": "application_window_expires_while_waiting", "transaction_a": {"out": {"status": "open"}, "pid": 1394, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1395, "result": "rolled_back", "sqlstate": "P2001"}}
+RH009_WRITER pid=1402 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH009_WRITER pid=1403 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH006_RACE {"committed_state": {"active_members": 4, "audit_events": 1, "capacity": 4, "second_candidate_added": false}, "overlap": {"b_blocked_by": [1402], "observer_pid": 1397}, "scenario": "final_team_slot", "transaction_a": {"out": {"member_user_id": 12}, "pid": 1402, "result": "committed"}, "transaction_b": {"constraint": "rh004_team_capacity", "pid": 1403, "result": "rolled_back", "sqlstate": "P2001"}}
+RH009_WRITER pid=1410 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=1411 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "approved", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1410], "observer_pid": 1405}, "scenario": "duplicate_expense_approval", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1410, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_state", "pid": 1411, "result": "rolled_back", "sqlstate": "P2001"}}
+RH009_WRITER pid=1418 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=1419 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "pending", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1418], "observer_pid": 1413}, "scenario": "shared_budget_overflow", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1418, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_insufficient_budget", "pid": 1419, "result": "rolled_back", "sqlstate": "P2001"}}
+RH009_WRITER pid=1427 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH009_WRITER pid=1428 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH006_RACE {"committed_state": {"audit_events": 1, "completed_at": null, "status": "in_progress"}, "overlap": {"b_blocked_by": [1427], "observer_pid": 1421}, "scenario": "same_expected_task_status", "transaction_a": {"out": {"applied_status": "in_progress"}, "pid": 1427, "result": "committed"}, "transaction_b": {"constraint": "rh006_stale_task_status", "pid": 1428, "result": "rolled_back", "sqlstate": "P2001"}}
+RH009_WRITER pid=1435 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH009_WRITER pid=1436 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 1, "audit_events": 1, "status": "submitted"}, "overlap": {"b_blocked_by": [1435], "observer_pid": 1430}, "scenario": "duplicate_application", "transaction_a": {"out": {"application_id": 6}, "pid": 1435, "result": "committed"}, "transaction_b": {"constraint": "uq_applications_project_id_opportunity_id", "pid": 1436, "result": "rolled_back", "sqlstate": "23505"}}
+RH009_WRITER pid=1444 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1443], "observer_pid": 1438}, "scenario": "opportunity_close_vs_application", "transaction_a": {"out": {"status": "closed"}, "pid": 1443, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1444, "result": "rolled_back", "sqlstate": "P2001"}}
+RH009_WRITER pid=1452 session=researchhub effective=rh_app actor=12 call=sp_create_project
+RH006_RACE {"committed_state": {"audit_events": 0, "created_projects": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1451], "observer_pid": 1446}, "scenario": "opportunity_close_vs_project_creation", "transaction_a": {"out": {"status": "closed"}, "pid": 1451, "result": "committed"}, "transaction_b": {"constraint": "rh006_project_window", "pid": 1452, "result": "rolled_back", "sqlstate": "P2001"}}
+29 passed in 30.35s
+9 passed in 14.18s
