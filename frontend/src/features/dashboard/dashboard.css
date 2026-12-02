@@ -1,0 +1,26 @@
+.dashboard { min-width: 0; display: grid; gap: 20px; }
+.dashboard-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.dashboard-heading h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 750; line-height: 1.2; letter-spacing: -.045em; }
+.dashboard-heading h2 { color: var(--muted); font-size: .875rem; font-weight: 500; margin-top: 5px; overflow-wrap: anywhere; }
+.dashboard-heading-actions, .dashboard-timestamp { display: flex; align-items: center; gap: 8px; }
+.dashboard-heading-actions { flex-wrap: wrap; gap: 10px 16px; }
+.dashboard-timestamp { color: var(--muted); font-size: .75rem; }
+.dashboard-timestamp time { color: var(--ink); font-weight: 600; margin-left: 4px; }
+.dashboard-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.dashboard-kpi { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 14px; }
+.dashboard-kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.dashboard-kpi-top h2 { font-size: .8125rem; font-weight: 680; line-height: 1.35; align-self: center; }
+.dashboard-kpi-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--blue-soft); color: #19459d; flex: none; }
+.dashboard-kpi--financial .dashboard-kpi-icon { color: var(--teal-ink); background: var(--teal-soft); }
+.dashboard-kpi > strong { font-size: clamp(1.08rem, 3vw, 1.75rem); line-height: 1.2; font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dashboard-kpi--financial > strong { font-size: clamp(1rem, 2.15vw, 1.55rem); }
+.dashboard-kpi > p { color: var(--muted); font-size: .75rem; margin-top: auto; }
+.dashboard-links { display: flex; flex-wrap: wrap; gap: 12px 20px; padding-block: 4px; color: #19459d; font-size: .8125rem; font-weight: 600; }
+.dashboard-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; }
+.dashboard-links a:hover { text-decoration: underline; }
+.dashboard-currency { display: flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--muted); font-weight: 650; }
+.dashboard-currency select { min-height: 42px; padding: 6px 24px 6px 10px; border: 1px solid #aebed1; border-radius: 8px; background: white; color: var(--ink); }
+@media (min-width: 768px) {
+  .dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dashboard-kpi { padding: 16px; }
+}

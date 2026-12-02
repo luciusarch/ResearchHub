@@ -6,10 +6,12 @@ import { privateOperation, type OperationInput, type ReadOperation, type WriteOp
 const namespace = (generation: number, operation: ReadOperation) => [...privateScope, generation, operation] as const
 
 export function privateQuery<K extends ReadOperation>(session: Session, generation: number, operation: K, input: OperationInput<K>) {
-  return queryOptions({
-    queryKey: [...namespace(generation, operation), input] as const,
-    queryFn: ({ signal }) => privateOperation(session, generation, operation, input, signal),
-  })
+  const queryFn = async (context: { signal: AbortSignal }) => {
+    // Let StrictMode reattach before observing the cancellation signal.
+    await Promise.resolve()
+    return privateOperation(session, generation, operation, input, context.signal)
+  }
+  return { ...queryOptions({ queryKey: [...namespace(generation, operation), input] as const, queryFn }), queryFn }
 }
 
 export function privateMutation<K extends WriteOperation>(session: Session, generation: number, operation: K) {

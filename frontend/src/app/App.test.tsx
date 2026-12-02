@@ -53,7 +53,11 @@ test('restores a permitted admin route and shows only approved current roles', a
 
 test('returns an auditor from a disallowed login target to the dashboard', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(loginSuccess))
-    .mockResolvedValueOnce(Response.json({ ...identity, roles: ['auditor'] })))
+        .mockResolvedValueOnce(Response.json({ ...identity, roles: ['auditor'] }))
+    .mockImplementation((url: string) => Promise.resolve(Response.json(url.endsWith('/dashboard/summary') ? {
+      visible_projects_by_status: {}, visible_active_project_count: 0, visible_open_task_count: 0,
+      open_opportunity_count: 0, upcoming_tasks: [], project_progress: [], budgets_by_currency: [],
+    } : { items: [], has_more: false, next_offset: null, next_cursor: null }))))
   view('/admin')
   await screen.findByRole('heading', { name: 'Oturum aç' })
   submit()
