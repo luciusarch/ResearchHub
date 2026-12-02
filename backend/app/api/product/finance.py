@@ -60,11 +60,11 @@ def get_budget(work: AuthenticatedWork, project_id: ResourcePath) -> Budget:
 def list_expenses(work: AuthenticatedWork, project_id: ResourcePath, query: Annotated[ExpenseFilter, Query()]) -> Page[Expense]:
     budget = one(work, BudgetReference, "SELECT id,currency FROM public.budgets WHERE project_id=:id", id=int(project_id))
     return offset_page(work, Expense, """
-        SELECT id,category,amount,CAST(:currency AS text) AS currency,status,submitted_at,decided_at
-        FROM public.expenses
-        WHERE budget_id=:budget AND (CAST(:status AS text) IS NULL OR status=:status)
-        ORDER BY submitted_at DESC,id DESC
-    """, query, budget=budget.id, currency=budget.currency, status=query.status)
+        SELECT e.id,e.category,e.amount,b.currency,e.status,e.submitted_at,e.decided_at
+        FROM public.expenses AS e JOIN public.budgets AS b ON b.id=e.budget_id
+        WHERE b.id=:budget AND (CAST(:status AS text) IS NULL OR e.status=:status)
+        ORDER BY e.submitted_at DESC,e.id DESC
+    """, query, budget=budget.id, status=query.status)
 
 
 @router.post("/expenses/{expense_id}/approve", operation_id="approve_expense", responses=COMMAND_ERRORS)

@@ -20,3 +20,7 @@ Kimlik doğrulama etkin modunda proje, alt koleksiyonlar ve fırsat uçları kay
 ## D · Başvuru ve finans
 
 2 odaklı test, 3,10 sn. Başvuru 201 ve masraf onayı 200, ayrı bağlantıda aktör ve audit doğrulandı. Mükerrer ve karar verilmiş kayıt 409, kapsam dışı 403/404. Bütçe 42,25 → 22,25 TRY, onaylı 77,75 TRY kanonik görünüm ve HTTP’de eşleşti.
+
+## E · Kanonik rapor ve mahremiyet
+
+2 odaklı test, 3,04 sn. Dokuz görünüm ve üç hesap işlevi ürün okumalarında kullanılıyor. Fan-out, 2.000.000.000.079,98 bekleyen toplamı, sıfır tahsis, maskeli öz profil, boş beceri ve audit kapsamı doğrulandı. Mentorluk, araştırma, beceri ve dashboard okumaları ekli. Katalog değişikliği yok.
