@@ -1,0 +1,5 @@
+NAME                            IMAGE                                                                                            COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+rh013-77b067d24467-backend-1    rh013-77b067d24467-backend                                                                       "uvicorn app.main:cr…"   backend    36 seconds ago   Up 33 seconds (healthy)   127.0.0.1:18013->8000/tcp
+rh013-77b067d24467-db-1         postgres:18.6-bookworm@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5   "docker-entrypoint.s…"   db         2 minutes ago    Up 2 minutes (healthy)    5432/tcp
+rh013-77b067d24467-frontend-1   rh013-77b067d24467-frontend                                                                      "docker-entrypoint.s…"   frontend   2 minutes ago    Up 2 minutes (healthy)    127.0.0.1:15131->5173/tcp
+frontend_proxy=ready

@@ -1,0 +1,4 @@
+RH013_TRANSACTION failure=deferred http=422 business=0 audit=0 clean=true replacement=False
+RH013_TRANSACTION failure=audit http=422 business=0 audit=0 clean=true replacement=False
+RH013_TRANSACTION failure=response http=500 business=0 audit=0 clean=true replacement=False
+RH013_TRANSACTION failure=disconnect http=503 business=0 audit=0 clean=true replacement=True

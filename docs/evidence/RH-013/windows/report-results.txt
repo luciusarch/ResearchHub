@@ -1,0 +1,2 @@
+RH013_REPORT fan_out_progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 large_pending=2000000000079.98 zero_allocation=0.00 fully_used=0.00 currencies=TRY,USD
+RH013_REPORT task_keyset_plan=Limit child=Index Scan scope=rh_app

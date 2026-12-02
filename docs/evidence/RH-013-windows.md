@@ -2,6 +2,8 @@
 
 Docker Desktop Linux konteynerleri gerekir. Bu komutlar benzersiz Compose projesi ve ayrılmış 18013/15131 portlarını kullanır. Kullanıcının normal `.env` ve veritabanı volume’u korunur. Kapanış ZIP’i yalnız doğrulanmış, gizli değer içermeyen sonuçları kapsar.
 
+Tekrar üretim, `main` üzerindeki doğrulanmış PR #24 birleşim commit’ine sabitlenir. Özgün Windows arşivinin `commit.txt` kaydı uygulama başı `9fb9994d470afbafea8bb132dd958df1c561294b` değerini taşır. [Birleşen uygulama PR’ı](https://github.com/luciusarch/ResearchHub/pull/24) · [Özgün Windows kanıtı](RH-013/windows/README.md)
+
 ```powershell
 Set-Location C:\Dev\ResearchHub
 $ErrorActionPreference = "Stop"
@@ -19,10 +21,11 @@ function Secret32 {
     [Convert]::ToBase64String($bytes).TrimEnd('=').Replace('+','-').Replace('/','_')
 }
 
-git fetch origin refs/heads/api/rh-013-core-endpoints
-Check "Fetch"
-$expectedCommit = (git rev-parse FETCH_HEAD).Trim()
-Check "Fetched revision"
+git fetch origin refs/heads/main
+Check "Fetch main"
+$expectedCommit = "7d860d3d8c3ca1f4ea877d89666f2b83e22bbf0a"
+git merge-base --is-ancestor $expectedCommit FETCH_HEAD
+Check "Verified merge history"
 git switch --detach $expectedCommit
 Check "Checkout"
 $commit = (git rev-parse HEAD).Trim()
