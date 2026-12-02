@@ -1,0 +1,6 @@
+Tarayıcı günlüğünden alınan gözlemler.
+
+RH015_BROWSER chromium=156.0.8078.79 dashboard=200 real_charts=true keyboard_currency=true mobile_drawer=true
+RH015_KPI leader_active=2 leader_open_tasks=3 open_opportunities=5 published_preview=3
+RH015_PROGRESS leader=25.00 member=25.00 completed=1 eligible=4
+RH015_BROWSER injected_503=mocked stale_label=true timestamp_preserved=true recovery=real_http_200

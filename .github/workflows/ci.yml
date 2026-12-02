@@ -114,7 +114,10 @@ jobs:
             frontend:
               image: $frontend_image
           EOF
-          RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
+          RH015_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
+
+      - name: Verify RH-015 live dashboard and database-to-UI acceptance
+        run: node frontend/scripts/dashboard-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: Stop CI services
         if: always()

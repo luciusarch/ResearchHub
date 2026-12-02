@@ -1,0 +1,8 @@
+Tarayıcı günlüğünden alınan gözlemler.
+
+RH015_RESPONSIVE width=360 scroll=360 charts_fit=true
+RH015_RESPONSIVE width=390 scroll=390 charts_fit=true
+RH015_RESPONSIVE width=768 scroll=768 charts_fit=true
+RH015_RESPONSIVE width=1024 scroll=1024 charts_fit=true
+RH015_RESPONSIVE width=1280 scroll=1280 charts_fit=true
+RH015_RESPONSIVE width=1440 scroll=1440 charts_fit=true

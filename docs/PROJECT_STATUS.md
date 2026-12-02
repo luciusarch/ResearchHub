@@ -28,4 +28,6 @@ RH-013 **VERIFIED**. 29 korumalı ürün işlemi, beş gerçek CALL, dokuz gör�
 
 RH-014 **VERIFIED**. Türkçe React kabuğu ve gerçek kısıtlı Compose oturumu Windows ve bulutta doğrulandı. Özgün Windows’ta dört Playwright testi geçti. 11 yeni Node testi CRLF uyumunu ve gerçek sözleşme değişikliği reddini doğruladı. Benzersiz envanter 308. PR #26 birleşimi ve kapanış uyumluluk CI’ı başarılı. AC-09 **TESTED**, AC-10 **PLANNED**. [Kabul kanıtı](evidence/RH-014.md) · [Windows arşivi](evidence/RH-014/windows/README.md)
 
+RH-015 **TESTED**. Gerçek kısıtlı PostgreSQL 18.6, FastAPI ve Chromium ile canlı panel, iki kullanıcı kapsamı, TRY/USD ve tutarlı proje ilerlemesi doğrulandı. Yetkili görev yazımı PostgreSQL, HTTP ve manuel yenilenen panelde %25,00 → %50,00 gösterdi. Windows kabulü bekliyor. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. [Bulut kabulü](evidence/RH-015.md) · [Windows komutları](evidence/RH-015-windows.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

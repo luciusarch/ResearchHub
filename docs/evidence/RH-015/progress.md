@@ -19,3 +19,7 @@ Recharts proje durumları ve tahsis kullanımı, görünür kesin veri tablolar�
 ## E · Kısıtlı tarayıcı ve canlı değişim
 
 Dört RH-014 ve üç RH-015 Chromium testi geçti. Kısıtlı bağlantılarla iki sentetik hesap, kesin TRY/USD tutarları, altı genişlik ve taklit 503 sonrası gerçek 200 doğrulandı. `sp_update_task_status` commit’i sonrası DB, HTTP ve klavyeyle yenilenen arayüz %25,00 → %50,00 gösterdi. Bir audit kaydı görüldü. İlk koşularda PostgreSQL başlangıç görev durumu, CSS bildirimi ve gizli grafik odağı hataları yeniden üretildi ve düzeltildi. Axe yeniden çalıştırmada sıfır ihlal gösterdi.
+
+## F · İnceleme, kanıt ve teslim
+
+308 taban testi ve 27 yeni test bulutta geçti. 335 benzersiz test, çıktı türleri, erişilebilirlik incelemesi, sekiz Chromium görseli ve paket ölçümü arşivlendi. Üç sağlıklı Compose servisi, PostgreSQL 18.6 katalog sayıları ve `0022_authentication_access` doğrulandı. CI önceki tarayıcı altyapısını yeni senaryolarla paylaşır ve RH-015 gözlemlerini ayrı bir adımda denetler. [Kabul kanıtı](../RH-015.md) · [Windows tekrarı](../RH-015-windows.md)
