@@ -3,6 +3,7 @@ import {
   LayoutDashboard, Settings, ShieldCheck, UsersRound, Wallet, type LucideIcon,
 } from 'lucide-react'
 import { tr, type Role } from '../i18n/tr'
+import { parseId } from '../utils/identifier'
 
 type RouteItem = {
   path: string
@@ -15,13 +16,13 @@ type RouteItem = {
 
 export const navigation = {
   dashboard: { path: '/dashboard', label: tr.nav.dashboard, icon: LayoutDashboard, group: 'workspace' },
-  opportunities: { path: '/opportunities', label: tr.nav.opportunities, icon: BellRing, group: 'workspace', phase: 'RH-016' },
+  opportunities: { path: '/opportunities', label: tr.nav.opportunities, icon: BellRing, group: 'workspace' },
   team: { path: '/team-builder', label: tr.nav.team, icon: UsersRound, group: 'workspace', phase: 'RH-019' },
   projects: { path: '/projects', label: tr.nav.projects, icon: FolderKanban, group: 'workspace', phase: 'RH-017' },
   library: { path: '/library', label: tr.nav.library, icon: BookOpen, group: 'workspace', phase: 'RH-020' },
   mentors: { path: '/mentors', label: tr.nav.mentors, icon: GraduationCap, group: 'workspace', phase: 'RH-020' },
   budgets: { path: '/budgets', label: tr.nav.budgets, icon: Wallet, group: 'workspace', phase: 'RH-018' },
-  applications: { path: '/applications', label: tr.nav.applications, icon: BriefcaseBusiness, group: 'workspace', phase: 'RH-016' },
+  applications: { path: '/applications', label: tr.nav.applications, icon: BriefcaseBusiness, group: 'workspace' },
   analytics: { path: '/analytics', label: tr.nav.analytics, icon: BarChart3, group: 'workspace', phase: 'RH-021' },
   observatory: { path: '/observatory', label: tr.nav.observatory, icon: Database, group: 'system', phase: 'RH-022' },
   admin: { path: '/admin', label: tr.nav.admin, icon: ShieldCheck, group: 'system', phase: 'RH-023', required: ['admin'] },
@@ -34,6 +35,8 @@ export const routeList: readonly RouteItem[] = Object.values(navigation)
 export const paths = {
   login: '/login',
   projectDetail: '/projects/:projectId',
+  opportunityDetail: '/opportunities/:opportunityId',
+  applicationDetail: '/applications/:applicationId',
 }
 
 export function canVisit(route: RouteItem, roles: readonly Role[]) {
@@ -41,6 +44,7 @@ export function canVisit(route: RouteItem, roles: readonly Role[]) {
 }
 
 export function matchNavigation(pathname: string) {
+  const detail = /^\/(projects|opportunities|applications)\/([^/]+)$/.exec(pathname)
+  if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications']
   return routeList.find(({ path }) => path === pathname)
-    ?? (/^\/projects\/[^/]+$/.test(pathname) ? navigation.projects : undefined)
 }
