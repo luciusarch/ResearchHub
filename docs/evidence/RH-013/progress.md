@@ -12,3 +12,7 @@ Commit’i `git log --grep="checkpoint A"` ile bulun. Sonraki adım temel okuma 
 ## B · Temel okuma
 
 Kimlik doğrulama etkin modunda proje, alt koleksiyonlar ve fırsat uçları kaydoldu. Ürün kimlikleri metin ve hatalar RH-012 sözleşmesinde. Kısıtlı PostgreSQL LOGIN’le 2 odaklı test, 2,38 sn. Proje detayında üç skaler hesap, projeler RLS’si, 404 eşdeğerliği, açık fırsat ve sahibine özel görünürlük sınandı. C adımı görev sayfası ve ilk üç komut. [Sözleşme](../../CORE_API.md)
+
+## C · Proje, ekip ve görev komutları
+
+2 odaklı test, 3,05 sn. Ürün HTTP’sinde proje 201, üye 200, görev geçişi 200. Ayrı gözlem bağlantısında lider, üyelik, görev tamamlama zamanı ve audit kayıtları doğrulandı. Hatalı tarih, rol, limit, mükerrer üyelik ve eski beklenen durum reddedildi. İmzalı görev imleci ve tekrar sayfalama doğrulandı.

@@ -2,12 +2,12 @@
 
 from typing import Annotated, Literal
 
-from fastapi import Query
-from pydantic import AwareDatetime
+from fastapi import Query, Response
+from pydantic import AwareDatetime, Field
 
 from app.auth.unit_of_work import AuthenticatedWork
-from .contracts import ID, Money, Page, Paging, Projection, ResourcePath, SearchPage
-from .query import offset_page, one, product_router, visible_project
+from .contracts import ID, Input, InputTime, Money, Page, Paging, Projection, Reference, ResourcePath, SearchPage
+from .query import COMMAND_ERRORS, command, offset_page, one, product_router, visible_project
 
 
 router = product_router("projects")
@@ -114,3 +114,43 @@ def list_milestones(work: AuthenticatedWork, project_id: ResourcePath, query: Pa
         SELECT id, title, due_at, status FROM public.milestones
         WHERE project_id=:id ORDER BY due_at, id
     """, query, id=project)
+
+
+class CreateProject(Input):
+    title: str = Field(min_length=1, max_length=256, pattern=r"^[^\x00]+$")
+    summary: str = Field(min_length=1, max_length=4000, pattern=r"^[^\x00]+$")
+    starts_at: InputTime
+    target_end_at: InputTime | None = None
+    opportunity_id: Reference | None = None
+    independent_team_limit: int | None = Field(default=None, ge=1, le=2147483647)
+
+
+class ProjectCreated(Projection):
+    project_id: ID
+
+
+class AddMember(Input):
+    candidate_id: Reference
+
+
+class MemberAdded(Projection):
+    member_user_id: ID
+
+
+@router.post("/projects", operation_id="create_project", status_code=201, responses=COMMAND_ERRORS)
+def create_project(work: AuthenticatedWork, payload: CreateProject, response: Response) -> ProjectCreated:
+    result = command(work, ProjectCreated, """
+        CALL public.sp_create_project(:title, :summary, CAST(:starts AS timestamptz),
+             CAST(:ends AS timestamptz), CAST(:opportunity AS bigint), CAST(:limit AS integer), NULL)
+    """, title=payload.title, summary=payload.summary, starts=payload.starts_at,
+        ends=payload.target_end_at, opportunity=int(payload.opportunity_id) if payload.opportunity_id else None,
+        limit=payload.independent_team_limit)
+    response.headers["Location"] = f"/api/v1/projects/{result.project_id}"
+    return result
+
+
+@router.post("/projects/{project_id}/members", operation_id="add_project_member", responses=COMMAND_ERRORS)
+def add_member(work: AuthenticatedWork, project_id: ResourcePath, payload: AddMember) -> MemberAdded:
+    return command(work, MemberAdded, """
+        CALL public.sp_add_project_member(CAST(:project AS bigint), CAST(:candidate AS bigint), NULL)
+    """, project=int(project_id), candidate=int(payload.candidate_id))
