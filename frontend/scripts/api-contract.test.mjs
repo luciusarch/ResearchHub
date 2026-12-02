@@ -26,6 +26,7 @@ function fixture(t) {
   return {
     target,
     inventory: join(directory, inventory),
+    openapi: join(directory, openapi),
     run(...args) {
       const result = spawnSync(process.execPath, [checker, ...args], {
         cwd: directory, timeout: 5000, encoding: 'utf8',
@@ -101,4 +102,26 @@ test('explicit generation still emits the committed canonical LF bytes', (t) => 
   const result = sample.run()
   assert.equal(result.status, 0, result.stderr)
   assert.deepEqual(readFileSync(sample.target), Buffer.from(canonical))
+})
+
+test('emits the finite sparse status dictionary type and runtime metadata', (t) => {
+  const sample = fixture(t)
+  assert.equal(sample.run().status, 0)
+  const output = readFileSync(sample.target, 'utf8')
+  assert.match(output, /visible_projects_by_status: Partial<Record<"planning" \| "active" \| "completed" \| "archived", number>>/)
+  assert.ok(output.includes('["visible_projects_by_status",true,["dictionary",["planning","active","completed","archived"],["integer"]]]'))
+  assert.ok(output.includes('["object",[["id",true,["string"]]]') || output.includes('["object",[["project_id",true,["string"]]]]'))
+})
+
+test('rejects an unbounded or mixed dictionary instead of silently emitting an empty object', (t) => {
+  const sample = fixture(t)
+  const document = JSON.parse(readFileSync(sample.openapi, 'utf8'))
+  const status = document.components.schemas.Dashboard.properties.visible_projects_by_status
+  for (const extra of [{ propertyNames: undefined }, { properties: { fixed: { type: 'integer' } } }]) {
+    Object.assign(status, { propertyNames: { enum: ['active'] } }, extra)
+    writeFileSync(sample.openapi, JSON.stringify(document))
+    const result = sample.run('--check')
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Unsupported OpenAPI dictionary shape/)
+  }
 })

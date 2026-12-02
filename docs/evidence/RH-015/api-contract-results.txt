@@ -1,0 +1,12 @@
+RH-015 · Sözleşme denetimi
+
+Özgün get_dashboard_summary, görünür active=1 ve planning=2 cevabını
+Record<string, never> ve ["object",[]] oluşturduğu için reddetti.
+Odaklı Vitest çıkış 1, ApiError invalid_response. Düzeltme sonrası
+aynı vaka ve boş, seyrek, tam, geçersiz sözlük vakaları geçti.
+
+RH015_CONTRACT original=invalid_response finite_dictionary=partial_record
+RH015_CONTRACT operations=31 products=29 auth=2 protected=30 drift=0
+Node sözleşme: 13 geçti, 0 başarısız. Önceki 11 LF/CRLF ve semantik
+drift vakası dahil. Odaklı API Vitest 19 geçti. TypeScript başarılı.
+Backend /info serbest metin sözlüğü, üretilen istemci envanteri dışında.
