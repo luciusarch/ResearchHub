@@ -27,3 +27,9 @@ Kısıtlı Compose ortamında yedi önceki ve üç yeni test geçti. Ayrı RH-01
 ## F · Tam regresyon ve teslim
 
 349 benzersiz test, katalog ve 38 tarayıcı gözlemi arşivlendi. On sentetik ekran görüntüsü görsel olarak incelendi. CI mevcut tarayıcı adımlarını korur ve RH-016 kanıtları için ayrı doğrulayıcı çalıştırır. Windows tek kullanımlık çalışma ağacı ve sabit E commit’i ile paket üretir. [Bulut kabulü](../RH-016.md) · [Windows rehberi](../RH-016-windows.md)
+
+## Windows A · Arşiv ve köken
+
+PR #30, `121da9fe4efd31c489f0d931be9f63d43fc3db7f` olarak main’e birleşti. Uygulama kabulü `cd80cf8`, teslim `1ac3933`, boş CI tetikleyicisi `9af3f92`. İlk fark yalnız belge, kanıt ve CI. Tetikleyici ağacı ve birleşim ağacı teslim ağacıyla aynı. Uygulama CI #46937320508 ve #46938472292 ile tetikleyici CI #46938912443 başarılı. Özgün bulut koşusunda D HEAD ve çalışma ağacındaki E kaynakları kökeni korunuyor.
+
+ZIP 668.149 bayt, SHA-256 `158ebee175eced29e4e93543b3f33e24934e5dce4659f61bd92da10199e91305`. 16 giriş toplam 715.279 bayt. CRC, girdi türleri, güvenli adlar, ayrı SHA-256, UTF-8 ve PNG boyutları doğrulandı.
