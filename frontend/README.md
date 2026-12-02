@@ -15,4 +15,4 @@ Tarayıcı kabulü gerçek PostgreSQL, iki kısıtlı LOGIN ve ayrı Compose pro
 
 `contract:check` eşdeğer LF ve CRLF dosyalarını salt okunur doğrular. Sözleşme kaynağı kasıtlı olarak güncellendiğinde `contract:generate` kanonik LF çıktıyı yazar. [OpenAPI doğrulama kaydı](../docs/evidence/RH-014/contract-closure-results.txt)
 
-RH-015 paneli `/dashboard` altında yetkili API özetini ve grafiklerini gösterir. Panel kabulünü mevcut izole Chromium koşusuna eklemek için `RH015_ACCEPTANCE=1` ayarlanır. [Panel verisi ve sınırları](../docs/DASHBOARD.md)
+RH-015 paneli `/dashboard` altında yetkili API özetini ve grafiklerini gösterir. Panel kabulünü mevcut izole Chromium koşusuna eklemek için `RH015_ACCEPTANCE=1` ayarlanır. [Panel verisi ve sınırları](../docs/DASHBOARD.md) · [Windows kabulü ve yeniden çalıştırma](../docs/evidence/RH-015-windows.md)

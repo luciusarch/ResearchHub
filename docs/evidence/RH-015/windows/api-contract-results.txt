@@ -1,0 +1,30 @@
+
+> researchhub-web@0.1.0 contract:check
+> node scripts/api-contract.mjs --check
+
+RH014_API operations=31 products=29 auth=2 protected=30 drift=0
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs
+
+[32m✔ the committed LF contract passes without a rewrite [90m(77.0277ms)[39m[39m
+[32m✔ the equivalent CRLF contract passes and preserves CRLF bytes [90m(63.1467ms)[39m[39m
+[32m✔ rejects field drift in a CRLF checkout without rewriting it [90m(59.3434ms)[39m[39m
+[32m✔ rejects type drift in a CRLF checkout without rewriting it [90m(57.6542ms)[39m[39m
+[32m✔ rejects enum drift in a CRLF checkout without rewriting it [90m(55.1429ms)[39m[39m
+[32m✔ rejects missing operation drift in a CRLF checkout without rewriting it [90m(64.12ms)[39m[39m
+[32m✔ rejects operation metadata drift in a CRLF checkout without rewriting it [90m(58.9973ms)[39m[39m
+[32m✔ rejects trailing content drift in a CRLF checkout without rewriting it [90m(59.1288ms)[39m[39m
+[32m✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion [90m(205.6397ms)[39m[39m
+[32m✔ rejects a source inventory mismatch even with an exact generated contract [90m(55.0831ms)[39m[39m
+[32m✔ explicit generation still emits the committed canonical LF bytes [90m(58.323ms)[39m[39m
+[32m✔ emits the finite sparse status dictionary type and runtime metadata [90m(59.256ms)[39m[39m
+[32m✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object [90m(102.3538ms)[39m[39m
+[34mℹ tests 13[39m
+[34mℹ suites 0[39m
+[34mℹ pass 13[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 1068.9788[39m
