@@ -23,3 +23,7 @@ Aday projeler eşleşen bağlı fırsat ve planlanan/aktif durumla sunulur. Seç
 ## E · Chromium ve gerçek PostgreSQL kabulü
 
 Kısıtlı Compose ortamında yedi önceki ve üç yeni test geçti. Ayrı RH-016 sentetik üyesi ilk koşuda görülen dashboard kapsam değişikliğini giderdi. İki Playwright grubu arasındaki API yeniden başlatması sürece ait giriş kotasını yalıttı. Ayrıntı gezinme vurgusu düzeltildi. Gerçek 201 sonrasında bir başvuru ve doğru aktör, varlık ve çifte ait bir audit görüldü. Mükerrer ve kapanmış çağrı 409, olağan üye 403 ve kapsam dışı ayrıntı 404. Yapay kayıp yanıtta gerçek upstream 201, bir istek, bir satır ve bir audit. 38 gözlem ve on görsel üretildi. Kısıtlı katalog, Alembic başı ve üç servis sağlığı doğrulandı.
+
+## F · Tam regresyon ve teslim
+
+349 benzersiz test, katalog ve 38 tarayıcı gözlemi arşivlendi. On sentetik ekran görüntüsü görsel olarak incelendi. CI mevcut tarayıcı adımlarını korur ve RH-016 kanıtları için ayrı doğrulayıcı çalıştırır. Windows tek kullanımlık çalışma ağacı ve sabit E commit’i ile paket üretir. [Bulut kabulü](../RH-016.md) · [Windows rehberi](../RH-016-windows.md)

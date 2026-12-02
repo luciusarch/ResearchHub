@@ -137,3 +137,5 @@ RH-013 için mevcut `0022_authentication_access` head kullanılır. Ayrı Compos
 RH-014 tarayıcı kabulü için Node 22.12+ veya 24 ve Playwright Chromium gerekir. Yerleşik geliştirme volume’u dışında test projesi ve geçici hesaplar hazırlanır. `npm --prefix frontend run contract:check` Windows CRLF ve kanonik LF dosyalarını salt okunur doğrular. `npm --prefix frontend run contract:test` geçici kopyalarda sözleşme değişikliği ve çıkış kodu regresyonlarını çalıştırır. [Tarayıcı tekrar üretimi](evidence/RH-014-windows.md) · [Çapraz platform kanıtı](evidence/RH-014/contract-closure-results.txt)
 
 RH-015 için `RH015_ACCEPTANCE=1` aynı izole tarayıcı çalıştırıcısına panel senaryolarını ekler. Kullanılabilir portlar mevcut `RH014_BACKEND_PORT` ve `RH014_FRONTEND_PORT` ayarlarıyla seçilir. [Canlı panel](DASHBOARD.md)
+
+`RH016_ACCEPTANCE=1` mevcut Chromium altyapısına fırsat ve başvuru senaryolarını ekler. Aynı disposable DB üzerinde iki ayrı API süreç ömrü giriş kotasını yalıtır. [Windows ve PowerShell](evidence/RH-016-windows.md)

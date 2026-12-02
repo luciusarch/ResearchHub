@@ -40,3 +40,5 @@ Bearer yalnız Session nesnesinin belleğindedir. Sayfa yenilemesi yeni giriş g
 Ürün ID’leri başında sıfır olmayan pozitif PostgreSQL bigint metnidir ve sayı tipine çevrilmeden sınanır. Para birimi biçimleyicisi tamsayıyı BigInt ve Intl ile, kesri özgün iki hane ile biçimler. `2000000000079.98` → `₺2.000.000.000.079,98`. Sıfır ve eksik değer farklı gösterilir. Tarihler yalnız açık ofset veya Z içeren değerlerden kullanıcının yerel saatine çevrilir. Yeni tarih girdileri açık UTC damgası üretir. Bütçe ve ilerleme için yetkili sunucu görünümü doğruluk kaynağıdır. [Bütçe kararı](architecture/ADR-001.md) · [Sayfalama kararı](architecture/ADR-010.md)
 
 RH-015 ana paneli ayrı yüklenen rota parçasıdır. QueryClient paylaşılır. Panel anahtarı nesil ve işlem ön ekini korur, ayrıca güvenli terminal yanıt türünü ayırır. Para seçimi nesille sıfırlanır. [Canlı panel sorguları](DASHBOARD.md)
+
+RH-016, dört korumalı liste ve ayrıntı rotasında ortak nesil anahtarları, tembel yükleme, güvenli kayıt geri dönüşü ve yazım sonucu mutabakatını kullanır. [Sözleşme](OPPORTUNITIES_APPLICATIONS.md)

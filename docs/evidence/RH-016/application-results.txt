@@ -1,0 +1,4 @@
+Özgün Chromium günlüğünden alınan gözlem satırları.
+
+RH016_READBACK detail=200 list=200 status_filter=submitted project_filter=true visible=true
+RH016_BROWSER chromium=156.0.8078.79 application_mobile_no_overflow=true

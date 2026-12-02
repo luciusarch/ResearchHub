@@ -1,0 +1,4 @@
+Özgün Chromium günlüğünden alınan gözlem satırları.
+
+RH016_SECURITY unauthorized_detail=404 reauth_return=true history_back_forward=true
+RH016_AUTHZ role=ordinary_member ui_blocked=true http=403 code=forbidden rows=0 audit=0

@@ -1,0 +1,5 @@
+Özgün Chromium günlüğünden alınan gözlem satırları.
+
+RH016_DUPLICATE http=409 code=conflict rows=1 audit=1 original_readable=true
+RH016_CLOSED before=open after=closed http=409 code=conflict published=unavailable rows=0 audit=0
+RH016_RECONCILE injected_lost_response=true upstream=201 attempts=1 readback=true rows=1 audit=1

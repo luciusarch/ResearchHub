@@ -19,7 +19,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-013 | Temel API rotaları | RH-006, RH-007, RH-010, RH-012 | P1/L | api/rh-013-core-endpoints | VERIFIED · 29 korumalı ürün işlemi, beş yerel CALL, Windows’ta 20 odaklı test, bulutta 262 benzersiz test ve başarılı PR/main CI. [RH-013 kanıtı](docs/evidence/RH-013.md) | 06–10 |
 | RH-014 | React temeli ve tasarım sistemi | RH-002, RH-013 | P1/M | web/rh-014-design-system | VERIFIED · Gerçek Türkçe oturum, Windows’ta dört Playwright testi, bayt korumalı kanıt ve 11 çapraz platform sözleşme testi. CI başarılı. [RH-014 kanıtı](docs/evidence/RH-014.md) | 10 |
 | RH-015 | Dashboard ve navigasyon | RH-013, RH-014 | P1/M | web/rh-015-dashboard | VERIFIED · Windows ve bulutta gerçek PostgreSQL değişimiyle ilerleme %25,00 → %50,00, kapanış CI başarılı. [RH-015 kanıtı](docs/evidence/RH-015.md) | 07/10 |
-| RH-016 | Fırsat ve başvuru | RH-013, RH-014 | P1/M | web/rh-016-opportunities-applications | Başvuru ve mükerrer/kapalı çağrı akışları | 03/06/10 |
+| RH-016 | Fırsat ve başvuru | RH-013, RH-014 | P1/M | web/rh-016-opportunities-applications | TESTED · Gerçek 201, kayıt ve audit, mükerrer ve kapalı fırsat reddi. Windows kabulü bekleniyor. [RH-016 kanıtı](docs/evidence/RH-016.md) | 03/06/10 |
 | RH-017 | Proje ve temel Kanban | RH-013, RH-014 | P1/L | web/rh-017-workspace | Üye ve görev yazma DB'den geri okunur | 03/06/10 |
 | RH-018 | Bütçe ekranı | RH-013, RH-014 | P1/M | web/rh-018-budget | Onay, ret ve aynı bakiye değerinin görünümü | 06/07/10 |
 | RH-019 | Açıklanabilir ekip önerisi | RH-024 | P2/L | feat/rh-019-team-builder | Doğrulanabilir açık rıza ve geri çekme, yetkili aday kapsamı, iki öneri işlevi, deterministik sıra ve ekran | 08/10 |

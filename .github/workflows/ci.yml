@@ -101,7 +101,7 @@ jobs:
           npm --prefix frontend run contract:test
 
       - name: Verify RH-014 frontend foundation, authentication UX and browser acceptance
-        timeout-minutes: 8
+        timeout-minutes: 10
         run: |
           npm --prefix frontend ci --no-audit --no-fund
           frontend/node_modules/.bin/playwright install --with-deps chromium
@@ -114,10 +114,13 @@ jobs:
             frontend:
               image: $frontend_image
           EOF
-          RH015_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
+          RH016_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
 
       - name: Verify RH-015 live dashboard and database-to-UI acceptance
         run: node frontend/scripts/dashboard-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
+
+      - name: RH-016 opportunity and application workflow acceptance
+        run: node frontend/scripts/opportunity-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: Stop CI services
         if: always()

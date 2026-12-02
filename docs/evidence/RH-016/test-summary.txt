@@ -1,0 +1,42 @@
+RH-016 · Bulut benzersiz test envanteri
+
+Süit                  Taban   Yeni   Geçti   Ölçülen süre
+Pytest / PostgreSQL     258      0     258   225,15 sn
+Vitest                   57     11      68   7,48 sn
+Node sözleşme            13      0      13   2.770,779265 ms
+Playwright Chromium       7      3      10   57,3 sn + 22,8 sn
+Toplam                  335     14     349
+
+Son koşular başarısız 0, hata 0, atlanan 0 ve beklenen başarısız 0.
+Pytest bir StarletteDeprecationWarning bildirdi (httpx ile TestClient).
+npm bir yeni ana sürüm bildirimi verdi. İlk Vitest koşusunda taklit liste
+fazladan ayrıntı alanları gönderdi, bir etiket beklemesi de yanlış metni
+varsaydı. Taklitler gerçek sözleşme ve asenkron hazır olma ile eşlendi.
+İlk tarayıcı koşusu 6 geçti, 4 başarısız. Ayrı sentetik üye ve gruplar
+arası API yeniden başlatması kapsamı ve giriş kotasını yalıttı.
+Tekrarlar benzersiz envantere dahil değildir.
+
+Doğrulama
+- Managed role provisioning ve disposable PostgreSQL 18.6 üzerinde
+  python -m pytest -q --tb=short -o cache_dir=/tmp/rh016-pytest tests
+- npm --prefix frontend test
+- npm --prefix frontend run contract:check
+- npm --prefix frontend run contract:test
+- npm --prefix frontend run build (TypeScript ve Vite)
+- RH016_ACCEPTANCE=1 npm --prefix frontend run test:browser -- <evidence>
+- node frontend/scripts/dashboard-evidence.mjs <evidence>
+- node frontend/scripts/opportunity-evidence.mjs <evidence>
+- python3 docs/tools/validate_foundation.py ve git diff --check
+
+Tarayıcı koşusunda önceden kurulmuş Compose imajları, bağlı güncel
+uygulama kaynakları ve sistem Chromium 156.0.8078.79 kullanıldı.
+Compose config, role provisioning, Alembic upgrade/head/current/check,
+kısıtlı katalog, servis sağlığı ve eski sağlık aktarımı sınandı.
+Bulut koşusu E’nin uygulama ve test kaynaklarıyla çalıştı. İlk commit
+kaydı D (963f1a2) idi ve E hazırlığı çalışma ağacındaydı. Başarılı
+çalışma kaynakları ve testleri cd80cf848a8895541560921406ee778ea0e05625
+commit’inde. Windows kılavuzu bu E commit’ini kullanır.
+
+browser-results, catalog, revision ve services özgün otomasyon çıktısı.
+Diğer gözlem dosyaları browser-results satırlarından türetildi.
+Resimler sentetik hesaplarla aynı koşuda alınan özgün PNG’ler.
