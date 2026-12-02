@@ -19,3 +19,7 @@ Aday projeler eşleşen bağlı fırsat ve planlanan/aktif durumla sunulur. Seç
 ## D · İstemci güvenliği ve regresyon
 
 11 yeni Vitest, önceki 57 testle birlikte geçti. Gerçek sözleşmeye sadık taklitlerle güncel liderlik, sayfalama sınırı, filtre sıfırlama, bigint, yetki reddi, mevcut başvuru, çift tıklama, 201 sonrası okunamayan ayrıntı, 409, kayıp yanıt mutabakatı ve eski oturum cevabı sınandı. TypeScript ve Vite başarılı. E’nin ilk tarayıcı denemesinde ortak sentetik üyelik ve uygulamanın normal giriş sınırı testleri etkiledi. İzolasyon düzeltmesi E’de.
+
+## E · Chromium ve gerçek PostgreSQL kabulü
+
+Kısıtlı Compose ortamında yedi önceki ve üç yeni test geçti. Ayrı RH-016 sentetik üyesi ilk koşuda görülen dashboard kapsam değişikliğini giderdi. İki Playwright grubu arasındaki API yeniden başlatması sürece ait giriş kotasını yalıttı. Ayrıntı gezinme vurgusu düzeltildi. Gerçek 201 sonrasında bir başvuru ve doğru aktör, varlık ve çifte ait bir audit görüldü. Mükerrer ve kapanmış çağrı 409, olağan üye 403 ve kapsam dışı ayrıntı 404. Yapay kayıp yanıtta gerçek upstream 201, bir istek, bir satır ve bir audit. 38 gözlem ve on görsel üretildi. Kısıtlı katalog, Alembic başı ve üç servis sağlığı doğrulandı.
