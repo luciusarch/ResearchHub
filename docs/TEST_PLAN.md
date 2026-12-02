@@ -36,4 +36,4 @@ RH-010 paketi `tests/masking_audit` ile geçici PostgreSQL 18.6 veritabanlarınd
 
 RH-012 odaklı paket, CORS ve gövde sınırı testini varsayılan ortamda ve geçerli 15127 dağıtım origin’iyle ayrı ayrı sınar. Fixture sabit test origin’i tanımlar. Her iki varyant 5173 preflight 200, izin listesi dışındaki origin’ler 400 ve aşırı gövde 413 bekler. Güncel envanter 16 odaklı test. [Kapanış regresyon kaydı](evidence/RH-012/cors-closure-results.txt)
 
-RH-013 `tests/core_api` gerçek kısıtlı LOGIN, 29 korumalı ürün işlemi, beş CALL, yetki ve mahremiyet, ertelenmiş commit hatası, dört HTTP kilit yarışı, Decimal ve görev imleci kapsar. Ayrı Compose duman denetimi TCP kullanır. [Test ve kanıt](evidence/RH-013.md)
+RH-013 `tests/core_api` gerçek kısıtlı LOGIN, 29 korumalı ürün işlemi, beş CALL, yetki ve mahremiyet, ertelenmiş commit hatası, dört HTTP kilit yarışı, Decimal ve görev imlecini kapsar. Windows’ta 20 odaklı test geçti. Ayrı Compose çalışma zamanı denetimi TCP kullanır. 262 benzersiz test tam bulut regresyonunun sayısıdır. [Bulut test ve kanıtı](evidence/RH-013.md) · [Özgün Windows sonuçları](evidence/RH-013/windows/README.md)

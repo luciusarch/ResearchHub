@@ -10,7 +10,8 @@ Taban `9b85d1afaac984160db61c42382a4803076f17ca` ve PR #22/#23 birleşmiş durum
 | D · `b9238e6` | Başvuru, gider onayı ve finans okumaları doğrulandı. |
 | E · `2c01ff3` | Raporlar, kapsamlı alt koleksiyon okumaları ve maskeli profil doğrulandı. |
 | F · `709c194` | Yetki, işlem hataları, bağlantı ve dört HTTP yarışı doğrulandı. |
-| G | Ayrı Compose ağındaki TCP kabulü, regresyon, kanıtlar ve CI adımı. Commit kimliği `git log --grep='checkpoint G'` ile bulunabilir. |
+| G · `9fb9994` | Ayrı Compose ağındaki TCP kabulü, 262 testlik bulut regresyonu, kanıtlar ve CI adımı. |
+| Windows kapanışı | PR #24 `7d860d3` ile birleşti. 15 özgün dosya, 20 odaklı test, gerçek TCP kabulü ve başarılı PR/main CI ile RH-013 VERIFIED. |
 
 [Ürün sözleşmesi](../../CORE_API.md)
 
@@ -37,3 +38,7 @@ Odaklı pakette 20 test, 40,77 sn. Dört HTTP yarışında iki `rh_app` PID’si
 ## G · TCP kabulü, regresyon ve teslim
 
 Ayrı ağda üç sağlıklı Compose servisiyle gerçek HTTP oturumu kullanıldı. Sentetik beş hesabın kimlik bilgileri izole test DB’sinde hazırlandı ve seed parmak izi önce kaydedildi. Komutlar, raporlar, kapsam reddi ve sağlık sonuçları kaydedildi. Paralel başlatılan ayrı `python -O` oturumu ilk toplu koşuda iki fixture’ın paylaşılan test rolü kilidini zaman aşımına uğrattı. Son birleşik koşu seri çalıştırıldı. [Ağ kabulü](runtime-results.txt) · [Regresyon](test-summary.txt) · [Windows kılavuzu](../RH-013-windows.md)
+
+## Windows kabulü
+
+`docs/rh-013-windows-verification` dalı doğrulanmış `main` birleşiminden açıldı. 4.260 baytlık ZIP’in 15 dosyasının CRC, SHA-256, UTF-8/CRLF ve Git blob denetimleri geçti. Odaklı Windows sonucu 20 test ve 19,24 saniye. 16 odaklı kayıt eşleşti, dört yarış yalnız PID alanında farklı. TCP sonucu ve katalog eşleşti. Uygulama ve birleşim CI adımları başarılı. AC-09 TESTED ve AC-10 PLANNED. [Özgün kanıt](windows/README.md) · [Birleşim CI](https://github.com/luciusarch/ResearchHub/actions/runs/46840528673)
