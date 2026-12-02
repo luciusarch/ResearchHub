@@ -22,3 +22,5 @@ OpenAPI üreticisi, durum alanını seyrek `Partial<Record<...>>` ve sonlu anaht
 Bütçe seçimi oturum nesline bağlı yerel durumdur. Para birimleri ayrı ve sunucudan dönen iki ondalıklı dizgeler tablolarda kesin kalır. Yalnız çizim için onaylı pay ve tahsis BigInt alt birimine çevrilir. Oran kullanılabilir grafik aralığına sınırlandırılır ve en yakın baz puana yuvarlanır. Sıfır tahsiste grafik yerine bilgi görünür. Bekleyen tutar tablodaki ayrı satırdır. Kalan tutar sunucu alanından okunur.
 
 İki grafik kesin değer tablosu taşır. Önizlemelerde Türkçe görev durumu, metinsel öncelik, yerel saat ve yetkili proje başlığı vardır. Animasyon kapalı. Sıfır yetkili değerler, boş proje veya bütçe ve ağ hatası ayrı durumlar. İş akışı yazımları ilgili ürün modüllerine bağlıdır.
+
+Windows ve bulutta kısıtlı oturumların yetki kapsamı, TRY/USD değerleri ve klavyeyle yenilenen kanonik ilerleme eşleşti. Üye yalnız bir açık görev görürken yetkili proje toplamı yine 1/4. Liderin yetkili görev durum isteğinden sonra veritabanı, HTTP özeti ve arayüz %25,00’dan %50,00’a geçti. [Windows kabulü](evidence/RH-015/windows/README.md)

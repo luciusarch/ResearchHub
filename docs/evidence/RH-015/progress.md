@@ -29,3 +29,7 @@ Dört RH-014 ve üç RH-015 Chromium testi geçti. Kısıtlı bağlantılarla ik
 `main` tabanı `a1c529a7c45f917bf01d1ba0c3b9d505e6b423d7` ve PR #28 birleşimi doğrulandı. Windows kabul commit’i `e9a957d634f38de9fc07cfa2dc6b262b5c3a622f` ile uygulama teslim commit’i `c88131564b9bcecc9e95c71ed2199868ed3c1631` arasındaki değişiklikler belge, kanıt ve CI ile sınırlı. Önceki bulut koşusunun D HEAD ve E çalışma ağacı kökeni test özetinde kayıtlı. Uygulama PR ve birleşim CI koşuları başarılı. [Uygulama CI](https://github.com/luciusarch/ResearchHub/actions/runs/46894411045) · [Birleşim CI](https://github.com/luciusarch/ResearchHub/actions/runs/46896658296)
 
 ZIP boyutu 747.263 bayt ve SHA-256 değeri `5a3b2924fd406af01517afef751cb427dd5113fc74d5cde0f97a7b9363e243ac`. 14 girdinin toplamı 784.220 bayt. CRC, bireysel SHA-256, güvenli yollar, UTF-8 ve PNG çözümleme doğrulandı. Özgün dosyalar güvenli yollarla çıkarıldı. Git nitelikleri bu dizindeki metin ve PNG baytlarını korur.
+
+## Windows B · Karşılaştırma ve görsel inceleme
+
+Windows’ta 13 Node testi (1068,9788 ms) ve yedi Chromium testi (16,5 sn) geçti. Bulutla 31 tarayıcı işaretinin 29’u aynı, iki fark yalnız Chromium sürümü. PostgreSQL katalog, revizyon ve servis çıktıları bayt düzeyinde aynı. Sekiz PNG senaryolarıyla eşleşti. Canlı görev değişimi, yetki farkı, para birimleri, altı genişlik, axe sınırları ve ilk Docker ağ olayı belgelenmiştir. [Windows envanteri ve inceleme](windows/README.md)

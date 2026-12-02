@@ -85,3 +85,7 @@ Remove-Item -LiteralPath $evidence, $bundle -Recurse
 Kabulde dört eski ve üç yeni Chromium testi, 13 Node sözleşme testi, 16 RH-015 tarayıcı gözlemi ve sekiz dashboard PNG dosyası beklenir. Dağılım `KPI 1`, `PROGRESS 1`, `FINANCE 1`, `AUTHZ 1`, `CHANGE 2`, `BROWSER 2`, `RESPONSIVE 6`, `A11Y 1`, `SECURITY 1`. Değişim satırı PostgreSQL → HTTP → UI zincirinde %25,00 → %50,00, bir audit kaydı ve klavyeyle yenileme göstermelidir. Hata ekranı deneyi tarayıcıda taklit edilen 503 ile başlar ve gerçek 200 ile biter.
 
 ZIP, yukarıdaki altı UTF-8 metin dosyasını ve `screenshots/` altındaki `dashboard-{desktop,mobile,tablet,collapsed,currency,member-no-budget,keyboard,mocked-refresh-error}.png` dosyalarını içerir. Windows kapanışı için üretilen ZIP ile SHA-256 çıktısını saklayın. [Bulut ve kanıt envanteri](RH-015.md)
+
+## Docker içinde npm erişimi
+
+İlk kabul girişiminde frontend imajındaki `npm ci`, tarayıcı başlamadan önce `ECONNRESET` ve `network aborted` bildirdi. Sorun yeniden görülürse frontend Dockerfile’ındaki mevcut sabit Node imajıyla konteyner içinden `npm ping` çalıştırıp npm kayıt sunucusu erişimini denetleyin. Proje sahibinin sonraki denemesi PONG döndürdü ve alınan arşiv başarılı koşuyu belgeledi. Kesin ağ kök nedeni belirlenmedi. Olağan TLS doğrulamasını ve kilitli bağımlılıkları kullanın. [Özgün Windows kabulü ve olay kaydı](RH-015/windows/README.md)
