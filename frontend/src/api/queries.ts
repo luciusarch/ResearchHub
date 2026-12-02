@@ -31,3 +31,18 @@ export async function invalidateAfterWrite(client: QueryClient, generation: numb
     queryKey: namespace(generation, operation),
   })))
 }
+
+export async function invalidateApplication(client: QueryClient, generation: number, projectId: string, applicationId: string) {
+  const projectMatch = { path: { project_id: projectId } }
+  const applicationMatch = { path: { application_id: applicationId } }
+  const entries = [
+    client.invalidateQueries({ queryKey: namespace(generation, 'list_applications'), predicate: ({ queryKey }) => {
+      const filter = queryKey[3] as OperationInput<'list_applications'> | undefined
+      return !filter?.query?.project_id || filter.query.project_id === projectId
+    } }),
+    client.invalidateQueries({ queryKey: [...namespace(generation, 'get_application'), applicationMatch] }),
+    client.invalidateQueries({ queryKey: [...namespace(generation, 'get_project'), projectMatch] }),
+    client.invalidateQueries({ queryKey: [...namespace(generation, 'get_project_success'), projectMatch] }),
+  ]
+  await Promise.all(entries)
+}

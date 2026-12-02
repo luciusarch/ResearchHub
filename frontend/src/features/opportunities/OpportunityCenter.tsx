@@ -10,6 +10,7 @@ import { formatDate } from '../../utils/format'
 import { parseId } from '../../utils/identifier'
 import { Pagination, ReadState, useOffsets } from './controls'
 import { PAGE_SIZE, pageNext, searchValue, workflowRead, type WorkflowSession } from './data'
+import { ApplicationSubmission } from '../applications/ApplicationSubmission'
 import './workflow.css'
 
 const scopeNames = { published: 'Yayımlanan fırsatlar', owned: 'Sorumlu olduğum fırsatlar' }
@@ -91,6 +92,8 @@ function OpportunityDetail({ auth, id, scope }: { auth: WorkflowSession; id: str
         <div><h2>Uygunluk koşulları</h2><p>{scope === 'owned' && item.eligibility_text ? item.eligibility_text : 'Bu kapsamda uygunluk koşullarının ayrıntısı sunulmuyor.'}</p></div>
       </Card>
     </> : <><PageHeader title="Fırsat ayrıntısı" /><Card><ReadState kind={query.isError ? 'error' : query.data?.kind} missing="Fırsat bu kapsamda kullanılamıyor." retry={refresh} /></Card></>}
+    {scope === 'published' &&
+      <ApplicationSubmission key={id} auth={auth} opportunity={item} available={!!item && !query.isFetching} refreshOpportunity={refresh} />}
   </>
 }
 

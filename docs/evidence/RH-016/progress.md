@@ -11,3 +11,7 @@ Planlanan tarayıcı deneyi kısıtlı LOGIN, yalıtılmış sentetik ilişkiler
 ## B · Fırsat Merkezi
 
 Yayımlanan ve koordinatörün sahip olduğu kapsamlar ayrıldı. Başlık/düzenleyen araması, kesin kategori alanı ve 12 satırlık ofset sayfalama sunucuya bağlı. Ayrıntılar kanonik kimliği denetliyor. Yayın kapsamındaki NULL alanlar için açıklama var. TypeScript denetimi geçti. Başvuru adımları C’de.
+
+## C · Başvuru ve kayıt takibi
+
+Aday projeler eşleşen bağlı fırsat ve planlanan/aktif durumla sunulur. Seçimde etkin üyelik sayfası ve projeye filtrelenmiş başvuru okunur. Onaydan sonra güncel proje, üyelik ve mevcut başvuru tekrar denetlenir. Yazım yalnız ilgili proje kimliği ve boş nesneyle yapılır. 201 sonrası gerçek kayıt okunur. Başvuru listesi, durum ve proje filtresi, ayrıntı ve korunmuş kimlik geri dönüşü uygulandı. TypeScript denetimi geçti.
