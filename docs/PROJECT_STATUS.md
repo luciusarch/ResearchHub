@@ -26,4 +26,6 @@ RH-012 **VERIFIED**. Windows ve bulutta ayrı kısıtlı PostgreSQL LOGIN’ler,
 
 RH-013 **VERIFIED**. 29 korumalı ürün işlemi, beş gerçek CALL, dokuz görünüm ve üç hesap işlevi kısıtlı PostgreSQL 18.6 bağlantısında doğrulandı. Windows’ta 20 odaklı test ve gerçek TCP kabulü, bulutta 262 benzersiz test geçti. Dört HTTP yarışında bir commit, bir 409 ve tek audit görüldü. PR #24 ve `main` birleşim CI’ı başarılı. AC-09 **TESTED** ve AC-10 **PLANNED**. [Ürün sözleşmesi](CORE_API.md) · [Windows ve bulut kanıtı](evidence/RH-013.md)
 
+RH-014 **TESTED**. Türkçe React kabuğu, yerel modal gezinme, gerçek kısıtlı Compose oturumu ve tipli `/api/v1` istemcisi doğrulandı. 258 backend, 35 Vitest ve dört Chromium testi geçti. Windows kapanışı açık. AC-09 **TESTED**, AC-10 **PLANNED**. [Bulut kanıtı](evidence/RH-014.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

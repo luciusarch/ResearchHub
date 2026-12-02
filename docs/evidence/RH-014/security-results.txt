@@ -1,0 +1,7 @@
+RH014_SECURITY cookies=0 local=0 session=0 indexeddb=0 history_bearer=false
+
+Vitest kapsamı, başarılı son koşudan türetilen özet
+- session.test.ts ve App.test.tsx: auth/me doğrulaması, hatalı/limitli giriş, oturum süresi, 401/403 ayrımı, rol ve dönüş yolu.
+- client.test.ts: same-origin, yönlendirme hatası, güvenli hata gövdesi, abort/time-out, eski 200/401 ve nesil, mutasyon tekrarının kapalı olması.
+- format.test.ts: tam bigint, büyük Decimal, nullable ve saat dilimi.
+Axe incelemesi: hesap düğmesinin görünen metni ile erişilebilir adı arasında fark ölçüldü. Doğal düğme metni ve görsel avatar işaretiyle düzeltildi.

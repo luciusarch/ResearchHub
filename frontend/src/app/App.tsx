@@ -1,0 +1,69 @@
+import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { useAuthentication } from '../auth/AuthProvider'
+import { AppShell } from '../components/layout/AppShell'
+import { buttonClass } from '../components/ui/controls'
+import { DataState } from '../components/ui/surfaces'
+import { tr } from '../i18n/tr'
+import { parseId } from '../utils/identifier'
+import { AccessDenied, Dashboard, ModulePage, NotFound } from '../pages/Foundation'
+import { Login } from '../pages/Login'
+import { Settings } from '../pages/Settings'
+import { SystemStatus } from '../pages/SystemStatus'
+import { canVisit, navigation, paths, routeList } from '../routes/navigation'
+import { safeReturnPath } from '../routes/returnPath'
+
+function Protected() {
+  const { session, state } = useAuthentication()
+  const { pathname } = useLocation()
+  if (state.phase === 'authenticating' || state.phase === 'verifying') {
+    return <main className="standalone-state"><DataState state="loading" /></main>
+  }
+  if (state.phase !== 'authenticated') return <Navigate to={paths.login} replace state={{ returnTo: safeReturnPath(pathname) }} />
+  return <AppShell key={state.identity.id} viewer={state.identity} logout={session.logout}><Outlet /></AppShell>
+}
+
+function Home() {
+  const { state } = useAuthentication()
+  return state.phase === 'authenticated' ? <Dashboard name={state.identity.display_name} /> : null
+}
+
+function Module({ route }: { route: (typeof routeList)[number] }) {
+  const { state } = useAuthentication()
+  return state.phase === 'authenticated' && canVisit(route, state.identity.roles) ? <ModulePage route={route} /> : <AccessDenied />
+}
+
+function Project() {
+  const { projectId } = useParams()
+  return parseId(projectId) ? <ModulePage route={navigation.projects} /> : <NotFound href={navigation.projects.path} />
+}
+
+function Health() {
+  const { state } = useAuthentication()
+  return <>
+    <SystemStatus />
+    <div className="health-return"><Link className={buttonClass('outline')}
+      to={state.phase === 'authenticated' ? navigation.dashboard.path : paths.login}>
+      {state.phase === 'authenticated' ? tr.nav.dashboard : tr.login}
+    </Link></div>
+  </>
+}
+
+function Unknown() {
+  const { state } = useAuthentication()
+  return <main><NotFound href={state.phase === 'authenticated' ? navigation.dashboard.path : paths.login} /></main>
+}
+
+export function App() {
+  return <Routes>
+    <Route path="/" element={<Navigate replace to={navigation.dashboard.path} />} />
+    <Route path={paths.login} element={<Login />} />
+    <Route path={navigation.health.path} element={<Health />} />
+    <Route element={<Protected />}>
+      <Route path={navigation.dashboard.path} element={<Home />} />
+      <Route path={navigation.settings.path} element={<Settings />} />
+      <Route path={paths.projectDetail} element={<Project />} />
+      {routeList.filter(({ phase }) => phase).map((route) => <Route key={route.path} path={route.path} element={<Module route={route} />} />)}
+    </Route>
+    <Route path="*" element={<Unknown />} />
+  </Routes>
+}

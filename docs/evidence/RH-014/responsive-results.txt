@@ -1,0 +1,6 @@
+RH014_RESPONSIVE width=360 scroll=360 navigation=drawer
+RH014_RESPONSIVE width=390 scroll=390 navigation=drawer
+RH014_RESPONSIVE width=768 scroll=768 navigation=drawer
+RH014_RESPONSIVE width=1024 scroll=1024 navigation=sidebar
+RH014_RESPONSIVE width=1280 scroll=1280 navigation=sidebar
+RH014_RESPONSIVE width=1440 scroll=1440 navigation=sidebar

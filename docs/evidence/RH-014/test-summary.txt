@@ -1,0 +1,24 @@
+RH-014 Linux bulut kabulü · Türetilmiş test özeti
+
+Önceki benzersiz envanter: 258 backend + 4 Vitest = 262
+Yeni envanter: 0 backend + 31 Vitest + 4 Playwright = 35
+Son benzersiz envanter: 258 backend + 35 Vitest + 4 Playwright = 297
+Son toplam: 297 geçti, 0 failed, 0 errors, 0 skipped, 0 xfailed
+
+İlk backend koşusu: 15 failed, 97 passed, 3 warnings, 146 errors in 138.11s
+Neden: İzole kümede provision_roles.sql ön koşulu eksikti.
+
+Rol hazırlığı sonrası son seri backend, pytest -q --tb=short tests:
+258 passed, 2 warnings in 201.16s (0:03:21)
+Uyarılar: Starlette TestClient/httpx deprecation ve salt okunur bind nedeniyle pytest cache.
+
+Son Vitest, npm test: 7 test dosyası, 35 passed, 4.42s, uyarı yok.
+Eski 4 sağlık testi dahil. HTTP fixture ve bileşen testleri taklit yanıtlarla.
+
+Playwright: Dört gerçek Chromium testi geçti, 11.7s, uyarı yok.
+Chromium 156.0.8078.79, ayrı Compose TCP, PostgreSQL 18.6 ve kısıtlı LOGIN.
+Önceki inceleme koşularındaki tek axe hata türü label-content-name-mismatch.
+Altı viewport, dört axe taraması, sekiz görsel. Ayrı kontrast ölçümleri mevcut.
+
+Compose config --quiet, Alembic current --check-heads / check ve üç servis sağlığı: başarılı.
+TypeScript, Vite üretim derlemesi ve OpenAPI drift kontrolü: başarılı.

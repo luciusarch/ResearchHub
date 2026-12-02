@@ -1,0 +1,17 @@
+RH014_A11Y view=login-desktop violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_A11Y view=shell-desktop violations=0 rules=- passes=17 incomplete=1 review=color-contrast
+RH014_A11Y view=login-mobile violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_A11Y view=mobile-drawer violations=0 rules=- passes=13 incomplete=0 review=-
+
+Türetilmiş WCAG sRGB kontrast ölçümleri
+RH014_A11Y contrast=ink-paper foreground=#162841 background=#fff ratio=14.85:1
+RH014_A11Y contrast=muted-surface foreground=#526580 background=#f4f7fb ratio=5.53:1
+RH014_A11Y contrast=primary-text foreground=#fff background=#2563eb ratio=5.17:1
+RH014_A11Y contrast=teal-accent-on-paper foreground=#0d9488 background=#fff ratio=3.74:1
+RH014_A11Y contrast=teal-text-on-paper foreground=#0b6b62 background=#fff ratio=6.38:1
+RH014_A11Y contrast=teal-text-on-soft foreground=#0b6b62 background=#e9f6f3 ratio=5.75:1
+RH014_A11Y contrast=error-text-on-soft foreground=#ad2831 background=#fff1f2 ratio=6.12:1
+RH014_A11Y contrast=focus-on-paper foreground=#1d4ed8 background=#fff ratio=6.70:1
+RH014_A11Y contrast=sidebar-on-navy foreground=#d7e4f5 background=#102745 ratio=11.66:1
+RH014_A11Y contrast=sidebar-active foreground=#fff background=#234b83 ratio=8.73:1
+RH014_A11Y contrast=login-tagline foreground=#93dfd0 background=#102745 ratio=9.80:1

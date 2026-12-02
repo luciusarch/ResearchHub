@@ -227,3 +227,7 @@ __marimo__/
 !.env.example
 node_modules/
 *.tsbuildinfo
+
+# Playwright outputs may contain local test context.
+frontend/test-results/
+frontend/playwright-report/

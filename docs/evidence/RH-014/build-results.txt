@@ -1,0 +1,6 @@
+RH014_BUILD typecheck=pass vite=pass
+vite v7.3.8 building client environment for production...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-Dhxsgp8j.css   23.99 kB │ gzip:   6.23 kB
+dist/assets/index-BFRRMyTw.js   344.97 kB │ gzip: 107.79 kB
+✓ built in 3.06s
