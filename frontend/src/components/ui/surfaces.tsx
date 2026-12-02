@@ -25,7 +25,7 @@ const states = {
   loading: { icon: LoaderCircle, heading: tr.loading },
   error: { icon: AlertCircle, heading: 'Veriler alınamadı.' },
   empty: { icon: Inbox, heading: tr.empty },
-  denied: { icon: ShieldOff, heading: tr.denied },
+  denied: { icon: ShieldOff, heading: tr.forbidden },
 } satisfies Record<string, { icon: LucideIcon; heading: string }>
 
 export function DataState({ state, message, retry }: {

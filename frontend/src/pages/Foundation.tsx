@@ -44,7 +44,7 @@ export function ModulePage({ route }: { route: NonNullable<ReturnType<typeof mat
 
 export function AccessDenied() {
   return <><PageHeader title={tr.denied} />
-    <Card><DataState state="denied" message={tr.forbidden} />
+    <Card><DataState state="denied" />
       <Link className={buttonClass('outline')} to={navigation.dashboard.path}>{tr.nav.dashboard}</Link>
     </Card>
   </>

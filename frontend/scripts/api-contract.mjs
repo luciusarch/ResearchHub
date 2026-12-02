@@ -51,6 +51,7 @@ const api = selected.map(({ path, method, operation }) => {
   const paramType = (entries) => properties(entries.map((p) => [p.name, p.required, p.schema]))
   return {
     id: operation.operationId,
+    statuses: Object.keys(operation.responses),
     requestType: [
       pathParams.length && `path: ${paramType(pathParams)}`,
       queryParams.length && `query?: ${paramType(queryParams)}`,
@@ -62,7 +63,9 @@ const api = selected.map(({ path, method, operation }) => {
   }
 })
 if (api.length !== 31 || api.filter(({ secured }) => secured).length !== 30 || !Array.isArray(inventory.operations)
-  || api.some(({ id }) => !inventory.operations.some((entry) => entry.operation_id === id))) {
+  || api.some(({ id, metadata: [method, path], statuses, secured }) => !inventory.operations.some((entry) =>
+    entry.operation_id === id && entry.method === method && entry.path === path && entry.authenticated === secured
+      && JSON.stringify(entry.statuses) === JSON.stringify(statuses)))) {
   throw new Error('Unexpected inventory of products or authentication operations')
 }
 output.push('', 'export type ApiSchemas = {')

@@ -10,6 +10,7 @@ export function UserMenu({ viewer, logout }: { viewer: Viewer; logout: () => voi
   const [open, setOpen] = useState(false)
   const disclosure = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
+  const roleText = viewer.roles.map((role) => tr.roles[role]).join(' · ')
   const initials = viewer.display_name.trim().split(/\s+/).slice(0, 2)
     .map((part) => Array.from(part)[0]?.toLocaleUpperCase('tr-TR')).join('')
   useEffect(() => {
@@ -26,16 +27,17 @@ export function UserMenu({ viewer, logout }: { viewer: Viewer; logout: () => voi
     onKeyDown={(event) => {
       if (event.key === 'Escape' && open) { setOpen(false); toggle.current?.focus() }
     }}>
-    <button ref={toggle} type="button" className="user-toggle" aria-label={tr.account}
-      aria-expanded={open} aria-controls="user-disclosure" onClick={() => setOpen(!open)}>
-      <span className="avatar" aria-hidden="true">{initials}</span>
+    <button ref={toggle} type="button" className="user-toggle"
+      aria-expanded={open} aria-controls={open ? 'user-disclosure' : undefined} onClick={() => setOpen(!open)}>
+      <span className="avatar" aria-hidden="true" data-initials={initials} />
       <span className="user-summary"><strong>{viewer.display_name}</strong>
-        <span>{viewer.roles.map((role) => tr.roles[role]).join(' · ')}</span></span>
+        <span>{roleText}</span></span>
+      <span className="sr-only">{tr.account}</span>
       <ChevronDown aria-hidden="true" size={16} />
     </button>
     {open && <div id="user-disclosure" className="user-disclosure">
       <strong>{viewer.display_name}</strong>
-      <p>{viewer.roles.map((role) => tr.roles[role]).join(' · ')}</p>
+      <p>{roleText}</p>
       <Link to={navigation.settings.path} onClick={() => setOpen(false)}><Settings size={17} aria-hidden="true" />{tr.nav.settings}</Link>
       <button type="button" onClick={logout}><LogOut size={17} aria-hidden="true" />{tr.logout}</button>
     </div>}

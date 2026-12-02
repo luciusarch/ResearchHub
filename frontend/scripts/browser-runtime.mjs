@@ -1,0 +1,139 @@
+import { randomBytes } from 'node:crypto'
+import { spawnSync } from 'node:child_process'
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../..', import.meta.url))
+const frontend = join(root, 'frontend')
+const run = randomBytes(6).toString('hex')
+const project = `rh014-${run}`
+const output = resolve(process.argv[2] ?? join(tmpdir(), `${project}-evidence`))
+mkdirSync(output, { recursive: true })
+const scratch = mkdtempSync(join(tmpdir(), `${project}-`))
+const composeEnv = join(scratch, 'compose.env')
+writeFileSync(composeEnv, '', { encoding: 'utf8', mode: 0o600 })
+
+function port(name, fallback) {
+  const value = Number(process.env[name] ?? fallback)
+  if (!Number.isInteger(value) || value < 1024 || value > 65535) throw new Error('Invalid acceptance port')
+  return String(value)
+}
+
+const env = {
+  ...process.env,
+  APP_ENV: 'development',
+  POSTGRES_DB: `researchhub_seed_rh013_${run}`,
+  POSTGRES_USER: 'researchhub',
+  POSTGRES_PASSWORD: randomBytes(32).toString('base64url'),
+  RH_APP_PASSWORD: randomBytes(32).toString('base64url'),
+  RH_CREDENTIALS_PASSWORD: randomBytes(32).toString('base64url'),
+  RH_AUTH_SIGNING_KEY: randomBytes(32).toString('base64url'),
+  BACKEND_PORT: port('RH014_BACKEND_PORT', 18025),
+  FRONTEND_PORT: port('RH014_FRONTEND_PORT', 15139),
+  VITE_API_BASE_URL: '',
+  ALLOWED_ORIGINS: JSON.stringify([
+    `http://127.0.0.1:${port('RH014_FRONTEND_PORT', 15139)}`,
+    `http://localhost:${port('RH014_FRONTEND_PORT', 15139)}`,
+  ]),
+}
+
+const reuse = process.env.RH014_COMPOSE_OVERRIDE
+const base = ['compose', '--env-file', composeEnv, '-p', project, '-f', 'compose.yaml']
+if (reuse) base.push('-f', resolve(reuse))
+const runtime = [...base, '-f', 'compose.runtime.yaml']
+const secrets = [env.POSTGRES_PASSWORD, env.RH_APP_PASSWORD, env.RH_CREDENTIALS_PASSWORD, env.RH_AUTH_SIGNING_KEY]
+const psql = ['exec', '-T', 'db', 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', env.POSTGRES_USER, '-d', env.POSTGRES_DB]
+const alembic = ['exec', '-T', 'backend', 'alembic', '-c', '../database/alembic.ini']
+
+function redact(value) {
+  let text = value ?? ''
+  for (const secret of secrets) text = text.split(secret).join('[redacted]')
+  return text.replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, '[redacted]')
+}
+
+function call(description, command, args, options = {}) {
+  const result = spawnSync(command, args, {
+    cwd: root, env, encoding: 'utf8', timeout: 180_000, maxBuffer: 6_000_000, ...options,
+  })
+  if (result.status !== 0) {
+    const detail = options.privateResult ? '' : redact(result.stderr || result.stdout).slice(-2800)
+    throw new Error(`${description} failed (${result.error?.code ?? result.status})\n${detail}`)
+  }
+  return result.stdout
+}
+
+const docker = (stage, args, options) => call(stage, 'docker', args, options)
+function note(file, text) {
+  writeFileSync(join(output, file), redact(text), 'utf8')
+}
+
+try {
+  note('commit.txt', call('Record checked-out commit', 'git', ['rev-parse', 'HEAD']))
+  docker('Compose configuration', [...base, 'config', '--quiet'])
+  docker('Isolated bootstrap', [...base, 'up', ...(reuse ? ['--no-build'] : ['--build']), '-d', '--wait', '--wait-timeout', '120'])
+  docker('Manage fixture roles', [...base, ...psql], { input: readFileSync(join(root, 'database/provision_roles.sql'), 'utf8') })
+  docker('Install existing migrations', [...base, ...alembic, 'upgrade', 'head'])
+  const revision = docker('Check migration head', [...base, ...alembic, 'current', '--check-heads'])
+  const drift = docker('Check schema drift', [...base, ...alembic, 'check'])
+  if (!revision.includes('0022_authentication_access (head)') || !drift.includes('No new upgrade operations detected.')) {
+    throw new Error('Unexpected migration state')
+  }
+  note('revision.txt', revision + drift)
+  docker('Prepare synthetic identities', [
+    ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
+    'backend', 'python', '-m', 'core_api.runtime_smoke', 'prepare', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
+  ], { privateResult: true })
+  const fixture = docker('Read private browser fixture', [...base, 'exec', '-T', 'backend', 'cat', '/tmp/rh014-fixture.json'],
+    { privateResult: true })
+  const state = join(scratch, 'identity.json')
+  const parsed = JSON.parse(fixture)
+  for (const actor of Object.values(parsed.actors)) secrets.push(actor.password, actor.email)
+  writeFileSync(state, fixture, { mode: 0o600 })
+  chmodSync(state, 0o600)
+  docker('Remove container fixture credentials', [...base, 'exec', '-T', 'backend', 'rm', '/tmp/rh014-fixture.json'])
+  docker('Enable restricted synthetic logins', [...base, ...psql], {
+    input: `ALTER ROLE rh_app LOGIN PASSWORD '${env.RH_APP_PASSWORD}';\n`
+      + `ALTER ROLE rh_credential_reader LOGIN PASSWORD '${env.RH_CREDENTIALS_PASSWORD}';\n`,
+    privateResult: true,
+  })
+  docker('Restricted Compose configuration', [...runtime, 'config', '--quiet'])
+  docker('Start restricted runtime', [...runtime, 'up', '--no-build', '-d', '--wait', '--wait-timeout', '100'])
+
+  const catalog = docker('Inspect runtime catalog', [...runtime, ...psql],
+    { input: readFileSync(join(root, 'database/inspect_authentication.sql'), 'utf8') })
+  for (const expected of ['PostgreSQL 18.6', 'rh_app|t|f|f|f|f|f|f', 'rh_credential_reader|t|f|f|f|f|f|f',
+    'force_rls_tables\n20', 'policies\n71', 'indexes\n33', 'business_procedures\n5', 'reporting_views\n9',
+    'canonical_business_functions\n5']) {
+    if (!catalog.replaceAll('\r\n', '\n').includes(expected)) throw new Error('Unexpected restricted catalog')
+  }
+  note('catalog.txt', catalog)
+  const health = docker('Check three healthy services', [...runtime, 'ps', '--format', '{{.Service}} {{.Health}}'])
+  if (!['backend', 'db', 'frontend'].every((service) => health.split(/\r?\n/).includes(`${service} healthy`))) {
+    throw new Error('Expected three healthy Compose services')
+  }
+  note('services.txt', health)
+
+  const browserEnv = {
+    ...process.env, RH014_BASE_URL: `http://127.0.0.1:${env.FRONTEND_PORT}`,
+    RH014_FIXTURE_FILE: state, RH014_EVIDENCE_DIR: output, RH014_PROJECT: project,
+    RH014_DATABASE: env.POSTGRES_DB, RH014_TEST_OUTPUT: join(scratch, 'playwright'),
+  }
+  delete browserEnv.NO_COLOR
+  const report = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test'], {
+    cwd: frontend, encoding: 'utf8', timeout: 150_000, maxBuffer: 5_000_000, env: browserEnv,
+  })
+  const summary = redact((report.stdout ?? '') + (report.stderr ?? '')).replace(/\x1b\[[\d;]*[A-Za-z]/g, '')
+  note('browser-results.txt', summary)
+  process.stdout.write(summary)
+  if (report.status !== 0) throw new Error(`Isolated browser acceptance failed (${report.error?.code ?? report.status})`)
+  console.log(`RH014_BROWSER project=${project} evidence=${output}`)
+} catch (error) {
+  console.error(redact(error.message))
+  process.exitCode = 1
+} finally {
+  try { docker('Remove isolated browser containers and volume', [...base, 'down', '--volumes']) }
+  catch (error) { console.error(redact(error.message)); process.exitCode = 1 }
+  rmSync(scratch, { recursive: true, force: true })
+}

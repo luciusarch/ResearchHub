@@ -35,7 +35,7 @@ test('protects deep links and restores an allowed route with verified identity',
   expect(screen.getByTestId('location').textContent).toBe('/projects/9007199254740999')
   expect(screen.getByText('Öğrenci · Değerlendirici')).toBeTruthy()
   expect(screen.queryByRole('link', { name: 'Yönetim' })).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Hesap menüsü' }))
+  fireEvent.click(screen.getByRole('button', { name: /Hesap menüsü/ }))
   fireEvent.click(screen.getByRole('button', { name: 'Oturumu kapat' }))
   await screen.findByRole('heading', { name: 'Oturum aç' })
   expect(screen.queryByText('Sentetik Kullanıcı')).toBeNull()

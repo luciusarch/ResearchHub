@@ -18,3 +18,7 @@ Giriş ve öz kimlik işlemleri, yalnız bellek oturumu, süre sonu, 401, güven
 ## D · İstemci sözleşmesi ve izolasyon
 
 Çevrimdışı OpenAPI üretimi 29 ürün ve iki kimlik işlemi ile 30 bearer sözleşmesini doğruladı. 33 Vitest geçti. Aynı origin, eski 200/401 yanıtları, bekleyen isteğin iptali, güncel rol değişimi, bigint, Decimal metin ve mutasyon tekrar politikası sınandı. PostgreSQL’de rol hazırlığı sonrasında seri 258 backend testi geçti. İlk çalıştırmanın eksik rol hazırlığı izole test kurulumuna aitti.
+
+## E · Chromium ve kritik inceleme
+
+İzole Compose, kısıtlı PostgreSQL LOGIN, head/drift ve üç servis sağlığı doğrulandı. Chromium 156.0.8078.79 üzerinde dört test 11,7 sn’de geçti. Altı genişlikte yatay taşma yok. Axe hesap düğmesi adlandırma hatası doğal düğme metniyle giderildi. Mobil giriş başlığı görsel inceleme sonrası içerik yüksekliğine bağlandı. Dört axe taramasında sıfır ihlal, üç otomatik kontrast inceleme notu. Son Vitest 35 geçti. [Tarayıcı](browser-results.txt) · [Erişilebilirlik](accessibility-results.txt)
