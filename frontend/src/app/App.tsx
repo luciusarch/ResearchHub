@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { useAuthentication } from '../auth/AuthProvider'
 import { AppShell } from '../components/layout/AppShell'
@@ -5,7 +6,7 @@ import { buttonClass } from '../components/ui/controls'
 import { DataState } from '../components/ui/surfaces'
 import { tr } from '../i18n/tr'
 import { parseId } from '../utils/identifier'
-import { AccessDenied, Dashboard, ModulePage, NotFound } from '../pages/Foundation'
+import { AccessDenied, ModulePage, NotFound } from '../pages/Foundation'
 import { Login } from '../pages/Login'
 import { Settings } from '../pages/Settings'
 import { SystemStatus } from '../pages/SystemStatus'
@@ -22,9 +23,14 @@ function Protected() {
   return <AppShell key={state.identity.id} viewer={state.identity} logout={session.logout}><Outlet /></AppShell>
 }
 
+const Dashboard = lazy(() => import('../features/dashboard/DashboardPage'))
+
 function Home() {
-  const { state } = useAuthentication()
-  return state.phase === 'authenticated' ? <Dashboard name={state.identity.display_name} /> : null
+  const { session, state } = useAuthentication()
+  if (state.phase !== 'authenticated') return null
+  return <Suspense fallback={<DataState state="loading" />}>
+    <Dashboard key={state.generation} session={session} generation={state.generation} name={state.identity.display_name} />
+  </Suspense>
 }
 
 function Module({ route }: { route: (typeof routeList)[number] }) {

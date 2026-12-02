@@ -1,0 +1,17 @@
+Tarayıcı günlüğünden alınan gözlemler.
+
+RH015_A11Y view=dashboard violations=0 passes=16 incomplete=color-contrast
+
+Hesaplanmış CSS kontrast örnekleri (WCAG bağıl parlaklık formülü).
+#526580 / #ffffff: 5.95:1, grafik sayısal ekseni ve ikincil metin.
+#162841 / #ffffff: 14.85:1, grafik kategori metni.
+#2563eb / #ffffff: 5.17:1, proje durum çubuğu.
+#0b6b62 / #f4f9f8: 6.00:1, finans başlığı.
+#0b6b62 / #cee8e2: 4.94:1, onaylanan ve kullanılabilir grafik bölümleri.
+#19459d / #ffffff: 8.83:1, panel bağlantısı.
+#1d4ed8 / #f4f7fb: 6.24:1, klavye odak sınırı.
+#2563eb / #d8e2ee: 3.95:1, proje çubuğu ve grafik kılavuzu.
+
+Axe color-contrast inceleme gerektiren sonuç döndürdü. Yukarıdaki
+seçili çiftler ve görünür odak incelendi. Bu sonuç tam WCAG denetimi
+ve başka bir tarayıcı motoru kabulü yerine geçmez.

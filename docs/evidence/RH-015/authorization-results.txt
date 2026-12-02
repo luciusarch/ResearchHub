@@ -1,0 +1,4 @@
+Tarayıcı günlüğünden alınan gözlemler.
+
+RH015_AUTHZ leader_projects=2 member_projects=1 leader_tasks=3 member_tasks=1 member_budgets=0
+RH015_SECURITY logout_clears_private=true next_actor_no_prior_finance=true

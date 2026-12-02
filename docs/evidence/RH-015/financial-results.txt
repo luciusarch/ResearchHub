@@ -1,0 +1,3 @@
+Tarayıcı günlüğünden alınan gözlemler.
+
+RH015_FINANCE TRY_allocated=100.00 TRY_approved=57.75 TRY_pending=2000000000079.98 TRY_remaining=42.25 USD_remaining=250.00

@@ -7,6 +7,18 @@ const { paths, components } = JSON.parse(readFileSync(source, 'utf8'))
 const output = ['// Generated from docs/evidence/RH-013/openapi.json. Run npm run contract:generate.']
 
 const literal = (value) => JSON.stringify(value)
+function dictionaryKeys(schema) {
+  const { propertyNames, additionalProperties, properties, required } = schema
+  if (!propertyNames && typeof additionalProperties !== 'object' && additionalProperties !== true) return
+  const keys = propertyNames?.enum
+  if (schema.type !== 'object' || properties || required || !additionalProperties || typeof additionalProperties !== 'object'
+    || Object.keys(propertyNames ?? {}).length !== 1 || !Array.isArray(keys) || !keys.length
+    || keys.some((key) => typeof key !== 'string') || new Set(keys).size !== keys.length) {
+    throw new Error('Unsupported OpenAPI dictionary shape')
+  }
+  return keys
+}
+
 function type(schema) {
   if (schema.$ref) return `ApiSchemas[${literal(schema.$ref.split('/').at(-1))}]`
   if (schema.enum) return schema.enum.map(literal).join(' | ')
@@ -16,8 +28,12 @@ function type(schema) {
     case 'integer': case 'number': return 'number'
     case 'string': case 'boolean': case 'null': return schema.type
     case 'array': return `Array<${type(schema.items)}>`
-    case 'object': return properties(Object.entries(schema.properties ?? {}).map(([key, value]) =>
-      [key, (schema.required ?? []).includes(key), value]))
+    case 'object': {
+      const keys = dictionaryKeys(schema)
+      if (keys) return `Partial<Record<${keys.map(literal).join(' | ')}, ${type(schema.additionalProperties)}>>`
+      return properties(Object.entries(schema.properties ?? {}).map(([key, value]) =>
+        [key, (schema.required ?? []).includes(key), value]))
+    }
     default: throw new Error(`Unsupported contract shape ${schema.type}`)
   }
 }
@@ -33,8 +49,12 @@ function shape(schema) {
   if (Object.hasOwn(schema, 'const')) return ['enum', [schema.const]]
   if (schema.anyOf) return ['union', schema.anyOf.map(shape)]
   if (schema.type === 'array') return ['array', shape(schema.items)]
-  if (schema.type === 'object') return ['object', Object.entries(schema.properties ?? {}).map(([key, value]) =>
-    [key, (schema.required ?? []).includes(key), shape(value)])]
+  if (schema.type === 'object') {
+    const keys = dictionaryKeys(schema)
+    if (keys) return ['dictionary', keys, shape(schema.additionalProperties)]
+    return ['object', Object.entries(schema.properties ?? {}).map(([key, value]) =>
+      [key, (schema.required ?? []).includes(key), shape(value)])]
+  }
   return [schema.type]
 }
 

@@ -1,0 +1,44 @@
+RH-015 · Bulut test envanteri
+
+Süit                      RH-014 tabanı     RH-015 yeni     Geçti    Süre
+Pytest / PostgreSQL 18.6            258              0       258     213.56 s
+Vitest                               35             22        57       7.56 s
+Node sözleşme                        11              2        13       1.17 s
+Playwright / Chromium                 4              3         7      29.00 s
+Toplam                              308             27       335
+
+Son koşularda başarısız 0, hata 0, atlanan 0, xfail 0.
+Pytest bir mevcut StarletteDeprecationWarning (httpx TestClient) verdi.
+Vite ve npm deprecation uyarısı vermedi. npm yeni ana sürüm bildirimi
+verdi. Tekrar koşuları envantere katılmadı.
+
+Komutlar
+- Yönetilen roller hazırlanıp bağımsız PostgreSQL 18.6 Compose projesinde
+  pytest -q --tb=short -o cache_dir=/tmp/rh015-pytest tests
+- npm --prefix frontend test
+- npm --prefix frontend run contract:check
+- npm --prefix frontend run contract:test
+- npm --prefix frontend run build (TypeScript ve Vite)
+- RH015_ACCEPTANCE=1 npm --prefix frontend run test:browser -- <evidence>
+- node frontend/scripts/dashboard-evidence.mjs <evidence>
+- python3 docs/tools/validate_foundation.py
+- git diff --check
+
+Playwright komutu iki yalıtılmış Compose yapılandırması, role provisioning,
+alembic upgrade head / current --check-heads / check, PostgreSQL katalog
+denetimi ve üç servis sağlık kontrolü çalıştırdı. Chromium gerçek HTTP
+ile frontend sağlık aktarımından 200 aldı. Bulutta kilitli sürümlerle
+önceden kurulmuş Compose imajları ve sistem Chromium 156.0.8078.79
+kullanıldı.
+
+Kanıt kökeni
+- browser-results, catalog, revision, services: otomasyonun yazdığı çıktı.
+- dashboard, financial, authorization, database-change, responsive ve
+  accessibility sonuçları: browser-results içerisindeki gözlem satırları.
+- Sekiz PNG: aynı Chromium koşusunun özgün ekran görüntüleri.
+- Tarayıcı koşusu E kaynakları ile çalıştı. HEAD koşu başladığında
+  D (5d0126b) idi ve E hazırlığı çalışma ağacındaydı.
+- Windows kılavuzu aynı uygulama dosyalarını commit
+  e9a957d634f38de9fc07cfa2dc6b262b5c3a622f üzerinden çalıştırır.
+- 503 yalnız Playwright hata enjeksiyonudur. Normal sonuçlar ve 200 ile
+  iyileşme gerçek HTTP ve PostgreSQL kullanır.

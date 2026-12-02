@@ -1,0 +1,4 @@
+Tarayıcı günlüğünden alınan gözlemler.
+
+RH015_CHANGE actor=project_leader mechanism=sp_update_task_status status=200 committed=true
+RH015_CHANGE before_db=25.00 before_http=25.00 before_ui=25.00 after_db=50.00 after_http=50.00 after_ui=50.00 audit=1 refresh=keyboard

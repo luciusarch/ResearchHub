@@ -208,11 +208,6 @@ button:not(:disabled) { cursor: pointer; }
   min-height: var(--header); padding: 0 16px; border-bottom: 1px solid #ffffff26; }
 .drawer-panel .nav-link { min-height: 44px; font-size: .875rem; }
 
-.welcome-panel { position: relative; overflow: hidden; isolation: isolate; display: grid; align-items: center;
-  background: var(--color-navy); color: white; border-radius: var(--radius-panel); min-height: 167px; padding: 24px; }
-.welcome-panel h2 { max-width: 24ch; margin: 0; color: white; font-size: clamp(1.45rem, 4vw, 2rem);
-  font-weight: 730; line-height: 1.18; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.welcome-panel p { color: #c9d7eb; font-size: .9375rem; margin-top: 10px; max-width: 42ch; }
 .brand-pattern { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 65%; opacity: .65; overflow: hidden;
   background-image: radial-gradient(#87aac354 1px, transparent 1px); background-size: 17px 17px;
   mask-image: linear-gradient(to right, transparent, black 55%); }
@@ -220,14 +215,6 @@ button:not(:disabled) { cursor: pointer; }
   border: 1px solid #77bfc96a; border-radius: 36%; transform: rotate(34deg); }
 .brand-pattern span:nth-child(2) { right: -10px; top: -90px; border-color: #729ed96e; }
 .brand-pattern span:nth-child(3) { right: 20px; top: -70px; border-color: #65bdb27a; }
-.quick-links { display: grid; gap: 12px; margin-top: 16px; }
-.shortcut-card { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px;
-  border: 1px solid var(--border); border-radius: var(--radius-card); background: white;
-  min-height: 91px; padding: 16px; color: var(--ink); text-decoration: none; box-shadow: var(--lift); }
-.shortcut-card:hover { border-color: #8dacd5; background: #fafdff; }
-.shortcut-card h2 { font-weight: 690; font-size: .9375rem; }
-.shortcut-card p { color: var(--muted); font-size: .8125rem; margin-top: 4px; }
-.shortcut-card > svg { color: var(--muted); }
 .shortcut-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
   color: #19459d; background: var(--blue-soft); flex: none; }
 .shortcut-icon--teal { background: var(--teal-soft); color: var(--teal-ink); }
@@ -266,8 +253,6 @@ button:not(:disabled) { cursor: pointer; }
   .topbar { padding: 0 24px; }
   .breadcrumb > :first-child, .breadcrumb svg { display: initial; }
   .workspace-main { padding: 28px 24px 48px; }
-  .quick-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .welcome-panel { padding: 32px; }
 }
 @media (min-width: 900px) {
   .app-shell { grid-template-columns: var(--sidebar) minmax(0, 1fr); }

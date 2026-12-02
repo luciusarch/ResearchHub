@@ -14,3 +14,5 @@ npm run build
 Tarayıcı kabulü gerçek PostgreSQL, iki kısıtlı LOGIN ve ayrı Compose projesi oluşturur. Node 22 veya 24, Docker Compose ve Playwright Chromium gerekir. `npm run test:browser -- /path/to/evidence` çıktı dizinini belirler. [Windows kurulumu ve kanıt üretimi](../docs/evidence/RH-014-windows.md)
 
 `contract:check` eşdeğer LF ve CRLF dosyalarını salt okunur doğrular. Sözleşme kaynağı kasıtlı olarak güncellendiğinde `contract:generate` kanonik LF çıktıyı yazar. [OpenAPI doğrulama kaydı](../docs/evidence/RH-014/contract-closure-results.txt)
+
+RH-015 paneli `/dashboard` altında yetkili API özetini ve grafiklerini gösterir. Panel kabulünü mevcut izole Chromium koşusuna eklemek için `RH015_ACCEPTANCE=1` ayarlanır. [Panel verisi ve sınırları](../docs/DASHBOARD.md)

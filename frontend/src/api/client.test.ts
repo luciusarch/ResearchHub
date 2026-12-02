@@ -148,3 +148,47 @@ test('never retries failed mutations and scopes invalidation to the active gener
     expect(queries.getQueryState(previous.queryKey)?.isInvalidated).toBe(false)
   } finally { session.logout() }
 })
+
+test('accepts an authorized dashboard with a non-empty status dictionary', async () => {
+  const { session, generation, fetch } = await setup()
+  const data = {
+    visible_projects_by_status: { active: 1, planning: 2 },
+    visible_active_project_count: 1, visible_open_task_count: 2, open_opportunity_count: 3,
+    upcoming_tasks: [], project_progress: [], budgets_by_currency: [],
+  }
+  try {
+    fetch.mockResolvedValueOnce(Response.json(data))
+    await expect(privateOperation(session, generation, 'get_dashboard_summary', {})).resolves.toEqual(data)
+  } finally { session.logout() }
+})
+
+test.each([{ }, { planning: 0, active: 2, completed: 3, archived: 4 }])(
+  'accepts an empty or full dashboard dictionary %#',
+  async (status) => {
+    const { session, generation, fetch } = await setup()
+    const data = {
+      visible_projects_by_status: status,
+      visible_active_project_count: 0, visible_open_task_count: 0, open_opportunity_count: 0,
+      upcoming_tasks: [], project_progress: [], budgets_by_currency: [],
+    }
+    try {
+      fetch.mockResolvedValueOnce(Response.json(data))
+      await expect(privateOperation(session, generation, 'get_dashboard_summary', {})).resolves.toEqual(data)
+    } finally { session.logout() }
+  },
+)
+
+test.each([{ draft: 1 }, { active: 1.5 }, { active: '1' }, { active: 9007199254740992 }, { active: -1 }, [], null])(
+  'fails closed on malformed dashboard dictionary %#',
+  async (status) => {
+    const { session, generation, fetch } = await setup()
+    try {
+      fetch.mockResolvedValueOnce(Response.json({
+        visible_projects_by_status: status,
+        visible_active_project_count: 0, visible_open_task_count: 0, open_opportunity_count: 0,
+        upcoming_tasks: [], project_progress: [], budgets_by_currency: [],
+      }))
+      await expect(privateOperation(session, generation, 'get_dashboard_summary', {})).rejects.toMatchObject({ kind: 'invalid_response' })
+    } finally { session.logout() }
+  },
+)

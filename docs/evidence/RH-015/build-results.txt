@@ -1,0 +1,21 @@
+npm --prefix frontend run build (tsc --noEmit ve vite build)
+Node v24.22.3, Vite 7.3.8. Her iki çalıştırmada aynı kilitli paketler.
+
+4a37042 tabanı
+✓ 1823 modules transformed.
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-Dhxsgp8j.css   23.99 kB │ gzip:   6.23 kB
+dist/assets/index-BFRRMyTw.js   344.97 kB │ gzip: 107.79 kB
+✓ built in 3.00s
+
+RH-015 uygulaması
+✓ 2445 modules transformed.
+dist/index.html                           0.40 kB │ gzip:   0.27 kB
+dist/assets/DashboardPage-Cvo5ErF6.css    6.12 kB │ gzip:   1.53 kB
+dist/assets/index-CuqSTj03.css           22.96 kB │ gzip:   6.05 kB
+dist/assets/index-BDkpLJIE.js           346.43 kB │ gzip: 108.66 kB
+dist/assets/DashboardPage-BnWyDXcj.js   400.82 kB │ gzip: 119.36 kB
+✓ built in 5.14s
+
+Giriş JS gzip farkı +0.87 kB. Recharts ve panel 119.36 kB gzip
+tembel dashboard parçasında. Ölçüm paket çıktısıdır.
