@@ -21,3 +21,7 @@ Onayda proje, üyelik ve mevcut başvuru tekrar okunur. İstemci aynı anda tek 
 Başvuru merkezi RLS ile görülebilen kayıtları gönderim tarihi ve kimlik azalan sırada, isteğe bağlı durum ve proje filtresiyle gösterir. Proje ve fırsat başlığı sayfadaki en çok 12 benzersiz kimlik için kaynak başına yetkili okuyucudan alınır. Süresi geçmiş fırsatın ayrıntısı görünümden kalkarsa başvuru, kendi yetkili yanıtındaki fırsat kimliği ile okunabilir. İşlem durumu tarihe veya yerel modele göre türetilmez.
 
 Okumalar mevcut özel QueryClient nesil anahtarını kullanır. Onaylı yazım veya bulunan kayıt, bu neslin ilgili başvuru listeleri, başvuru ayrıntısı, proje ayrıntısı ve başarı raporu anahtarlarını yeniler. Etkilenmeyen panel, görev ve bütçe sorguları kendi yenileme kurallarına bağlı. Oturum değişiminde özel sorgu ve mutasyon önbellekleri temizlenir. Sonradan gelen yazım yanıtı eski nesilse ekran, gezinme ve önbellek değişmez. Geri çekme, değerlendirme, karar ve tam proje oluşturma sonraki ürün sözleşmelerine bağlıdır.
+
+## Windows kabul kaydı
+
+Yetkili etkileşimler ve işlem gözlemleri Windows ile bulutta eşleşti. Proje 3 ve fırsat 2 için klavyeyle gönderim, bir başvuru ve bir audit üretti. Mükerrer ve kapalı fırsat reddinde yeni yazım görülmedi. Kontrollü kayıp yanıt sonrası yetkili okuma kaydı buldu. [Özgün Windows sonuçları](evidence/RH-016/windows/README.md)

@@ -1,0 +1,90 @@
+
+Running 7 tests using 1 worker
+
+RH015_RESPONSIVE width=360 scroll=360 charts_fit=true
+RH015_RESPONSIVE width=390 scroll=390 charts_fit=true
+RH015_RESPONSIVE width=768 scroll=768 charts_fit=true
+RH015_RESPONSIVE width=1024 scroll=1024 charts_fit=true
+RH015_RESPONSIVE width=1280 scroll=1280 charts_fit=true
+RH015_RESPONSIVE width=1440 scroll=1440 charts_fit=true
+RH015_A11Y view=dashboard violations=0 passes=16 incomplete=color-contrast
+RH015_BROWSER chromium=159.0.8154.6 dashboard=200 real_charts=true keyboard_currency=true mobile_drawer=true
+RH015_KPI leader_active=2 leader_open_tasks=3 open_opportunities=18 published_preview=3
+RH015_PROGRESS leader=25.00 member=25.00 completed=1 eligible=4
+RH015_FINANCE TRY_allocated=100.00 TRY_approved=57.75 TRY_pending=2000000000079.98 TRY_remaining=42.25 USD_remaining=250.00
+RH015_AUTHZ leader_projects=2 member_projects=1 leader_tasks=3 member_tasks=1 member_budgets=0
+RH015_SECURITY logout_clears_private=true next_actor_no_prior_finance=true
+  ✓  1 e2e\dashboard.spec.ts:67:1 › compares real leader and member scopes, exact currencies, charts and six widths (4.8s)
+RH015_CHANGE actor=project_leader mechanism=sp_update_task_status status=200 committed=true
+RH015_CHANGE before_db=25.00 before_http=25.00 before_ui=25.00 after_db=50.00 after_http=50.00 after_ui=50.00 audit=1 refresh=keyboard
+  ✓  2 e2e\dashboard.spec.ts:184:1 › native task procedure commits and manual refresh displays the changed canonical value (1.8s)
+RH015_BROWSER injected_503=mocked stale_label=true timestamp_preserved=true recovery=real_http_200
+  ✓  3 e2e\dashboard.spec.ts:213:1 › labels stale data after a simulated API outage and recovers with real HTTP (2.8s)
+RH014_A11Y view=login-desktop violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_A11Y view=shell-desktop violations=0 rules=- passes=23 incomplete=1 review=color-contrast
+RH014_BROWSER chromium=159.0.8154.6 login=200 me=200 keyboard=true student_admin=denied logout=true reload=login
+RH014_SECURITY cookies=0 local=0 session=0 indexeddb=0 history_bearer=false
+  ✓  4 e2e\foundation.spec.ts:75:1 › keyboard login, scoped desktop shell, logout and refresh use restricted HTTP (3.0s)
+RH014_AUTH admin_me=200 admin_shell=allowed
+  ✓  5 e2e\foundation.spec.ts:125:1 › current admin identity receives the permitted module shell (527ms)
+RH014_A11Y view=login-mobile violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_RESPONSIVE width=360 scroll=360 navigation=drawer
+RH014_RESPONSIVE width=390 scroll=390 navigation=drawer
+RH014_RESPONSIVE width=768 scroll=768 navigation=drawer
+RH014_RESPONSIVE width=1024 scroll=1024 navigation=sidebar
+RH014_RESPONSIVE width=1280 scroll=1280 navigation=sidebar
+RH014_RESPONSIVE width=1440 scroll=1440 navigation=sidebar
+RH014_A11Y view=mobile-drawer violations=0 rules=- passes=12 incomplete=0 review=-
+RH014_BROWSER drawer=modal escape=true restore=true backdrop=true route_close=true health_proxy=200 reduced_motion=true compact_login=true
+  ✓  6 e2e\foundation.spec.ts:136:1 › six widths, native focus restoration, navigation and same-origin health (2.4s)
+RH014_SESSION live_inactive_me=401 safe_login_notice=true private_shell=cleared
+  ✓  7 e2e\foundation.spec.ts:198:1 › a real backend 401 on current identity clears the private browser session (857ms)
+
+  7 passed (17.5s)
+
+
+Running 3 tests using 1 worker
+
+RH016_RESPONSIVE route=opportunities width=360 scroll=360
+RH016_RESPONSIVE route=opportunities width=390 scroll=390
+RH016_RESPONSIVE route=opportunities width=768 scroll=768
+RH016_RESPONSIVE route=opportunities width=1024 scroll=1024
+RH016_RESPONSIVE route=opportunities width=1280 scroll=1280
+RH016_RESPONSIVE route=opportunities width=1440 scroll=1440
+RH016_SEARCH http=200 query=organizer category=exact limit=12
+RH016_PAGINATION first=12 next_offset=12 second=1 previous=12 ordering=closing_then_id
+RH016_RESPONSIVE route=confirmation width=360 scroll=360
+RH016_RESPONSIVE route=confirmation width=390 scroll=390
+RH016_RESPONSIVE route=confirmation width=768 scroll=768
+RH016_RESPONSIVE route=confirmation width=1024 scroll=1024
+RH016_RESPONSIVE route=confirmation width=1280 scroll=1280
+RH016_RESPONSIVE route=confirmation width=1440 scroll=1440
+RH016_A11Y view=confirmation violations=0 passes=19 incomplete=-
+RH016_RESPONSIVE route=application-detail width=360 scroll=360
+RH016_RESPONSIVE route=application-detail width=390 scroll=390
+RH016_RESPONSIVE route=application-detail width=768 scroll=768
+RH016_RESPONSIVE route=application-detail width=1024 scroll=1024
+RH016_RESPONSIVE route=application-detail width=1280 scroll=1280
+RH016_RESPONSIVE route=application-detail width=1440 scroll=1440
+RH016_A11Y view=application-detail violations=0 passes=9 incomplete=-
+RH016_RESPONSIVE route=applications width=360 scroll=360
+RH016_RESPONSIVE route=applications width=390 scroll=390
+RH016_RESPONSIVE route=applications width=768 scroll=768
+RH016_RESPONSIVE route=applications width=1024 scroll=1024
+RH016_RESPONSIVE route=applications width=1280 scroll=1280
+RH016_RESPONSIVE route=applications width=1440 scroll=1440
+RH016_OPPORTUNITY published_detail=200 optional_fields=unavailable
+RH016_SUBMIT http=201 actor=active_leader procedure=sp_submit_application keyboard=true project=3 opportunity=2 application=6
+RH016_DATABASE before_rows=0 before_audit=0 after_rows=1 after_audit=1 status=submitted pair_match=true
+RH016_READBACK detail=200 list=200 status_filter=submitted project_filter=true visible=true
+RH016_DUPLICATE http=409 code=conflict rows=1 audit=1 original_readable=true
+RH016_SECURITY unauthorized_detail=404 reauth_return=true history_back_forward=true
+RH016_BROWSER chromium=159.0.8154.6 application_mobile_no_overflow=true
+  ✓  1 e2e\opportunities.spec.ts:103:1 › searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate (5.5s)
+RH016_AUTHZ role=ordinary_member ui_blocked=true http=403 code=forbidden rows=0 audit=0
+RH016_CLOSED before=open after=closed http=409 code=conflict published=unavailable rows=0 audit=0
+  ✓  2 e2e\opportunities.spec.ts:200:1 › denies a visible ordinary member and a leader with a stale opportunity after a real database close (4.0s)
+RH016_RECONCILE injected_lost_response=true upstream=201 attempts=1 readback=true rows=1 audit=1
+  ✓  3 e2e\opportunities.spec.ts:235:1 › reconciles a real committed POST after a simulated lost response without retry (2.1s)
+
+  3 passed (12.5s)
