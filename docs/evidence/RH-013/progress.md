@@ -8,3 +8,7 @@ Taban `9b85d1afaac984160db61c42382a4803076f17ca` ve PR #22/#23 birleşmiş durum
 | B–G | Uygulama ve doğrulama sırada. |
 
 Commit’i `git log --grep="checkpoint A"` ile bulun. Sonraki adım temel okuma uçları, sabit bağlama ve sayfalama. [Ürün sözleşmesi](../../CORE_API.md)
+
+## B · Temel okuma
+
+Kimlik doğrulama etkin modunda proje, alt koleksiyonlar ve fırsat uçları kaydoldu. Ürün kimlikleri metin ve hatalar RH-012 sözleşmesinde. Kısıtlı PostgreSQL LOGIN’le 2 odaklı test, 2,38 sn. Proje detayında üç skaler hesap, projeler RLS’si, 404 eşdeğerliği, açık fırsat ve sahibine özel görünürlük sınandı. C adımı görev sayfası ve ilk üç komut. [Sözleşme](../../CORE_API.md)

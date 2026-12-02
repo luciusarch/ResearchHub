@@ -3,7 +3,8 @@
 from collections.abc import Iterator
 from typing import Annotated
 
-from fastapi import Depends, Request
+from fastapi import Depends, Request, Security
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 from sqlalchemy import Connection, text
 from sqlalchemy.exc import SQLAlchemyError
@@ -53,7 +54,12 @@ def bind_actor(db: Connection, subject: int) -> Identity:
     return Identity.model_validate(user)
 
 
-def authenticated_work(request: Request) -> Iterator[UnitOfWork]:
+bearer_scheme = HTTPBearer(auto_error=False, scheme_name="BearerAuth", bearerFormat="JWT")
+
+
+def authenticated_work(
+    request: Request, _documented_bearer: Annotated[HTTPAuthorizationCredentials | None, Security(bearer_scheme)],
+) -> Iterator[UnitOfWork]:
     values = request.headers.getlist("authorization")
     if len(values) != 1:
         raise unauthorized()
