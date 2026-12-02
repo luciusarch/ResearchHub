@@ -101,7 +101,7 @@ export function ApplicationSubmission({ auth, opportunity, available, refreshOpp
     ? visibleApplications.items.find((record) => sameTarget(record, { projectId: selected, opportunityId: opportunity.opportunity_id })) : undefined
   const checking = !!selected && [project, members, applications].some((read) => read.isPending || read.isFetching)
   const ready = available && !!opportunity && !!selectedProject && matchesOpportunity(selectedProject, opportunity.opportunity_id)
-    && (membership || undefined)?.member_role === 'leader' && !!visibleApplications && !visibleApplications.has_more && !existing && !checking
+    && membership?.member_role === 'leader' && !!visibleApplications && !visibleApplications.has_more && !existing && !checking
 
   async function readCommitted(id: string, target: Target) {
     const record = await privateOperation(auth.session, auth.generation, 'get_application', { path: { application_id: id } }).catch(() => undefined)
@@ -192,7 +192,7 @@ export function ApplicationSubmission({ auth, opportunity, available, refreshOpp
       {selected && (checking ? <p role="status">Proje, üyelik ve başvuru kayıtları denetleniyor.</p> : <>
         <div className="workflow-actions">
           {selectedProject && matchesOpportunity(selectedProject, opportunity.opportunity_id) && <Badge>Bağlı proje</Badge>}
-          {(membership || undefined)?.member_role === 'leader' ? <Badge tone="good">Aktif liderlik doğrulandı</Badge>
+          {membership?.member_role === 'leader' ? <Badge tone="good">Aktif liderlik doğrulandı</Badge>
             : <Badge>{membership ? 'Aktif lider değilsiniz' : 'Aktif liderlik doğrulanamadı'}</Badge>}
         </div>
         {existing ? <Alert tone="info">Bu proje için mevcut başvuru var. <Link to={`/applications/${existing.id}`}>Başvuru #{existing.id}</Link></Alert>

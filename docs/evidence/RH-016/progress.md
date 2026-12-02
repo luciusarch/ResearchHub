@@ -15,3 +15,7 @@ Yayımlanan ve koordinatörün sahip olduğu kapsamlar ayrıldı. Başlık/düze
 ## C · Başvuru ve kayıt takibi
 
 Aday projeler eşleşen bağlı fırsat ve planlanan/aktif durumla sunulur. Seçimde etkin üyelik sayfası ve projeye filtrelenmiş başvuru okunur. Onaydan sonra güncel proje, üyelik ve mevcut başvuru tekrar denetlenir. Yazım yalnız ilgili proje kimliği ve boş nesneyle yapılır. 201 sonrası gerçek kayıt okunur. Başvuru listesi, durum ve proje filtresi, ayrıntı ve korunmuş kimlik geri dönüşü uygulandı. TypeScript denetimi geçti.
+
+## D · İstemci güvenliği ve regresyon
+
+11 yeni Vitest, önceki 57 testle birlikte geçti. Gerçek sözleşmeye sadık taklitlerle güncel liderlik, sayfalama sınırı, filtre sıfırlama, bigint, yetki reddi, mevcut başvuru, çift tıklama, 201 sonrası okunamayan ayrıntı, 409, kayıp yanıt mutabakatı ve eski oturum cevabı sınandı. TypeScript ve Vite başarılı. E’nin ilk tarayıcı denemesinde ortak sentetik üyelik ve uygulamanın normal giriş sınırı testleri etkiledi. İzolasyon düzeltmesi E’de.
