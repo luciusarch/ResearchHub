@@ -10,3 +10,7 @@ A aşamasında yeni test çalıştırılmadı. Sonraki aşama tasarım sistemi v
 ## B · Kabuk ve bileşenler
 
 Lacivert yan menü, dar mod, yerel modal gezinme, üst bağlam ve kullanıcı açıklığı eklendi. Ortak kontroller ve veri durumları Türkçe etiketli. Dört özgün sağlık testi ve üç yeni bileşen testi geçti. TypeScript başarılı. Gerçek oturumla bağlantı ve tarayıcı kabulü sonraki aşamalarda. [Tasarım sözleşmesi](../../FRONTEND_FOUNDATION.md)
+
+## C · Kimlik ve korunan yönlendirme
+
+Giriş ve öz kimlik işlemleri, yalnız bellek oturumu, süre sonu, 401, güvenli dönüş yolu ve role göre menü eklendi. Türkçe giriş/hesap sayfaları ve herkese açık sistem durumu var. 22 ön yüz testi ve TypeScript geçti. Tarayıcı ve gerçek kısıtlı Compose kabulü E aşamasında.
