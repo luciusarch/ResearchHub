@@ -16,3 +16,7 @@ Kimlik doğrulama etkin modunda proje, alt koleksiyonlar ve fırsat uçları kay
 ## C · Proje, ekip ve görev komutları
 
 2 odaklı test, 3,05 sn. Ürün HTTP’sinde proje 201, üye 200, görev geçişi 200. Ayrı gözlem bağlantısında lider, üyelik, görev tamamlama zamanı ve audit kayıtları doğrulandı. Hatalı tarih, rol, limit, mükerrer üyelik ve eski beklenen durum reddedildi. İmzalı görev imleci ve tekrar sayfalama doğrulandı.
+
+## D · Başvuru ve finans
+
+2 odaklı test, 3,10 sn. Başvuru 201 ve masraf onayı 200, ayrı bağlantıda aktör ve audit doğrulandı. Mükerrer ve karar verilmiş kayıt 409, kapsam dışı 403/404. Bütçe 42,25 → 22,25 TRY, onaylı 77,75 TRY kanonik görünüm ve HTTP’de eşleşti.

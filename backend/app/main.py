@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
-from app.api.product import opportunities, projects, tasks
+from app.api.product import applications, finance, opportunities, projects, tasks
 from app.api.routes import auth, health
 from app.auth.errors import AuthError, invalid_request
 from app.auth.runtime import BUSINESS_ROLE, CREDENTIAL_ROLE, RuntimeIdentityError, initialize
@@ -87,6 +87,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.include_router(projects.router)
         app.include_router(opportunities.router)
         app.include_router(tasks.router)
+        app.include_router(applications.router)
+        app.include_router(finance.router)
 
     @app.exception_handler(AuthError)
     async def safe_error(_request: Request, exc: AuthError) -> JSONResponse:
