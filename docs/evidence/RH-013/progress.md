@@ -4,10 +4,15 @@ Taban `9b85d1afaac984160db61c42382a4803076f17ca` ve PR #22/#23 birleşmiş durum
 
 | Nokta | Durum |
 |---|---|
-| A | Taban, RLS/ACL, yerel nesneler ve API sözleşmesi incelendi. Çalışma zamanı migration gereksinimi görülmedi. |
-| B–G | Uygulama ve doğrulama sırada. |
+| A · `de1d700` | Taban, RLS/ACL, yerel nesneler ve API sözleşmesi incelendi. Mevcut Alembic head korundu. |
+| B · `ec60772` | Proje, fırsat ve ortak okuma sözleşmeleri uygulandı. |
+| C · `d7a43cb` | Proje, ekip ve görev komutları ile imleçli görev okuması doğrulandı. |
+| D · `b9238e6` | Başvuru, gider onayı ve finans okumaları doğrulandı. |
+| E · `2c01ff3` | Raporlar, kapsamlı alt koleksiyon okumaları ve maskeli profil doğrulandı. |
+| F · `709c194` | Yetki, işlem hataları, bağlantı ve dört HTTP yarışı doğrulandı. |
+| G | Ayrı Compose ağındaki TCP kabulü, regresyon, kanıtlar ve CI adımı. Commit kimliği `git log --grep='checkpoint G'` ile bulunabilir. |
 
-Commit’i `git log --grep="checkpoint A"` ile bulun. Sonraki adım temel okuma uçları, sabit bağlama ve sayfalama. [Ürün sözleşmesi](../../CORE_API.md)
+[Ürün sözleşmesi](../../CORE_API.md)
 
 ## B · Temel okuma
 
@@ -28,3 +33,7 @@ Kimlik doğrulama etkin modunda proje, alt koleksiyonlar ve fırsat uçları kay
 ## F · İşlem ve bağımsız doğrulama
 
 Odaklı pakette 20 test, 40,77 sn. Dört HTTP yarışında iki `rh_app` PID’sinin PostgreSQL kilidi beklediği, bir kazanan/409 ve tek audit doğrulandı. Ertelenmiş 422, audit 422, geçersiz çıktı 500 ve bağlantı kaybı 503 işlemi geri aldı. İnceleme eski tarih ayrıştırıcısının epoch metnini kabul ettiğini gösterdi. Girdiler açık saat dilimli RFC 3339 ile sınırlandı. Audit hata fixture’ı başlangıçta alfabetik tetikleyici sırası nedeniyle doğrulamadan sonra çalışıyordu. Test kurulumu düzeltildi. F sonucu kaynak kod ve testlerde, çalışma zamanı kanıtı G’de.
+
+## G · TCP kabulü, regresyon ve teslim
+
+Ayrı ağda üç sağlıklı Compose servisiyle gerçek HTTP oturumu kullanıldı. Sentetik beş hesabın kimlik bilgileri izole test DB’sinde hazırlandı ve seed parmak izi önce kaydedildi. Komutlar, raporlar, kapsam reddi ve sağlık sonuçları kaydedildi. Paralel başlatılan ayrı `python -O` oturumu ilk toplu koşuda iki fixture’ın paylaşılan test rolü kilidini zaman aşımına uğrattı. Son birleşik koşu seri çalıştırıldı. [Ağ kabulü](runtime-results.txt) · [Regresyon](test-summary.txt) · [Windows kılavuzu](../RH-013-windows.md)

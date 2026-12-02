@@ -75,6 +75,10 @@ jobs:
         timeout-minutes: 5
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/authentication
 
+      - name: Verify RH-013 authenticated product APIs, native CALL workflows, reports and authorization
+        timeout-minutes: 5
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/core_api
+
       - name: Run frontend type checks, tests and production build
         run: |
           docker compose exec -T frontend npm run typecheck

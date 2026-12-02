@@ -1,0 +1,2 @@
+RH013_RUNTIME seed_fingerprint=21511e3b0acd1267baed16d66a6b384f8de3621bea7d02919afe3c5bba89fe6c augmented_passwords=5
+RH013_RUNTIME login=200 opportunities=200 create=201 project=200 member=200 task=200 application=201 expense=200 budget=22.25 progress_advanced=true cross_scope=404 masked=200 audit_events=7 invalid_token=401 live=alive ready=ready

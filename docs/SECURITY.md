@@ -27,3 +27,5 @@ RH-009, beş RH-006 komutunu RLS’ye tabi `rh_command` sahibine bağlar. Komutl
 Öz profil ham iletişim okuması ve güncellemesi ileride dar öz profil arayüzünden yapılacak. `rh_app` temel tablodan ham iletişimi okuyamaz. Salt okunur rapor kimliğinin yazma ve CALL yetkisi yoktur. RLS politika bağımlılıkları döngüsüz kurulmalı ve komut sahiplerinin erişimi ayrı negatif testlerle doğrulanmalıdır.
 
 RH-010 audit olayı aktöre ve iş kaydına bağlıdır. Beş izinli olayın JSON anahtarları ve türleri sınırlandırılır. Uygulama yöneticisi yalnız temiz olay metadata’sını okur. Saklama ve yetkili DDL ayrı yönetim sınırıdır. [Maske ve audit sözleşmesi](MASKING_AND_AUDIT.md)
+
+RH-013 ürün katmanı kısıtlı `rh_app` iş birimini, sabit SQL, açık yanıt projeksiyonu ve işlem yerel aktörü kullanır. Yönetici audit’i mevcut altı metadata alanıyla sınırlandırılır. Yazma gövdesi 64 KiB. [Ürün sözleşmesi](CORE_API.md)

@@ -1,0 +1,4 @@
+RH013_COMMAND application_submitted=201 duplicate=409 cross_scope=404 audit=1
+RH013_COMMAND expense_approved=200 approved=77.75 remaining=22.25 audit=1
+RH013_COMMAND project_created=201 member_added=200 persisted=true audit=2
+RH013_COMMAND task_update=200 completion_timestamp=true stale=409 audit=3 keyset=true
