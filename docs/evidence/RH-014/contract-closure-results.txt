@@ -1,0 +1,42 @@
+RH-014 · OpenAPI satır sonu kapanış kanıtı
+
+Özgün Windows girişimi sorun giderme görüşmesinde Node v24.16.0,
+core.autocrlf=true ve git ls-files --eol için i/lf w/crlf attr/ ile bildirildi.
+contract:check, api-contract.mjs:86 satırında Generated API contract differs
+hatasıyla durdu. Sonraki rehber adımı Missing OpenAPI evidence verdi.
+Özgün ZIP başarılı marker'ı ve ad61e9d uygulama kabulünü gösterir.
+
+Bağımsız tekrar, Linux Node v24.22.3. 451b79f ağacından geçici dizine
+git archive ile özgün checker, frontend/package.json, generated.ts ve
+RH-013 OpenAPI ile envanter çıkarıldı. Her durumda geçici kopyada
+npm --prefix frontend run contract:check çalıştırıldı. CRLF deneyi yalnız
+generated.ts içindeki LF baytlarını CRLF ile değiştirdi.
+RH014_CONTRACT case=original_lf exit=0 read_only=true
+RH014_CONTRACT case=original_crlf exit=1 read_only=true
+RH014_CONTRACT case=original_restored_lf exit=0 read_only=true
+
+Kapanış checker: karşılaştırma girdisinde yalnız CRLF → LF uygulanır.
+npm --prefix frontend run contract:check
+RH014_API operations=31 products=29 auth=2 protected=30 drift=0
+RH014_CONTRACT git_checkout_autocrlf=true checkout=lf canonical_bytes=true
+
+npm --prefix frontend run contract:test
+11 test, 11 geçti, 0 başarısız, 0 atlandı, 0 todo. 1,05 sn.
+LF/CRLF çıkış 0. Alan, tip, enum, eksik işlem, başarı kodu ve sonda
+fazla içerik çıkış 1. Boşluk, sekme, yalın CR ve sondaki boşluk da
+reddedildi. Kaynak OpenAPI/envanter doğrulaması uyumsuz yetki girdisini
+çıkış 1 ile reddetti. Hem başarılı hem başarısız --check örneklerinde
+girdi baytları korundu. Açık üretim komutu özgün kanonik LF kopyasını verdi.
+Kanonik generated.ts, RH-013 sözleşme kaynakları ve paket kilidi aynı.
+
+Yeni benzersiz envanter: 258 backend + 35 Vitest + 4 Playwright + 11 Node = 308.
+İlk 297 önceki doğrulanmış envanter. Linux geçici CRLF deneyleri özgün
+Windows arşivinin yeniden yürütülmesi değildir.
+
+Kapanış yerel ön yüz regresyonu, aynı kod üzerinde 35/35 Vitest, 3,78 sn.
+TypeScript tsc --noEmit başarılı. Vite 7.3.8 üretim derlemesi 2,73 sn.
+JS 344,97 kB, gzip 107,79 kB. CSS 23,99 kB, gzip 6,23 kB.
+Özgün yerel backend ve tarayıcı sonuçları önceki uygulama envanterinden.
+Kapanışın 162d979 CI koşusu 46884905527 başarılı. development işi
+143473377208 içinde yeni sözleşme adımı 22 ve tarayıcı adımı 23 başarılı.
+Doğrulama GitHub Actions iş ve adım metadata'sına dayanır.

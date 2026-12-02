@@ -83,6 +83,7 @@ for (const [key, schema] of Object.entries(components.schemas)) output.push(`  $
 output.push('} as const', '')
 const content = output.join('\n')
 if (process.argv.includes('--check')) {
-  if (readFileSync(target, 'utf8') !== content) throw new Error('Generated API contract differs. Run npm run contract:generate.')
+  const checkedIn = readFileSync(target, 'utf8').replaceAll('\r\n', '\n')
+  if (checkedIn !== content) throw new Error('Generated API contract differs. Run npm run contract:generate.')
   console.log('RH014_API operations=31 products=29 auth=2 protected=30 drift=0')
 } else writeFileSync(target, content)
