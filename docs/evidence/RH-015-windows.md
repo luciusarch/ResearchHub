@@ -20,10 +20,10 @@ $checkout = Join-Path $temp "rh015-checkout-$run"
 $evidence = Join-Path $temp "rh015-browser-$run"
 $bundle = Join-Path $temp "rh015-bundle-$run"
 
-git fetch origin refs/heads/web/rh-015-dashboard
-Check "Fetch RH-015"
+git fetch origin refs/heads/main
+Check "Fetch main"
 git merge-base --is-ancestor $commit FETCH_HEAD
-Check "Verify application commit belongs to RH-015"
+Check "Verify the RH-015 acceptance commit is on main"
 git worktree add --detach $checkout $commit
 Check "Open isolated application checkout"
 Push-Location $checkout
@@ -84,7 +84,7 @@ Remove-Item -LiteralPath $evidence, $bundle -Recurse
 
 Kabulde dört eski ve üç yeni Chromium testi, 13 Node sözleşme testi, 16 RH-015 tarayıcı gözlemi ve sekiz dashboard PNG dosyası beklenir. Dağılım `KPI 1`, `PROGRESS 1`, `FINANCE 1`, `AUTHZ 1`, `CHANGE 2`, `BROWSER 2`, `RESPONSIVE 6`, `A11Y 1`, `SECURITY 1`. Değişim satırı PostgreSQL → HTTP → UI zincirinde %25,00 → %50,00, bir audit kaydı ve klavyeyle yenileme göstermelidir. Hata ekranı deneyi tarayıcıda taklit edilen 503 ile başlar ve gerçek 200 ile biter.
 
-ZIP, yukarıdaki altı UTF-8 metin dosyasını ve `screenshots/` altındaki `dashboard-{desktop,mobile,tablet,collapsed,currency,member-no-budget,keyboard,mocked-refresh-error}.png` dosyalarını içerir. Windows kapanışı için üretilen ZIP ile SHA-256 çıktısını saklayın. [Bulut ve kanıt envanteri](RH-015.md)
+ZIP, yukarıdaki altı UTF-8 metin dosyasını ve `screenshots/` altındaki `dashboard-{desktop,mobile,tablet,collapsed,currency,member-no-budget,keyboard,mocked-refresh-error}.png` dosyalarını içerir. Tekrar koşusunda üretilen ZIP ile SHA-256 çıktısını saklayın. [Özgün Windows kabulü](RH-015/windows/README.md) · [Bulut ve kanıt envanteri](RH-015.md)
 
 ## Docker içinde npm erişimi
 

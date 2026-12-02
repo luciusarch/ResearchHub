@@ -29,6 +29,7 @@ Windows kabulü `e9a957d634f38de9fc07cfa2dc6b262b5c3a622f` üzerinde koştu. Uyg
 |---|---|---|---|
 | [46894411045](https://github.com/luciusarch/ResearchHub/actions/runs/46894411045) | PR #28 · `c881315` | `143506811739`, başarılı | Başarılı / başarılı / başarılı |
 | [46896658296](https://github.com/luciusarch/ResearchHub/actions/runs/46896658296) | `main` push · `a1c529a` | `143514787380`, başarılı | Başarılı / başarılı / başarılı |
+| [46905429080](https://github.com/luciusarch/ResearchHub/actions/runs/46905429080) | Kapanış PR #29 · `0d6a858` | `143546173697`, başarılı | Başarılı / başarılı / başarılı |
 
 GitHub Actions metadata’sında üç adım sırasıyla RH-014 OpenAPI LF/CRLF ve semantik drift, RH-014 tarayıcı kabulü ve RH-015 canlı panel ile veritabanı değişimi kabulü. Arşivdeki sürüm ve sayılar Windows çalıştırıcısının özgün çıktılarından gelir.
 
