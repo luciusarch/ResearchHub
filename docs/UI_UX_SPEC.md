@@ -21,3 +21,5 @@ Sol kalıcı menü, üst bölümde konum, dil ve kullanıcı menüsü; dar ekran
 | Kullanıcı ayarları | Profil ve dil tercihi | 1 |
 
 Öncelik Türkçe arayüz, çeviri anahtarları ve Intl tabanlı tarih/para biçimleme. İngilizce taslak etiketleri erken, tam çeviri Katman 3. Açık tema önce, koyu tema Katman 3. Ekran okuyucu, klavye, mobil taşma, grafik tablo karşılığı ve boş veri kabul ölçütleridir.
+
+RH-014 kabuğu 900 px altında odak yönetimli doğal mobil modal, geniş ekranda 248 px veya 72 px dar menü kullanır. Varsayılan görünüm Türkçe, hesap menüsü gerçek kimlik ve güncel rollere bağlıdır. Girişte genel hata, bekleme, süre sonu ve hız sınırı durumları görünür. Planlanan modüller boş ürün kabuğu olarak işaretlenir. [Bileşenler ve rota sözleşmesi](FRONTEND_FOUNDATION.md)

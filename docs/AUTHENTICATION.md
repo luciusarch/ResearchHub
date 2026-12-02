@@ -48,3 +48,5 @@ Başlangıçta iki bağlantının gerçek oturum ve etkin rolü, küme ayrıcal�
 Yayımlanan çalışma zamanı origin listesi Compose ortamı tarafından belirlenir. Entegrasyon fixture’ı 5173 origin’lerini açıkça seçer. 15127 dağıtım ayarı altında izinli test origin’i 200, dağıtım origin’i ve ilgisiz origin 400, aşırı gövde 413 olarak sınanır. Özgün Windows çalışması gerçek giriş, geçersiz ve süresi geçmiş bearer reddi, işlem yerel aktör ve ayrı LOGIN sınırlarını doğruladı. [Windows arşivi](evidence/RH-012/windows/README.md)
 
 Auth etkin modda RH-013 ürün uçları aynı iş birimine bağlanır. OpenAPI bearer şeması doğrulama sözleşmesini gösterir. Ürün yanıtları bigint kimliklerini metin olarak serileştirir. Öz kimlik önceki tipini korur. [Ürün uçları](CORE_API.md)
+
+RH-014 tarayıcı oturumu girişten sonra `auth/me` doğrulamasıyla açılır. Bearer uygulama belleğinde tutulur ve sayfa yenilemesi yeniden giriş gerektirir. Çıkış ve güncel oturumun 401 yanıtı özel sorguları iptal edip temizler. Eski neslin yanıtı yeni kimliği etkileyemez. [Tarayıcı oturumu sözleşmesi](FRONTEND_FOUNDATION.md)

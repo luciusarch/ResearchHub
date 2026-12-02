@@ -15,7 +15,7 @@ docker compose ps
 
 Linux ve macOS'te aynı Compose komutlarını kullanın. Dosyayı ilk kez oluşturmak için `test -f .env || cp .env.example .env` çalıştırın. Sağlık kontrolleri ve bağımlılık zinciri PostgreSQL → API → Vite sırasını uygular. Üç servisin de `healthy` olmasını bekleyin. Toplu ve süre sınırlı komut için `docker compose up --build -d --wait --wait-timeout 90` kullanılabilir.
 
-- Tarayıcıda `http://localhost:5173` adresindeki durum ekranını açın.
+- Tarayıcıda `http://localhost:5173/system-status` adresindeki durum ekranını açın.
 - API açıklaması `http://localhost:8000/docs`, OpenAPI şeması `http://localhost:8000/openapi.json` adresindedir.
 - Liveness için `/health/live`, PostgreSQL üzerinde `SELECT 1` çalıştıran readiness için `/health/ready`, uygulama adı ve sürümü için `/api/v1/info` kullanılır.
 
@@ -35,7 +35,7 @@ docker compose logs --tail 100 frontend
 | `BACKEND_PORT`, `FRONTEND_PORT` | Ana makinenin loopback bağlantı noktaları. Varsayılanlar 8000 ve 5173. Kapsayıcı portları sabittir. |
 | `ALLOWED_ORIGINS` | API'nin CORS izin listesi. JSON dizi biçiminde şema, ana makine ve portu belirtin. Örnek dosya Vite portunu kullanır. |
 | `API_PROXY_TARGET` | Vite sunucusunun hedefi. Compose içinde `http://backend:8000` olarak ayarlanır. |
-| `VITE_API_BASE_URL` | Tarayıcıya açık API kökü. Boşken Vite aynı origin üzerinden `/health` ve `/api` isteklerini aktarır. Doğrudan API erişimi için tarayıcının ulaşabildiği adresi ve uygun CORS izin listesini kullanın. |
+| `VITE_API_BASE_URL` | Yalnız herkese açık sağlık istekleri için isteğe bağlı HTTP(S) origin’i. Ürün ve kimlik istekleri daima aynı origin üzerinden `/api/v1` kullanır. |
 
 `.env` dosyası Git dışında kalır. Vite değişkenlerine sır koymayın. Smoke testi dışındaki paylaşımlı testlerde ayrı bir PostgreSQL 18 veritabanı ve ayrı kimlik kullanın. İlerideki dağıtımlar kendi gizli değer yönetimi, TLS, kısıtlı roller ve açık origin listesi gerektirir. Bu geliştirme imajlarında yerel OpenAPI ve Vite geliştirme sunucusu açıktır. Docker'ın ilk DB kurulum hesabı bootstrap yetkisine sahiptir. RH-009, kısıtlı `rh_app` rolünü bootstrap hesabından ayırır. RH-010 kapsamlı maske ve salt eklemeli audit denetimini uygular. [Rol sınırları](AUTHORIZATION.md) · [Audit ön denetimi](MASKING_AND_AUDIT.md)
 
@@ -133,3 +133,5 @@ Mevcut Compose çalışma şekli, yönetim/yükseltme ve sentetik seed için boo
 PostgreSQL 18.6 üzerinde `0021_performance_indexes` için ileri Alembic yükseltmesi ve katalog komutu [Windows kılavuzunda](evidence/RH-011-windows.md). `docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/performance` odaklı kontroldür. Runner yalnız kendi oluşturduğu geçici DB’leri ölçer ve varsayılan olarak bunları kaldırır. Normal geliştirme volume’u korunur. [Tam deney komutları](evidence/RH-011.md)
 
 RH-013 için mevcut `0022_authentication_access` head kullanılır. Ayrı Compose projesiyle TCP üzerinden beş ürün komutu ve güvenli kanıt paketi tekrar üretilebilir. [Windows ve PowerShell](evidence/RH-013-windows.md)
+
+RH-014 browser kabulü için Node 22 veya 24 ve ayrı Playwright Chromium gerekir. Yerleşik geliştirme volume’u dışında test projesi ve geçici hesaplar hazırlanır. [Tarayıcı tekrar üretimi](evidence/RH-014-windows.md)

@@ -22,3 +22,5 @@ AC-01 ve AC-02’nin şema ölçütleri katalog, ER modeli ve gerçek PostgreSQL
 AC-05 için bulut ve Windows tam koşuları altı veri kümesinde eşleşti. Bağımsız ham plan hesabı, sorgu eşdeğerliği, 33 indekslik katalog ve başarılı PR/main CI akademik doğrulamayı tamamladı. [RH-011 deney ve test kanıtı](evidence/RH-011.md)
 
 RH-013, AC-06–08 için beş CALL, dokuz görünüm ve kanonik hesapların HTTP bütünleşmesini gösterir. Ürün API kapsamı Windows, bulut ve CI kanıtıyla VERIFIED. AC-09 TESTED ve AC-10 PLANNED. Uçtan uca güvenlik RH-025, tam iş akışları ön yüz kabulü kapsamındadır. [Ürün API envanteri](evidence/RH-013/endpoint-inventory.json) · [Özgün Windows kanıtı](evidence/RH-013/windows/README.md)
+
+RH-014, AC-10 için gerçek FastAPI girişi, `auth/me`, rol kabuğu, mobil ve klavye erişimi ile bellek oturumu kanıtı ekler. AC-10 PLANNED. Proje, fırsat, görev, bütçe ve diğer iş ekranlarının bütünleşik kabulü açık. AC-09 TESTED, RH-025’e bağlı. [Ön yüz kabulü](evidence/RH-014.md)

@@ -1,0 +1,4 @@
+RH014_BROWSER chromium=156.0.8078.79 login=200 me=200 keyboard=true student_admin=denied logout=true reload=login
+RH014_AUTH admin_me=200 admin_shell=allowed
+RH014_BROWSER drawer=modal escape=true restore=true backdrop=true route_close=true health_proxy=200 reduced_motion=true compact_login=true
+RH014_SESSION live_inactive_me=401 safe_login_notice=true private_shell=cleared

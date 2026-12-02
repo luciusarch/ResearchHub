@@ -29,3 +29,5 @@ RH-009, beş RH-006 komutunu RLS’ye tabi `rh_command` sahibine bağlar. Komutl
 RH-010 audit olayı aktöre ve iş kaydına bağlıdır. Beş izinli olayın JSON anahtarları ve türleri sınırlandırılır. Uygulama yöneticisi yalnız temiz olay metadata’sını okur. Saklama ve yetkili DDL ayrı yönetim sınırıdır. [Maske ve audit sözleşmesi](MASKING_AND_AUDIT.md)
 
 RH-013 ürün katmanı kısıtlı `rh_app` iş birimini, sabit SQL, açık yanıt projeksiyonu ve işlem yerel aktörü kullanır. Yönetici audit’i mevcut altı metadata alanıyla sınırlandırılır. Yazma gövdesi 64 KiB. [Ürün sözleşmesi](CORE_API.md)
+
+RH-014, bearer isteklerini sabit same-origin API yollarına bağlar ve HTTP yönlendirmelerini reddeder. Saklama sayfa belleğiyle sınırlı. Çıkış ve değişen veritabanı rolü, eski özel önbellek neslini iptal eder. Menü, görünürlük düzeyinde yardımcıdır. Nesne erişim yetkisini güncel FastAPI ve RLS kararı belirler. [Ön yüz güvenlik sınırı](FRONTEND_FOUNDATION.md)

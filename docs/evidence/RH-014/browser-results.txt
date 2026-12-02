@@ -1,0 +1,24 @@
+
+Running 4 tests using 1 worker
+
+RH014_A11Y view=login-desktop violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_A11Y view=shell-desktop violations=0 rules=- passes=17 incomplete=1 review=color-contrast
+RH014_BROWSER chromium=156.0.8078.79 login=200 me=200 keyboard=true student_admin=denied logout=true reload=login
+RH014_SECURITY cookies=0 local=0 session=0 indexeddb=0 history_bearer=false
+  ✓  1 e2e/foundation.spec.ts:75:1 › keyboard login, scoped desktop shell, logout and refresh use restricted HTTP (4.4s)
+RH014_AUTH admin_me=200 admin_shell=allowed
+  ✓  2 e2e/foundation.spec.ts:125:1 › current admin identity receives the permitted module shell (957ms)
+RH014_A11Y view=login-mobile violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_RESPONSIVE width=360 scroll=360 navigation=drawer
+RH014_RESPONSIVE width=390 scroll=390 navigation=drawer
+RH014_RESPONSIVE width=768 scroll=768 navigation=drawer
+RH014_RESPONSIVE width=1024 scroll=1024 navigation=sidebar
+RH014_RESPONSIVE width=1280 scroll=1280 navigation=sidebar
+RH014_RESPONSIVE width=1440 scroll=1440 navigation=sidebar
+RH014_A11Y view=mobile-drawer violations=0 rules=- passes=13 incomplete=0 review=-
+RH014_BROWSER drawer=modal escape=true restore=true backdrop=true route_close=true health_proxy=200 reduced_motion=true compact_login=true
+  ✓  3 e2e/foundation.spec.ts:136:1 › six widths, native focus restoration, navigation and same-origin health (3.2s)
+RH014_SESSION live_inactive_me=401 safe_login_notice=true private_shell=cleared
+  ✓  4 e2e/foundation.spec.ts:198:1 › a real backend 401 on current identity clears the private browser session (1.4s)
+
+  4 passed (11.7s)

@@ -22,3 +22,7 @@ Giriş ve öz kimlik işlemleri, yalnız bellek oturumu, süre sonu, 401, güven
 ## E · Chromium ve kritik inceleme
 
 İzole Compose, kısıtlı PostgreSQL LOGIN, head/drift ve üç servis sağlığı doğrulandı. Chromium 156.0.8078.79 üzerinde dört test 11,7 sn’de geçti. Altı genişlikte yatay taşma yok. Axe hesap düğmesi adlandırma hatası doğal düğme metniyle giderildi. Mobil giriş başlığı görsel inceleme sonrası içerik yüksekliğine bağlandı. Dört axe taramasında sıfır ihlal, üç otomatik kontrast inceleme notu. Son Vitest 35 geçti. [Tarayıcı](browser-results.txt) · [Erişilebilirlik](accessibility-results.txt)
+
+## F · Regresyon ve teslim
+
+258 backend, 35 Vitest ve dört Chromium ile 297 benzersiz test. Beş ayrı kanıt türü, sekiz gerçek PNG, revizyon ve katalog arşivlendi. Windows kılavuzu E uygulama commit’ine sabit. CI iş akışı kilitli Chromium ile izole çalışma zamanı kuruyor. RH-014 TESTED, Windows kapanışı açık. [Test toplamı](test-summary.txt) · [Kılavuz](../RH-014-windows.md)

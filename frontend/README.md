@@ -1,3 +1,13 @@
-# Frontend
+# ResearchHub ön yüzü
 
-React ve Vite geliştirme sunucusu, API liveness ve veritabanı readiness yanıtlarından sistem durumunu gösterir. Kurulum `npm ci` ile kilit dosyasını kullanır. Geliştirme, paket, TypeScript ve Vitest komutları için [geliştirme kılavuzuna](../docs/DEVELOPMENT_SETUP.md) bakın.
+React Router kabuğu, Türkçe oturum açma, `auth/me` doğrulaması, bellek oturumu ve açık `/system-status` sayfası. İş verisi aynı origin `/api/v1` vekili üzerinden gelir. Korunan rotaları denemek için kısıtlı kimlik doğrulama çalışma zamanı gerekir. [Ön yüz sözleşmesi](../docs/FRONTEND_FOUNDATION.md) · [Geliştirme kılavuzu](../docs/DEVELOPMENT_SETUP.md)
+
+```sh
+npm ci
+npm run contract:check
+npm run typecheck
+npm test
+npm run build
+```
+
+Tarayıcı kabulü gerçek PostgreSQL, iki kısıtlı LOGIN ve ayrı Compose projesi oluşturur. Node 22 veya 24, Docker Compose ve Playwright Chromium gerekir. `npm run test:browser -- /path/to/evidence` çıktı dizinini belirler. [Windows kurulumu ve kanıt üretimi](../docs/evidence/RH-014-windows.md)
