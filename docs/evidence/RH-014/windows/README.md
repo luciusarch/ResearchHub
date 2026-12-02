@@ -27,8 +27,9 @@ Arşiv `ResearchHub-RH-014-Windows-Evidence-439330ba116c.zip`, 335.389 bayt. SHA
 |---|---|---|---|
 | [46855133471](https://github.com/luciusarch/ResearchHub/actions/runs/46855133471) | PR #26 | `143369614046`, başarılı | 22, başarılı |
 | [46856575540](https://github.com/luciusarch/ResearchHub/actions/runs/46856575540) | Birleşim sonrası `main` push | `143374601244`, başarılı | 22, başarılı |
+| [46884905527](https://github.com/luciusarch/ResearchHub/actions/runs/46884905527) | Kapanış PR #27, `162d979` | `143473377208`, başarılı | 23, başarılı |
 
-Sonuçlar GitHub Actions iş ve adım metadata’sından doğrulandı. Sürüm ve sürelerin kaynağı özgün tarayıcı çıktılarıdır.
+Kapanış koşusunda yeni LF/CRLF ve semantik drift adımı 22 başarılı. Sonuçlar GitHub Actions iş ve adım metadata’sından doğrulandı. Sürüm ve sürelerin kaynağı özgün tarayıcı çıktılarıdır.
 
 ## Gerçek tarayıcı karşılaştırması
 
@@ -44,7 +45,7 @@ Windows Chromium **159.0.8154.6**, tek worker, **4 geçti, 12,4 sn**. Bulut Chro
 | `RH014_SECURITY` | 1 | Eşleşti |
 | `RH014_API` | 1 | Satır sonu dönüşümüyle eşleşti |
 
-On beş tarayıcı kaydının 14’ü karşılaştırma kopyasında aynı. API ile toplam 16 kayıt var. API gözlemi `operations=31 products=29 auth=2 protected=30 drift=0`. Backend OpenAPI toplamı 34 işlem. İlk Windows denemesinde `core.autocrlf=true` ve `i/lf w/crlf` nedeniyle bayt karşılaştırması durdu. Denetim durunca rehberin marker adımı da `Missing OpenAPI evidence` verdi. Bu ilk hatanın kaynağı sorun giderme görüşmesi. Kullanıcı yerel üretilen dosyayı yeniden oluşturduktan sonra başarı kanıtını topladı. Arşiv başarılı marker’ı ve uygulama kabul commit’ini içeriyor. [Windows API kaydı](api-contract-results.txt) · [Bulut API kaydı](../api-contract-results.txt) · [API sözleşmesi](../../../FRONTEND_FOUNDATION.md)
+On beş tarayıcı kaydının 14’ü karşılaştırma kopyasında aynı. API ile toplam 16 kayıt var. API gözlemi `operations=31 products=29 auth=2 protected=30 drift=0`. Backend OpenAPI toplamı 34 işlem. İlk Windows denemesinde `core.autocrlf=true` ve `i/lf w/crlf` nedeniyle bayt karşılaştırması durdu. Denetim durunca rehberin marker adımı da `Missing OpenAPI evidence` verdi. İlk hata ve yerel üretim önerisinin kaynağı sorun giderme görüşmesi. Arşiv başarılı marker’ı ve uygulama kabul commit’ini içeriyor. Bağımsız CRLF deneyi kapanış sırasında yapıldı. [Windows API kaydı](api-contract-results.txt) · [Bulut API kaydı](../api-contract-results.txt) · [Kapanış regresyonu](../contract-closure-results.txt) · [API sözleşmesi](../../../FRONTEND_FOUNDATION.md)
 
 Klavye girişi ve `auth/me` 200, öğrenci yönetim reddi, yönetici kabuğu, çıkış ve yenilemede girişe dönüş kaydedildi. Pasifleştirilen sentetik hesap gerçek 401 aldı, özel kabuk temizlendi ve güvenli Türkçe bildirim gösterildi. Sınanan tarayıcı bağlamında çerez, localStorage, sessionStorage ve IndexedDB sayıları sıfır. Geçmiş kayıtlarında bearer izi görülmedi. Bu gözlem sınanan oturum akışına aittir. [Oturum ve depolama kayıtları](browser-results.txt)
 

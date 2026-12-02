@@ -2,7 +2,9 @@
 
 Gereksinimler Node 22.12+ veya 24, Git, Docker Desktop Linux konteynerleri ve Docker Compose. Test Chromium’u Windows ana makinesinde Playwright kurar. Depodaki Node imajı ön yüz servisini çalıştırır.
 
-Aşağıdaki komutlar uygulamanın doğrulanmış commit’ini açar. Otomasyon benzersiz `rh014-<run>` projesi ve ayrı 18025/15139 portları kullanır, yalnız o proje için geçici boş Compose ortam dosyası oluşturur. Uygulamanın normal `.env` ve veritabanı volume’u korunur. Ayrı kısıtlı LOGIN’ler, geçici imza anahtarı ve sentetik hesaplar otomasyon tarafından hazırlanır.
+Aşağıdaki komutlar CRLF uyumlu denetimi içeren commit’i açar. `contract:check` LF ve CRLF kopyalarını salt okunur denetler. Yalnız satır sonu farkı için üretim komutu gerekmez. Özgün Windows arşivindeki uygulama kabul commit’i `ad61e9de407260bf0b888ca2ea80c926bb698307` olarak kayıtlıdır. [Özgün Windows kanıtı](RH-014/windows/README.md) · [CRLF regresyon kaydı](RH-014/contract-closure-results.txt)
+
+Otomasyon benzersiz `rh014-<run>` projesi ve ayrı 18025/15139 portları kullanır. Bu proje için geçici boş Compose ortam dosyası oluşturur. Uygulamanın normal `.env` ve veritabanı volume’u korunur. Ayrı kısıtlı LOGIN’ler, geçici imza anahtarı ve sentetik hesaplar otomasyon tarafından hazırlanır.
 
 ```powershell
 Set-Location C:\Dev\ResearchHub
@@ -13,18 +15,28 @@ $OutputEncoding = $utf8
 function Check($Step) {
     if ($LASTEXITCODE -ne 0) { throw "$Step failed ($LASTEXITCODE)" }
 }
-git fetch origin refs/heads/web/rh-014-design-system
-Check "Fetch RH-014"
-$expectedCommit = "ad61e9de407260bf0b888ca2ea80c926bb698307"
-git merge-base --is-ancestor $expectedCommit FETCH_HEAD
-Check "Check implementation history"
+git fetch origin refs/heads/main
+Check "Fetch main"
+$expectedCommit = "162d97972355eaeb7502308266c77129cd1a5d21"
+git rev-parse --verify --quiet "$expectedCommit^{commit}" | Out-Null
+if ($LASTEXITCODE -eq 0) {
+    git merge-base --is-ancestor $expectedCommit FETCH_HEAD
+}
+if ($LASTEXITCODE -ne 0) {
+    git fetch origin refs/heads/docs/rh-014-windows-verification
+    Check "Fetch RH-014 closure"
+    git merge-base --is-ancestor $expectedCommit FETCH_HEAD
+    Check "Check closure history"
+}
 git switch --detach $expectedCommit
-Check "Checkout application commit"
+Check "Checkout compatible checker"
 $actualCommit = (git rev-parse HEAD).Trim()
 Check "Verify checkout"
 if ($actualCommit -ne $expectedCommit) { throw "Unexpected application commit" }
 npm --prefix frontend ci --no-audit --no-fund
 Check "Install locked packages"
+npm --prefix frontend run contract:test
+Check "OpenAPI compatibility regression"
 Push-Location frontend
 try {
     npx playwright install chromium
