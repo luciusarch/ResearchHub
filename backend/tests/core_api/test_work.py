@@ -1,4 +1,6 @@
-from sqlalchemy import text
+from sqlalchemy import event as sql_event, text
+
+from app.auth.unit_of_work import bind_actor
 
 from authentication.test_http import bearer
 from procedures.fixtures import account_with_role, fixture_id, leader
@@ -81,7 +83,22 @@ def test_task_transition_and_measured_cursor(auth_api):
     assert response.status_code==200,response.text
     first=response.json()
     assert first["has_more"] and len(first["items"])==2
-    second=client.get(source,params={"limit":2,"cursor":first["next_cursor"]},headers=headers(api,owner))
+    statements=[]
+    def capture(connection,cursor,sql,parameters,context,executemany):
+        if " FROM public.tasks" in sql and "ORDER BY updated_at DESC, id DESC LIMIT" in sql:
+            statements.append((sql,parameters))
+    sql_event.listen(api.app.state.engine,"before_cursor_execute",capture)
+    try:
+        second=client.get(source,params={"limit":2,"cursor":first["next_cursor"]},headers=headers(api,owner))
+    finally:
+        sql_event.remove(api.app.state.engine,"before_cursor_execute",capture)
+    assert len(statements)==1
+    sql,parameters=statements[0]
+    with api.app.state.engine.begin() as db:
+        bind_actor(db,owner)
+        plan=db.exec_driver_sql("EXPLAIN (FORMAT JSON) "+sql,parameters).scalar_one()[0]["Plan"]
+    assert plan["Node Type"]=="Limit"
+    print(f"RH013_REPORT task_keyset_plan={plan['Node Type']} child={plan['Plans'][0]['Node Type']} scope=rh_app")
     assert second.status_code==200, second.text
     assert {x["id"] for x in first["items"]}.isdisjoint(x["id"] for x in second.json()["items"])
     for cursor in ("malformed",first["next_cursor"][:-1]+("a" if not first["next_cursor"].endswith("a") else "b")):

@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from sqlalchemy import text
 
-from procedures.fixtures import account_with_role, add_expense, fixture_id, leader
+from procedures.fixtures import account_with_role, add_expense, approval_fixture, fixture_id, leader
 from .test_work import headers
 
 
@@ -40,10 +40,25 @@ def test_canonical_reports_exact_finance_and_empty_semantics(auth_api):
     assert total["pending_amount"]=="2000000000079.98"
     zero = client.get(empty_path+"/budget",headers=empty_headers).json()
     assert (zero["currency"],zero["remaining_amount"],zero["utilization_pct"])==("USD","0.00","0.00")
+    other = client.post("/api/v1/projects",headers=owned,json={"title":"USD report fixture",
+        "summary":"Synthetic","starts_at":"2026-01-01T00:00:00Z","independent_team_limit":2})
+    assert other.status_code==201
+    with api.db.begin() as db:
+        db.execute(text("INSERT INTO public.budgets(project_id,currency,allocated_amount) VALUES (:id,'USD',20)"),
+                   {"id":other.json()["project_id"]})
+        expense=add_expense(db,budget,owner,Decimal("42.25"))
+        finance=approval_fixture(db,api.manifest)["actor"]
+    approved=client.post(f"/api/v1/expenses/{expense}/approve",headers=headers(api,finance))
+    assert approved.status_code==200, approved.text
+    full=client.get(project+"/budget",headers=owned).json()
+    assert full["remaining_amount"]=="0.00" and full["utilization_pct"]=="100.00"
     desk = client.get("/api/v1/dashboard/summary",headers=owned)
     assert desk.status_code==200, desk.text
-    assert len(desk.json()["upcoming_tasks"])<=5 and all(row["currency"] in {"TRY","USD"} for row in desk.json()["budgets_by_currency"])
-    print("RH013_REPORT fan_out_progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 large_pending=2000000000079.98 zero_allocation=0.00")
+    assert len(desk.json()["upcoming_tasks"])<=5
+    grouped={row["currency"]:row for row in desk.json()["budgets_by_currency"]}
+    assert grouped["USD"]["allocated_amount"]=="20.00" and grouped["USD"]["approved_amount"]=="0.00"
+    assert "TRY" in grouped
+    print("RH013_REPORT fan_out_progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 large_pending=2000000000079.98 zero_allocation=0.00 fully_used=0.00 currencies=TRY,USD")
 
 
 def test_privacy_limited_collections_dashboard_and_audit(auth_api):

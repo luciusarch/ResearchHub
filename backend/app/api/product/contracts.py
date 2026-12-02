@@ -1,6 +1,7 @@
 """Shared, explicit product API input and output contracts."""
 
 from decimal import Decimal
+import re
 from typing import Annotated, Generic, TypeVar
 
 from fastapi import Path, Query
@@ -21,8 +22,11 @@ def check_reference(value: str) -> str:
 
 
 def timestamp_input(value: object) -> object:
-    if not isinstance(value, str):
-        raise ValueError("An ISO timestamp string is required")
+    if not isinstance(value, str) or re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})",
+        value,
+    ) is None:
+        raise ValueError("An RFC 3339 timestamp with an explicit offset is required")
     return value
 
 

@@ -24,3 +24,7 @@ Kimlik doğrulama etkin modunda proje, alt koleksiyonlar ve fırsat uçları kay
 ## E · Kanonik rapor ve mahremiyet
 
 2 odaklı test, 3,04 sn. Dokuz görünüm ve üç hesap işlevi ürün okumalarında kullanılıyor. Fan-out, 2.000.000.000.079,98 bekleyen toplamı, sıfır tahsis, maskeli öz profil, boş beceri ve audit kapsamı doğrulandı. Mentorluk, araştırma, beceri ve dashboard okumaları ekli. Katalog değişikliği yok.
+
+## F · İşlem ve bağımsız doğrulama
+
+Odaklı pakette 20 test, 40,77 sn. Dört HTTP yarışında iki `rh_app` PID’sinin PostgreSQL kilidi beklediği, bir kazanan/409 ve tek audit doğrulandı. Ertelenmiş 422, audit 422, geçersiz çıktı 500 ve bağlantı kaybı 503 işlemi geri aldı. İnceleme eski tarih ayrıştırıcısının epoch metnini kabul ettiğini gösterdi. Girdiler açık saat dilimli RFC 3339 ile sınırlandı. Audit hata fixture’ı başlangıçta alfabetik tetikleyici sırası nedeniyle doğrulamadan sonra çalışıyordu. Test kurulumu düzeltildi. F sonucu kaynak kod ve testlerde, çalışma zamanı kanıtı G’de.
