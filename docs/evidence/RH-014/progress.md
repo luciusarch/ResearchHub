@@ -6,3 +6,7 @@
 | B–F | Uygulama ve kabul bekliyor. |
 
 A aşamasında yeni test çalıştırılmadı. Sonraki aşama tasarım sistemi ve kabuk. [Tasarım sözleşmesi](../../FRONTEND_FOUNDATION.md)
+
+## B · Kabuk ve bileşenler
+
+Lacivert yan menü, dar mod, yerel modal gezinme, üst bağlam ve kullanıcı açıklığı eklendi. Ortak kontroller ve veri durumları Türkçe etiketli. Dört özgün sağlık testi ve üç yeni bileşen testi geçti. TypeScript başarılı. Gerçek oturumla bağlantı ve tarayıcı kabulü sonraki aşamalarda. [Tasarım sözleşmesi](../../FRONTEND_FOUNDATION.md)
