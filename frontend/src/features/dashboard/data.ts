@@ -60,3 +60,11 @@ export function dashboardRead<K extends DashboardOperation>(
 export function selectBudget(budgets: Finance[], currency: string) {
   return budgets.find((budget) => budget.currency === currency) ?? budgets[0]
 }
+
+export function projectLabelIds(summary: Dashboard | undefined) {
+  if (!summary) return []
+  return [...new Set([
+    ...summary.project_progress.slice(0, 5).map((row) => row.project_id),
+    ...summary.upcoming_tasks.slice(0, 5).map((row) => row.project_id),
+  ])]
+}

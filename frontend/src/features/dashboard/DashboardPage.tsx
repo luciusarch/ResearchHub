@@ -1,14 +1,17 @@
 import { Clock3, Radio, RefreshCw, Settings } from 'lucide-react'
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQueries, useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
+import { ApiError } from '../../api/http'
 import type { Session } from '../../auth/session'
 import { Button } from '../../components/ui/controls'
 import { Alert, Card, DataState } from '../../components/ui/surfaces'
 import { navigation } from '../../routes/navigation'
 import { formatDate } from '../../utils/format'
-import { dashboardRead, selectBudget, verifySummary } from './data'
+import { dashboardRead, projectLabelIds, selectBudget, verifySummary } from './data'
 import { Kpis } from './Kpis'
+import { OpportunityPreview, ProjectProgress, UpcomingTasks } from './Previews'
+import { BudgetReport, ProjectStatusReport } from './Reports'
 import './dashboard.css'
 
 export default function DashboardPage({ session, generation, name }: { session: Session; generation: number; name: string }) {
@@ -18,7 +21,21 @@ export default function DashboardPage({ session, generation, name }: { session: 
   const data = snapshot?.kind === 'ready' ? snapshot.value : undefined
   const budget = data && selectBudget(data.budgets_by_currency, currency)
   const updated = data ? new Date(summary.dataUpdatedAt).toISOString() : undefined
-  const refresh = () => { if (!summary.isFetching) void summary.refetch() }
+  const opportunities = useQuery(dashboardRead(session, generation, 'list_opportunities', { query: { limit: 3, scope: 'published' } }))
+  const preview = opportunities.data
+  const labels = useQueries({
+    queries: projectLabelIds(data).map((id) => dashboardRead(session, generation, 'get_project',
+      { path: { project_id: id } }, (project) => { if (project.id !== id) throw new ApiError('invalid_response') })),
+  })
+  const titles = new Map(labels.flatMap((label) => label.data?.kind === 'ready' && !label.isError
+    ? [[label.data.value.id, label.data.value.title] as const] : []))
+  const refreshPreview = () => { if (!opportunities.isFetching) void opportunities.refetch() }
+  const refresh = () => {
+    if (summary.isFetching) return
+    void summary.refetch()
+    refreshPreview()
+    for (const label of labels) if (!label.isFetching) void label.refetch()
+  }
 
   return <div className="dashboard">
     <header className="dashboard-heading">
@@ -46,13 +63,20 @@ export default function DashboardPage({ session, generation, name }: { session: 
     {data && <>
       {summary.isError && <Alert>Güncelleme başarısız. Son başarılı veriler gösteriliyor.</Alert>}
       <Kpis data={data} budget={budget} />
-      {data.budgets_by_currency.length > 1 && <label className="dashboard-currency">
-        Para birimi
-        <select value={budget?.currency ?? ''} onChange={(event) => setCurrency(event.currentTarget.value)}>
-          {data.budgets_by_currency.map((item) => <option key={item.currency} value={item.currency}>{item.currency}</option>)}
-        </select>
-      </label>}
+      <div className="dashboard-panels dashboard-panels--reports">
+        <ProjectStatusReport counts={data.visible_projects_by_status} />
+        <BudgetReport budgets={data.budgets_by_currency} selected={budget} choose={setCurrency} />
+      </div>
+      <div className="dashboard-panels">
+        <UpcomingTasks tasks={data.upcoming_tasks} titles={titles} />
+        <ProjectProgress rows={data.project_progress} titles={titles} />
+      </div>
     </>}
+    {snapshot?.kind !== 'denied' && <OpportunityPreview
+      rows={preview?.kind === 'ready' ? preview.value.items.slice(0, 3) : undefined}
+      issue={preview?.kind === 'denied' || preview?.kind === 'invalid' ? preview.kind
+        : opportunities.isError ? 'unavailable' : undefined}
+      refreshing={opportunities.isFetching} retry={refreshPreview} />}
 
     <footer className="dashboard-links">
       <Link to={navigation.settings.path}><Settings size={15} aria-hidden="true" /> Hesap bilgileri</Link>
