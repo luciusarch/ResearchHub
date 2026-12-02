@@ -33,3 +33,7 @@ Kısıtlı Compose ortamında yedi önceki ve üç yeni test geçti. Ayrı RH-01
 PR #30, `121da9fe4efd31c489f0d931be9f63d43fc3db7f` olarak main’e birleşti. Uygulama kabulü `cd80cf8`, teslim `1ac3933`, boş CI tetikleyicisi `9af3f92`. İlk fark yalnız belge, kanıt ve CI. Tetikleyici ağacı ve birleşim ağacı teslim ağacıyla aynı. Uygulama CI #46937320508 ve #46938472292 ile tetikleyici CI #46938912443 başarılı. Özgün bulut koşusunda D HEAD ve çalışma ağacındaki E kaynakları kökeni korunuyor.
 
 ZIP 668.149 bayt, SHA-256 `158ebee175eced29e4e93543b3f33e24934e5dce4659f61bd92da10199e91305`. 16 giriş toplam 715.279 bayt. CRC, girdi türleri, güvenli adlar, ayrı SHA-256, UTF-8 ve PNG boyutları doğrulandı.
+
+## Windows B · Platform karşılaştırması ve görseller
+
+Windows 13 Node ve 10 Chromium testi geçti. 69 işaretin 66’sı birebir, üç fark yalnız Chromium sürümü. Katalog, revizyon ve servis dosyaları bayt düzeyinde eşleşti. On PNG incelendi. Onay görselinin viewport sınırı, işlem işaretleri ve proje sahibinin ilk PowerShell oturum hatası belgelendi. [Windows ayrıntıları](windows/README.md)

@@ -87,3 +87,7 @@ Kabulde yedi mevcut Chromium testi, üç yeni RH-016 senaryosu ve 13 Node sözle
 Yeni grupta 38 beklenen işaret var. Dört görünümde altışar RESPONSIVE, iki A11Y ve OPPORTUNITY, SEARCH, PAGINATION, SUBMIT, READBACK, DATABASE, DUPLICATE, CLOSED, AUTHZ, RECONCILE, SECURITY, BROWSER için birer satır. Kayıp yanıt deneyi Playwright enjeksiyonu ile gerçek commit’i ayırır. Testte kullanılan sırlar ZIP’e girmez.
 
 `npm ci` ve Docker derlemesi geçici `ECONNRESET` ile durursa sabit frontend Node imajından `npm ping` ile kayıt sunucusuna erişimi sınayın. Olağan TLS doğrulamasını ve kilitli bağımlılıkları koruyun. Bulut kayıtları Windows kabulünden ayrı değerlendirilir. [Bulut kabul kanıtı](RH-016.md)
+
+## Çalışma ağacı ve PowerShell oturumu
+
+Hazırlık ve kabul komutlarını aynı PowerShell oturumunda baştan sona çalıştırın. `Unexpected application commit` görürseniz `git rev-parse HEAD` ile kılavuzdaki `$commit` eşleşmesini ve `$checkout` dizininde olduğunuzu denetleyin. `Path` değeri boşsa `$checkout`, `$evidence` ve `$bundle` değişkenleri hazırlanan oturumda tanımlanır. Bu durumda hazırlık bloğunu yeniden çalıştırın. [Başarılı özgün Windows arşivi](RH-016/windows/README.md)
