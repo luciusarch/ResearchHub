@@ -1,0 +1,4 @@
+Özgün Chromium günlüğünden alınan gözlem satırları.
+
+RH016_A11Y view=confirmation violations=0 passes=19 incomplete=-
+RH016_A11Y view=application-detail violations=0 passes=9 incomplete=-

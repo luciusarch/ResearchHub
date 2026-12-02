@@ -1,0 +1,4 @@
+Özgün Chromium günlüğünden alınan gözlem satırları.
+
+RH016_SUBMIT http=201 actor=active_leader procedure=sp_submit_application keyboard=true project=3 opportunity=2 application=6
+RH016_DATABASE before_rows=0 before_audit=0 after_rows=1 after_audit=1 status=submitted pair_match=true

@@ -23,6 +23,17 @@ function Protected() {
   return <AppShell key={state.identity.id} viewer={state.identity} logout={session.logout}><Outlet /></AppShell>
 }
 
+const OpportunityCenter = lazy(() => import('../features/opportunities/OpportunityCenter'))
+const ApplicationCenter = lazy(() => import('../features/applications/ApplicationCenter'))
+
+function Workflow({ kind }: { kind: 'opportunities' | 'applications' }) {
+  const { session, state } = useAuthentication()
+  const View = kind === 'opportunities' ? OpportunityCenter : ApplicationCenter
+  return state.phase === 'authenticated' ? <Suspense fallback={<DataState state="loading" />}>
+    <View key={state.generation} session={session} generation={state.generation} identity={state.identity} />
+  </Suspense> : null
+}
+
 const Dashboard = lazy(() => import('../features/dashboard/DashboardPage'))
 
 function Home() {
@@ -67,6 +78,10 @@ export function App() {
     <Route element={<Protected />}>
       <Route path={navigation.dashboard.path} element={<Home />} />
       <Route path={navigation.settings.path} element={<Settings />} />
+      <Route path={navigation.opportunities.path} element={<Workflow kind="opportunities" />} />
+      <Route path={paths.opportunityDetail} element={<Workflow kind="opportunities" />} />
+      <Route path={navigation.applications.path} element={<Workflow kind="applications" />} />
+      <Route path={paths.applicationDetail} element={<Workflow kind="applications" />} />
       <Route path={paths.projectDetail} element={<Project />} />
       {routeList.filter(({ phase }) => phase).map((route) => <Route key={route.path} path={route.path} element={<Module route={route} />} />)}
     </Route>

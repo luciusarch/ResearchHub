@@ -1,0 +1,26 @@
+Özgün Chromium günlüğünden alınan gözlem satırları.
+
+RH016_RESPONSIVE route=opportunities width=360 scroll=360
+RH016_RESPONSIVE route=opportunities width=390 scroll=390
+RH016_RESPONSIVE route=opportunities width=768 scroll=768
+RH016_RESPONSIVE route=opportunities width=1024 scroll=1024
+RH016_RESPONSIVE route=opportunities width=1280 scroll=1280
+RH016_RESPONSIVE route=opportunities width=1440 scroll=1440
+RH016_RESPONSIVE route=confirmation width=360 scroll=360
+RH016_RESPONSIVE route=confirmation width=390 scroll=390
+RH016_RESPONSIVE route=confirmation width=768 scroll=768
+RH016_RESPONSIVE route=confirmation width=1024 scroll=1024
+RH016_RESPONSIVE route=confirmation width=1280 scroll=1280
+RH016_RESPONSIVE route=confirmation width=1440 scroll=1440
+RH016_RESPONSIVE route=application-detail width=360 scroll=360
+RH016_RESPONSIVE route=application-detail width=390 scroll=390
+RH016_RESPONSIVE route=application-detail width=768 scroll=768
+RH016_RESPONSIVE route=application-detail width=1024 scroll=1024
+RH016_RESPONSIVE route=application-detail width=1280 scroll=1280
+RH016_RESPONSIVE route=application-detail width=1440 scroll=1440
+RH016_RESPONSIVE route=applications width=360 scroll=360
+RH016_RESPONSIVE route=applications width=390 scroll=390
+RH016_RESPONSIVE route=applications width=768 scroll=768
+RH016_RESPONSIVE route=applications width=1024 scroll=1024
+RH016_RESPONSIVE route=applications width=1280 scroll=1280
+RH016_RESPONSIVE route=applications width=1440 scroll=1440

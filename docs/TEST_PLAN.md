@@ -45,3 +45,5 @@ RH-014 kapanışında `npm --prefix frontend run contract:test` için 11 Node te
 RH-015, seyrek OpenAPI sözlüğü, sınırlandırılmış sorgular, kesin ondalık ve eski veri/403/401 ayrımını sınar. Kısıtlı Compose tarayıcı deneyi iki gerçek aktörü karşılaştırır ve `sp_update_task_status` sonrasında kanonik DB, HTTP ve UI değerlerini ölçer. RH-014 tarayıcılarıyla aynı yalıtılmış çalışma zamanı paylaşılır. [Bulut tarayıcı ve regresyon sonuçları](evidence/RH-015.md)
 
 RH-015 Windows kabulünde yedi Chromium ve 13 Node sözleşme testi geçti. Canlı mutasyon, yetki ayrımı ve para birimleri aynı test vakalarıyla bulutla eşleşti. Windows tekrarları toplam 335 benzersiz teste dahildir. [Windows karşılaştırması](evidence/RH-015/windows/README.md) · [Benzersiz test envanteri](evidence/RH-015/test-summary.txt)
+
+RH-016’da 11 Vitest ve üç Chromium senaryosu eklendi. Toplam 349 benzersiz test. Gerçek 201 ve audit gözlemi, 409 mükerrer/kapanış, 403 olağan üye, 404 kapsam dışı ayrıntı ve commit sonrası taklit kayıp yanıt sınanır. [Test ve browser kanıtı](evidence/RH-016.md)

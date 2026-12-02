@@ -25,3 +25,5 @@ Sol kalıcı menü, üst bölümde konum, dil ve kullanıcı menüsü; dar ekran
 RH-014 kabuğu 900 px altında odak yönetimli doğal mobil modal, geniş ekranda 248 px veya 72 px dar menü kullanır. Varsayılan görünüm Türkçe, hesap menüsü gerçek kimlik ve güncel rollere bağlıdır. Girişte genel hata, bekleme, süre sonu ve hız sınırı durumları görünür. Planlanan modüller boş ürün kabuğu olarak işaretlenir. [Bileşenler ve rota sözleşmesi](FRONTEND_FOUNDATION.md)
 
 RH-015, ana panelde kompakt başlık, dört yetkili KPI, kesin tablo karşılıklı durum ve bütçe grafikleri, ilerleme ile görev ve fırsat önizlemeleri kullanır. Dar genişliklerde iki KPI sütunu ve tek panel sütunu bulunur. Yerel para birimi seçimi klavye erişimlidir. [Panel kapsamı](DASHBOARD.md)
+
+RH-016’da yayımlanan ve koordinatörün sahip olduğu kapsamlar, kesin filtreler, dar ekranda kartlar, açık gönderim onayı ve belirsiz sonuçta kayıt kontrolü yer alır. [Ekran ve akışlar](OPPORTUNITIES_APPLICATIONS.md)

@@ -30,4 +30,6 @@ RH-014 **VERIFIED**. Türkçe React kabuğu ve gerçek kısıtlı Compose oturum
 
 RH-015 **VERIFIED**. Windows ve bulutta kısıtlı PostgreSQL 18.6, FastAPI ve Chromium ile lider ve üye kapsamı, TRY/USD ve kanonik ilerleme eşleşti. Yetkili görev işlemi PostgreSQL, HTTP ve klavyeyle yenilenen panelde %25,00 → %50,00 gösterdi ve bir audit kaydı oluştu. Windows’ta 13 Node ve yedi Playwright testi geçti. Benzersiz envanter 335. Kapanış CI başarılı. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. [Kabul kanıtı](evidence/RH-015.md) · [Özgün Windows arşivi](evidence/RH-015/windows/README.md) · [Kapanış CI](https://github.com/luciusarch/ResearchHub/actions/runs/46905429080)
 
+RH-016 **TESTED**. Fırsat araması, sınırlı sayfalama ve yetkili başvuru takibi gerçek Chromium ile doğrulandı. Liderin yerel PostgreSQL yordamıyla gönderimi HTTP 201 ve birer satır/audit üretti. Mükerrer/kapalı 409, olağan üye 403. Toplam 349 benzersiz test. Windows kabulü bekleniyor. [Bulut kanıtı](evidence/RH-016.md) · [Windows komutları](evidence/RH-016-windows.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

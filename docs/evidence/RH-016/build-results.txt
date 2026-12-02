@@ -1,0 +1,16 @@
+npm --prefix frontend run build
+TypeScript tsc --noEmit geçti. Vite 7.3.8 gerçek çıktı satırları.
+
+✓ 2452 modules transformed.
+dist/index.html                              0.40 kB │ gzip:   0.27 kB
+dist/assets/workflow-BHP90XPt.css            1.46 kB │ gzip:   0.59 kB
+dist/assets/DashboardPage-Cvo5ErF6.css       6.12 kB │ gzip:   1.53 kB
+dist/assets/index-PpSq_Uxx.css              24.17 kB │ gzip:   6.24 kB
+dist/assets/queries-40BTVAU6.js              1.79 kB │ gzip:   0.88 kB
+dist/assets/workflow-Cf7XjPvC.js             1.89 kB │ gzip:   1.04 kB
+dist/assets/useQueries-Bt6jBqtp.js           3.68 kB │ gzip:   1.57 kB
+dist/assets/ApplicationCenter-BedFJBc1.js    4.75 kB │ gzip:   1.92 kB
+dist/assets/OpportunityCenter-BAbHg62_.js   16.91 kB │ gzip:   5.78 kB
+dist/assets/index-D2Lcp15B.js              348.50 kB │ gzip: 109.38 kB
+dist/assets/DashboardPage-DhiXguKE.js      396.09 kB │ gzip: 117.51 kB
+✓ built in 20.66s
