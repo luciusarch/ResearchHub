@@ -18,10 +18,10 @@ $checkout = Join-Path $temp "rh016-checkout-$run"
 $evidence = Join-Path $temp "rh016-browser-$run"
 $bundle = Join-Path $temp "rh016-bundle-$run"
 
-git fetch origin refs/heads/web/rh-016-opportunities-applications
-Check "Fetch RH-016"
+git fetch origin refs/heads/main
+Check "Fetch main"
 git merge-base --is-ancestor $commit FETCH_HEAD
-Check "Verify the RH-016 acceptance commit belongs to the RH-016 branch"
+Check "Verify the RH-016 acceptance commit is on main"
 git worktree add --detach $checkout $commit
 Check "Open isolated application checkout"
 Push-Location $checkout

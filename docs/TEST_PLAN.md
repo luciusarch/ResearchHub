@@ -47,3 +47,5 @@ RH-015, seyrek OpenAPI sözlüğü, sınırlandırılmış sorgular, kesin ondal
 RH-015 Windows kabulünde yedi Chromium ve 13 Node sözleşme testi geçti. Canlı mutasyon, yetki ayrımı ve para birimleri aynı test vakalarıyla bulutla eşleşti. Windows tekrarları toplam 335 benzersiz teste dahildir. [Windows karşılaştırması](evidence/RH-015/windows/README.md) · [Benzersiz test envanteri](evidence/RH-015/test-summary.txt)
 
 RH-016’da 11 Vitest ve üç Chromium senaryosu eklendi. Toplam 349 benzersiz test. Gerçek 201 ve audit gözlemi, 409 mükerrer/kapanış, 403 olağan üye, 404 kapsam dışı ayrıntı ve commit sonrası taklit kayıp yanıt sınanır. [Test ve browser kanıtı](evidence/RH-016.md)
+
+Windows kabulünde 13 Node ile 10 Chromium testi tekrarlandı. Bulutla 66/69 işaret birebir eşleşti, üç fark Chromium sürümüydü. Benzersiz test envanteri 349. [Windows ve bulut karşılaştırması](evidence/RH-016/windows/README.md)

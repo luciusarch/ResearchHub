@@ -37,3 +37,7 @@ ZIP 668.149 bayt, SHA-256 `158ebee175eced29e4e93543b3f33e24934e5dce4659f61bd92da
 ## Windows B · Platform karşılaştırması ve görseller
 
 Windows 13 Node ve 10 Chromium testi geçti. 69 işaretin 66’sı birebir, üç fark yalnız Chromium sürümü. Katalog, revizyon ve servis dosyaları bayt düzeyinde eşleşti. On PNG incelendi. Onay görselinin viewport sınırı, işlem işaretleri ve proje sahibinin ilk PowerShell oturum hatası belgelendi. [Windows ayrıntıları](windows/README.md)
+
+## Windows C · Bayt koruması, akademik izlenebilirlik ve teslim
+
+16 özgün dosya ZIP, çalışma ağacı, hazırlık alanı ve commit blob’larında eşleşti. `core.autocrlf=true` geçici checkout’unda özgün baytlar korundu. Belge bağlantıları, diff denetimi ve iki RH-016 tarayıcı kanıtı doğrulandı. Uygulama, birleşim ve kapanış kanıt commit’i CI kontrolleri geçtikten sonra RH-016 VERIFIED olarak kaydedildi. Benzersiz envanter 349. AC-01–08 VERIFIED, AC-09 TESTED, AC-10 PLANNED. [Kapanış PR](https://github.com/luciusarch/ResearchHub/pull/31) · [Kapanış CI](https://github.com/luciusarch/ResearchHub/actions/runs/46941152146)

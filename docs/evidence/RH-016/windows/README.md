@@ -31,10 +31,12 @@ Windows uygulama kabul commit’i `cd80cf848a8895541560921406ee778ea0e05625`, te
 |---|---|---|---|
 | [46911989057](https://github.com/luciusarch/ResearchHub/actions/runs/46911989057) | Önceki main push | `acf483a` | Başarılı |
 | [46937320508](https://github.com/luciusarch/ResearchHub/actions/runs/46937320508) | Uygulama PR #30 | `1ac3933` | Başarılı |
-| [46938472292](https://github.com/luciusarch/ResearchHub/actions/runs/46938472292) | Uygulama PR #30 tekrar koşusu | `1ac3933` | Başarılı |
+| [46938472292](https://github.com/luciusarch/ResearchHub/actions/runs/46938472292) | Uygulama PR #30 | `1ac3933` | Başarılı |
 | [46938912443](https://github.com/luciusarch/ResearchHub/actions/runs/46938912443) | PR #30 boş tetikleyici | `9af3f92` | Başarılı |
+| [46940432858](https://github.com/luciusarch/ResearchHub/actions/runs/46940432858) | Birleşim sonrası main push | `121da9f` | Başarılı |
+| [46941152146](https://github.com/luciusarch/ResearchHub/actions/runs/46941152146) | Kapanış PR #31 | `7d4f8aa` | Başarılı |
 
-Üç uygulama koşusunda 22–25 numaralı adımlar sırasıyla OpenAPI LF/CRLF, ortak Chromium ve RH-015 ile RH-016 kanıt denetimleri olarak başarıyla tamamlandı. CI durumları iş ve adım metadata’sından doğrulandı. Arşivdeki ölçümler gerçek Windows koşularından gelir.
+Uygulama, birleşim ve kapanış koşularında 22–25 numaralı adımlar sırasıyla OpenAPI LF/CRLF, ortak Chromium ve RH-015 ile RH-016 kanıt denetimleri olarak başarıyla tamamlandı. CI durumları iş ve adım metadata’sından doğrulandı. Arşivdeki ölçümler gerçek Windows koşularından gelir.
 
 ## Test karşılaştırması
 
