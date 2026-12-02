@@ -1,0 +1,36 @@
+RH-013 bulut kabulü · Türetilmiş test özeti
+
+Önceki benzersiz envanter: 238 backend + 4 frontend = 242
+Yeni benzersiz envanter: 20 backend
+Son benzersiz envanter: 258 backend + 4 frontend = 262
+Son birleşik sonuç: 262 passed, 0 failed, 0 errors, 0 skipped, 0 xfailed
+
+Önceki backend kapsamı, pytest:
+238 passed, 1 warning in 171.02s (0:02:51)
+
+Odaklı RH-013, pytest -q -s --tb=short tests/core_api:
+20 passed, 1 warning in 40.77s
+
+Odaklı python -O denetimi, kimlik ve ertelenmiş commit hatası:
+2 passed, 2 warnings in 5.83s
+Bu iki test yukarıdaki 20 testin alt kümesidir.
+
+İlk birleşik backend, pytest -q --tb=short tests:
+256 passed, 1 warning, 2 errors in 262.21s (0:04:22)
+Eşzamanlı ayrı python -O oturumu sırasında test rolü fixture kurulumu,
+pg_advisory_lock(714091, 12) için statement timeout ile iki kez durdu.
+
+Son seri birleşik backend, pytest -q --tb=short tests:
+258 passed, 1 warning in 215.67s (0:03:35)
+Uyarı: Starlette TestClient ile httpx kullanımı için deprecation.
+python -O alt koşusunda ayrıca pytest assertions yapılandırma uyarısı.
+
+Frontend npm run test: 4 passed, 1 test dosyası, 1.46s
+Frontend npm run typecheck: başarılı
+Frontend npm run build: başarılı, Vite build 4.22s
+Compose config --quiet ve izole Compose ağında üç sağlık kontrolü: başarılı
+Alembic upgrade head ve current --check-heads: 0022_authentication_access (head)
+Alembic check: No new upgrade operations detected.
+Doküman doğrulama: 727 yerel Markdown bağı ve yapısal kontroller başarılı
+Kanıt doğrulama: 22 güvenli sonuç satırı; 34 OpenAPI işlemi, 30 bearer sözleşmesi
+git diff --check: başarılı

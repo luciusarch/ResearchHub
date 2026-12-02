@@ -131,3 +131,5 @@ Mevcut Compose çalışma şekli, yönetim/yükseltme ve sentetik seed için boo
 ## RH-011 ölçüm ve indeks kataloğu
 
 PostgreSQL 18.6 üzerinde `0021_performance_indexes` için ileri Alembic yükseltmesi ve katalog komutu [Windows kılavuzunda](evidence/RH-011-windows.md). `docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/performance` odaklı kontroldür. Runner yalnız kendi oluşturduğu geçici DB’leri ölçer ve varsayılan olarak bunları kaldırır. Normal geliştirme volume’u korunur. [Tam deney komutları](evidence/RH-011.md)
+
+RH-013 için mevcut `0022_authentication_access` head kullanılır. Ayrı Compose projesiyle TCP üzerinden beş ürün komutu ve güvenli kanıt paketi tekrar üretilebilir. [Windows ve PowerShell](evidence/RH-013-windows.md)

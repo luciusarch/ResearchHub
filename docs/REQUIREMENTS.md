@@ -17,3 +17,5 @@
 Katman 1 ayrıca ilişkisel şema, kısıtlar, yerel SQL nesneleri, kimlik, veritabanı yetkisi, sentetik veri, otomatik DB testleri ve performans kanıtını içerir. Katman 3 animasyon, tüm ekranların iki dilde tamamlanması, koyu tema, ileri öneriler, entegrasyonlar ve ayrıntılı performans panolarıdır. [Kabul matrisi](ACCEPTANCE_MATRIX.md) akademik sözleşmedir.
 
 Kaynak 01 §4 ve §8 izlenebilirliği: FR-001 kimlik, FR-013 yönetim kapsamına alınmıştır. FR-002 → FR-01, FR-003 → FR-02, FR-004/005 → FR-04, FR-006 → FR-05, FR-007 → FR-06, FR-008 → FR-07, FR-009 → FR-08, FR-010 → FR-03, FR-011 → FR-09, FR-012 → FR-10, FR-013 → FR-11. FR-001 güncel FR-11 altında kimlik ve erişimle uygulanır. BR-001/002/003 sırasıyla bakiye, tekillik ve tarih sözleşmelerine, BR-004/005/006 yetki, aktif başvuru penceresi ve sentetik veri kurallarına karşılık gelir.
+
+RH-013, proje/fırsat, görev, ekip, başvuru, bütçe, araştırma ve mentor alanlarının kısıtlı okuma ve beş yazma sözleşmesini uygular. Açık ürün iş akışları ilgili öğelerin sonraki arayüz veya komut görevlerindedir. [Ürün API sınırları](CORE_API.md)

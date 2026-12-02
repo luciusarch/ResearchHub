@@ -1,0 +1,3 @@
+RH013_AUTHZ leader_tasks=6 member_tasks=1 full_progress=25.00 coordinator_own=200 unrelated=404 advisor_ended=404 member_ended=404 evaluator_role_removed=404
+RH013_AUTHZ hidden_unknown_equal=true closed=409 full_team=409 inactive_candidate=404 self_approval=403 independent_approval=403 insufficient=409 invalid_transition=409 audit=0
+RH013_AUTHZ masked_self=200 global_admin_scan=empty auditor_audit=403 unrelated_budget=404 masked_fields=4

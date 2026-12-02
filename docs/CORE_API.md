@@ -1,0 +1,77 @@
+# RH-013 · Ürün API sözleşmesi
+
+## Mimari ve kapsam
+
+Tüm ürün yolları `/api/v1` altında, kimlik doğrulaması etkin çalışma modunda kaydolur. Doğrulanmış bearer subject ve güncel aktif hesap, RH-012’nin işlem yerel aktör bağıyla aynı kısıtlı `rh_app` bağlantısında kullanılır. Beş yazma yolu PostgreSQL `CALL` ile çalışır. Yanıt modeli açık işlem içinde doğrulanır ve başarı cevabı bağımlılık işlemi commit ettikten sonra gönderilir. Audit olayı prosedürün işlemine aittir. Katalog sözleşmesi `0022_authentication_access`. [Yetki](AUTHORIZATION.md) · [Prosedürler](STORED_PROCEDURES.md) · [Raporlar](DATABASE_VIEWS.md)
+
+| Ürün alanı | Yollar ve PostgreSQL sınırı |
+|---|---|
+| Fırsatlar | Liste/detay için aktif fırsat görünümü. Sahipli koordinatör kapsamı ayrı seçim. |
+| Projeler | Liste/detay ve üyelik/beceri/milestone alt listeleri. Proje erişimi ve her alt kaynak kendi RLS’siyle doğrulanır. |
+| Proje yazımı | Proje oluşturma ve üye ekleme yerel prosedürler. İstemci oluşturucu veya lider belirleyemez. |
+| Görev | Proje görev listesi, görev detayı ve durum geçiş prosedürü. Üye yalnız yetkili görev satırlarını görür. |
+| Başvuru | Liste/detay ve proje üzerinden gönderim. Taslak değerlendirme alanları projeksiyon dışında. |
+| Finans | Kanonik bütçe özeti ve yetkili bütçe üzerinden görünen gider satırları. Onay yerel prosedür. |
+| Rapor | İlerleme, ekip yükü, başarı, dashboard. Tam kanonik toplamlar ile görünür detay sayaçları ayrı. |
+| Araştırma ve mentor | Kaynak listesi, danışman yükü ve öz görüşmeler. Dış URL’ler yalnız veri olarak döner. |
+| Beceri ve mahremiyet | Beceri kataloğu, öz beceri, maskeli ilişkili öğrenci profili, yönetici audit metadata. |
+
+Ürün JSON kimlikleri kanonik onluk bigint dizgileridir. `auth/me` önceki sözleşmesini korur. Parasal alanlar kesirli sayısal metindir. Liste zarfları `items`, `has_more`, `next_offset` ve `next_cursor` taşır. Diğer listeler 25 varsayılan, en fazla 100 satır ve sınırlı offset kullanır. Görev listesi `updated_at DESC, id DESC` anahtarına göre ilerler. Her sayfa ayrı güncel işlemde görünürlük uygular.
+
+Gider koleksiyonu bütçe/proje bağını mevcut `budgets` RLS’siyle çözer. Bütçe kapsamına giremeyen aktör bu proje koleksiyonunda 404 alır. Başka bir görünür kapsama ait olmayan bütçe ve eksik bütçe aynı hata sözleşmesini kullanır. Araştırma/mentor yazımları RH-020, öneri/aday keşfi RH-019 ve ek görev/başvuru/finans mutasyonları ilgili ürün modüllerinin komut sözleşmelerinde ele alınır.
+
+## İstemci entegrasyonu
+
+Auth etkin Compose overlay kullanıldığında aşağıdaki 29 ürün işlemi kaydolur. Health, metadata, giriş ve öz kimlik sözleşmeleri ayrıca OpenAPI çıktısında yer alır. Korumalı işlemlerde `Authorization: Bearer <access token>` kullanılır. 401 geçersiz, pasif veya süresi geçmiş kimliğe işaret eder. Proje ve alt kaynak RLS sonuçları her istekte yeniden değerlendirilir. [OpenAPI](evidence/RH-013/openapi.json) · [İşlem envanteri](evidence/RH-013/endpoint-inventory.json)
+
+| Yöntem | `/api/v1` altındaki yol | Çıktı ve kaynak |
+|---|---|---|
+| GET | `/opportunities`, `/opportunities/{opportunity_id}` | `Opportunity` açık görünüm. `scope=owned` koordinatöre özel RLS ve ek alanlar |
+| GET | `/projects`, `/projects/{project_id}` | `Project`, `ProjectDetail`. Detay üç skaler hesap sonucunu da taşır |
+| POST | `/projects` | 201, `project_id` ve Location, `sp_create_project` |
+| GET | `/projects/{project_id}/members` | Aktif üyelik ve yetkili maskeli görünümden ad, mevcut değilse NULL |
+| POST | `/projects/{project_id}/members` | 200, `member_user_id`, `sp_add_project_member` |
+| GET | `/projects/{project_id}/skills`, `/projects/{project_id}/milestones` | Ayrı RLS alt koleksiyonları |
+| GET | `/projects/{project_id}/tasks`, `/tasks/{task_id}` | RLS görevleri, koleksiyonda imleç |
+| PATCH | `/tasks/{task_id}/status` | 200, `applied_status`, `sp_update_task_status` |
+| GET | `/applications`, `/applications/{application_id}` | RLS başvuru metadata, değerlendirme taslakları dışarıda |
+| POST | `/projects/{project_id}/applications` | 201, `application_id` ve Location, `sp_submit_application` |
+| GET | `/projects/{project_id}/budget`, `/projects/{project_id}/expenses` | Tam kanonik bütçe özeti ve ayrı RLS gider detayı |
+| POST | `/expenses/{expense_id}/approve` | 200, `expense_status`, `remaining_amount`, `sp_approve_expense` |
+| GET | `/projects/{project_id}/progress`, `/projects/{project_id}/workload`, `/projects/{project_id}/success` | Kanonik ilerleme, ekip yükü ve yayımlanan başarı raporları |
+| GET | `/dashboard/summary` | Görünür proje ve görev sayaçları, en çok beş yaklaşan görev ve proje raporu, para birimine göre tam yetkili bütçeler |
+| GET | `/projects/{project_id}/resources` | Araştırma kaynakları RLS. Başlık/DOI araması |
+| GET | `/mentor/workload`, `/mentor/sessions` | Kanonik yük ve mevcut danışman atamasına bağlı öz görüşme |
+| GET | `/skills`, `/me/skills`, `/students/masked` | Katalog, öz beceri ve izinli ilişkilerin maskeli öğrenci projeksiyonu |
+| GET | `/admin/audit-events` | Güncel yönetici, altı alanlı metadata görünümü |
+
+### Aktör ve ilişki matrisi
+
+| Aktör | Geçerli kapsam |
+|---|---|
+| Aktif öğrenci | Açık fırsatlar, uygun proje oluşturma, öz beceri ve maskeli öz profil. Proje detayı için gerekli ilişki aranır. |
+| Aktif proje lideri | İlgili proje, görünür görevlerin tamamı ve yetkili finans raporu. Üye ekleme, görev geçişi ve başvuru gönderme kendi yerel kurallarına bağlıdır. |
+| Sıradan aktif üye | İlgili proje, kendi atanan görevleri ve kanonik ilerleme toplamı. Kendi uygun görev geçişleri, iptal ve arşivleme hariç. |
+| Güncel danışman | Atandığı projenin izinli görevleri ve kendi mentorluk görüşmeleri. Atama sona erdiğinde eski imleçle yapılan istek de kapsam dışında kalır. |
+| Güncel fırsat koordinatörü | Kendi fırsatı ve bağlı proje. Yetkili finans görünümü ve uygun bekleyen gider onayı. |
+| Atanmış değerlendirici | İlişkili başvuru metadata alanları. Ürün şeması değerlendirme taslağını içermez. |
+| Aktif yönetici | Yönetici audit metadata raporu. Diğer uçlar kendi ilişki kapsamını korur. |
+| Auditor veya ilişkisiz aktör | Yönetici audit isteği 403. Görünürlük gerektiren kapsam dışı okumalar 404. |
+
+### İstek ve yanıt örnekleri
+
+Proje oluşturma yalnız `title`, `summary`, `starts_at`, isteğe bağlı `target_end_at`, `opportunity_id` ve `independent_team_limit` kabul eder. Başlık 256, özet 4.000 karaktere kadar. Yalın örnek bağımsız proje isteği aşağıdaki gibidir.
+
+```json
+{"title":"Synthetic proposal","summary":"Acceptance fixture","starts_at":"2026-01-01T00:00:00Z","independent_team_limit":4}
+```
+
+Üye ekleme `{"candidate_id":"25"}`. Görev durum değişimi `{"expected_status":"todo","new_status":"in_progress"}`. Başvuru gönderme ve gider onayı boş istek veya `{}` kabul eder. Zaman girdileri saniyeli, açık UTC ofsetli RFC 3339 metni olmalı. Yazma gövdesi 64 KiB. Ek yazma alanları 422. İstemciden gelen aktör başlıkları yetkiyi değiştirmez. İzinli enum değerleri OpenAPI şemalarındadır.
+
+Bütçe örneği `{"project_id":"2","currency":"TRY","allocated_amount":"100.00","approved_amount":"57.75","pending_amount":"80.00","remaining_amount":"42.25","utilization_pct":"57.75"}`. Sayısal metinler iki kesir hanesiyle ve Decimal üzerinden serileştirilir. Bekleyen toplam tek gider sınırını aşabilir. Para birimleri dashboard’da ayrı tutulur. Görünür boş bütçe sıfır toplamlar verir. Yetki dışı veya eksik bütçe aynı 404’tür. Proje detayındaki nullable finans/puan değerleri yetkili skaler sözleşmeden gelir. Beceri NULL satırı öz beceri API’sinde boş koleksiyona dönüşür.
+
+Sayfa örneği `{"items":[],"has_more":false,"next_offset":null,"next_cursor":null}`. Offset 0–10.000. Koleksiyonların sırası sabit SQL’de tanımlı ve sonuçlar ikinci kimlik anahtarıyla eşitlikten çıkar. Offset üst sınırında daha fazla sonuç varsa `next_offset` NULL kalabilir. Görev imleci proje, filtre, zaman ve kimlik anahtarını imzayla bağlar. Aynı filtrelerle kullanılmalıdır. `limit` 1–100, varsayılan 25. Geçersiz imleç 422, kapatılmış proje kapsamı 404. Arama 120 karaktere kadar ve sözcükler literal bağlanır. İstekler READ COMMITTED olduğundan eşzamanlı güncelleme sırasında sayfa dizilimi değişebilir.
+
+Hatalar `{"code":"not_found","message":"Resource not found."}` biçimindedir. SQLSTATE 42501 kapsam reddine 403, P0002 görünürlük/eksikliğe 404, 23505/P2001 ve 40001/40P01 çakışmaya 409, 22023 girdiye 400, 23514 kurala 422, bağlantı kesintisi 503. Kapsam dışı ve bilinmeyen masraf aynı 403’tür. İşlem kuralı ve audit hata detayları dışarı çıkmaz. API işlem çakışmalarını otomatik tekrar etmez.
+
+Ön yüz henüz bu yolları tüketmiyor. Üyelik tarihi, iş atama, fırsat ve başvuru durum yönetimi, gider oluşturma, değerlendirme yazma, araç yönetimi ve bağımsız proje gider onayı için ayrı onaylı komut/ürün sözleşmeleri gerekir. Proje listeleme ve dashboard SQL’i her aktörün izin verdiği satır sayısı kadar çalışabilir. RH-011 laboratuvar ölçümü HTTP gecikmesi ölçümü değildir. [Windows tekrar üretimi](evidence/RH-013-windows.md) · [Test kapsamı](TEST_PLAN.md)
