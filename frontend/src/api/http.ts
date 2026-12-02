@@ -14,7 +14,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 const knownCodes = new Set([
   'invalid_credentials', 'login_throttled', 'forbidden', 'not_found', 'conflict', 'invalid_request',
-  'constraint_violation', 'unavailable', 'dependency_unavailable', 'request_too_large', 'internal_error',
+  'invalid_operation', 'invalid_state', 'transaction_conflict', 'database_unavailable', 'request_too_large', 'internal_error',
 ])
 
 function failure(status: number): Failure {

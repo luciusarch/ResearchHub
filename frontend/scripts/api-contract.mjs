@@ -1,0 +1,85 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+
+const source = new URL('../../docs/evidence/RH-013/openapi.json', import.meta.url)
+const target = new URL('../src/api/generated.ts', import.meta.url)
+const inventory = JSON.parse(readFileSync(new URL('../../docs/evidence/RH-013/endpoint-inventory.json', import.meta.url), 'utf8'))
+const { paths, components } = JSON.parse(readFileSync(source, 'utf8'))
+const output = ['// Generated from docs/evidence/RH-013/openapi.json. Run npm run contract:generate.']
+
+const literal = (value) => JSON.stringify(value)
+function type(schema) {
+  if (schema.$ref) return `ApiSchemas[${literal(schema.$ref.split('/').at(-1))}]`
+  if (schema.enum) return schema.enum.map(literal).join(' | ')
+  if (Object.hasOwn(schema, 'const')) return literal(schema.const)
+  if (schema.anyOf) return schema.anyOf.map(type).join(' | ')
+  switch (schema.type) {
+    case 'integer': case 'number': return 'number'
+    case 'string': case 'boolean': case 'null': return schema.type
+    case 'array': return `Array<${type(schema.items)}>`
+    case 'object': return properties(Object.entries(schema.properties ?? {}).map(([key, value]) =>
+      [key, (schema.required ?? []).includes(key), value]))
+    default: throw new Error(`Unsupported contract shape ${schema.type}`)
+  }
+}
+
+function properties(fields) {
+  return fields.length ? `{ ${fields.map(([key, required, value]) =>
+    `${key}${required ? '' : '?'}: ${type(value)}`).join('; ')} }` : 'Record<string, never>'
+}
+
+function shape(schema) {
+  if (schema.$ref) return ['ref', schema.$ref.split('/').at(-1)]
+  if (schema.enum) return ['enum', schema.enum]
+  if (Object.hasOwn(schema, 'const')) return ['enum', [schema.const]]
+  if (schema.anyOf) return ['union', schema.anyOf.map(shape)]
+  if (schema.type === 'array') return ['array', shape(schema.items)]
+  if (schema.type === 'object') return ['object', Object.entries(schema.properties ?? {}).map(([key, value]) =>
+    [key, (schema.required ?? []).includes(key), shape(value)])]
+  return [schema.type]
+}
+
+const selected = Object.entries(paths)
+  .filter(([path]) => path.startsWith('/api/v1/') && path !== '/api/v1/info')
+  .flatMap(([path, methods]) => Object.entries(methods).map(([method, operation]) => ({ path, method, operation })))
+const api = selected.map(({ path, method, operation }) => {
+  const status = Number(Object.keys(operation.responses).find((code) => /^2\d\d$/.test(code)))
+  const schema = operation.responses[status]?.content?.['application/json']?.schema
+  if (!schema) throw new Error(`Missing success schema for ${path}`)
+  const pathParams = operation.parameters?.filter((parameter) => parameter.in === 'path') ?? []
+  const queryParams = operation.parameters?.filter((parameter) => parameter.in === 'query') ?? []
+  const body = operation.requestBody?.content['application/json'].schema
+  const paramType = (entries) => properties(entries.map((p) => [p.name, p.required, p.schema]))
+  return {
+    id: operation.operationId,
+    requestType: [
+      pathParams.length && `path: ${paramType(pathParams)}`,
+      queryParams.length && `query?: ${paramType(queryParams)}`,
+      body && `body${operation.requestBody.required ? '' : '?'}: ${type(body)}`,
+    ].filter(Boolean).join('; '),
+    result: type(schema),
+    metadata: [method.toUpperCase(), path, status, shape(schema)],
+    secured: Boolean(operation.security?.some((item) => 'BearerAuth' in item)),
+  }
+})
+if (api.length !== 31 || api.filter(({ secured }) => secured).length !== 30 || !Array.isArray(inventory.operations)
+  || api.some(({ id }) => !inventory.operations.some((entry) => entry.operation_id === id))) {
+  throw new Error('Unexpected inventory of products or authentication operations')
+}
+output.push('', 'export type ApiSchemas = {')
+for (const [key, schema] of Object.entries(components.schemas)) {
+  output.push(`  ${key}: ${type(schema)}`)
+}
+output.push('}', '', 'export type ApiOperations = {')
+for (const { id, requestType, result } of api) {
+  output.push(`  ${id}: { input: ${requestType ? `{ ${requestType} }` : 'Record<string, never>'}; result: ${result} }`)
+}
+output.push('}', '', 'export const operations = {')
+for (const { id, metadata } of api) output.push(`  ${id}: ${literal(metadata)},`)
+output.push('} as const', '', 'export const schemas = {')
+for (const [key, schema] of Object.entries(components.schemas)) output.push(`  ${key}: ${literal(shape(schema))},`)
+output.push('} as const', '')
+const content = output.join('\n')
+if (process.argv.includes('--check')) {
+  if (readFileSync(target, 'utf8') !== content) throw new Error('Generated API contract differs. Run npm run contract:generate.')
+  console.log('RH014_API operations=31 products=29 auth=2 protected=30 drift=0')
+} else writeFileSync(target, content)

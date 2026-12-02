@@ -1,8 +1,10 @@
-import { ApiError, isRecord, requestJson } from '../api/http'
+import { ApiError, isRecord } from '../api/http'
+import { operations, type ApiOperations } from '../api/generated'
+import { loginOperation } from '../api/operations'
 import { isRole, type Role } from '../i18n/tr'
 
 export type Identity = { id: number; display_name: string; is_active: true; roles: Role[] }
-export type Credentials = { email: string; password: string }
+export type Credentials = ApiOperations['login_api_v1_auth_login_post']['input']['body']
 
 export function verifyIdentity(data: unknown): Identity {
   if (!isRecord(data) || typeof data.id !== 'number' || !Number.isSafeInteger(data.id) || data.id < 1
@@ -14,7 +16,7 @@ export function verifyIdentity(data: unknown): Identity {
 }
 
 export async function requestToken(body: Credentials, signal: AbortSignal) {
-  const data = await requestJson('/api/v1/auth/login', { body, signal, method: 'POST' })
+  const data = await loginOperation({ body }, signal)
   if (!isRecord(data) || typeof data.access_token !== 'string' || data.access_token.length > 4096
     || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(data.access_token)
     || data.token_type !== 'bearer' || typeof data.expires_in !== 'number'
@@ -24,4 +26,4 @@ export async function requestToken(body: Credentials, signal: AbortSignal) {
   return { token: data.access_token, lifetime: data.expires_in * 1000 }
 }
 
-export const identityPath = '/api/v1/auth/me'
+export const identityPath = operations.me_api_v1_auth_me_get[1]

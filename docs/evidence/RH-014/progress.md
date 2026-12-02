@@ -14,3 +14,7 @@ Lacivert yan menü, dar mod, yerel modal gezinme, üst bağlam ve kullanıcı a�
 ## C · Kimlik ve korunan yönlendirme
 
 Giriş ve öz kimlik işlemleri, yalnız bellek oturumu, süre sonu, 401, güvenli dönüş yolu ve role göre menü eklendi. Türkçe giriş/hesap sayfaları ve herkese açık sistem durumu var. 22 ön yüz testi ve TypeScript geçti. Tarayıcı ve gerçek kısıtlı Compose kabulü E aşamasında.
+
+## D · İstemci sözleşmesi ve izolasyon
+
+Çevrimdışı OpenAPI üretimi 29 ürün ve iki kimlik işlemi ile 30 bearer sözleşmesini doğruladı. 33 Vitest geçti. Aynı origin, eski 200/401 yanıtları, bekleyen isteğin iptali, güncel rol değişimi, bigint, Decimal metin ve mutasyon tekrar politikası sınandı. PostgreSQL’de rol hazırlığı sonrasında seri 258 backend testi geçti. İlk çalıştırmanın eksik rol hazırlığı izole test kurulumuna aitti.
