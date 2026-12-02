@@ -95,11 +95,15 @@ jobs:
           node-version: '22.23.0'
           package-manager-cache: false
 
+      - name: Verify RH-014 OpenAPI LF and CRLF compatibility and semantic drift
+        run: |
+          npm --prefix frontend run contract:check
+          npm --prefix frontend run contract:test
+
       - name: Verify RH-014 frontend foundation, authentication UX and browser acceptance
         timeout-minutes: 8
         run: |
           npm --prefix frontend ci --no-audit --no-fund
-          npm --prefix frontend run contract:check
           frontend/node_modules/.bin/playwright install --with-deps chromium
           backend_image=$(docker inspect --format '{{.Config.Image}}' "$(docker compose ps -q backend)")
           frontend_image=$(docker inspect --format '{{.Config.Image}}' "$(docker compose ps -q frontend)")

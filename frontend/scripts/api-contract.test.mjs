@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import test from 'node:test'
+
+const checker = 'frontend/scripts/api-contract.mjs'
+const artifact = 'frontend/src/api/generated.ts'
+const openapi = 'docs/evidence/RH-013/openapi.json'
+const inventory = 'docs/evidence/RH-013/endpoint-inventory.json'
+const source = new URL('../../', import.meta.url)
+const canonical = readFileSync(new URL(artifact, source), 'utf8').replaceAll('\r\n', '\n')
+const drift = /Generated API contract differs/
+
+function fixture(t) {
+  const directory = mkdtempSync(join(tmpdir(), 'rh014-contract-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  for (const file of [checker, openapi, inventory]) {
+    const target = join(directory, file)
+    mkdirSync(dirname(target), { recursive: true })
+    copyFileSync(new URL(file, source), target)
+  }
+  const target = join(directory, artifact)
+  mkdirSync(dirname(target), { recursive: true })
+  return {
+    target,
+    inventory: join(directory, inventory),
+    run(...args) {
+      const result = spawnSync(process.execPath, [checker, ...args], {
+        cwd: directory, timeout: 5000, encoding: 'utf8',
+      })
+      assert.ifError(result.error)
+      assert.equal(result.signal, null)
+      return result
+    },
+  }
+}
+
+function assertCheck(sample, content, expectedStatus, expectedMessage) {
+  writeFileSync(sample.target, content, 'utf8')
+  const result = sample.run('--check')
+  assert.equal(result.status, expectedStatus, result.stderr)
+  assert.match(result.stdout + result.stderr, expectedMessage)
+  assert.deepEqual(readFileSync(sample.target), Buffer.from(content), '--check must preserve exact input bytes')
+}
+
+test('the committed LF contract passes without a rewrite', (t) => {
+  assertCheck(fixture(t), canonical, 0, /drift=0/)
+})
+
+test('the equivalent CRLF contract passes and preserves CRLF bytes', (t) => {
+  const windows = canonical.replaceAll('\n', '\r\n')
+  assert.notEqual(windows, canonical)
+  assertCheck(fixture(t), windows, 0, /drift=0/)
+})
+
+const driftCases = {
+  field: (content) => content.replace('display_name: string', 'display_title: string'),
+  type: (content) => content.replace('id: number; is_active', 'id: string; is_active'),
+  enum: (content) => content.replace('"planning" | "active"', '"draft" | "active"'),
+  'missing operation': (content) => content.replace(/^  create_project: \["POST".*\n/m, ''),
+  'operation metadata': (content) => content.replace('"/api/v1/dashboard/summary",200', '"/api/v1/dashboard/summary",201'),
+  'trailing content': (content) => content + '// unexpected\n',
+}
+
+for (const [label, change] of Object.entries(driftCases)) {
+  test(`rejects ${label} drift in a CRLF checkout without rewriting it`, (t) => {
+    const changed = change(canonical)
+    assert.notEqual(changed, canonical, 'The fixture must introduce drift')
+    assertCheck(fixture(t), changed.replaceAll('\n', '\r\n'), 1, drift)
+  })
+}
+
+test('rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion', (t) => {
+  const sample = fixture(t)
+  for (const changed of [
+    canonical.replace('  Identity:', '   Identity:'),
+    canonical.replace('  Identity:', '\tIdentity:'),
+    canonical.replace('\n', '\r'),
+    canonical + ' \n',
+  ]) {
+    assert.notEqual(changed, canonical)
+    assertCheck(sample, changed, 1, drift)
+  }
+})
+
+test('rejects a source inventory mismatch even with an exact generated contract', (t) => {
+  const sample = fixture(t)
+  const fixtureInventory = JSON.parse(readFileSync(sample.inventory, 'utf8'))
+  const entry = fixtureInventory.operations.find((item) => item.operation_id === 'get_dashboard_summary')
+  assert.equal(entry.authenticated, true)
+  entry.authenticated = false
+  writeFileSync(sample.inventory, JSON.stringify(fixtureInventory), 'utf8')
+  assertCheck(sample, canonical, 1, /Unexpected inventory of products or authentication operations/)
+})
+
+test('explicit generation still emits the committed canonical LF bytes', (t) => {
+  const sample = fixture(t)
+  writeFileSync(sample.target, canonical.replaceAll('\n', '\r\n'), 'utf8')
+  const result = sample.run()
+  assert.equal(result.status, 0, result.stderr)
+  assert.deepEqual(readFileSync(sample.target), Buffer.from(canonical))
+})

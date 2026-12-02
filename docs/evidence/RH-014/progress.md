@@ -30,3 +30,7 @@ Giriş ve öz kimlik işlemleri, yalnız bellek oturumu, süre sonu, 401, güven
 ## Windows kapanışı A · Arşiv ve kaynak
 
 PR #26 birleşimi `451b79f` doğrulandı. Uygulama kabulü `ad61e9d` ile son teslim `b1a054d` arasındaki fark belge, kanıt ve CI. 14 özgün dosya SHA-256, CRC, boyut, PNG çözümleme ve özgün satır sonlarıyla doğrulandı. Windows dört test, 12,4 sn. 15 tarayıcı kaydında tek fark Chromium sürümü. 46855133471 ve 46856575540 iş ve tarayıcı adımı başarılı. Ayrı kopyada eski LF/CRLF/LF denetim çıkışları 0/1/0 ile hata yeniden üretildi. [Windows arşivi](windows/README.md)
+
+## Windows kapanışı B · CRLF düzeltmesi
+
+`--check` yalnız CRLF’yi karşılaştırma girdisinde LF olarak ele alıyor. `generated.ts` için yerel Git özniteliği LF. Geçici `core.autocrlf=true` checkout kanonik LF çıkardı. Alan, tip, enum, işlem, metadata, boşluk, sonda içerik ve kaynak envanter değişikliği reddediliyor. Node ile 11 yeni test geçti. CI’da açık bir sözleşme adımı eklendi. [Komut ve sonuç kaydı](contract-closure-results.txt)
