@@ -39,6 +39,7 @@ const env = {
   ]),
 }
 
+const includeDashboard = process.env.RH015_ACCEPTANCE === '1'
 const reuse = process.env.RH014_COMPOSE_OVERRIDE
 const base = ['compose', '--env-file', composeEnv, '-p', project, '-f', 'compose.yaml']
 if (reuse) base.push('-f', resolve(reuse))
@@ -85,6 +86,12 @@ try {
     ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
     'backend', 'python', '-m', 'core_api.runtime_smoke', 'prepare', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
   ], { privateResult: true })
+  if (includeDashboard) {
+    docker('Prepare synthetic dashboard relationships', [
+      ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
+      'backend', 'python', '-m', 'core_api.dashboard_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
+    ])
+  }
   const fixture = docker('Read private browser fixture', [...base, 'exec', '-T', 'backend', 'cat', '/tmp/rh014-fixture.json'],
     { privateResult: true })
   const state = join(scratch, 'identity.json')
@@ -121,7 +128,8 @@ try {
     RH014_DATABASE: env.POSTGRES_DB, RH014_TEST_OUTPUT: join(scratch, 'playwright'),
   }
   delete browserEnv.NO_COLOR
-  const report = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test'], {
+  const spec = includeDashboard ? [] : ['foundation.spec.ts']
+  const report = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...spec], {
     cwd: frontend, encoding: 'utf8', timeout: 150_000, maxBuffer: 5_000_000, env: browserEnv,
   })
   const summary = redact((report.stdout ?? '') + (report.stderr ?? '')).replace(/\x1b\[[\d;]*[A-Za-z]/g, '')

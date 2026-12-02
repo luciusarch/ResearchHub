@@ -19,7 +19,7 @@ export function ProjectStatusReport({ counts }: { counts: Dashboard['visible_pro
     {hasProjects ? <>
       <div className="dashboard-status-chart" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 300, height: 154 }}>
-          <BarChart data={series} layout="vertical" margin={{ right: 16, top: 4 }}>
+          <BarChart data={series} layout="vertical" margin={{ right: 16, top: 4 }} accessibilityLayer={false}>
             <CartesianGrid horizontal={false} stroke="#d8e2ee" />
             <XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false}
               tick={{ fill: '#526580', fontSize: 11 }} tickFormatter={formatCount} />
@@ -73,7 +73,7 @@ export function BudgetReport({ budgets, selected, choose }: {
           <figcaption>Tahsis kullanımı <strong>%{utilized.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</strong></figcaption>
           <div className="dashboard-finance-chart" aria-hidden="true">
             <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 300, height: 30 }}>
-              <BarChart layout="vertical" data={[{ approved: utilized, available: 100 - utilized }]}>
+              <BarChart layout="vertical" data={[{ approved: utilized, available: 100 - utilized }]} accessibilityLayer={false}>
                 <XAxis hide type="number" domain={[0, 100]} />
                 <YAxis hide type="category" />
                 <Bar dataKey="approved" stackId="usage" fill="#0b6b62" barSize={18} isAnimationActive={false} />

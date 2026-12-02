@@ -215,8 +215,6 @@ button:not(:disabled) { cursor: pointer; }
   border: 1px solid #77bfc96a; border-radius: 36%; transform: rotate(34deg); }
 .brand-pattern span:nth-child(2) { right: -10px; top: -90px; border-color: #729ed96e; }
 .brand-pattern span:nth-child(3) { right: 20px; top: -70px; border-color: #65bdb27a; }
-  border: 1px solid var(--border); border-radius: var(--radius-card); background: white;
-  min-height: 91px; padding: 16px; color: var(--ink); text-decoration: none; box-shadow: var(--lift); }
 .shortcut-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px;
   color: #19459d; background: var(--blue-soft); flex: none; }
 .shortcut-icon--teal { background: var(--teal-soft); color: var(--teal-ink); }

@@ -15,3 +15,7 @@ Recharts proje durumları ve tahsis kullanımı, görünür kesin veri tablolar�
 ## D · Ön yüz sağlamlığı
 
 57 Vitest geçti. 12 panel testinde boş ve sıfır, bağımsız hata, stale ve tarih, 403/404/401, önceki oturum yanıtı, StrictMode’da bir istek, bigint, başlık sınırı, kesin TRY/USD ve tam tüketim sınandı. Recharts ölçüsü birim testinde taklit edildi. Gerçek geometri E’de ayrı doğrulanacak.
+
+## E · Kısıtlı tarayıcı ve canlı değişim
+
+Dört RH-014 ve üç RH-015 Chromium testi geçti. Kısıtlı bağlantılarla iki sentetik hesap, kesin TRY/USD tutarları, altı genişlik ve taklit 503 sonrası gerçek 200 doğrulandı. `sp_update_task_status` commit’i sonrası DB, HTTP ve klavyeyle yenilenen arayüz %25,00 → %50,00 gösterdi. Bir audit kaydı görüldü. İlk koşularda PostgreSQL başlangıç görev durumu, CSS bildirimi ve gizli grafik odağı hataları yeniden üretildi ve düzeltildi. Axe yeniden çalıştırmada sıfır ihlal gösterdi.
