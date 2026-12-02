@@ -11,3 +11,7 @@ Oturum nesline bağlı, tembel yüklenen dashboard özetine dört KPI, yenileme,
 ## C · Grafikler ve önizlemeler
 
 Recharts proje durumları ve tahsis kullanımı, görünür kesin veri tabloları, kanonik ilerleme, yaklaşan görevler ve üç yayımlanan fırsat bağlandı. En çok on tekil proje başlığı okuması. Başarısız başlık okumaları güvenli kimlik etiketine düşer. Durum ve bütçe grafikleri animasyonsuz. Ön yüz 45 Vitest ve TypeScript geçti. Tarayıcı yerleşimi ve rol deneyleri E’de.
+
+## D · Ön yüz sağlamlığı
+
+57 Vitest geçti. 12 panel testinde boş ve sıfır, bağımsız hata, stale ve tarih, 403/404/401, önceki oturum yanıtı, StrictMode’da bir istek, bigint, başlık sınırı, kesin TRY/USD ve tam tüketim sınandı. Recharts ölçüsü birim testinde taklit edildi. Gerçek geometri E’de ayrı doğrulanacak.
