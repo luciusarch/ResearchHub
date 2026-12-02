@@ -26,3 +26,7 @@ Giriş ve öz kimlik işlemleri, yalnız bellek oturumu, süre sonu, 401, güven
 ## F · Regresyon ve teslim
 
 258 backend, 35 Vitest ve dört Chromium ile 297 benzersiz test. Beş ayrı kanıt türü, sekiz gerçek PNG, revizyon ve katalog arşivlendi. Windows kılavuzu E uygulama commit’ine sabit. CI iş akışı kilitli Chromium ile izole çalışma zamanı kuruyor. RH-014 TESTED, Windows kapanışı açık. [Test toplamı](test-summary.txt) · [Kılavuz](../RH-014-windows.md)
+
+## Windows kapanışı A · Arşiv ve kaynak
+
+PR #26 birleşimi `451b79f` doğrulandı. Uygulama kabulü `ad61e9d` ile son teslim `b1a054d` arasındaki fark belge, kanıt ve CI. 14 özgün dosya SHA-256, CRC, boyut, PNG çözümleme ve özgün satır sonlarıyla doğrulandı. Windows dört test, 12,4 sn. 15 tarayıcı kaydında tek fark Chromium sürümü. 46855133471 ve 46856575540 iş ve tarayıcı adımı başarılı. Ayrı kopyada eski LF/CRLF/LF denetim çıkışları 0/1/0 ile hata yeniden üretildi. [Windows arşivi](windows/README.md)
