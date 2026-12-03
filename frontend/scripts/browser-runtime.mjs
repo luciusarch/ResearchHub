@@ -39,7 +39,8 @@ const env = {
   ]),
 }
 
-const includeWorkflow = process.env.RH016_ACCEPTANCE === '1'
+const includeWorkspace = process.env.RH017_ACCEPTANCE === '1'
+const includeWorkflow = includeWorkspace || process.env.RH016_ACCEPTANCE === '1'
 const includeDashboard = includeWorkflow || process.env.RH015_ACCEPTANCE === '1'
 const reuse = process.env.RH014_COMPOSE_OVERRIDE
 const base = ['compose', '--env-file', composeEnv, '-p', project, '-f', 'compose.yaml']
@@ -99,6 +100,12 @@ try {
       'backend', 'python', '-m', 'core_api.opportunity_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
     ])
   }
+  if (includeWorkspace) {
+    docker('Prepare synthetic project workspace', [
+      ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
+      'backend', 'python', '-m', 'core_api.workspace_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
+    ])
+  }
   const fixture = docker('Read private browser fixture', [...base, 'exec', '-T', 'backend', 'cat', '/tmp/rh014-fixture.json'],
     { privateResult: true })
   const state = join(scratch, 'identity.json')
@@ -142,18 +149,21 @@ try {
     const summary = redact((report.stdout ?? '') + (report.stderr ?? '')).replace(/\x1b\[[\d;]*[A-Za-z]/g, '')
     return { summary, status: report.status, error: report.error?.code }
   }
-  const foundation = runBrowser(includeDashboard ? ['foundation.spec.ts', 'dashboard.spec.ts'] : ['foundation.spec.ts'])
-  note('browser-results.txt', foundation.summary)
-  process.stdout.write(foundation.summary)
-  if (foundation.status !== 0) throw new Error(`Isolated browser acceptance failed (${foundation.error ?? foundation.status})`)
-  if (includeWorkflow) {
-    // Each group starts with a fresh per-process login budget and the same restricted database.
-    docker('Restart isolated API between browser groups', [...runtime, 'restart', 'backend'])
-    docker('Wait for restricted runtime to recover', [...runtime, 'up', '--no-build', '-d', '--wait', '--wait-timeout', '100'])
-    const workflow = runBrowser(['opportunities.spec.ts'])
-    note('browser-results.txt', foundation.summary + '\n' + workflow.summary)
-    process.stdout.write(workflow.summary)
-    if (workflow.status !== 0) throw new Error(`Opportunity browser acceptance failed (${workflow.error ?? workflow.status})`)
+  const suites = [includeDashboard ? ['foundation.spec.ts', 'dashboard.spec.ts'] : ['foundation.spec.ts']]
+  if (includeWorkflow) suites.push(['opportunities.spec.ts'])
+  if (includeWorkspace) suites.push(['workspace.spec.ts'])
+  const summaries = []
+  for (const specs of suites) {
+    if (summaries.length) {
+      // Each group gets a fresh per-process login budget with the same restricted database.
+      docker('Restart isolated API between browser groups', [...runtime, 'restart', 'backend'])
+      docker('Wait for restricted runtime to recover', [...runtime, 'up', '--no-build', '-d', '--wait', '--wait-timeout', '100'])
+    }
+    const report = runBrowser(specs)
+    summaries.push(report.summary)
+    note('browser-results.txt', summaries.join('\n'))
+    process.stdout.write(report.summary)
+    if (report.status !== 0) throw new Error(`Browser acceptance for ${specs.join(', ')} failed (${report.error ?? report.status})`)
   }
   console.log(`RH014_BROWSER project=${project} evidence=${output}`)
 } catch (error) {
