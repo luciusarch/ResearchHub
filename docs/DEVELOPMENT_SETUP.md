@@ -139,3 +139,5 @@ RH-014 tarayıcı kabulü için Node 22.12+ veya 24 ve Playwright Chromium gerek
 RH-015 için `RH015_ACCEPTANCE=1` aynı izole tarayıcı çalıştırıcısına panel senaryolarını ekler. Kullanılabilir portlar mevcut `RH014_BACKEND_PORT` ve `RH014_FRONTEND_PORT` ayarlarıyla seçilir. [Canlı panel](DASHBOARD.md)
 
 `RH016_ACCEPTANCE=1` mevcut Chromium altyapısına fırsat ve başvuru senaryolarını ekler. Aynı disposable DB üzerinde iki ayrı API süreç ömrü giriş kotasını yalıtır. [Windows ve PowerShell](evidence/RH-016-windows.md)
+
+`RH017_ACCEPTANCE=1` önceki Chromium gruplarının ardından kısıtlı PostgreSQL ile dört çalışma alanı senaryosunu yürütür. Çalıştırıcı kendi geçici veritabanını, Compose projesini ve sentetik kimliklerini kurar. [Windows arşiv komutları](evidence/RH-017-windows.md) · [Bulut kabulü](evidence/RH-017.md)

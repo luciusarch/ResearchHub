@@ -114,13 +114,16 @@ jobs:
             frontend:
               image: $frontend_image
           EOF
-          RH016_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
+          RH017_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
 
       - name: Verify RH-015 live dashboard and database-to-UI acceptance
         run: node frontend/scripts/dashboard-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: RH-016 opportunity and application workflow acceptance
         run: node frontend/scripts/opportunity-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
+
+      - name: RH-017 project workspace and native Kanban acceptance
+        run: node frontend/scripts/workspace-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: Stop CI services
         if: always()

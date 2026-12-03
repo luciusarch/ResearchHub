@@ -18,7 +18,7 @@ export const navigation = {
   dashboard: { path: '/dashboard', label: tr.nav.dashboard, icon: LayoutDashboard, group: 'workspace' },
   opportunities: { path: '/opportunities', label: tr.nav.opportunities, icon: BellRing, group: 'workspace' },
   team: { path: '/team-builder', label: tr.nav.team, icon: UsersRound, group: 'workspace', phase: 'RH-019' },
-  projects: { path: '/projects', label: tr.nav.projects, icon: FolderKanban, group: 'workspace', phase: 'RH-017' },
+  projects: { path: '/projects', label: tr.nav.projects, icon: FolderKanban, group: 'workspace' },
   library: { path: '/library', label: tr.nav.library, icon: BookOpen, group: 'workspace', phase: 'RH-020' },
   mentors: { path: '/mentors', label: tr.nav.mentors, icon: GraduationCap, group: 'workspace', phase: 'RH-020' },
   budgets: { path: '/budgets', label: tr.nav.budgets, icon: Wallet, group: 'workspace', phase: 'RH-018' },

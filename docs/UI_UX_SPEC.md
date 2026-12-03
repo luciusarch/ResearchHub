@@ -27,3 +27,5 @@ RH-014 kabuğu 900 px altında odak yönetimli doğal mobil modal, geniş ekrand
 RH-015, ana panelde kompakt başlık, dört yetkili KPI, kesin tablo karşılıklı durum ve bütçe grafikleri, ilerleme ile görev ve fırsat önizlemeleri kullanır. Dar genişliklerde iki KPI sütunu ve tek panel sütunu bulunur. Yerel para birimi seçimi klavye erişimlidir. [Panel kapsamı](DASHBOARD.md)
 
 RH-016’da yayımlanan ve koordinatörün sahip olduğu kapsamlar, kesin filtreler, dar ekranda kartlar, açık gönderim onayı ve belirsiz sonuçta kayıt kontrolü yer alır. [Ekran ve akışlar](OPPORTUNITIES_APPLICATIONS.md)
+
+RH-017 proje kartları, yerel yazım onayları ve altı çalışma alanı bölümü aynı Türkçe gezinme sözlüğünü kullanır. Görev değişimi klavye ile yapılabilir. Dar ekranda görev sütunları üst üste gelir. Yetkili ilerleme raporu ile görünen kart adedi ayrı gösterilir. [Akışlar](PROJECT_WORKSPACE.md)

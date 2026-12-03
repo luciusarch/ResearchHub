@@ -79,3 +79,5 @@ Bu yolların ön yüz iş akışları ayrı ürün kabulü kapsamındadır. Üye
 RH-015 dashboard okuması `get_dashboard_summary`, yayımlanan kapsamda üç `list_opportunities` satırı ve en çok on tekil `get_project` başlığı kullanır. Durum sözlüğü dört izinli anahtarın seyrek kümesidir. İlerleme önizlemesi en çok beş kimlik azalan sıradaki yetkili proje. Açık görev sayacı RLS detay görünürlüğüne, ilerleme `v_project_progress` tam yetkili toplama aittir. Bütçe birimi bazındaki kalan tutar sunucudan okunur. [Canlı panel sözleşmesi](DASHBOARD.md)
 
 RH-016, `list_opportunities`, `get_opportunity`, proje/üyelik görünümleri ve başvuru okuma/yazma işlemlerini bağlar. Gönderim gövdesi boş ve proje kimliği kanonik. Yayın görünümündeki NULL alanlar korunur, yerel CALL yetki ve işlemi belirler. [Ürün akışı](OPPORTUNITIES_APPLICATIONS.md)
+
+RH-017 mevcut `create_project`, `add_project_member` ve `update_task_status` işlemlerinin yanı sıra proje, üye, kilometre taşı, beceri, görev, iş yükü ve kanonik ilerleme okumalarını bağlar. API envanteri ve oluşturulan sözleşme korunur. [Çalışma alanı projeksiyonları ve yerel yordamlar](PROJECT_WORKSPACE.md)

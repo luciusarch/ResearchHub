@@ -23,4 +23,6 @@ Alembic, RH-003’ün 20 alan tablosunu ve RH-004’ün PostgreSQL yazım kurall
 
 Geliştirme için sentetik araştırma verisi ve Windows kanıt adımları [RH-005 veri kılavuzunda](docs/SEED_DATA.md) yer alır. Yükleme ayrı bir PostgreSQL veritabanında gerçekleştirilir.
 
+Oturum açıldıktan sonra yetkili projenin ekibi, Kanban görevleri ve araştırma bilgileri tek çalışma alanından izlenebilir. [Çalışma alanı](docs/PROJECT_WORKSPACE.md) · [Tarayıcı doğrulaması](docs/evidence/RH-017.md)
+
 Lisans için [LICENSE](LICENSE) dosyasına bakın.

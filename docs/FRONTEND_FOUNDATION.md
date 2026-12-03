@@ -42,3 +42,5 @@ Bearer yalnız Session nesnesinin belleğindedir. Sayfa yenilemesi yeni giriş g
 RH-015 ana paneli ayrı yüklenen rota parçasıdır. QueryClient paylaşılır. Panel anahtarı nesil ve işlem ön ekini korur, ayrıca güvenli terminal yanıt türünü ayırır. Para seçimi nesille sıfırlanır. [Canlı panel sorguları](DASHBOARD.md)
 
 RH-016, dört korumalı liste ve ayrıntı rotasında ortak nesil anahtarları, tembel yükleme, güvenli kayıt geri dönüşü ve yazım sonucu mutabakatını kullanır. [Sözleşme](OPPORTUNITIES_APPLICATIONS.md)
+
+RH-017 çalışma alanı aynı tembel rota yüklemesini ve oturum nesli sınırını kullanır. Yalnız ilgili proje, görev ve Dashboard anahtarları yenilenir. Yazımlar istemci tarafından otomatik tekrarlanmaz. Eski hesaptan kalan sonuç, yeni hesapta durum veya navigasyon değiştiremez. [Çalışma alanı](PROJECT_WORKSPACE.md)

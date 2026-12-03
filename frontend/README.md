@@ -18,3 +18,5 @@ Tarayıcı kabulü gerçek PostgreSQL, iki kısıtlı LOGIN ve ayrı Compose pro
 RH-015 paneli `/dashboard` altında yetkili API özetini ve grafiklerini gösterir. Panel kabulünü mevcut izole Chromium koşusuna eklemek için `RH015_ACCEPTANCE=1` ayarlanır. [Panel verisi ve sınırları](../docs/DASHBOARD.md) · [Windows kabulü ve yeniden çalıştırma](../docs/evidence/RH-015-windows.md)
 
 Fırsat ve Başvuru Merkezleri doğrulanmış oturumda çalışır. `RH016_ACCEPTANCE=1` kısıtlı Compose ile gerçek başvuru senaryolarını çalıştırır. [Akış sözleşmesi](../docs/OPPORTUNITIES_APPLICATIONS.md) · [Windows kanıt kılavuzu](../docs/evidence/RH-016-windows.md) · [Özgün Windows sonuçları](../docs/evidence/RH-016/windows/README.md)
+
+Proje çalışma alanı için `npm run test` bileşen sınamalarını, `RH017_ACCEPTANCE=1` kısıtlı Compose ile yerel akışları kapsar. [Çalışma alanı sözleşmesi](../docs/PROJECT_WORKSPACE.md) · [Windows](../docs/evidence/RH-017-windows.md)
