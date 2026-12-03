@@ -24,3 +24,7 @@
 .workspace-table :is(th,td):first-child { width: 50%; }
 @media (min-width: 680px) { .workspace-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .workspace-boards--active { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.workspace-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.workspace-overview .card { align-content: start; }
+@media (min-width: 900px) { .workspace-overview { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }

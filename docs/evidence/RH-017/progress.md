@@ -9,3 +9,7 @@ Proje oluşturma, üye ekleme ve görev durumu mevcut üç native CALL üzerinde
 ## B · Projeler ve oluşturma
 
 Başlık/durum filtreleri, sunucu ofseti, kanonik ayrıntı yolu ve yetkili proje başlığı bağlantıları bağlandı. Öğrenci/koordinatör için iki oluşturma türü, yerel saati RFC 3339’a dönüştürme, onay, eşzamanlı gönderim engeli ve 201 sonrası proje/liderlik okuması eklendi. Belirsiz sonuçta yepyeni kimlik varsayılmıyor. Yetkili ilerleme ayrı görünümden. TypeScript başarılı.
+
+## C · Ekip ve proje raporları
+
+Aktif ekip, kilometre taşları, beceriler ve iş yükü yetkili sayfalardan okunuyor. Bilinen öğrenci kimliğiyle onaylı, tek uçuşlu native üye ekleme ve en çok üç sayfalık kayıt okuması eklendi. Kapsam ve kapasite tahmini üretilmiyor. Kendi güvenli hesap kimliği ayarlarda görülebiliyor. TypeScript ve ayrı PostgreSQL’de 258 backend regresyonu geçti.

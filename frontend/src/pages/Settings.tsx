@@ -14,6 +14,7 @@ export function Settings() {
     <Card className="identity-card">
       <dl>
         <div><dt>Ad</dt><dd>{state.identity.display_name}</dd></div>
+        <div><dt>Kullanıcı kimliğiniz</dt><dd>{String(state.identity.id)}</dd></div>
         <div><dt>Etkin roller</dt><dd>{state.identity.roles.map((role) => tr.roles[role]).join(', ') || 'Atanmış rol yok'}</dd></div>
         <div><dt>Arayüz dili</dt><dd>Türkçe</dd></div>
       </dl>

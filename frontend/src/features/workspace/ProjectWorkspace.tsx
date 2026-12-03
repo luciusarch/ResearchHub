@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import type { ApiSchemas } from '../../api/generated'
 import { Button, buttonClass } from '../../components/ui/controls'
@@ -7,7 +8,11 @@ import { Alert, Badge, Card, PageHeader } from '../../components/ui/surfaces'
 import { formatCount, formatDate, formatPercent } from '../../utils/format'
 import { ReadState } from '../opportunities/controls'
 import { workflowRead, type WorkflowSession } from '../opportunities/data'
-import { projectLabels, TEAM_PAGE } from './data'
+import { projectLabels, useWriteGuard } from './data'
+import { memberPage, Milestones, Skills, Workload } from './Sections'
+import { Team } from './Team'
+
+const workspaceSections = { overview: 'Genel Bakış', team: 'Ekip', milestones: 'Kilometre Taşları', skills: 'Beceriler', workload: 'İş Yükü' } as const
 
 export function ProjectProgress({ auth, id }: { auth: WorkflowSession; id: string }) {
   const progress = useQuery(workflowRead(auth, 'get_project_progress', { path: { project_id: id } }))
@@ -24,11 +29,14 @@ export function ProjectProgress({ auth, id }: { auth: WorkflowSession; id: strin
   </Card>
 }
 
-function ProjectDetails({ auth, project }: { auth: WorkflowSession; project: ApiSchemas['ProjectDetail'] }) {
-  const members = useQuery(workflowRead(auth, 'list_project_members', { path: { project_id: project.id }, query: { limit: TEAM_PAGE, offset: 0 } }))
+function ProjectDetails({ auth, project, refreshing }: { auth: WorkflowSession; project: ApiSchemas['ProjectDetail']; refreshing: boolean }) {
+  const [section, setSection] = useState<keyof typeof workspaceSections>('overview')
+  const guard = useWriteGuard(auth)
+  const members = useQuery(memberPage(auth, project.id))
   const actor = String(auth.identity.id)
-  const relation = !members.isError && members.data?.kind === 'ready'
-    ? members.data.value.items.find((row) => row.user_id === actor) : undefined
+  const visible = !members.isError && members.data?.kind === 'ready' ? members.data.value.items : []
+  const relation = visible.find((row) => row.user_id === actor)
+  const available = !members.isFetching && !refreshing
   const opportunity = useQuery({
     ...workflowRead(auth, 'get_opportunity', { path: { opportunity_id: project.opportunity_id ?? '' }, query: { scope: 'published' } }),
     enabled: !!project.opportunity_id,
@@ -36,7 +44,7 @@ function ProjectDetails({ auth, project }: { auth: WorkflowSession; project: Api
   const linked = !opportunity.isError && opportunity.data?.kind === 'ready' && opportunity.data.value.opportunity_id === project.opportunity_id
     ? opportunity.data.value : undefined
   return <>
-    <Card className="workflow-card">
+    <div className="workspace-overview"><Card className="workflow-card">
       <div className="workflow-actions">
         <Badge tone={project.status === 'active' ? 'good' : 'neutral'}>{projectLabels[project.status]}</Badge>
         <Badge>{relation ? relation.member_role === 'leader' ? 'Etkin lider' : 'Etkin üye' : 'Üyelik doğrulanamadı'}</Badge>
@@ -49,7 +57,17 @@ function ProjectDetails({ auth, project }: { auth: WorkflowSession; project: Api
           : project.opportunity_id ? `Fırsat #${project.opportunity_id}` : 'Bağımsız proje'}</dd></div>
       </dl>
     </Card>
-    <ProjectProgress auth={auth} id={project.id} />
+    <ProjectProgress auth={auth} id={project.id} /></div>
+    <nav className="workspace-tabs" aria-label="Proje bölümleri">
+      {Object.entries(workspaceSections).map(([key, label]) =>
+        <Button key={key} aria-pressed={section === key} variant={section === key ? 'primary' : 'outline'} disabled={guard.busy}
+          onClick={() => setSection(key as keyof typeof workspaceSections)}>{label}</Button>)}
+    </nav>
+    {section === 'team' && <Team auth={auth} project={project} role={relation?.member_role} available={available}
+      guard={guard} capacity={linked?.max_team_size} />}
+    {section === 'milestones' && <Milestones auth={auth} id={project.id} />}
+    {section === 'skills' && <Skills auth={auth} id={project.id} />}
+    {section === 'workload' && <Workload auth={auth} id={project.id} members={visible} />}
   </>
 }
 
@@ -66,7 +84,7 @@ export function ProjectWorkspace({ auth, id }: { auth: WorkflowSession; id: stri
     <PageHeader title={project?.title ?? 'Proje çalışma alanı'} />
     {project ? <>
       {state?.createdProject === id && <Alert tone="info">Proje oluşturuldu. Proje #{id}</Alert>}
-      <ProjectDetails auth={auth} project={project} />
+      <ProjectDetails auth={auth} project={project} refreshing={query.isFetching} />
     </> : <Card><ReadState kind={query.isError ? 'error' : query.data?.kind}
       missing="Proje bu kapsamda kullanılamıyor." retry={refresh} /></Card>}
   </>
