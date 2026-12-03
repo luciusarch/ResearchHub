@@ -284,3 +284,9 @@ button:not(:disabled) { cursor: pointer; }
     border: 1px solid var(--border); border-radius: var(--radius-panel); box-shadow: var(--lift); }
   .login-footer { width: min(100%, 444px); }
 }
+
+.team-builder { display: grid; gap: 16px; min-width: 0; overflow-wrap: anywhere; }
+#recommendation-participation { margin-top: 16px; }
+#recommendation-participation .card { display: grid; gap: 12px; }
+#recommendation-participation fieldset { display: grid; gap: 12px; min-width: 0; }
+#recommendation-participation label:has(input[type="checkbox"]) { display: block; margin-bottom: 8px; }

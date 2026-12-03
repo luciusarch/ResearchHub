@@ -31,7 +31,8 @@ export function ProjectProgress({ auth, id }: { auth: WorkflowSession; id: strin
 }
 
 function ProjectDetails({ auth, project, refreshing }: { auth: WorkflowSession; project: ApiSchemas['ProjectDetail']; refreshing: boolean }) {
-  const [section, setSection] = useState<keyof typeof workspaceSections>('overview')
+  const { state } = useLocation()
+  const [section, setSection] = useState<keyof typeof workspaceSections>(state?.openTeam === project.id ? 'team' : 'overview')
   const guard = useWriteGuard(auth)
   const [boardRevision, setBoardRevision] = useState(0)
   const members = useQuery(memberPage(auth, project.id))
@@ -58,6 +59,8 @@ function ProjectDetails({ auth, project, refreshing }: { auth: WorkflowSession; 
         <div><dt>Fırsat</dt><dd>{linked ? <Link to={`/opportunities/${linked.opportunity_id}`}>{linked.title}</Link>
           : project.opportunity_id ? `Fırsat #${project.opportunity_id}` : 'Bağımsız proje'}</dd></div>
       </dl>
+      {project.status === 'active' && relation?.member_role === 'leader' && auth.identity.roles.includes('student') &&
+        <Link to={`/team-builder/${project.id}`}>Ekip önerilerini incele</Link>}
       {project.remaining_amount !== null && <Link to={`/budgets/${project.id}`}>Proje bütçesini görüntüle</Link>}
     </Card>
     <ProjectProgress auth={auth} id={project.id} /></div>

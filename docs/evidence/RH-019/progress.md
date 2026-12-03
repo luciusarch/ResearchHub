@@ -61,3 +61,9 @@ Odaklı `App.test.tsx` koşusunda 7 test ve TypeScript kontrolü geçti. Yeni te
 ## B2 · Proje öneri bağlamı uzantısı
 
 `0026_team_builder_context`, etkin öğrenci liderine aday listesi boşken de yetkili proje kapasitesini ve beceri açıklarını gösteren dar okuma geçidini ekler. Eski 40 OpenAPI işlemi ve şemaları yeni üretimle birebir eşleşti. İstemciye bir işlem eklendi. İzole PostgreSQL 18.6 üzerinde 16 test geçti. Testler bağlı ve bağımsız kapasiteyi, boş aday listesini, eşik altı üyeyi, sıralamayla aynı açığı, yetki reddini ve geri almayı kapsadı.
+
+## B2.2 · Akıllı Ekip Oluşturucu
+
+Aktif ve görünür proje sayfaları, her proje için öneri yetkisi denetlenerek listelenir. Doğrudan proje bağlantısı aynı bağlamı kullanır. Kapasite, açık beceriler, sıralı adaylar ve dört katkı sunucudan okunur. Toplam puan yeniden hesaplanmaz. Proje çalışma alanına giden bağlantı Ekip bölümünü açar ve mevcut elle üyelik akışını kullanır. Arayüz, bu işlemin güncel öneri rızasını denetlemediğini açıklar.
+
+33 odaklı Vitest testi, TypeScript denetimi ve Vite üretim derlemesi geçti. Yeni rota testi sayfalama, kapsam dışı proje, birebir ondalık gösterim, ayrı yuvarlanan katkılar ve Ekip bölümüne geçişi doğruladı.
