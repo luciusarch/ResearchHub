@@ -1,11 +1,10 @@
 import { lazy, Suspense } from 'react'
-import { Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuthentication } from '../auth/AuthProvider'
 import { AppShell } from '../components/layout/AppShell'
 import { buttonClass } from '../components/ui/controls'
 import { DataState } from '../components/ui/surfaces'
 import { tr } from '../i18n/tr'
-import { parseId } from '../utils/identifier'
 import { AccessDenied, ModulePage, NotFound } from '../pages/Foundation'
 import { Login } from '../pages/Login'
 import { Settings } from '../pages/Settings'
@@ -25,10 +24,12 @@ function Protected() {
 
 const OpportunityCenter = lazy(() => import('../features/opportunities/OpportunityCenter'))
 const ApplicationCenter = lazy(() => import('../features/applications/ApplicationCenter'))
+const ProjectCenter = lazy(() => import('../features/workspace/ProjectCenter'))
+const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter }
 
-function Workflow({ kind }: { kind: 'opportunities' | 'applications' }) {
+function Workflow({ kind }: { kind: keyof typeof workflowViews }) {
   const { session, state } = useAuthentication()
-  const View = kind === 'opportunities' ? OpportunityCenter : ApplicationCenter
+  const View = workflowViews[kind]
   return state.phase === 'authenticated' ? <Suspense fallback={<DataState state="loading" />}>
     <View key={state.generation} session={session} generation={state.generation} identity={state.identity} />
   </Suspense> : null
@@ -47,11 +48,6 @@ function Home() {
 function Module({ route }: { route: (typeof routeList)[number] }) {
   const { state } = useAuthentication()
   return state.phase === 'authenticated' && canVisit(route, state.identity.roles) ? <ModulePage route={route} /> : <AccessDenied />
-}
-
-function Project() {
-  const { projectId } = useParams()
-  return parseId(projectId) ? <ModulePage route={navigation.projects} /> : <NotFound href={navigation.projects.path} />
 }
 
 function Health() {
@@ -82,7 +78,8 @@ export function App() {
       <Route path={paths.opportunityDetail} element={<Workflow kind="opportunities" />} />
       <Route path={navigation.applications.path} element={<Workflow kind="applications" />} />
       <Route path={paths.applicationDetail} element={<Workflow kind="applications" />} />
-      <Route path={paths.projectDetail} element={<Project />} />
+      <Route path={navigation.projects.path} element={<Workflow kind="projects" />} />
+      <Route path={paths.projectDetail} element={<Workflow kind="projects" />} />
       {routeList.filter(({ phase }) => phase).map((route) => <Route key={route.path} path={route.path} element={<Module route={route} />} />)}
     </Route>
     <Route path="*" element={<Unknown />} />

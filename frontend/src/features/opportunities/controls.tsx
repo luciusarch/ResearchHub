@@ -13,14 +13,14 @@ export function useOffsets() {
   }
 }
 
-export function Pagination({ count, noun, hasMore, next, paging }: {
-  count: number; noun: string; hasMore: boolean; next?: number; paging: ReturnType<typeof useOffsets>
+export function Pagination({ count, noun, hasMore, next, paging, disabled = false }: {
+  count: number; noun: string; hasMore: boolean; next?: number; disabled?: boolean; paging: ReturnType<typeof useOffsets>
 }) {
   return <nav className="workflow-actions workflow-page-nav" aria-label="Liste sayfaları">
     <p role="status">Bu sayfada {count} {noun}</p>
     <div className="workflow-actions">
-      <Button variant="outline" disabled={!paging.hasPrevious} onClick={paging.previous}>Önceki</Button>
-      <Button variant="outline" disabled={next === undefined} onClick={() => next !== undefined && paging.next(next)}>Sonraki</Button>
+      <Button variant="outline" disabled={disabled || !paging.hasPrevious} onClick={paging.previous}>Önceki</Button>
+      <Button variant="outline" disabled={disabled || next === undefined} onClick={() => next !== undefined && paging.next(next)}>Sonraki</Button>
     </div>
     {hasMore && next === undefined && <p>Sayfalama sınırına ulaşıldı. Sonuçları daraltmak için filtreleri kullanın.</p>}
   </nav>

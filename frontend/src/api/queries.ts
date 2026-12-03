@@ -46,3 +46,22 @@ export async function invalidateApplication(client: QueryClient, generation: num
   ]
   await Promise.all(entries)
 }
+
+export async function invalidateWorkspace(
+  client: QueryClient, generation: number, change: 'create' | 'member' | 'task', projectId: string, taskId?: string,
+) {
+  const project = { path: { project_id: projectId } }
+  const projectKey = (operation: ReadOperation) => [...namespace(generation, operation), project]
+  const keys: unknown[][] = [projectKey('get_project')]
+  if (change === 'create') keys.push([...namespace(generation, 'list_projects')])
+  if (change !== 'member') {
+    keys.push(projectKey('get_project_progress'), [...namespace(generation, 'get_dashboard_summary')])
+  }
+  if (change !== 'create') keys.push(projectKey('list_project_workload'))
+  if (change === 'member') keys.push(projectKey('list_project_members'))
+  if (change === 'task' && taskId) keys.push([...namespace(generation, 'get_task'), { path: { task_id: taskId } }])
+  await Promise.all([
+    ...keys.map((queryKey) => client.invalidateQueries({ queryKey })),
+    ...(change === 'task' ? [client.invalidateQueries({ queryKey: projectKey('list_project_tasks'), refetchType: 'none' })] : []),
+  ])
+}

@@ -33,7 +33,7 @@ function Records({ auth, items, detail }: { auth: WorkflowSession; items: Applic
     <div className="workflow-actions"><Badge tone={item.status === 'accepted' ? 'good' : 'neutral'}>{statuses[item.status]}</Badge></div>
     {detail ? <h2>Başvuru bilgileri</h2> : <h2><Link to={`/applications/${item.id}`}>Başvuru #{item.id} <ArrowRight size={15} aria-hidden="true" /></Link></h2>}
     <dl className="workflow-meta">
-      <div><dt>Proje</dt><dd>{projectTitles.get(item.project_id) ?? `Proje #${item.project_id}`}</dd></div>
+      <div><dt>Proje</dt><dd>{projectTitles.has(item.project_id) ? <Link to={`/projects/${item.project_id}`}>{projectTitles.get(item.project_id)}</Link> : `Proje #${item.project_id}`}</dd></div>
       <div><dt>Fırsat</dt><dd>{opportunityTitles.get(item.opportunity_id) ?? `Fırsat #${item.opportunity_id}`}</dd></div>
       <div><dt>Gönderim</dt><dd><time dateTime={item.submitted_at}>{formatDate(item.submitted_at, true)}</time></dd></div>
     </dl>
