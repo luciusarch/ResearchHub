@@ -20,3 +20,5 @@ RH-015 paneli `/dashboard` altında yetkili API özetini ve grafiklerini göster
 Fırsat ve Başvuru Merkezleri doğrulanmış oturumda çalışır. `RH016_ACCEPTANCE=1` kısıtlı Compose ile gerçek başvuru senaryolarını çalıştırır. [Akış sözleşmesi](../docs/OPPORTUNITIES_APPLICATIONS.md) · [Windows kanıt kılavuzu](../docs/evidence/RH-016-windows.md) · [Özgün Windows sonuçları](../docs/evidence/RH-016/windows/README.md)
 
 Proje çalışma alanı için `npm run test` bileşen sınamalarını, `RH017_ACCEPTANCE=1` kısıtlı Compose ile yerel akışları kapsar. [Çalışma alanı sözleşmesi](../docs/PROJECT_WORKSPACE.md) · [Windows](../docs/evidence/RH-017-windows.md)
+
+RH-017 bağımsız Windows kabulü 13 sözleşme ve 14 gerçek Chromium testini kapsar. [Özgün kanıt](../docs/evidence/RH-017/windows/README.md)

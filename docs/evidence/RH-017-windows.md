@@ -91,3 +91,7 @@ Remove-Item -LiteralPath $evidence, $bundle -Recurse
 Kabul sonunda 13 Node sözleşme testi ve 14 gerçek Chromium testi beklenir. Ortak çalıştırıcı yedi temel ve Dashboard, üç fırsat ve başvuru, dört proje çalışma alanı senaryosunu aynı disposable veritabanında yürütür. Her grubun ayrı API süreç ömrü giriş kotasını korur. Kanıt doğrulayıcı RH-017 gözlem satırlarını, 14 PNG, katalog, revizyon ve servis sağlığını denetler. Masaüstündeki ZIP altı metin ile 14 özgün PNG içerir. SHA-256 çıktısını arşivle birlikte kaydedin. Geçici fixture kimlik bilgileri çalıştırıcı tarafından temizlenir ve ZIP’e alınmaz.
 
 Adımları aynı PowerShell oturumunda yürütün. Bir adım başarısız olursa komutun çıktısını saklayın. Kılavuzdaki sabit commit ile `git rev-parse HEAD` ve `commit.txt` değerlerini karşılaştırın. Bulut sonuçları ve seçili erişilebilirlik ölçümleri bağımsız Windows çalıştırmasından ayrı değerlendirilir. [Bulut kabul kanıtı](RH-017.md)
+
+## Gerçekleşen kabul
+
+13 Node ve 14 Chromium testi ile 20 özgün kanıt dosyası teslim edildi. [Özgün Windows sonuçları](RH-017/windows/README.md)
