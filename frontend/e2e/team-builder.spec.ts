@@ -1,6 +1,7 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { ApiSchemas } from '../src/api/generated'
 
@@ -34,6 +35,29 @@ const consent = '/api/v1/team-builder/consent'
 const withdrawal = '/api/v1/team-builder/withdrawal'
 const hours = (page: Page) => page.getByLabel('Haftalık uygunluk (saat)')
 const participation = (page: Page) => page.locator('#recommendation-participation')
+const widths = [360, 390, 768, 1024, 1280, 1440]
+const accessibilityTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
+
+async function layout(page: Page, view: 'consent' | 'ranking', scope: string) {
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+    console.log(`RH019_RESPONSIVE view=${view} width=${width} scroll=${width}`)
+    if (width === 360 || width === 1440) {
+      const scan = await new AxeBuilder({ page }).include(scope).withTags(accessibilityTags).analyze()
+      expect(scan.violations.map(({ id }) => id)).toEqual([])
+      expect(scan.passes.length).toBeGreaterThan(0)
+      const review = scan.incomplete.map(({ id }) => id).sort().join(',') || '-'
+      console.log(`RH019_A11Y view=${view} width=${width} violations=0 passes=${scan.passes.length} incomplete=${scan.incomplete.length} review=${review}`)
+    }
+  }
+}
+
+function evidencePath(name: string) {
+  const screenshots = join(setting('RH014_EVIDENCE_DIR'), 'screenshots')
+  mkdirSync(screenshots, { recursive: true })
+  return join(screenshots, `rh019-${name}.png`)
+}
 
 function utc(value: string) {
   return value.replace(/\+00:00$/, 'Z').replace(/(\.\d*?[1-9])0+Z$/, '$1Z').replace(/\.0+Z$/, 'Z')
@@ -91,10 +115,11 @@ async function login(page: Page, actor: Actor, destination: string) {
   return headers
 }
 
-async function clickWrite<T>(page: Page, name: string, path: string, data: unknown) {
+async function clickWrite<T>(page: Page, name: string, path: string, data: unknown, keyboard = false) {
+  const button = page.getByRole('button', { name, exact: true })
   const [response] = await Promise.all([
     page.waitForResponse((item) => new URL(item.url()).pathname === path && item.request().method() !== 'GET'),
-    page.getByRole('button', { name, exact: true }).click(),
+    keyboard ? button.press('Enter') : button.click(),
   ])
   expect(response.status()).toBe(200)
   expect(response.request().postDataJSON()).toEqual(data)
@@ -102,6 +127,7 @@ async function clickWrite<T>(page: Page, name: string, path: string, data: unkno
 }
 
 test('explicit consent, withdrawal and regrant agree across isolated sessions and private history', async ({ page, browser }) => {
+  test.setTimeout(65_000)
   const candidateHeaders = await login(page, 'candidate', settingsPage)
   const leaderContext = await browser.newContext({ baseURL: setting('RH014_BASE_URL') })
   try {
@@ -132,8 +158,15 @@ test('explicit consent, withdrawal and regrant agree across isolated sessions an
 
     async function grant(name: string) {
       await expect(page.getByRole('button', { name, exact: true })).toBeDisabled()
-      await page.getByRole('checkbox', { name: /sürüm 1/ }).check()
-      const result = await clickWrite<ConsentResult>(page, name, consent, { version: 1 })
+      const checkbox = page.getByRole('checkbox', { name: /sürüm 1/ })
+      await page.getByRole('button', { name: 'Tercihleri kaydet' }).focus()
+      await page.keyboard.press('Tab')
+      await expect(checkbox).toBeFocused()
+      await page.keyboard.press('Space')
+      await expect(checkbox).toBeChecked()
+      await page.keyboard.press('Tab')
+      await expect(page.getByRole('button', { name, exact: true })).toBeFocused()
+      const result = await clickWrite<ConsentResult>(page, name, consent, { version: 1 }, true)
       expect(result.changed).toBe(true)
       expect(result.profile).toMatchObject({ participating: true, consent_version: 1 })
       await expect(participation(page).getByText('Katılım durumu güncellendi.')).toBeVisible()
@@ -188,11 +221,9 @@ test('explicit consent, withdrawal and regrant agree across isolated sessions an
     await expect(hours(page)).toHaveValue('6.125')
     expect(consentState(people.leader)).toEqual(untouched)
 
-    const screenshots = join(setting('RH014_EVIDENCE_DIR'), 'screenshots')
-    mkdirSync(screenshots, { recursive: true })
-    await page.locator('#recommendation-participation').screenshot({
-      path: join(screenshots, 'rh019-consent-regranted.png'), animations: 'disabled',
-    })
+    await layout(page, 'consent', '#recommendation-participation')
+    await participation(page).screenshot({ path: evidencePath('consent-regranted'), animations: 'disabled' })
+    console.log('RH019_KEYBOARD consent=tab,space,tab,enter')
     console.log('RH019_CONSENT preferences_only=false version=1 duplicate=noop withdrawn=excluded '
       + 'post_withdrawal_edit=excluded regrant=eligible events=granted,withdrawn,granted atomic=true sessions=isolated')
   } finally {
@@ -201,6 +232,7 @@ test('explicit consent, withdrawal and regrant agree across isolated sessions an
 })
 
 test('SQL, HTTP and UI agree on recommendations and membership remains a separate decision', async ({ page }) => {
+  test.setTimeout(65_000)
   const scorePage = `/team-builder/${people.scored}`
   const scoredProject = `/api/v1/projects/${people.scored}`
   const ranked = `${scoredProject}/recommendations`
@@ -285,8 +317,16 @@ test('SQL, HTTP and UI agree on recommendations and membership remains a separat
   await expect(page.getByText(/Elle üye ekleme işlemi, öneri rızasının hâlâ geçerli olup olmadığını denetlemez/))
     .toBeVisible()
 
+  await layout(page, 'ranking', '.team-builder')
+  const wide = await page.screenshot({ animations: 'disabled', fullPage: true })
+  await page.setViewportSize({ width: 360, height: 900 })
+  const narrow = await page.screenshot({ animations: 'disabled', fullPage: true })
+  await page.setViewportSize({ width: 1440, height: 900 })
+
   const handoff = page.getByRole('link', { name: 'Proje ekibine git ve üyeliği elle değerlendir' })
-  await handoff.click()
+  await handoff.focus()
+  await expect(handoff).toBeFocused()
+  await handoff.press('Enter')
   await expect(page).toHaveURL(new RegExp(`/projects/${people.scored}$`))
   const memberId = page.getByLabel('Öğrenci kullanıcı kimliği')
   await expect(memberId).toHaveValue('')
@@ -298,8 +338,10 @@ test('SQL, HTTP and UI agree on recommendations and membership remains a separat
   await memberId.fill(people.scorer)
   await page.getByRole('button', { name: 'Üyeliğe hazırlan' }).click()
   await expect(page.getByRole('heading', { name: 'Üye eklemeyi onayla' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Üyeyi ekle' })).toBeFocused()
   const member = await clickWrite<ApiSchemas['MemberAdded']>(page, 'Üyeyi ekle', `${scoredProject}/members`,
-    { candidate_id: people.scorer })
+    { candidate_id: people.scorer }, true)
   expect(member.member_user_id).toBe(people.scorer)
   await expect(page.getByText(/Üyelik işlemi kaydedildi/)).toBeVisible()
   const membership = observe(`
@@ -332,6 +374,9 @@ test('SQL, HTTP and UI agree on recommendations and membership remains a separat
   await expect(page.getByText('Proje dolu, etkin değil veya bu oturumda kullanılamıyor.')).toBeVisible()
   await expect(candidateHeading).toHaveCount(0)
   await expect(page.getByText('78.25', { exact: true })).toHaveCount(0)
+  writeFileSync(evidencePath('ranking-desktop'), wide)
+  writeFileSync(evidencePath('ranking-mobile'), narrow)
+  console.log('RH019_KEYBOARD handoff=enter confirm=tab,enter')
   console.log('RH019_RECOMMENDATION sql_http_ui=78.25 parts=41.25,16.00,15.00,6.00 scope=404 '
     + 'limits=1,50 invalid=422 withdrawn=excluded manual_membership=200 audit=1 member=excluded cache=isolated')
 })

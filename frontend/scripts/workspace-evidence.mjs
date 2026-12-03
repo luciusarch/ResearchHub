@@ -7,12 +7,15 @@ const folder = process.argv[2]
 assert.ok(folder, 'Provide the browser evidence directory')
 const read = (name) => readFileSync(join(folder, name), 'utf8').replaceAll('\r\n', '\n')
 const output = read('browser-results.txt')
-const mode = process.argv[3]
-assert.ok(mode === undefined || mode === '--with-budget', 'Unexpected browser evidence mode')
-const groups = mode === '--with-budget' ? [7, 3, 4, 2, 2] : [7, 3, 4]
+const mode = process.argv.slice(3).join(' ')
+assert.ok(['', '--with-budget', '--with-budget --with-team-builder'].includes(mode), 'Unexpected browser evidence mode')
+const groups = [7, 3, 4]
+if (mode.startsWith('--with-budget')) groups.push(2, 2)
+if (mode.endsWith('--with-team-builder')) groups.push(2)
 assert.deepEqual([...output.matchAll(/^\s+(\d+) passed \(/gm)].map((match) => Number(match[1])), groups)
 assert.doesNotMatch(output, /^\s+\d+ (failed|skipped|flaky|did not run)\b/m)
-browserRevision(read('revision.txt'))
+const revision = browserRevision(read('revision.txt'))
+if (mode.endsWith('--with-team-builder')) assert.equal(revision, '0026_team_builder_context')
 assert.equal(read('services.txt').trim(), 'backend healthy\ndb healthy\nfrontend healthy')
 assert.match(read('catalog.txt'), /^PostgreSQL 18\.6\b/m)
 
