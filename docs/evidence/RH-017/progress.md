@@ -19,3 +19,11 @@ Aktif ekip, kilometre taşları, beceriler ve iş yükü yetkili sayfalardan oku
 Dört etkin sütun ve ayrı geçmiş görünümü. Sunucu imleci sütun ve filtre kapsamına bağlı; her sütun 12'şer görev ve en çok beş sayfa yükler. Filtre ile yerel yazım sonrasında imleç zinciri baştan başlar. Kanonik ilerleme ayrı kalır. PostgreSQL geçiş matrisi istemcide yalnızca düğme seçeneklerini belirler; onay gerçek `expected_status` değerini gönderir. Başarılı, çakışan ve belirsiz yazımlar yetkili okumayla ele alınır.
 
 İncelemede aday kimliğinin tarayıcı `maxlength` ile kesilerek başka geçerli bir kimliğe dönüşebilmesi ve taşınan görev kartı kaldırıldığında klavye odağının kaybolması düzeltildi. RH-014 derin bağlantı testi yer tutucu yerine gerçek ayrıntı başlığını ve oturum açılmadan önce özel isteğin yapılmadığını sınayacak şekilde korundu.
+
+## E · Gerçek tarayıcı ve PostgreSQL
+
+İlk iki koşuda fırsat seçicisinin kesin adı ile kapalı fırsatın RH-009 keşfedilebilirlik sonucu düzeltildi. Kapalı fırsatın öğrenciye 403 dönmesi `0017_authorized_commands` ile uyumlu. Kararlı tarayıcı koşusu iki 201, etkin üyelik, gerçek 409, kanonik 25 → 50, yeniden açma, geçmiş zamanını koruyan arşiv ve tek PATCH ile kayıp yanıt uzlaştırmasını doğruladı. Kabul doğrulayıcısında PNG isimleri aynı sözlük sırasıyla karşılaştırılır. [Özgün sonuçlar](browser-results.txt)
+
+## F · İnceleme ve teslim
+
+Bayat onayda geri okuma tamamlandığında güncel durum gösteriliyor. Mobil görüntü gerçek yığılmış görev sütunlarını kapsıyor. Son kabul kaynak commit’i `147c85ef7d51781335d1f16dda26b396f5ae417e`. 258 backend, 93 Vitest, 13 Node ve 14 Chromium, toplam 378. Görüntüleme ve belge bağlantı denetimleri tamamlandı. RH-017 TESTED. Kabul matrisi AC-01–08 VERIFIED, AC-09 TESTED ve AC-10 PLANNED. [Kabul raporu](../RH-017.md) · [Windows](../RH-017-windows.md)

@@ -1,0 +1,42 @@
+
+> researchhub-web@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/ResearchHub/frontend
+
+ ✓ src/app/App.test.tsx (6 tests) 2527ms
+   ✓ protects deep links and restores an allowed route with verified identity  1233ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  924ms
+ ✓ src/features/dashboard/DashboardPage.test.tsx (12 tests) 3510ms
+   ✓ shows authorized exact table values and switches currencies without summing  710ms
+   ✓ renders canonical progress, strict bigint links, visible task labels and chart table  354ms
+   ✓ keeps the summary visible when the independent opportunity query fails  362ms
+   ✓ refresh updates authoritative metrics and preserves the last successful timestamp on failure  500ms
+   ✓ drops private summary and labels after denial and does not restore them on a failed retry  550ms
+ ✓ src/features/workspace/workspace.test.tsx (25 tests) 4303ms
+   ✓ passes title and status through the API and resets its returned offset on search  322ms
+   ✓ sends one typed project POST and retains the committed ID when leadership cannot be read back  346ms
+   ✓ keeps the cursor opaque, deduplicates cards, resets filters and displays canonical progress separately  324ms
+   ✓ one exact native task write with outcome 409 is followed by canonical read-back  437ms
+   ✓ one exact native task write with outcome lost is followed by canonical read-back  366ms
+   ✓ one exact native task write with outcome 200 is followed by canonical read-back  416ms
+ ✓ src/pages/SystemStatus.test.tsx (4 tests) 266ms
+ ✓ src/components/ui/controls.test.tsx (3 tests) 227ms
+ ✓ src/features/opportunities/workflow.test.tsx (11 tests) 1347ms
+   ✓ searches title and organizer plus an exact category, uses the returned offset and resets on filter submission  331ms
+ ✓ src/auth/session.test.ts (9 tests) 79ms
+ ✓ src/api/client.test.ts (19 tests) 167ms
+ ✓ src/api/health.test.ts (2 tests) 14ms
+ ✓ src/utils/format.test.ts (2 tests) 6ms
+
+ Test Files  10 passed (10)
+      Tests  93 passed (93)
+   Start at  08:52:36
+   Duration  10.67s (transform 1.39s, setup 1.95s, collect 4.88s, tests 12.45s, environment 6.89s, prepare 1.56s)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

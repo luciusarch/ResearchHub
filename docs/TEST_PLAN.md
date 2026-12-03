@@ -49,3 +49,5 @@ RH-015 Windows kabulünde yedi Chromium ve 13 Node sözleşme testi geçti. Canl
 RH-016’da 11 Vitest ve üç Chromium senaryosu eklendi. Toplam 349 benzersiz test. Gerçek 201 ve audit gözlemi, 409 mükerrer/kapanış, 403 olağan üye, 404 kapsam dışı ayrıntı ve commit sonrası taklit kayıp yanıt sınanır. [Test ve browser kanıtı](evidence/RH-016.md)
 
 Windows kabulünde 13 Node ile 10 Chromium testi tekrarlandı. Bulutla 66/69 işaret birebir eşleşti, üç fark Chromium sürümüydü. Benzersiz test envanteri 349. [Windows ve bulut karşılaştırması](evidence/RH-016/windows/README.md)
+
+RH-017 25 Vitest ve dört gerçek Chromium senaryosu ekler. Benzersiz envanter 378. Kritik sonuçlar PostgreSQL’de ayrı gözlemciyle doğrulanır. Sınamalar yerel saat, kesin aday kimliği, kanonik ilerleme, opak imleç kapsamı, tamamlama ve geri açma, arşiv, iki oturumlu çakışma, kayıp yanıt ve rol sınırlarını kapsar. [Bulut çıktıları](evidence/RH-017.md) · [Windows kabulü](evidence/RH-017-windows.md)
