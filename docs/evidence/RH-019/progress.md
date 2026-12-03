@@ -57,3 +57,7 @@ PostgreSQL 18.6 üzerinde 4 yeni HTTP ve 3 mevcut yetki testi geçti. 78,25 skor
 Yeni yürütücüde uzak B1 ucu `985124a75bf97437a79d15c39fc55f79b48d73f1` doğrulandı. Ayarlar ekranı, öğrenci için üç nullable tercihi ve ayrı sürüm 1 rıza işlemlerini mevcut korumalı API üzerinden sunar. Her başarılı yazımdan sonra sunucudaki durum yeniden okunur. Önceki yürütücünün commit edilmemiş çalışmalarına dayanılmadı.
 
 Odaklı `App.test.tsx` koşusunda 7 test ve TypeScript kontrolü geçti. Yeni test kesin ondalık değeri, nullable kaydı, başlangıçta işaretsiz kutuyu, tercih kaydının katılımı değiştirmemesini ve rıza/geri çekme/yeniden rıza sonrası sunucu okumalarını doğrular. Gerçek kısıtlı PostgreSQL ve Chromium kabulü B3.1 kapsamındadır.
+
+## B2 · Proje öneri bağlamı uzantısı
+
+`0026_team_builder_context`, etkin öğrenci liderine aday listesi boşken de yetkili proje kapasitesini ve beceri açıklarını gösteren dar okuma geçidini ekler. Eski 40 OpenAPI işlemi ve şemaları yeni üretimle birebir eşleşti. İstemciye bir işlem eklendi. İzole PostgreSQL 18.6 üzerinde 16 test geçti. Testler bağlı ve bağımsız kapasiteyi, boş aday listesini, eşik altı üyeyi, sıralamayla aynı açığı, yetki reddini ve geri almayı kapsadı.

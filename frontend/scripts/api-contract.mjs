@@ -82,7 +82,7 @@ const api = selected.map(({ path, method, operation }) => {
     secured: Boolean(operation.security?.some((item) => 'BearerAuth' in item)),
   }
 })
-if (api.length !== 37 || api.filter(({ secured }) => secured).length !== 36 || inventory.product_operations !== 35
+if (api.length !== 38 || api.filter(({ secured }) => secured).length !== 37 || inventory.product_operations !== 36
   || !Array.isArray(inventory.operations) || inventory.operations.length !== api.length
   || api.some(({ id, metadata: [method, path], statuses, secured }) => !inventory.operations.some((entry) =>
     entry.operation_id === id && entry.method === method && entry.path === path && entry.authenticated === secured
@@ -106,5 +106,5 @@ const content = output.join('\n')
 if (process.argv.includes('--check')) {
   const checkedIn = readFileSync(target, 'utf8').replaceAll('\r\n', '\n')
   if (checkedIn !== content) throw new Error('Generated API contract differs. Run npm run contract:generate.')
-  console.log('RH019_API operations=37 products=35 auth=2 protected=36 drift=0')
+  console.log('RH019_API operations=38 products=36 auth=2 protected=37 drift=0')
 } else writeFileSync(target, content)

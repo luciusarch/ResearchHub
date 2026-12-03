@@ -153,3 +153,67 @@ def test_product_reads_downgrade_without_removing_consent_or_scoring(api):
     for project in (db.people.project, full):
         assert client.get(rankings(project), headers=headers(db.people.leader)).status_code == 404
     print("RH019_HTTP_MIGRATION scoring_retained=true consent_retained=true completed=404 full=404")
+
+
+def test_context_is_project_scoped_and_independent_of_eligible_candidates(api):
+    client, db, headers = api
+    p = db.people
+    with db.owner.connect() as connection:
+        migrate(connection, "0026_team_builder_context")
+    with db.owner.begin() as connection:
+        linked, coordinator = linked_project(connection, p, limit=6)
+        skill, = required_skills(connection, linked, (2,))
+        add_member(connection, linked, p.outsider)
+        proficiency(connection, p.leader, skill, 3)
+        proficiency(connection, p.outsider, skill, 2)
+        proficiency(connection, p.candidate, skill, 4)
+        full = add_project(connection, p.leader, capacity=1, state="active")
+        inactive = add_project(connection, p.leader, capacity=5, state="planning")
+
+    def context(project):
+        return f"/api/v1/projects/{project}/recommendation-context"
+
+    lead = headers(p.leader)
+    assert client.get(rankings(linked), headers=lead).json() == {"items": []}
+    response = client.get(context(linked), headers=lead)
+    assert response.status_code == 200 and response.headers["cache-control"] == "private, no-store"
+    assert response.json() == {
+        "project_id": str(linked), "capacity": 6, "active_members": 2, "remaining_capacity": 4,
+        "total_gap": "1",
+        "required_skills": [{
+            "skill_id": str(skill), "skill_label": "Skill 1", "required_proficiency": 3,
+            "required_members": 2, "qualified_active_members": "1", "gap": 1,
+        }],
+    }
+    independent = client.get(context(p.project), headers=lead).json()
+    assert independent == {
+        "project_id": str(p.project), "capacity": 4, "active_members": 1, "remaining_capacity": 3,
+        "total_gap": "0", "required_skills": [],
+    }
+    assert client.post(CONSENT, json={"version": 1}, headers=headers(p.candidate)).status_code == 200
+    ranked, = client.get(rankings(linked), headers=lead).json()["items"]
+    assert ranked["explanation"]["total_gap"] == response.json()["total_gap"]
+    assert ranked["explanation"]["matched_skills"][0]["gap"] == response.json()["required_skills"][0]["gap"]
+
+    assert client.get(context(linked)).status_code == 401
+    missing = client.get(context(999999), headers=lead)
+    for project, actor in ((linked, p.outsider), (linked, p.admin), (linked, coordinator),
+                           (full, p.leader), (inactive, p.leader)):
+        denied = client.get(context(project), headers=headers(actor))
+        assert denied.status_code == 404 and denied.json() == missing.json()
+    with db.reader.begin() as connection:
+        rejects(connection, "SELECT * FROM rh_team.recommendation_project_context(1)")
+    with db.owner.connect() as connection:
+        assert connection.exec_driver_sql("""
+            SELECT count(*) FROM pg_proc AS p JOIN pg_namespace AS n ON n.oid=p.pronamespace
+            WHERE n.nspname='rh_team' AND p.proname='recommendation_project_context'
+              AND p.prosecdef AND pg_get_userbyid(p.proowner)='rh_recommend'
+              AND has_function_privilege('rh_app', p.oid, 'execute')
+              AND NOT has_function_privilege('rh_credential_reader', p.oid, 'execute')
+        """).scalar_one() == 1
+        connection.rollback()
+        migrate(connection, "0025_team_builder_reads", downgrade=True)
+        assert connection.exec_driver_sql("""
+            SELECT to_regprocedure('rh_team.recommendation_project_context(bigint)')
+        """).scalar_one() is None
+    assert client.get(rankings(linked), headers=lead).json()["items"] == [ranked]

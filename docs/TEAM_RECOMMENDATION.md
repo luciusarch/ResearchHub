@@ -75,3 +75,9 @@ Doğrulanmış işlem kimliğiyle mevcut üç rıza/tercih komutunu ve iki öner
 | GET `/api/v1/projects/{project_id}/recommendations/{candidate_id}` | Aynı kapsamlı tekil puan. Kapsam dışı veya bulunmayan proje/aday ortak 404. |
 
 Korumalı istekler bearer kimliği ister. Kişisel işlemlerde etkin öğrenci rolü gerekir. Yanıtlarda `Cache-Control: private, no-store` kullanılır. Aday kimliği, toplam ve katkı puanları metin olarak aktarılır. Aday görünür adı ve eşleşen beceri açıklaması paylaşılır. [OpenAPI](evidence/RH-019/openapi.json) · [HTTP kanıtı](evidence/RH-019/http-results.txt)
+
+## Proje öneri bağlamı
+
+`GET /api/v1/projects/{project_id}/recommendation-context` etkin öğrenci lideri için, aday listesi boş olsa da proje kimliğini, etkin üye sayısını, geçerli ve kalan kapasiteyi, toplam açık sayısını ve beceri başına gereksinim ile toplu karşılanma sayılarını döndürür. Bağlı projede fırsat kapasitesi, bağımsız projede kayıtlı proje sınırı kullanılır. Yalnız bitişi olmayan, gereken seviyeyi sağlayan üyeler beceriyi karşılar. İstek anındaki özet sonraki öneri veya üyelik işlemini garanti etmez.
+
+`0026_team_builder_context` mevcut keşif yetkisini kullanan bir salt okuma geçidi ekler. Etkin olmayan, dolu, bulunmayan veya yetki dışı projeler aynı 404 sonucunu verir. Geçidin sahibi `rh_recommend` rolüdür. Yürütme izni `rh_app` rolüne verilir. Yanıt bireysel becerileri, aday tercihlerini veya iletişim bilgilerini içermez.

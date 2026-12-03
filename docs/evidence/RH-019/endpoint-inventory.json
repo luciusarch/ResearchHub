@@ -1,5 +1,5 @@
 {
-  "product_operations": 35,
+  "product_operations": 36,
   "operations": [
     {
       "method": "GET",
@@ -301,6 +301,20 @@
       "method": "GET",
       "path": "/api/v1/projects/{project_id}/progress",
       "operation_id": "get_project_progress",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendation-context",
+      "operation_id": "get_recommendation_context",
       "authenticated": true,
       "statuses": [
         "200",

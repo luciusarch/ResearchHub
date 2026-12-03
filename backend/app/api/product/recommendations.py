@@ -131,6 +131,36 @@ def withdraw_consent(work: AuthenticatedWork, response: Response, payload: Input
     return ConsentResult(changed=changed, profile=profile(work))
 
 
+class RequiredSkill(Projection):
+    skill_id: Reference
+    skill_label: str
+    required_proficiency: int
+    required_members: int
+    qualified_active_members: Count
+    gap: int
+
+
+class RecommendationContext(Projection):
+    project_id: ID
+    capacity: int
+    active_members: int
+    remaining_capacity: int
+    total_gap: Count
+    required_skills: list[RequiredSkill]
+
+
+@router.get("/projects/{project_id}/recommendation-context", operation_id="get_recommendation_context")
+def get_recommendation_context(
+    work: AuthenticatedWork, project_id: ResourcePath, response: Response,
+) -> RecommendationContext:
+    result = one(work, RecommendationContext, """
+        SELECT CAST(:project AS bigint) AS project_id, context.*
+        FROM rh_team.recommendation_project_context(:project) AS context
+    """, project=int(project_id))
+    no_store(response)
+    return result
+
+
 @router.get("/projects/{project_id}/recommendations", operation_id="list_team_recommendations")
 def list_recommendations(
     work: AuthenticatedWork, project_id: ResourcePath, query: Annotated[RecommendationFilter, Query()], response: Response,

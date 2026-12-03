@@ -53,7 +53,9 @@ export type ApiSchemas = {
   ProjectDetail: { created_at: string; id: string; opportunity_id: string | null; progress_pct: string | null; published_avg_score: string | null; remaining_amount: string | null; starts_at: string; status: "planning" | "active" | "completed" | "archived"; summary: string; target_end_at: string | null; title: string }
   ProjectSkill: { label: string; required_count: number; required_level: number; skill_id: string }
   Readiness: { status: "ready" | "unavailable" }
+  RecommendationContext: { active_members: number; capacity: number; project_id: string; remaining_capacity: number; required_skills: Array<ApiSchemas["RequiredSkill"]>; total_gap: string }
   Recommendations: { items: Array<ApiSchemas["Candidate"]> }
+  RequiredSkill: { gap: number; qualified_active_members: string; required_members: number; required_proficiency: number; skill_id: string; skill_label: string }
   ResearchResource: { doi: string | null; id: string; notes: string | null; title: string; url: string | null }
   Skill: { code: string; id: string; label: string }
   StudentSkill: { proficiency: number; skill_id: string; skill_label: string }
@@ -86,6 +88,7 @@ export type ApiOperations = {
   add_project_member: { input: { path: { project_id: string }; body: ApiSchemas["AddMember"] }; result: ApiSchemas["MemberAdded"] }
   list_project_milestones: { input: { path: { project_id: string }; query?: { limit?: number; offset?: number } }; result: ApiSchemas["Page_Milestone_"] }
   get_project_progress: { input: { path: { project_id: string } }; result: ApiSchemas["Progress"] }
+  get_recommendation_context: { input: { path: { project_id: string } }; result: ApiSchemas["RecommendationContext"] }
   list_team_recommendations: { input: { path: { project_id: string }; query?: { limit?: number } }; result: ApiSchemas["Recommendations"] }
   get_team_compatibility: { input: { path: { project_id: string; candidate_id: string } }; result: ApiSchemas["Candidate"] }
   list_project_resources: { input: { path: { project_id: string }; query?: { limit?: number; offset?: number; q?: string | null } }; result: ApiSchemas["Page_ResearchResource_"] }
@@ -126,6 +129,7 @@ export const operations = {
   add_project_member: ["POST","/api/v1/projects/{project_id}/members",200,["ref","MemberAdded"]],
   list_project_milestones: ["GET","/api/v1/projects/{project_id}/milestones",200,["ref","Page_Milestone_"]],
   get_project_progress: ["GET","/api/v1/projects/{project_id}/progress",200,["ref","Progress"]],
+  get_recommendation_context: ["GET","/api/v1/projects/{project_id}/recommendation-context",200,["ref","RecommendationContext"]],
   list_team_recommendations: ["GET","/api/v1/projects/{project_id}/recommendations",200,["ref","Recommendations"]],
   get_team_compatibility: ["GET","/api/v1/projects/{project_id}/recommendations/{candidate_id}",200,["ref","Candidate"]],
   list_project_resources: ["GET","/api/v1/projects/{project_id}/resources",200,["ref","Page_ResearchResource_"]],
@@ -196,7 +200,9 @@ export const schemas = {
   ProjectDetail: ["object",[["created_at",true,["string"]],["id",true,["string"]],["opportunity_id",true,["union",[["string"],["null"]]]],["progress_pct",true,["union",[["string"],["null"]]]],["published_avg_score",true,["union",[["string"],["null"]]]],["remaining_amount",true,["union",[["string"],["null"]]]],["starts_at",true,["string"]],["status",true,["enum",["planning","active","completed","archived"]]],["summary",true,["string"]],["target_end_at",true,["union",[["string"],["null"]]]],["title",true,["string"]]]],
   ProjectSkill: ["object",[["label",true,["string"]],["required_count",true,["integer"]],["required_level",true,["integer"]],["skill_id",true,["string"]]]],
   Readiness: ["object",[["status",true,["enum",["ready","unavailable"]]]]],
+  RecommendationContext: ["object",[["active_members",true,["integer"]],["capacity",true,["integer"]],["project_id",true,["string"]],["remaining_capacity",true,["integer"]],["required_skills",true,["array",["ref","RequiredSkill"]]],["total_gap",true,["string"]]]],
   Recommendations: ["object",[["items",true,["array",["ref","Candidate"]]]]],
+  RequiredSkill: ["object",[["gap",true,["integer"]],["qualified_active_members",true,["string"]],["required_members",true,["integer"]],["required_proficiency",true,["integer"]],["skill_id",true,["string"]],["skill_label",true,["string"]]]],
   ResearchResource: ["object",[["doi",true,["union",[["string"],["null"]]]],["id",true,["string"]],["notes",true,["union",[["string"],["null"]]]],["title",true,["string"]],["url",true,["union",[["string"],["null"]]]]]],
   Skill: ["object",[["code",true,["string"]],["id",true,["string"]],["label",true,["string"]]]],
   StudentSkill: ["object",[["proficiency",true,["integer"]],["skill_id",true,["string"]],["skill_label",true,["string"]]]],
