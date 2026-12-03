@@ -79,11 +79,7 @@ jobs:
         timeout-minutes: 5
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/core_api
 
-      - name: Verify RH-019 explicit consent and recommendation functions on disposable PostgreSQL
-        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/recommendations
-
-      - name: Verify RH-019 recommendations and restricted startup
-        timeout-minutes: 5
+      - name: Verify RH-019 consent, recommendations and restricted startup
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/recommendations
 
       - name: Run frontend type checks, tests and production build
