@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 
+from app.auth.runtime import RuntimeIdentityError, initialize
 from app.benchmark.dataset import migrate
 from app.core.config import Settings
 from app.main import create_app
@@ -18,12 +19,9 @@ WITHDRAWAL = "/api/v1/team-builder/withdrawal"
 
 
 @pytest.fixture
-def api(recommendation_db, disposable_login_passwords):
-    db = recommendation_db
-    with db.owner.connect() as connection:
-        migrate(connection, "0025_team_builder_reads")
-    settings = Settings(
-        postgres_db=db.owner.url.database,
+def runtime_settings(recommendation_db, disposable_login_passwords):
+    return Settings(
+        postgres_db=recommendation_db.owner.url.database,
         postgres_user="rh_app",
         postgres_password=SecretStr(disposable_login_passwords["rh_app"]),
         auth_credentials_password=SecretStr(disposable_login_passwords["rh_credential_reader"]),
@@ -32,7 +30,14 @@ def api(recommendation_db, disposable_login_passwords):
         postgres_pool_size=1,
         postgres_max_overflow=0,
     )
-    app = create_app(settings)
+
+
+@pytest.fixture
+def api(recommendation_db, runtime_settings):
+    db = recommendation_db
+    with db.owner.connect() as connection:
+        migrate(connection, "0025_team_builder_reads")
+    app = create_app(runtime_settings)
     with TestClient(app, raise_server_exceptions=False) as client:
         yield client, db, lambda user: {"Authorization": "Bearer " + app.state.tokens.issue(user)}
 
@@ -217,3 +222,40 @@ def test_context_is_project_scoped_and_independent_of_eligible_candidates(api):
             SELECT to_regprocedure('rh_team.recommendation_project_context(bigint)')
         """).scalar_one() is None
     assert client.get(rankings(linked), headers=lead).json()["items"] == [ranked]
+
+
+def test_fresh_restricted_startup_at_context_revision(recommendation_db, runtime_settings):
+    db = recommendation_db
+    with db.owner.connect() as connection:
+        migrate(connection, "0026_team_builder_context")
+    initialize(db.app, "rh_app")
+    initialize(db.reader, "rh_credential_reader")
+    app = create_app(runtime_settings)
+    with TestClient(app) as client:
+        assert client.get("/health/live").status_code == 200
+        assert client.get("/health/ready").status_code == 200
+        response = client.get(
+            f"/api/v1/projects/{db.people.project}/recommendation-context",
+            headers={"Authorization": "Bearer " + app.state.tokens.issue(db.people.leader)},
+        )
+        assert response.status_code == 200
+        assert response.json()["remaining_capacity"] == 3
+
+
+@pytest.mark.parametrize(("alter_routine", "role"), [
+    ("ALTER FUNCTION rh_team.recommendation_project_context(bigint) SET row_security = off", "rh_app"),
+    ("REVOKE EXECUTE ON FUNCTION rh_team.recommendation_project_context(bigint) FROM rh_app", "rh_app"),
+    ("GRANT EXECUTE ON FUNCTION rh_team.recommendation_project_context(bigint) TO rh_credential_reader",
+     "rh_credential_reader"),
+])
+def test_fresh_startup_rejects_invalid_context_routine(recommendation_db, runtime_settings, alter_routine, role):
+    with recommendation_db.owner.connect() as connection:
+        migrate(connection, "0026_team_builder_context")
+        connection.exec_driver_sql(alter_routine)
+        connection.commit()
+    engine = recommendation_db.app if role == "rh_app" else recommendation_db.reader
+    with pytest.raises(RuntimeIdentityError, match="Unexpected PostgreSQL recommendation privileges"):
+        initialize(engine, role)
+    with pytest.raises(RuntimeError, match="Required restricted PostgreSQL authentication connections unavailable"):
+        with TestClient(create_app(runtime_settings)):
+            pytest.fail("Restricted startup accepted an invalid context routine")

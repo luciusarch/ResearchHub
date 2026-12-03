@@ -1,0 +1,21 @@
+Düzeltilmemiş 4d9b5c6 — 0026 yükseltmesinden sonra kısıtlı Uvicorn başlangıcı
+RuntimeError: Required restricted PostgreSQL authentication connections unavailable.
+ERROR:    Application startup failed. Exiting.
+Compose process: Exited (3)
+
+Aynı imaj ve gerçek rh_app LOGIN ile doğrudan doğrulayıcı
+  File "/opt/researchhub/backend/app/auth/runtime.py", line 133, in initialize
+    check_identity(db, role)
+  File "/opt/researchhub/backend/app/auth/runtime.py", line 55, in check_identity
+    check_recommendation_boundary(db, expected)
+  File "/opt/researchhub/backend/app/auth/runtime.py", line 128, in check_recommendation_boundary
+    raise RuntimeIdentityError("Unexpected PostgreSQL recommendation privileges.")
+app.auth.runtime.RuntimeIdentityError: Unexpected PostgreSQL recommendation privileges.
+
+Düzeltilmiş imaj — izole PostgreSQL 18.6
+0026_team_builder_context (head)
+No new upgrade operations detected.
+RH019_B30_HTTP live=200 ready=200 login=200 me=200 context=200 capacity=4 active=1 remaining=3 gap=0
+RH019_B30_OPENAPI products=36 operations=41 drift=0
+backend running healthy
+db running healthy

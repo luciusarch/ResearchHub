@@ -13,7 +13,7 @@
     "build": "npm run typecheck && vite build",
     "contract:generate": "node scripts/api-contract.mjs",
     "contract:check": "node scripts/api-contract.mjs --check",
-    "contract:test": "node --test scripts/api-contract.test.mjs",
+    "contract:test": "node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs",
     "test:browser": "node scripts/browser-runtime.mjs"
   },
   "dependencies": {

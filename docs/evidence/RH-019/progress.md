@@ -67,3 +67,11 @@ Odaklı `App.test.tsx` koşusunda 7 test ve TypeScript kontrolü geçti. Yeni te
 Aktif ve görünür proje sayfaları, her proje için öneri yetkisi denetlenerek listelenir. Doğrudan proje bağlantısı aynı bağlamı kullanır. Kapasite, açık beceriler, sıralı adaylar ve dört katkı sunucudan okunur. Toplam puan yeniden hesaplanmaz. Proje çalışma alanına giden bağlantı Ekip bölümünü açar ve mevcut elle üyelik akışını kullanır. Arayüz, bu işlemin güncel öneri rızasını denetlemediğini açıklar.
 
 33 odaklı Vitest testi, TypeScript denetimi ve Vite üretim derlemesi geçti. Yeni rota testi sayfalama, kapsam dışı proje, birebir ondalık gösterim, ayrı yuvarlanan katkılar ve Ekip bölümüne geçişi doğruladı.
+
+## B3.0 — Kısıtlı başlangıç ve şema uyumu
+
+4d9b5c6 imajı, izole PostgreSQL 18.6 üzerinde 0026 geçişinden sonra kısıtlı Uvicorn başlangıcında kod 3 ile çıktı. Aynı imajda gerçek `rh_app` bağlantısıyla doğrudan doğrulama, `check_recommendation_boundary` işlevinin 0026 `recommendation_project_context(bigint)` imzasını eksik envanter nedeniyle reddettiğini doğruladı. Eski tam kümeler korundu ve 0026 tam kümesi eklendi. Yeni işlev mevcut sahiplik, yürütme izni ve güvenlik özniteliği kontrollerinden geçiyor.
+
+Yeni 0026 veritabanlarında taze FastAPI başlangıcı iki kısıtlı LOGIN ile doğrulandı. Odaklı pytest çalıştırmasında 30 test geçti. Yeni regresyonlar geçerli başlangıcı, hatalı `row_security` ayarını, uygulama rolünde eksik EXECUTE iznini ve kimlik okuyucusunda fazladan EXECUTE iznini kapsıyor. Ayrı Compose projesinde Uvicorn sağlıklı kaldı. TCP üzerinden liveness, readiness, oturum açma, `/auth/me` ve yetkili proje bağlamı HTTP 200 döndürdü. Alembic head ve şema farkı kontrolleri geçti. [Başlangıç çıktısı](b3-runtime-gate.txt)
+
+Tarayıcı envanteri 0025 ve 0026’yı açıkça tanıyor. PostgreSQL kataloğunda 20 FORCE RLS tablosu, 83 public politika, 33 indeks, 5 yordam, 9 görünüm, 7 kanonik fonksiyon, 10 yönetilen rol ve 1 FORCE RLS özel rıza geçmişi tablosu doğrulandı. 15 Node sözleşme ve katalog testi geçti. Canlı OpenAPI, kayıtlı şemayla eşleşti ve 41 işlem içerdi. Bunların 36’sı ürün işlemi, üretilen istemcide 38 işlem var. RH-019 IN_PROGRESS. Chromium kabulü B3.1 ile başlayacak.

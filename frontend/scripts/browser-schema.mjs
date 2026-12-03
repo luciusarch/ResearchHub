@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 const inventories = {
   '0022_authentication_access': [71, 5],
   '0024_recommendation_scoring': [83, 7],
+  '0025_team_builder_reads': [83, 7, 10, 1],
+  '0026_team_builder_context': [83, 7, 10, 1],
 }
 
 export function browserRevision(revisionAndDrift) {
@@ -15,7 +17,8 @@ export function browserRevision(revisionAndDrift) {
 }
 
 export function checkBrowserCatalog(catalog, revision) {
-  const [policies, functions] = inventories[revision]
+  assert.ok(Object.hasOwn(inventories, revision), 'Unexpected browser catalog migration head')
+  const [policies, functions, managedRoles, consentTables] = inventories[revision]
   const lines = catalog.split(/\r?\n/)
   assert.match(catalog, /PostgreSQL 18\.6\b/)
   for (const role of ['rh_app', 'rh_credential_reader']) {
@@ -24,6 +27,10 @@ export function checkBrowserCatalog(catalog, revision) {
   for (const [heading, value] of Object.entries({
     force_rls_tables: 20, policies, indexes: 33, business_procedures: 5,
     reporting_views: 9, canonical_business_functions: functions,
+    version_num: revision,
+    ...(managedRoles === undefined ? {} : {
+      managed_roles: managedRoles, protected_consent_tables: consentTables,
+    }),
   })) {
     const index = lines.indexOf(heading)
     assert.ok(index >= 0, heading)
