@@ -15,3 +15,6 @@
 .budget-expenses { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .budget-expenses li { display: grid; gap: 9px; padding: 12px; border: 1px solid var(--border); border-radius: 9px; min-width: 0; }
 .budget-expenses .button { justify-self: start; white-space: normal; }
+.budget-result-heading { margin: 0; font-size: .95rem; font-weight: 700; }
+.budget-center .alert .button { margin-top: 8px; }
+.budget-confirm { scroll-margin-block-start: 75px; }

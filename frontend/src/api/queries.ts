@@ -26,9 +26,11 @@ const invalidations = {
   expense: ['list_project_expenses', 'get_project_budget', 'get_project', 'get_dashboard_summary'],
 } as const satisfies Record<string, ReadOperation[]>
 
-export async function invalidateAfterWrite(client: QueryClient, generation: number, entity: keyof typeof invalidations) {
+export async function invalidateAfterWrite(client: QueryClient, generation: number, entity: keyof typeof invalidations, projectId?: string) {
   await Promise.all(invalidations[entity].map((operation) => client.invalidateQueries({
-    queryKey: namespace(generation, operation),
+    queryKey: projectId && operation !== 'get_dashboard_summary' && operation !== 'get_task'
+      ? [...namespace(generation, operation), { path: { project_id: projectId } }]
+      : namespace(generation, operation),
   })))
 }
 

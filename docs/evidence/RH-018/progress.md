@@ -13,3 +13,7 @@ A sonu. Ekran, yazım, yeni testler ve PostgreSQL kabulü bekliyor.
 ## B · Bütçe Yönetimi ve yetkili okumalar
 
 Kanonik proje kimliği, tembel rotalar, sayfalı proje seçimi, gerçek bütçe özeti ve sunucu gider filtreleri eklendi. BigInt tutarlılık denetimi tahsis, onay, kalan ve kullanım oranını doğruluyor. Bekleyen toplam ayrı gösteriliyor. Sıfır tahsis ve erişilemeyen proje durumları ayrıldı. Dashboard ve yetkili çalışma alanından bağlantılar eklendi. TypeScript ve `git diff --check` geçti. Yerel onay ve geri okuma C kapsamında.
+
+## C · Yerel onay ve geri okuma
+
+Onaydan önce bağlı fırsatın sahiplik kapsamı, yetkili gider satırı ve bütçe yeniden okunuyor. Klavye onayı gider kimliği ile tutarı ve BigInt tahmini gösteriyor. Yerel komut boş JSON gövdesiyle bir defa gönderiliyor. Başarılı işlem, çakışma ve belirsiz yanıt güncel kayıttan ayrıldı. Yetki reddi önceki tutarları gizliyor. İlgili proje, gider, bütçe ve Dashboard sorguları oturum nesli altında yenileniyor. TypeScript ve diff denetimi geçti. Odaklı güvenlik testleri D, PostgreSQL kanıtı E kapsamında.
