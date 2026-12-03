@@ -81,3 +81,7 @@ Korumalı istekler bearer kimliği ister. Kişisel işlemlerde etkin öğrenci r
 `GET /api/v1/projects/{project_id}/recommendation-context` etkin öğrenci lideri için, aday listesi boş olsa da proje kimliğini, etkin üye sayısını, geçerli ve kalan kapasiteyi, toplam açık sayısını ve beceri başına gereksinim ile toplu karşılanma sayılarını döndürür. Bağlı projede fırsat kapasitesi, bağımsız projede kayıtlı proje sınırı kullanılır. Yalnız bitişi olmayan, gereken seviyeyi sağlayan üyeler beceriyi karşılar. İstek anındaki özet sonraki öneri veya üyelik işlemini garanti etmez.
 
 `0026_team_builder_context` mevcut keşif yetkisini kullanan bir salt okuma geçidi ekler. Etkin olmayan, dolu, bulunmayan veya yetki dışı projeler aynı 404 sonucunu verir. Geçidin sahibi `rh_recommend` rolüdür. Yürütme izni `rh_app` rolüne verilir. Yanıt bireysel becerileri, aday tercihlerini veya iletişim bilgilerini içermez.
+
+## Windows kabulü
+
+Rıza geçmişi, kanonik 78,25 puan ve ayrı üyelik iş akışı Windows ile bulutta eşleşti. [Özgün kanıt](evidence/RH-019/windows/README.md)

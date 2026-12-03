@@ -1,0 +1,32 @@
+
+> researchhub-web@0.1.0 contract:check
+> node scripts/api-contract.mjs --check
+
+RH019_API operations=38 products=36 auth=2 protected=37 drift=0
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs
+
+[32m✔ the committed LF contract passes without a rewrite [90m(104.7583ms)[39m[39m
+[32m✔ the equivalent CRLF contract passes and preserves CRLF bytes [90m(81.8747ms)[39m[39m
+[32m✔ rejects field drift in a CRLF checkout without rewriting it [90m(135.0636ms)[39m[39m
+[32m✔ rejects type drift in a CRLF checkout without rewriting it [90m(98.1751ms)[39m[39m
+[32m✔ rejects enum drift in a CRLF checkout without rewriting it [90m(74.0306ms)[39m[39m
+[32m✔ rejects missing operation drift in a CRLF checkout without rewriting it [90m(72.4808ms)[39m[39m
+[32m✔ rejects operation metadata drift in a CRLF checkout without rewriting it [90m(63.0447ms)[39m[39m
+[32m✔ rejects trailing content drift in a CRLF checkout without rewriting it [90m(60.9761ms)[39m[39m
+[32m✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion [90m(269.4581ms)[39m[39m
+[32m✔ rejects a source inventory mismatch even with an exact generated contract [90m(76.215ms)[39m[39m
+[32m✔ explicit generation still emits the committed canonical LF bytes [90m(67.1072ms)[39m[39m
+[32m✔ emits the finite sparse status dictionary type and runtime metadata [90m(74.2604ms)[39m[39m
+[32m✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object [90m(123.8334ms)[39m[39m
+[32m✔ accepts current and historical browser revisions [90m(3.7967ms)[39m[39m
+[32m✔ rejects wrong revision, schema drift and changed catalog values [90m(6.5626ms)[39m[39m
+[34mℹ tests 15[39m
+[34mℹ suites 0[39m
+[34mℹ pass 15[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 1418.9436[39m

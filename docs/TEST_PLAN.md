@@ -59,3 +59,5 @@ RH-018 19 Vitest ve dört Chromium testi ekler. Benzersiz envanter 401. Kesin pa
 RH-018 Windows tekrarında 13 Node ve 18 Chromium testi geçti. 202/208 gözlem birebir, altı fark yalnız Chromium sürümü ve iki PostgreSQL PID değeridir. Benzersiz envanter 401. [Windows kabulü](evidence/RH-018/windows/README.md)
 
 RH-019 Paket A, PostgreSQL 18.6 üzerinde ayrı tek kullanımlık veritabanları ve gerçek kısıtlı LOGIN’lerle açık verme, geri çekme, eşzamanlı işlem, profilde ham erişim, kanonik skorlama, sabit sıralama ve migration yaşam döngüsünü sınar. Önceki yetki, audit, şema ve işlevlerden ilgili regresyonlar seçilir. Tarayıcı ve uçtan uca ürün kabulü Paket B’de yürütülür. [Komut ve gerçek sonuçlar](evidence/RH-019/progress.md)
+
+RH-019 Windows kabulünde 15 Node ve 20 Chromium testi geçti. 222/228 gözlem birebir, altı ortam farkı dışında tüm sonuçlar eşleşti. Dört ek çapraz platform doğrulayıcı regresyonu ile benzersiz envanter 439 (benchmark smoke hariç). [Windows kanıtı](evidence/RH-019/windows/README.md)

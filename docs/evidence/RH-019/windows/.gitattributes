@@ -1,0 +1,3 @@
+# Preserve original UTF-8 newlines and PNG bytes.
+*.txt -text whitespace=cr-at-eol
+*.png binary

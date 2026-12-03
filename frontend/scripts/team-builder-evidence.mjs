@@ -26,7 +26,9 @@ for (const line of expected) assert.equal(lines.filter((item) => item === line).
 const teamGroup = browser.trimEnd().split(/\r?\n\s*\r?\nRunning /).at(-1)
 assert.match(teamGroup, /^2 tests using 1 worker/)
 assert.match(teamGroup, /(?:^|\n)\s*2 passed \(/)
-assert.equal((teamGroup.match(/✓[^\r\n]*e2e\/team-builder\.spec\.ts:/g) || []).length, 2)
+// Playwright uses a checkmark and slash on Linux, and ok and backslash on Windows.
+const successfulTeamTests = [...teamGroup.matchAll(/^[ \t]*(?:\u2713|ok)[ \t]+([12])[ \t]+e2e[\\/]team-builder\.spec\.ts:\d+:\d+[^\r\n]*$/gm)]
+assert.deepEqual(successfulTeamTests.map(m => Number(m[1])).sort(), [1, 2], 'Two distinct Team Builder successes required')
 
 for (const view of ['consent', 'ranking']) {
   for (const width of [360, 390, 768, 1024, 1280, 1440]) {

@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: the committed LF contract passes without a rewrite
+ok 1 - the committed LF contract passes without a rewrite
+  ---
+  duration_ms: 241.7806
+  type: 'test'
+  ...
+# Subtest: the equivalent CRLF contract passes and preserves CRLF bytes
+ok 2 - the equivalent CRLF contract passes and preserves CRLF bytes
+  ---
+  duration_ms: 79.8805
+  type: 'test'
+  ...
+# Subtest: rejects field drift in a CRLF checkout without rewriting it
+ok 3 - rejects field drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 136.9984
+  type: 'test'
+  ...
+# Subtest: rejects type drift in a CRLF checkout without rewriting it
+ok 4 - rejects type drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 106.8714
+  type: 'test'
+  ...
+# Subtest: rejects enum drift in a CRLF checkout without rewriting it
+ok 5 - rejects enum drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 68.592
+  type: 'test'
+  ...
+# Subtest: rejects missing operation drift in a CRLF checkout without rewriting it
+ok 6 - rejects missing operation drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 63.7063
+  type: 'test'
+  ...
+# Subtest: rejects operation metadata drift in a CRLF checkout without rewriting it
+ok 7 - rejects operation metadata drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 64.1714
+  type: 'test'
+  ...
+# Subtest: rejects trailing content drift in a CRLF checkout without rewriting it
+ok 8 - rejects trailing content drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 65.9465
+  type: 'test'
+  ...
+# Subtest: rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion
+ok 9 - rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion
+  ---
+  duration_ms: 213.0302
+  type: 'test'
+  ...
+# Subtest: rejects a source inventory mismatch even with an exact generated contract
+ok 10 - rejects a source inventory mismatch even with an exact generated contract
+  ---
+  duration_ms: 61.1509
+  type: 'test'
+  ...
+# Subtest: explicit generation still emits the committed canonical LF bytes
+ok 11 - explicit generation still emits the committed canonical LF bytes
+  ---
+  duration_ms: 74.0389
+  type: 'test'
+  ...
+# Subtest: emits the finite sparse status dictionary type and runtime metadata
+ok 12 - emits the finite sparse status dictionary type and runtime metadata
+  ---
+  duration_ms: 56.2903
+  type: 'test'
+  ...
+# Subtest: rejects an unbounded or mixed dictionary instead of silently emitting an empty object
+ok 13 - rejects an unbounded or mixed dictionary instead of silently emitting an empty object
+  ---
+  duration_ms: 104.5557
+  type: 'test'
+  ...
+# Subtest: accepts current and historical browser revisions
+ok 14 - accepts current and historical browser revisions
+  ---
+  duration_ms: 19.5382
+  type: 'test'
+  ...
+# Subtest: rejects wrong revision, schema drift and changed catalog values
+ok 15 - rejects wrong revision, schema drift and changed catalog values
+  ---
+  duration_ms: 31.7898
+  type: 'test'
+  ...
+# Subtest: RH-019 accepts the original Windows browser archive without changing its bytes
+ok 16 - RH-019 accepts the original Windows browser archive without changing its bytes
+  ---
+  duration_ms: 157.8018
+  type: 'test'
+  ...
+# Subtest: RH-019 accepts original Linux browser evidence
+ok 17 - RH-019 accepts original Linux browser evidence
+  ---
+  duration_ms: 74.3692
+  type: 'test'
+  ...
+# Subtest: RH-019 rejects missing, duplicate and wrong-spec success records
+ok 18 - RH-019 rejects missing, duplicate and wrong-spec success records
+  ---
+  duration_ms: 408.173
+  type: 'test'
+  ...
+# Subtest: RH-019 rejects failed or skipped runs and changed canonical score
+ok 19 - RH-019 rejects failed or skipped runs and changed canonical score
+  ---
+  duration_ms: 228.8928
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1517.2704

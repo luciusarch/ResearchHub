@@ -97,3 +97,7 @@ Sabit uygulama commit’i `cca5e1f4749a7b4d4118aaaefd868926e3ec27c1` üzerinde 1
 RH-019 **TESTED**. Sabit uygulama commit’i ve on dosyalık Windows arşiv envanteri belgelendi. Bağımsız Windows yürütmesi ve kapanış bekleniyor. AC-01–08 VERIFIED, AC-09 TESTED ve AC-10 PLANNED. [Windows kılavuzu](../RH-019-windows.md)
 
 Taslak PR’ın ilk CI koşusu incelenirken öneri paketinin iş akışında yinelendiği görüldü. Mevcut RH-019 adımı, taze 0026 başlangıç testleri dahil bütün öneri paketini tek kez çalıştıracak şekilde korundu.
+
+## Windows kapanışı
+
+10 özgün dosya, CRC, SHA-256 ve 228 gözlem karşılaştırıldı. 15 Node ve 20 Chromium geçti. Özgün doğrulayıcının Linux başarı işareti/yol ayracı varsayımı düzeltildi; dört yeni Node regresyonu eklendi. PR #36 uygulama merge ve CI başarılı. Kapanış CI ve final main CI yayın kapısıdır. [Windows](windows/README.md)
