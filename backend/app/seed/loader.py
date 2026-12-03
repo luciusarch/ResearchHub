@@ -15,7 +15,7 @@ from app.db.session import Base
 from app.seed.dataset import GENERATOR_VERSION, TABLES as SEED_TABLE_ORDER, Dataset
 from app.seed.validation import distributions, validate_invariants
 
-HEAD = "0022_authentication_access"
+HEAD = "0023_recommendation_consent"
 REGRESSION_REVISION = "0014_business_functions"
 LOCAL_HOSTS = {"db", "localhost", "127.0.0.1", "::1"}
 TARGET_NAME = re.compile(r"researchhub_seed_[a-z0-9_]+")
@@ -167,6 +167,9 @@ def _snapshot(connection, expected_counts, *, allow_empty=False):
     database_rows = {}
     identities = {}
     for table in TABLES:
+        if records[table.name] == 0:
+            database_rows[table.name] = []
+            continue
         observed = [
             dict(row) for row in connection.execute(
                 sa.select(table).order_by(*table.primary_key.columns)

@@ -52,6 +52,55 @@ def check_identity(db: Connection, expected: str, *, check_acl: bool = True) -> 
     reader = expected == CREDENTIAL_ROLE
     if capabilities is None or tuple(capabilities) != (False, reader, reader, True, False, False, False, False, False):
         raise RuntimeIdentityError("Unexpected PostgreSQL runtime privileges.")
+    check_recommendation_boundary(db, expected)
+
+
+def check_recommendation_boundary(db: Connection, expected: str) -> None:
+    if not db.scalar(text("SELECT pg_catalog.to_regnamespace('rh_team') IS NOT NULL")):
+        return
+    safe = db.scalar(text("""
+        SELECT NOT (r.rolcanlogin OR r.rolsuper OR r.rolbypassrls OR r.rolinherit
+                    OR r.rolcreatedb OR r.rolcreaterole OR r.rolreplication)
+           AND NOT EXISTS (SELECT FROM pg_catalog.pg_auth_members AS m
+                           WHERE m.member = r.oid OR m.roleid = r.oid)
+           AND NOT pg_catalog.has_database_privilege(r.oid, pg_catalog.current_database(), 'CREATE')
+           AND pg_catalog.has_schema_privilege(n.oid, 'USAGE') = :app
+           AND NOT pg_catalog.has_schema_privilege(n.oid, 'CREATE')
+           AND NOT pg_catalog.has_any_column_privilege(c.oid, 'SELECT,INSERT,UPDATE,REFERENCES')
+           AND NOT pg_catalog.has_table_privilege(c.oid, 'DELETE,TRUNCATE,TRIGGER')
+           AND NOT pg_catalog.has_any_column_privilege(h.oid, 'SELECT,INSERT,UPDATE,REFERENCES')
+           AND NOT pg_catalog.has_table_privilege(h.oid, 'DELETE,TRUNCATE,TRIGGER')
+           AND c.relrowsecurity AND c.relforcerowsecurity AND h.relrowsecurity AND h.relforcerowsecurity
+        FROM pg_catalog.pg_roles AS r
+        JOIN pg_catalog.pg_namespace AS n ON n.nspname = 'rh_team'
+        JOIN pg_catalog.pg_namespace AS private ON private.nspname = 'rh_private'
+        JOIN pg_catalog.pg_class AS h ON h.relnamespace = private.oid AND h.relname = 'recommendation_consent_events'
+        JOIN pg_catalog.pg_namespace AS published ON published.nspname = 'public'
+        JOIN pg_catalog.pg_class AS c ON c.relnamespace = published.oid AND c.relname = 'recommendation_profiles'
+        WHERE r.rolname = 'rh_recommend'
+    """), {"app": expected == BUSINESS_ROLE})
+    routines = db.execute(text("""
+        SELECT n.nspname, p.proname, p.pronargs,
+               p.prosecdef AND p.proowner = 'rh_recommend'::pg_catalog.regrole
+                 AND p.proconfig @> ARRAY['search_path=pg_catalog, pg_temp', 'row_security=on']
+                 AND NOT EXISTS (
+                       SELECT FROM pg_catalog.aclexplode(coalesce(p.proacl, pg_catalog.acldefault('f', p.proowner))) AS g
+                       WHERE g.grantee = 0 AND g.privilege_type = 'EXECUTE'
+                 ) AS protected,
+               pg_catalog.has_function_privilege(p.oid, 'EXECUTE') AS executable
+        FROM pg_catalog.pg_proc AS p
+        JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
+        WHERE n.nspname = 'rh_team'
+    """)).all()
+    lifecycle = {
+        ("grant_recommendation_consent", 1),
+        ("update_recommendation_preferences", 3),
+        ("withdraw_recommendation_consent", 0),
+    }
+    if (safe is not True or len(routines) != len(lifecycle)
+            or {(row.proname, row.pronargs) for row in routines} != lifecycle
+            or any(not row.protected or row.executable != (expected == BUSINESS_ROLE) for row in routines)):
+        raise RuntimeIdentityError("Unexpected PostgreSQL recommendation privileges.")
 
 
 def initialize(engine: Engine, role: str) -> None:

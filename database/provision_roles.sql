@@ -10,7 +10,7 @@ DECLARE
 BEGIN
     FOREACH role_name IN ARRAY ARRAY[
         'rh_owner', 'rh_app', 'rh_authz', 'rh_command', 'rh_report', 'rh_mask', 'rh_observer',
-        'rh_credential_owner', 'rh_credential_reader'
+        'rh_credential_owner', 'rh_credential_reader', 'rh_recommend'
     ] LOOP
         IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = role_name) THEN
             EXECUTE pg_catalog.format(

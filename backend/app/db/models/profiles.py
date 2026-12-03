@@ -1,5 +1,6 @@
 """Opt-in recommendation profile structure."""
 
+from datetime import datetime
 from decimal import Decimal
 
 import sqlalchemy as sa
@@ -14,6 +15,9 @@ class RecommendationProfile(Base):
     availability_hours: Mapped[Decimal | None] = mapped_column(sa.Numeric())
     interest_category: Mapped[str | None] = mapped_column(sa.Text())
     experience_count: Mapped[int | None] = mapped_column(sa.Integer())
+    consent_granted_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    consent_withdrawn_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    consent_version: Mapped[int | None] = mapped_column(sa.Integer())
 
     __table_args__ = (
         sa.ForeignKeyConstraint(
@@ -29,5 +33,15 @@ class RecommendationProfile(Base):
         sa.CheckConstraint(
             'experience_count >= 0',
             name="ck_recommendation_profiles_experience_count",
+        ),
+        sa.CheckConstraint(
+            """
+            (consent_granted_at IS NULL AND consent_withdrawn_at IS NULL AND consent_version IS NULL)
+            OR (consent_granted_at IS NOT NULL AND isfinite(consent_granted_at)
+                AND consent_version IS NOT NULL AND consent_version > 0
+                AND (consent_withdrawn_at IS NULL OR
+                     (isfinite(consent_withdrawn_at) AND consent_withdrawn_at >= consent_granted_at)))
+            """,
+            name="ck_recommendation_profiles_consent_state",
         ),
     )
