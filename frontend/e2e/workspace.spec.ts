@@ -312,7 +312,7 @@ test('loads stable opaque cursor pages, resets filters and resets the board afte
   const cursor = first.next_cursor!
   expect(cursor).toBeTruthy()
   await photo(page, 'kanban', true)
-  await widths(page, 'kanban', 'kanban-mobile')
+  await widths(page, 'kanban')
   await axe(page, 'kanban')
   const [second] = await Promise.all([
     page.waitForResponse((r) => r.url().includes(path) && new URL(r.url()).searchParams.get('cursor') === cursor),
@@ -384,6 +384,11 @@ test('completes and reopens a native task, reconciles stale state and enforces a
   const before = taskState()
   expect(before).toMatchObject({ status: 'review', completed: null, eligible: 4, done: 1, progress: '25.00', audit: 0 })
   await page.getByRole('button', { name: 'Kanban', exact: true }).click()
+  await expect(column(page, 'İncelemede').getByRole('button', { name: targetTitle })).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 900 })
+  await page.locator('.workspace-boards').evaluate((board) => board.scrollIntoView({ block: 'start' }))
+  await photo(page, 'kanban-mobile')
+  await page.setViewportSize({ width: 1440, height: 900 })
   const summary = '/api/v1/dashboard/summary'
   const openBefore = (await (await page.request.get(summary, { headers })).json()).visible_open_task_count
   await prepareTask(page, targetTitle, 'done')
@@ -436,7 +441,7 @@ test('completes and reopens a native task, reconciles stale state and enforces a
     const stale = await change(page, w.target, 'review', 'done')
     expect(stale.status()).toBe(409)
     expect((await stale.json()).code).toBe('conflict')
-    await expect(page.getByText(/Görev mevcut durum nedeniyle/)).toBeVisible()
+    await expect(page.getByText(/Görev mevcut durum nedeniyle.*Güncel durum: Devam ediyor/)).toBeVisible()
     await expect(column(page, 'Devam ediyor').getByRole('button', { name: targetTitle })).toBeVisible()
     expect(taskState()).toEqual(current)
     await photo(page, 'task-stale', true)

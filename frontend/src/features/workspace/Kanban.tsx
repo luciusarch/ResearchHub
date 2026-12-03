@@ -134,6 +134,8 @@ function Detail({ auth, project, id, members, milestones, role, writable, guard,
         ? latest.data.value : undefined
       void invalidateWorkspace(client, auth.generation, 'task', project.id)
       if (outcome === 'success' && !observed) setNotice({ text: 'Görev durumu kaydedildi. Güncel ayrıntı henüz okunamadı.', success: true })
+      if (outcome === 'conflict') setNotice({ text: `Görev mevcut durum nedeniyle değiştirilemedi. ${observed
+        ? `Güncel durum: ${taskLabels[observed.status]}.` : 'Güncel görev okunamadı.'}` })
       if (outcome === 'uncertain') setNotice({ text: observed
         ? observed.status === body.new_status
           ? `Güncel durum: ${taskLabels[observed.status]}. Bu isteğin sonucu kesinleştirilemedi.`

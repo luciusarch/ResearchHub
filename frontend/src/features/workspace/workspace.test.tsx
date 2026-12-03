@@ -330,7 +330,7 @@ test.each([409, 'lost', 200] as const)('one exact native task write with outcome
   click('Değişikliğe hazırlan')
   const confirm = screen.getByRole('button', { name: 'Durumu değiştir' })
   act(() => { confirm.click(); confirm.click() })
-  await screen.findByText(result === 409 ? /mevcut durum nedeniyle değiştirilemedi/
+  await screen.findByText(result === 409 ? /mevcut durum nedeniyle değiştirilemedi.*Güncel durum: Devam ediyor/
     : result === 'lost' ? /Güncel durum: Tamamlandı.*kesinleştirilemedi/ : /durumu kaydedildi/i)
   await waitFor(() => expect(writes()).toHaveLength(1))
   expect(writes()[0][0]).toBe('/api/v1/tasks/10/status')
