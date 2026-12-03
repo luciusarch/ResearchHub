@@ -46,5 +46,5 @@ assert.equal(lines.length, observations.length + views.length * widths.length + 
 const photos = ['create', 'created', 'kanban', 'kanban-mobile', 'linked', 'member-added', 'member-confirm', 'milestones',
   'projects', 'projects-mobile', 'skills', 'task-done', 'task-stale', 'workload']
 assert.deepEqual(readdirSync(join(folder, 'screenshots')).filter((name) => name.startsWith('rh017-')).sort(),
-  photos.map((name) => `rh017-${name}.png`))
+  photos.map((name) => `rh017-${name}.png`).sort())
 console.log(`RH017_ACCEPTANCE existing=10 workspace=4 observations=${lines.length} screenshots=${photos.length}`)
