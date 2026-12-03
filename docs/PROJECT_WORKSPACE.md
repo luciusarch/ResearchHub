@@ -39,7 +39,7 @@ Her sütun kendi sunucu imlecini kullanır. Varsayılan sayfa 12 karttır ve sü
 
 Etkin olağan üye, kendine atanmış görevde İptal edildi ve Arşivlendi dışındaki yasal hedefleri kullanabilir. Danışman/koordinatör/yönetici görünürlüğü kendi başına yazma yetkisi vermez. Durumun yeniden açılması `completed_at` alanını temizler. Tamamlanmış görev arşivlendiğinde tarih korunur ve görev ilerleme paydasından çıkar. PostgreSQL yetki ve geçiş için bağlayıcıdır. [Durum ve zaman kuralları](DATA_INTEGRITY.md)
 
-Formlar yerel girişleri, klavyeyle onayı ve görünür durum mesajlarını kullanır. Kanban dar ekranda tek, orta ekranda iki, uygun genişlikte dört sütundur. Görev taşındığında ayrıntı kapatma odağı mevcut kaynak karta ya da Kanban başlığına döner. Aktivasyon, görev oluşturma/atama, üye çıkarma, dosya ve finans yazımı için çalışma alanı bir işlem sunmaz. [Kabul kanıtı](evidence/RH-017.md) · [Windows](evidence/RH-017-windows.md)
+Formlar yerel girişleri, klavyeyle onayı ve görünür durum mesajlarını kullanır. Kanban dar ekranda tek, orta ekranda iki, uygun genişlikte dört sütundur. Görev taşındığında ayrıntı kapatma odağı mevcut kaynak karta ya da Kanban başlığına döner. Aktivasyon, görev oluşturma/atama, üye çıkarma ve dosya işlemleri ilgili ürün kapsamlarına aittir. Yetkili finans bağlantısı ilgili proje bütçesini ayrı Bütçe Yönetimi ekranında açar. [Bütçe yönetimi](BUDGET_MANAGEMENT.md) [Kabul kanıtı](evidence/RH-017.md) · [Windows](evidence/RH-017-windows.md)
 
 ## Windows kabulü
 

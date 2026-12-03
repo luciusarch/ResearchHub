@@ -1,0 +1,18 @@
+RH-018 · Bulut test envanteri ve süreleri
+Taban 729fe70a46c3f09db175cd1cfafc81f0ff43a8a5, main CI 47099585092 success
+Bulut Chromium kaynak ve Windows kabul kimliği f65d722385a6d2a43cc6e7a1e795d76a68b6f52c
+Linux, Node v24.22.3, Docker Compose v2.40.3, Chromium 156.0.8078.79, PostgreSQL 18.6
+Önceki benzersiz test 378, yeni 23, toplam 401
+Backend 258 geçti, 0 başarısız, 0 hata, 0 atlama, 2 uyarı, 217.29 saniye
+Vitest 112 geçti, 0 başarısız, 0 hata, 0 atlama, 11.13s
+Node 13 geçti, 0 başarısız, 0 hata, 0 atlama, 2697.225619 ms
+Chromium 18 geçti, 0 başarısız, 0 hata, 0 atlama
+Chromium grup süreleri 7 passed (27.8s), 3 passed (17.7s), 4 passed (36.1s), 2 passed (17.5s), 2 passed (9.6s)
+Yeni Vitest 19 (taklit HTTP), Chromium 4 (gerçek kısıtlı HTTP ve PostgreSQL)
+Gözlem 61, özgün RH-018 PNG 11
+TypeScript başarılı, Vite 5.36 saniye
+Vite ana JS 349.32 kB, gzip 109.63 kB. Taban 348.95 kB, gzip 109.52 kB.
+Yeni BudgetCenter JS 14.90 kB, gzip 5.16 kB. CSS 1.74 kB, gzip 0.72 kB.
+Python compileall, Compose config, Alembic current/check, katalog, sağlık ve belge doğrulaması başarılı.
+Backend uyarıları Starlette testclient deprecation ve salt okunur kaynakta pytest önbelleği.
+Aynı testin odaklı tekrarları benzersiz sayıya eklenmedi.

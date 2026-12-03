@@ -29,3 +29,5 @@ RH-015, ana panelde kompakt başlık, dört yetkili KPI, kesin tablo karşılık
 RH-016’da yayımlanan ve koordinatörün sahip olduğu kapsamlar, kesin filtreler, dar ekranda kartlar, açık gönderim onayı ve belirsiz sonuçta kayıt kontrolü yer alır. [Ekran ve akışlar](OPPORTUNITIES_APPLICATIONS.md)
 
 RH-017 proje kartları, yerel yazım onayları ve altı çalışma alanı bölümü aynı Türkçe gezinme sözlüğünü kullanır. Görev değişimi klavye ile yapılabilir. Dar ekranda görev sütunları üst üste gelir. Yetkili ilerleme raporu ile görünen kart adedi ayrı gösterilir. [Akışlar](PROJECT_WORKSPACE.md)
+
+Bütçe Yönetimi ayrı tahsis, onaylı, kalan ve bekleyen kartları, erişilebilir kullanım oranı, gider durum filtresi ve klavyeli onay sunar. Mobilde tutarlar ve liste kartlara yerleşir. [Bütçe ekranı ve durumları](BUDGET_MANAGEMENT.md)

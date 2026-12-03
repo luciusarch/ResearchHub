@@ -58,6 +58,7 @@ function ProjectDetails({ auth, project, refreshing }: { auth: WorkflowSession; 
         <div><dt>Fırsat</dt><dd>{linked ? <Link to={`/opportunities/${linked.opportunity_id}`}>{linked.title}</Link>
           : project.opportunity_id ? `Fırsat #${project.opportunity_id}` : 'Bağımsız proje'}</dd></div>
       </dl>
+      {project.remaining_amount !== null && <Link to={`/budgets/${project.id}`}>Proje bütçesini görüntüle</Link>}
     </Card>
     <ProjectProgress auth={auth} id={project.id} /></div>
     <nav className="workspace-tabs" aria-label="Proje bölümleri">

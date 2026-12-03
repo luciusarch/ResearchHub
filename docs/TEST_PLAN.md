@@ -53,3 +53,5 @@ Windows kabulünde 13 Node ile 10 Chromium testi tekrarlandı. Bulutla 66/69 iş
 RH-017 25 Vitest ve dört gerçek Chromium senaryosu ekler. Benzersiz envanter 378. Kritik sonuçlar PostgreSQL’de ayrı gözlemciyle doğrulanır. Sınamalar yerel saat, kesin aday kimliği, kanonik ilerleme, opak imleç kapsamı, tamamlama ve geri açma, arşiv, iki oturumlu çakışma, kayıp yanıt ve rol sınırlarını kapsar. [Bulut çıktıları](evidence/RH-017.md) · [Windows kabulü](evidence/RH-017-windows.md)
 
 RH-017 Windows tekrarında 13 Node ve 14 Chromium testi geçti. Dört Chromium sürümü kaydı dışında 143/147 yapılandırılmış gözlem eşleşti. Benzersiz envanter 378 olarak korunur. [Özgün Windows kabulü](evidence/RH-017/windows/README.md)
+
+RH-018 19 Vitest ve dört Chromium testi ekler. Benzersiz envanter 401. Kesin para, ayrı para birimi ve yetki, klavye onayı, yerel commit ve audit, iki gerçek oturumun aynı bütçe kilidinde beklemesi ve kayıp yanıt mutabakatı doğrulanır. [Bulut kanıtı](evidence/RH-018.md) · [Windows](evidence/RH-018-windows.md)

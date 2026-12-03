@@ -141,3 +141,5 @@ RH-015 için `RH015_ACCEPTANCE=1` aynı izole tarayıcı çalıştırıcısına 
 `RH016_ACCEPTANCE=1` mevcut Chromium altyapısına fırsat ve başvuru senaryolarını ekler. Aynı disposable DB üzerinde iki ayrı API süreç ömrü giriş kotasını yalıtır. [Windows ve PowerShell](evidence/RH-016-windows.md)
 
 `RH017_ACCEPTANCE=1` önceki Chromium gruplarının ardından kısıtlı PostgreSQL ile dört çalışma alanı senaryosunu yürütür. Çalıştırıcı kendi geçici veritabanını, Compose projesini ve sentetik kimliklerini kurar. [Windows arşiv komutları](evidence/RH-017-windows.md) · [Bulut kabulü](evidence/RH-017.md)
+
+`RH018_ACCEPTANCE=1` kısıtlı PostgreSQL ile önceki Chromium gruplarını ve bütçe kabulünü yürütür. Ayrı çalıştırıcı sentetik finans ilişkilerini disposable veritabanında kurar ve kapatır. [Windows PowerShell](evidence/RH-018-windows.md)

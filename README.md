@@ -25,6 +25,8 @@ Geliştirme için sentetik araştırma verisi ve Windows kanıt adımları [RH-0
 
 Oturum açıldıktan sonra yetkili projenin ekibi, Kanban görevleri ve araştırma bilgileri tek çalışma alanından izlenebilir. [Çalışma alanı](docs/PROJECT_WORKSPACE.md) · [Tarayıcı doğrulaması](docs/evidence/RH-017.md)
 
+Yetkili aktörler proje bütçesini, gider kayıtlarını ve yerel gider onayını Bütçe Yönetimi ekranından kullanır. [Finans sözleşmesi](docs/BUDGET_MANAGEMENT.md)
+
 Lisans için [LICENSE](LICENSE) dosyasına bakın.
 
 [RH-017 özgün Windows çalışma alanı ve Kanban doğrulaması](docs/evidence/RH-017/windows/README.md).

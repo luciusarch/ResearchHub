@@ -1,0 +1,4 @@
+Türetilmiş gözlemler. Kaynak browser-results.txt
+RH018_SECURITY logout_clears_finance=true next_actor_budget=404 approval_hidden=true requester_projection=false
+RH018_RECONCILE injected=true upstream=200 attempts=1 authorized_status=approved remaining=22.25 audit=1 attribution=uncertain
+RH018_BROWSER chromium=156.0.8078.79 tcp=true restricted_roles=true

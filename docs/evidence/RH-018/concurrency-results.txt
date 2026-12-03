@@ -1,0 +1,2 @@
+Türetilmiş gözlemler. Kaynak browser-results.txt
+RH018_CONCURRENCY requests=2 pids=923,1087 blocking=budget_lock_chain http=200,409 approved=1 pending=1 total=87.75 remaining=12.25 audit=1
