@@ -1,0 +1,51 @@
+
+> researchhub-web@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /opt/researchhub/frontend
+
+ ✓ src/features/opportunities/workflow.test.tsx (11 tests) 2415ms
+   ✓ searches title and organizer plus an exact category, uses the returned offset and resets on filter submission  764ms
+   ✓ cancels confirmation, synchronously guards duplicate dispatch and preserves a committed 201 on read-back failure  328ms
+ ✓ src/features/budgets/budget.test.tsx (19 tests) 4514ms
+   ✓ uses authorized project selection with bounded title filters and exact deep links  721ms
+   ✓ keeps server next_offset, resets on status filters and displays a boundary without inventing a count  303ms
+   ✓ requires explicit confirmation, restores keyboard focus and dispatches one empty-body POST with committed read-back  503ms
+   ✓ uses bounded approved-page reconciliation for unknown outcome without another mutation  325ms
+   ✓ account switch discards the delayed approval response and old generation cache  317ms
+ ✓ src/features/workspace/workspace.test.tsx (25 tests) 5698ms
+   ✓ passes title and status through the API and resets its returned offset on search  536ms
+   ✓ sends one typed project POST and retains the committed ID when leadership cannot be read back  332ms
+   ✓ an unknown project outcome offers a list read without repeating a POST  327ms
+   ✓ validates exact member IDs and reconciles the returned member through project-scoped pages  314ms
+   ✓ one exact native task write with outcome 409 is followed by canonical read-back  542ms
+   ✓ one exact native task write with outcome lost is followed by canonical read-back  498ms
+   ✓ one exact native task write with outcome 200 is followed by canonical read-back  521ms
+   ✓ logout discards a delayed task write result and removes private query data  703ms
+ ✓ src/api/client.test.ts (19 tests) 255ms
+ ✓ src/features/dashboard/DashboardPage.test.tsx (12 tests) 5039ms
+   ✓ shows authorized exact table values and switches currencies without summing  886ms
+   ✓ renders canonical progress, strict bigint links, visible task labels and chart table  597ms
+   ✓ keeps the summary visible when the independent opportunity query fails  411ms
+   ✓ refresh updates authoritative metrics and preserves the last successful timestamp on failure  685ms
+   ✓ drops private summary and labels after denial and does not restore them on a failed retry  346ms
+   ✓ replaces a denied project title with its safe non-link label  758ms
+   ✓ current-session HTTP 401 removes dashboard content  406ms
+   ✓ StrictMode consumes one request per visible summary, preview and authorized title  468ms
+ ✓ src/auth/session.test.ts (9 tests) 146ms
+ ✓ src/app/App.test.tsx (8 tests) 4640ms
+   ✓ protects deep links and restores an allowed route with verified identity  1833ms
+   ✓ restores a permitted admin route and shows only approved current roles  365ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  791ms
+   ✓ saves exact nullable preferences, then reads back explicit grant, withdrawal and regrant  453ms
+   ✓ selects only authorized projects and displays returned scores and project context  1070ms
+ ✓ src/components/ui/controls.test.tsx (3 tests) 416ms
+ ✓ src/pages/SystemStatus.test.tsx (4 tests) 517ms
+ ✓ src/utils/format.test.ts (2 tests) 9ms
+ ✓ src/api/health.test.ts (2 tests) 20ms
+
+ Test Files  11 passed (11)
+      Tests  114 passed (114)
+   Start at  20:17:12
+   Duration  18.07s (transform 2.99s, setup 2.67s, collect 8.22s, tests 23.67s, environment 11.89s, prepare 1.88s)

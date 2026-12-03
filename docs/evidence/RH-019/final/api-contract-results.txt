@@ -1,0 +1,32 @@
+
+> researchhub-web@0.1.0 contract:check
+> node scripts/api-contract.mjs --check
+
+RH019_API operations=38 products=36 auth=2 protected=37 drift=0
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs
+
+✔ the committed LF contract passes without a rewrite (286.145308ms)
+✔ the equivalent CRLF contract passes and preserves CRLF bytes (166.512241ms)
+✔ rejects field drift in a CRLF checkout without rewriting it (101.271011ms)
+✔ rejects type drift in a CRLF checkout without rewriting it (57.361007ms)
+✔ rejects enum drift in a CRLF checkout without rewriting it (65.297265ms)
+✔ rejects missing operation drift in a CRLF checkout without rewriting it (141.018235ms)
+✔ rejects operation metadata drift in a CRLF checkout without rewriting it (69.687427ms)
+✔ rejects trailing content drift in a CRLF checkout without rewriting it (65.628141ms)
+✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion (216.955142ms)
+✔ rejects a source inventory mismatch even with an exact generated contract (52.048488ms)
+✔ explicit generation still emits the committed canonical LF bytes (122.392428ms)
+✔ emits the finite sparse status dictionary type and runtime metadata (90.515714ms)
+✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object (175.122764ms)
+✔ accepts current and historical browser revisions (2.186629ms)
+✔ rejects wrong revision, schema drift and changed catalog values (4.320094ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1737.409252

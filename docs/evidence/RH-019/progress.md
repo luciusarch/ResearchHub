@@ -89,3 +89,9 @@ Bağlı proje kapasitesi 6 ve bağımsız proje kapasitesi 4 olarak okundu. Boş
 ## B3.3 — Tarayıcı kanıtı
 
 İki RH-019 Chromium senaryosu geçti. Rıza ve öneri sayfaları 360, 390, 768, 1024, 1280 ve 1440 pikselde yatay taşma göstermedi. Her iki sayfa 360 ve 1440 pikselde axe taramasından geçti. Dört taramada ihlal veya tamamlanmamış kural bulunmadı. Rıza onayı, proje ekibine geçiş ve elle üyelik onayı klavyeyle sınandı. Doğrulayıcı üç gerçek PNG’yi, test sayılarını, 0026 kataloğunu ve yapılandırılmış gözlemleri denetledi. Önceki doğrulayıcılar kendi bulut arşivlerinde geçti. CI, mevcut 18 senaryoyu ve iki RH-019 senaryosunu aynı koşuda çağıracak. [Chromium çıktısı](b3-browser-results.txt) · [Doğrulama](b3-browser-validation.txt) · [Masaüstü](screenshots/rh019-ranking-desktop.png) · [Mobil](screenshots/rh019-ranking-mobile.png)
+
+## B4 — Bulut regresyonu ve teslim
+
+Sabit uygulama commit’i `cca5e1f4749a7b4d4118aaaefd868926e3ec27c1` üzerinde 114 Vitest, 15 Node ve 20 Chromium testi geçti. Tek tam backend koşusunda 285 test geçti ve eski 35 ürün işlemi beklentisi nedeniyle bir test kaldı. Canlı OpenAPI’de 36 ürün ve 41 toplam işlem doğrulandı. Envanter beklentisi düzeltildikten sonra aynı yetki testi geçti. Toplam 286 backend ve 435 benzersiz test geçti. RH-011 gerçek benchmark smoke testi seçim dışındaydı. Alembic, canlı OpenAPI, kısıtlı katalog, Compose sağlık durumu, belge, TypeScript, Vite ve Git denetimleri başarılı. [Kabul raporu](../RH-019.md)
+
+RH-019 **TESTED**. Sabit uygulama commit’i ve on dosyalık Windows arşiv envanteri belgelendi. Bağımsız Windows yürütmesi ve kapanış bekleniyor. AC-01–08 VERIFIED, AC-09 TESTED ve AC-10 PLANNED. [Windows kılavuzu](../RH-019-windows.md)
