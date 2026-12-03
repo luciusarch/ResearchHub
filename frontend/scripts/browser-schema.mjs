@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+
+const inventories = {
+  '0022_authentication_access': [71, 5],
+  '0024_recommendation_scoring': [83, 7],
+}
+
+export function browserRevision(revisionAndDrift) {
+  const [head, drift, extra] = revisionAndDrift.trim().split(/\r?\n/)
+  const revision = /^([0-9][a-z0-9_]+) \(head\)$/.exec(head)?.[1]
+  assert.ok(Object.hasOwn(inventories, revision), 'Unexpected browser fixture migration head')
+  assert.equal(drift, 'No new upgrade operations detected.')
+  assert.equal(extra, undefined)
+  return revision
+}
+
+export function checkBrowserCatalog(catalog, revision) {
+  const [policies, functions] = inventories[revision]
+  const lines = catalog.split(/\r?\n/)
+  assert.match(catalog, /PostgreSQL 18\.6\b/)
+  for (const role of ['rh_app', 'rh_credential_reader']) {
+    assert.ok(lines.includes(`${role}|t|f|f|f|f|f|f`), role)
+  }
+  for (const [heading, value] of Object.entries({
+    force_rls_tables: 20, policies, indexes: 33, business_procedures: 5,
+    reporting_views: 9, canonical_business_functions: functions,
+  })) {
+    const index = lines.indexOf(heading)
+    assert.ok(index >= 0, heading)
+    assert.equal(lines[index + 1], String(value), heading)
+  }
+}

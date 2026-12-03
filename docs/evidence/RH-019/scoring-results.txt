@@ -1,0 +1,5 @@
+PostgreSQL 18.6 | Selected stdout from tests/recommendations
+RH019_SCORE gap=4 covered=3 components=41.25,16.00,15.00,6.00 total=78.25 unconsented=excluded
+RH019_SCORE threshold=3 lower=ignored historical=ignored gap_before=3 gap_after=2 full_gap=0
+RH019_SCORE unrounded_total=9.17 displayed_parts=9.18 maximum=100.00 independent_interest=0.00
+RH019_RANK eligible=51 limits=1,50 invalid=22023 ties=user_id_asc inaccessible=empty

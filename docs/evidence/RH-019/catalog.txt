@@ -1,0 +1,146 @@
+PostgreSQL 18.6, disposable database at 0022
+Output format is unaligned.
+Null display is "[null]".
+postgresql
+PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2)
+(1 row)
+revision
+0022_authentication_access
+(1 row)
+metric|public_domain|private_consent
+tables|20|0
+columns|114|0
+constraints (including NOT NULL)|182|0
+indexes|33|0
+RLS policies|71|0
+ENABLE and FORCE RLS tables|20|0
+(6 rows)
+public_procedures|canonical_functions
+5|5
+(1 row)
+public_views
+9
+(1 row)
+schema|routine|arguments|result|owner|volatility|definer|settings|app_execute|reader_execute|public_execute
+(0 rows)
+managed_role|login|elevated|membership
+rh_app|f|f|f
+rh_authz|f|f|f
+rh_command|f|f|f
+rh_credential_owner|f|f|f
+rh_credential_reader|f|f|f
+rh_mask|f|f|f
+rh_observer|f|f|f
+rh_owner|f|f|f
+rh_report|f|f|f
+(9 rows)
+table_schema|table_name|column_name|data_type|is_nullable|is_identity
+public|recommendation_profiles|user_id|bigint|NO|NO
+public|recommendation_profiles|availability_hours|numeric|YES|NO
+public|recommendation_profiles|interest_category|text|YES|NO
+public|recommendation_profiles|experience_count|integer|YES|NO
+(4 rows)
+schemaname|tablename|policyname|roles|cmd
+(0 rows)
+conname|definition
+(0 rows)
+append_only_trigger|definition
+(0 rows)
+
+PostgreSQL 18.6, disposable database at 0024
+Output format is unaligned.
+Null display is "[null]".
+postgresql
+PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2)
+(1 row)
+revision
+0024_recommendation_scoring
+(1 row)
+metric|public_domain|private_consent
+tables|20|1
+columns|117|5
+constraints (including NOT NULL)|183|10
+indexes|33|1
+RLS policies|83|1
+ENABLE and FORCE RLS tables|20|1
+(6 rows)
+public_procedures|canonical_functions
+5|7
+(1 row)
+public_views
+9
+(1 row)
+schema|routine|arguments|result|owner|volatility|definer|settings|app_execute|reader_execute|public_execute
+public|fn_calculate_team_compatibility|project_id bigint, candidate_id bigint|TABLE(coverage_score numeric, availability_score numeric, interest_score numeric, experience_score numeric, total_score numeric, total_gap numeric, covered_slots bigint, matched_skills jsonb)|rh_owner|s|f|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+public|fn_recommend_team_members|project_id bigint, max_results integer|TABLE(user_id bigint, total_score numeric, explanation jsonb)|rh_owner|s|f|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+rh_private|eligible_recommendation_ids|target_project bigint, target_candidate bigint|TABLE(user_id bigint)|rh_recommend|s|f|{"search_path=pg_catalog, pg_temp",row_security=on}|f|f|f
+rh_private|recommendation_context|target_project bigint|TABLE(linked_category text)|rh_recommend|s|f|{"search_path=pg_catalog, pg_temp",row_security=on}|f|f|f
+rh_private|recommendation_project_active|candidate_project bigint|boolean|rh_authz|s|t|{"search_path=pg_catalog, pg_temp",row_security=on}|f|f|f
+rh_private|require_recommendation_student||bigint|rh_recommend|v|f|{"search_path=pg_catalog, pg_temp",row_security=on}|f|f|f
+rh_team|calculate_recommendation_compatibility|project_id bigint, candidate_id bigint|TABLE(coverage_score numeric, availability_score numeric, interest_score numeric, experience_score numeric, total_score numeric, total_gap numeric, covered_slots bigint, matched_skills jsonb)|rh_recommend|s|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+rh_team|grant_recommendation_consent|version integer|boolean|rh_recommend|v|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+rh_team|rank_recommendation_candidates|project_id bigint, max_results integer|TABLE(user_id bigint, total_score numeric, explanation jsonb)|rh_recommend|s|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+rh_team|update_recommendation_preferences|hours numeric, category text, experience integer|void|rh_recommend|v|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+rh_team|withdraw_recommendation_consent||boolean|rh_recommend|v|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+(11 rows)
+managed_role|login|elevated|membership
+rh_app|f|f|f
+rh_authz|f|f|f
+rh_command|f|f|f
+rh_credential_owner|f|f|f
+rh_credential_reader|f|f|f
+rh_mask|f|f|f
+rh_observer|f|f|f
+rh_owner|f|f|f
+rh_recommend|f|f|f
+rh_report|f|f|f
+(10 rows)
+table_schema|table_name|column_name|data_type|is_nullable|is_identity
+public|recommendation_profiles|user_id|bigint|NO|NO
+public|recommendation_profiles|availability_hours|numeric|YES|NO
+public|recommendation_profiles|interest_category|text|YES|NO
+public|recommendation_profiles|experience_count|integer|YES|NO
+public|recommendation_profiles|consent_granted_at|timestamp with time zone|YES|NO
+public|recommendation_profiles|consent_withdrawn_at|timestamp with time zone|YES|NO
+public|recommendation_profiles|consent_version|integer|YES|NO
+rh_private|recommendation_consent_events|id|bigint|NO|YES
+rh_private|recommendation_consent_events|user_id|bigint|NO|NO
+rh_private|recommendation_consent_events|event_kind|text|NO|NO
+rh_private|recommendation_consent_events|consent_version|integer|NO|NO
+rh_private|recommendation_consent_events|occurred_at|timestamp with time zone|NO|NO
+(12 rows)
+schemaname|tablename|policyname|roles|cmd|qual|with_check
+public|opportunities|rh019_read|{rh_recommend}|SELECT|(EXISTS ( SELECT
+   FROM projects p
+  WHERE (p.opportunity_id = opportunities.id)))|[null]
+public|project_members|rh019_read|{rh_recommend}|SELECT|((ended_at IS NULL) AND rh_private.recommendation_project_active(project_id))|[null]
+public|project_skills|rh019_read|{rh_recommend}|SELECT|rh_private.member_of(project_id, true)|[null]
+public|projects|rh019_read|{rh_recommend}|SELECT|((status = 'active'::text) AND rh_private.member_of(id, true))|[null]
+public|recommendation_profiles|rh019_profile_insert|{rh_recommend}|INSERT|[null]|(user_id = rh_private.actor_id())
+public|recommendation_profiles|rh019_profile_update|{rh_recommend}|UPDATE|(user_id = rh_private.actor_id())|(user_id = rh_private.actor_id())
+public|recommendation_profiles|rh019_read|{rh_recommend}|SELECT|((user_id = rh_private.actor_id()) OR ((consent_version = 1) AND (consent_granted_at IS NOT NULL) AND (consent_withdrawn_at IS NULL)))|[null]
+public|roles|rh019_read|{rh_recommend}|SELECT|(code = 'student'::text)|[null]
+public|skills|rh019_read|{rh_recommend}|SELECT|true|[null]
+public|user_roles|rh019_read|{rh_recommend}|SELECT|(role_id IN ( SELECT r.id
+   FROM roles r
+  WHERE (r.code = 'student'::text)))|[null]
+public|user_skills|rh019_read|{rh_recommend}|SELECT|true|[null]
+public|users|rh019_read|{rh_recommend}|SELECT|is_active|[null]
+rh_private|recommendation_consent_events|rh019_consent_event_insert|{rh_recommend}|INSERT|[null]|(user_id = rh_private.actor_id())
+(13 rows)
+conname|definition
+ck_recommendation_consent_events_kind|CHECK ((event_kind = ANY (ARRAY['granted'::text, 'withdrawn'::text])))
+ck_recommendation_consent_events_time|CHECK (isfinite(occurred_at))
+ck_recommendation_consent_events_version|CHECK ((consent_version > 0))
+ck_recommendation_profiles_consent_state|CHECK ((((consent_granted_at IS NULL) AND (consent_withdrawn_at IS NULL) AND (consent_version IS NULL)) OR ((consent_granted_at IS NOT NULL) AND isfinite(consent_granted_at) AND (consent_version IS NOT NULL) AND (consent_version > 0) AND ((consent_withdrawn_at IS NULL) OR (isfinite(consent_withdrawn_at) AND (consent_withdrawn_at >= consent_granted_at))))))
+fk_recommendation_consent_events_users|FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+pk_recommendation_consent_events|PRIMARY KEY (id)
+recommendation_consent_events_consent_version_not_null|NOT NULL consent_version
+recommendation_consent_events_event_kind_not_null|NOT NULL event_kind
+recommendation_consent_events_id_not_null|NOT NULL id
+recommendation_consent_events_occurred_at_not_null|NOT NULL occurred_at
+recommendation_consent_events_user_id_not_null|NOT NULL user_id
+(11 rows)
+append_only_trigger|definition
+rh019_append_only|CREATE TRIGGER rh019_append_only BEFORE DELETE OR UPDATE OR TRUNCATE ON rh_private.recommendation_consent_events FOR EACH STATEMENT EXECUTE FUNCTION rh_private.reject_audit_mutation()
+(1 row)

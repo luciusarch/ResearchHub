@@ -91,7 +91,7 @@ def test_consent_version_and_invalid_profile_states(recommendation_db):
             "consent_granted_at = 'infinity', consent_version = 1",
             "consent_granted_at = clock_timestamp(), consent_version = 0",
             "consent_granted_at = clock_timestamp(), consent_withdrawn_at = '-infinity', consent_version = 1",
-            "consent_granted_at = clock_timestamp(), consent_withdrawn_at = '2026-01-01 UTC', consent_version = 1",
+            "consent_granted_at = '2026-01-02T00:00:00Z', consent_withdrawn_at = '2026-01-01T00:00:00Z', consent_version = 1",
         ):
             rejects(connection, f"UPDATE public.recommendation_profiles SET {assignment} {row}", "23514")
         connection.exec_driver_sql(f"""

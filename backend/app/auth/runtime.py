@@ -56,7 +56,15 @@ def check_identity(db: Connection, expected: str, *, check_acl: bool = True) -> 
 
 
 def check_recommendation_boundary(db: Connection, expected: str) -> None:
-    if not db.scalar(text("SELECT pg_catalog.to_regnamespace('rh_team') IS NOT NULL")):
+    if not db.scalar(text("""
+        SELECT pg_catalog.to_regnamespace('rh_team') IS NOT NULL OR EXISTS (
+            SELECT FROM pg_catalog.pg_attribute AS a
+            JOIN pg_catalog.pg_class AS c ON c.oid = a.attrelid
+            JOIN pg_catalog.pg_namespace AS n ON n.oid = c.relnamespace
+            WHERE n.nspname = 'public' AND c.relname = 'recommendation_profiles'
+              AND a.attname = 'consent_version' AND NOT a.attisdropped
+        )
+    """)):
         return
     safe = db.scalar(text("""
         SELECT NOT (r.rolcanlogin OR r.rolsuper OR r.rolbypassrls OR r.rolinherit
@@ -66,6 +74,7 @@ def check_recommendation_boundary(db: Connection, expected: str) -> None:
            AND NOT pg_catalog.has_database_privilege(r.oid, pg_catalog.current_database(), 'CREATE')
            AND pg_catalog.has_schema_privilege(n.oid, 'USAGE') = :app
            AND NOT pg_catalog.has_schema_privilege(n.oid, 'CREATE')
+           AND NOT pg_catalog.has_schema_privilege(private.oid, 'USAGE')
            AND NOT pg_catalog.has_any_column_privilege(c.oid, 'SELECT,INSERT,UPDATE,REFERENCES')
            AND NOT pg_catalog.has_table_privilege(c.oid, 'DELETE,TRUNCATE,TRIGGER')
            AND NOT pg_catalog.has_any_column_privilege(h.oid, 'SELECT,INSERT,UPDATE,REFERENCES')
@@ -80,8 +89,13 @@ def check_recommendation_boundary(db: Connection, expected: str) -> None:
         WHERE r.rolname = 'rh_recommend'
     """), {"app": expected == BUSINESS_ROLE})
     routines = db.execute(text("""
-        SELECT n.nspname, p.proname, p.pronargs,
-               p.prosecdef AND p.proowner = 'rh_recommend'::pg_catalog.regrole
+        SELECT n.nspname, p.proname, pg_catalog.oidvectortypes(p.proargtypes) AS arguments,
+               p.prosecdef = (n.nspname = 'rh_team')
+                 AND p.proowner = (CASE WHEN n.nspname = 'rh_team' THEN 'rh_recommend'
+                                        ELSE 'rh_owner' END)::pg_catalog.regrole
+                 AND p.provolatile = CASE WHEN p.proname IN (
+                     'grant_recommendation_consent', 'update_recommendation_preferences',
+                     'withdraw_recommendation_consent') THEN 'v'::"char" ELSE 's'::"char" END
                  AND p.proconfig @> ARRAY['search_path=pg_catalog, pg_temp', 'row_security=on']
                  AND NOT EXISTS (
                        SELECT FROM pg_catalog.aclexplode(coalesce(p.proacl, pg_catalog.acldefault('f', p.proowner))) AS g
@@ -91,14 +105,19 @@ def check_recommendation_boundary(db: Connection, expected: str) -> None:
         FROM pg_catalog.pg_proc AS p
         JOIN pg_catalog.pg_namespace AS n ON n.oid = p.pronamespace
         WHERE n.nspname = 'rh_team'
+           OR (n.nspname = 'public' AND p.proname IN ('fn_calculate_team_compatibility', 'fn_recommend_team_members'))
     """)).all()
-    lifecycle = {
-        ("grant_recommendation_consent", 1),
-        ("update_recommendation_preferences", 3),
-        ("withdraw_recommendation_consent", 0),
+    contracts = {
+        ("rh_team", "grant_recommendation_consent", "integer"),
+        ("rh_team", "update_recommendation_preferences", "numeric, text, integer"),
+        ("rh_team", "withdraw_recommendation_consent", ""),
+        ("rh_team", "calculate_recommendation_compatibility", "bigint, bigint"),
+        ("rh_team", "rank_recommendation_candidates", "bigint, integer"),
+        ("public", "fn_calculate_team_compatibility", "bigint, bigint"),
+        ("public", "fn_recommend_team_members", "bigint, integer"),
     }
-    if (safe is not True or len(routines) != len(lifecycle)
-            or {(row.proname, row.pronargs) for row in routines} != lifecycle
+    if (safe is not True or len(routines) != len(contracts)
+            or {(row.nspname, row.proname, row.arguments) for row in routines} != contracts
             or any(not row.protected or row.executable != (expected == BUSINESS_ROLE) for row in routines)):
         raise RuntimeIdentityError("Unexpected PostgreSQL recommendation privileges.")
 

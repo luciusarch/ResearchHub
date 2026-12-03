@@ -30,7 +30,7 @@ Geri çekme sonraki yetkili anlık görüntüden itibaren öneri keşfini durdur
 
 Keşif yalnız hedef etkin projenin etkin lideri olan doğrulanmış etkin öğrenciye açıktır. Projede boş yer gerekir. Kapasite, bağlı fırsatın `max_team_size` değeri veya bağımsız projenin `independent_team_limit` değeridir. Üyelik sayımında `ended_at IS NULL` kullanılır.
 
-Aday etkindir, öğrenci rolü vardır, güncel açık rızalıdır, çağıran aktör değildir, hedefin etkin üyesi değildir ve tüm projelerde bitişi kaydedilmemiş üçten az üyeliğe sahiptir. Önceki bitmiş üyelik bu sayıya girmez. Yönetici, koordinatör veya danışman rolü kendi başına keşif vermez. Gerek doğrudan puan gerek sıralama aynı aday ve proje yetkisini kullanır.
+Aday etkindir, öğrenci rolü vardır, güncel açık rızalıdır, çağıran aktör değildir, hedefin etkin üyesi değildir ve etkin projelerde bitişi kaydedilmemiş üçten az üyeliğe sahiptir. Sona ermiş üyelikler ve etkin olmayan projeler bu sayıya girmez. Yönetici, koordinatör veya danışman rolü kendi başına keşif vermez. Gerek doğrudan puan gerek sıralama aynı aday ve proje yetkisini kullanır.
 
 `rh_recommend` kısıtlı NOLOGIN sahip rolüdür. Ham iletişim, parola ve genel profil sorgularına uygulama erişimi açılmaz. İç kapsam yardımcıları `rh_private` altında kalır. `rh_team` yalnız kimlikten türetilen rıza komutlarını ve kamuya açık kanonik SQL imzalarıyla aynı kapsamı denetleyen dar projeksiyonları taşır. Credential reader bu şemaya alınmaz. SECURITY DEFINER rutinleri güvenilir `search_path = pg_catalog, pg_temp`, tam nitelikli ilişkiler, FORCE RLS ve `row_security=on` ile çalışır. PUBLIC yürütmesi kapalıdır.
 
@@ -46,3 +46,17 @@ Beceri açığı required_count eksi eşiği karşılayan mevcut etkin üyedir v
 Toplam = 100 × (0,55 × kapsam + 0,20 × kullanılabilirlik + 0,15 × ilgi + 0,10 × deneyim). PostgreSQL numeric katkılar yuvarlanmamış ifadelerden hesaplanır. Dönüşte katkı ve toplam ayrı ayrı iki haneye yuvarlanır. Gösterilen katkıların toplamı bu nedenle son hanede farklı olabilir. Açıklama yalnız açık ve eşik üstü becerilerin kimliğini, etiketini ve kalan yuvasını beceri kimliği sırasında içerir. Ham aday beyanı ve beceri seviyesi yayınlanmaz. Sıra dönen `total_score DESC, user_id ASC`, limit kapsam ve puanlamadan sonradır.
 
 Bağımsız kontrol örneği dört açık yuva, üç eşleşme, sekiz saat, kategori eşleşmesi ve üç deneyim için 41,25 + 16,00 + 15,00 + 6,00 = **78,25**. Ağırlıklar ve eşikler sürümlü mühendislik varsayımlarıdır. [ADR-007](architecture/ADR-007.md) · [Kontrol noktaları](evidence/RH-019/progress.md)
+
+## PostgreSQL dönüş ve işletim sözleşmesi
+
+Uyumluluk dönüşünde `coverage_score`, `availability_score`, `interest_score`, `experience_score` ve `total_score` gövde tarafından `numeric(5,2)` olarak üretilir. PostgreSQL fonksiyon katalog imzası bu typmod’u `numeric` olarak gösterir. `total_gap` numeric, `covered_slots` bigint ve `matched_skills` jsonb’dir. Sıralama `user_id bigint`, iki haneli `total_score numeric` ve `explanation jsonb` döndürür. Açıklama dört katkıyı, iki sayımı ve aynı eşleşme dizisini içerir. Dizideki öğeler `skill_id` (ondalık metin), `skill_label` ve `gap` alanlarından oluşur. Eşleşme yoksa dizi boştur.
+
+Kategori karşılaştırması tam eşleşmedir. Büyük/küçük harf, Unicode yazım ve boşluk farkları korunur. Kapsam payı ve toplam, rasyonel pay/payda üzerinden en yakın yüzde birime yuvarlanır. Tam yarıda pozitif puan yukarı yuvarlanır. Örneğin 55/6 kapsam puanına 0,006 kullanılabilirlik eklenirse toplam 9,17 olur. Gösterilen 9,17 ve 0,01 katkıları ayrı ayrı yuvarlanmıştır.
+
+İki salt okuma çağrısı `STABLE` çalışır ve keşif, puanlama ve sıralamayı aynı SQL deyiminin anlık görüntüsünde tutarlı tutar. Sonuç kapasite için rezervasyon değildir. Üye ekleme sırasında var olan yazma komutu yetki, kapasite ve bütünlüğü yeniden denetler. Açıklama izinli ağırlıklı sinyalleri içerir ve ham beyanlar ile iletişim bilgileri özel kalır. `rh_app` yalnız güvenilen uygulama havuzunda kullanılır. Aktör bağlamı, oturum doğrulandıktan sonra her işlem için yeniden kurulur.
+
+Önce `database/provision_roles.sql`, ardından Alembic `upgrade head` uygulanır. `0024` geri alınırsa iki puan işlevi, iki dar geçit ve etkin proje yardımcısı kaldırılır, önceki üyelik politikası geri yüklenir. `0023` geri alması boş rıza durumuyla sınırlıdır. [Veritabanı komutları](../database/README.md) · [Katalog](evidence/RH-019/catalog.txt)
+
+## Paket B başlangıcı
+
+Doğrulanmış işlem kimliğiyle mevcut üç rıza/tercih komutunu ve iki öneri işlevini FastAPI sözleşmesine bağla. Var olan yetkili güvenli projeksiyonlardan aday tanıtımını kur. UI’de rıza sürümünü, geri çekmeyi, açıklamayı ve erişim yokluğunu görünür kıl. Ardından OpenAPI, istemci sözleşmesi, rol sınırları ve uçtan uca kabulü doğrula. RH-024 akademik bağımlılığı yol haritasında kalır.

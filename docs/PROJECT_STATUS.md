@@ -36,4 +36,6 @@ RH-017 **VERIFIED**. PostgreSQL 18.6 ve gerçek Chromium ile iki planlama projes
 
 RH-018 **VERIFIED**. PostgreSQL 18.6 ve Chromium ile yerel gider onayı, tam ve yetersiz bakiye, iki oturumlu bütçe kilidi ve kayıp yanıt geri okuması sınandı. 20,00 TRY onayda kanonik bakiye 42,25 → 22,25 TRY. Yarışta bir onay, bir ret ve kalan 12,25 TRY. Bulutta 401 benzersiz test, Windows’ta 13 Node ve 18 Chromium testi geçti. PR #34 ve uygulama main CI başarılı; kapanış CI nihai yayın kapısıdır. [Kabul ve katalog](evidence/RH-018.md) · [Windows](evidence/RH-018/windows/README.md)
 
+RH-019 **IN_PROGRESS**. Paket A, PostgreSQL 18.6 üzerinde açık rıza ve geri çekme, etkin öğrenci liderine sınırlı aday keşfi ve ADR-007 uyumluluk puanlamasını kapsar. FastAPI uçları, Team Builder ekranı ve bütünleşik doğrulama Paket B kapsamındadır. Akademik bağımlılık RH-024 korunur. [Sözleşme](TEAM_RECOMMENDATION.md) · [Katalog ve test kanıtı](evidence/RH-019/progress.md)
+
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

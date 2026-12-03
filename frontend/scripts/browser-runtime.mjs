@@ -1,3 +1,4 @@
+import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 import { randomBytes } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -81,9 +82,7 @@ try {
   docker('Install existing migrations', [...base, ...alembic, 'upgrade', 'head'])
   const revision = docker('Check migration head', [...base, ...alembic, 'current', '--check-heads'])
   const drift = docker('Check schema drift', [...base, ...alembic, 'check'])
-  if (!revision.includes('0022_authentication_access (head)') || !drift.includes('No new upgrade operations detected.')) {
-    throw new Error('Unexpected migration state')
-  }
+  const fixtureRevision = browserRevision(revision + drift)
   note('revision.txt', revision + drift)
   docker('Prepare synthetic identities', [
     ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
@@ -131,11 +130,7 @@ try {
 
   const catalog = docker('Inspect runtime catalog', [...runtime, ...psql],
     { input: readFileSync(join(root, 'database/inspect_authentication.sql'), 'utf8') })
-  for (const expected of ['PostgreSQL 18.6', 'rh_app|t|f|f|f|f|f|f', 'rh_credential_reader|t|f|f|f|f|f|f',
-    'force_rls_tables\n20', 'policies\n71', 'indexes\n33', 'business_procedures\n5', 'reporting_views\n9',
-    'canonical_business_functions\n5']) {
-    if (!catalog.replaceAll('\r\n', '\n').includes(expected)) throw new Error('Unexpected restricted catalog')
-  }
+  checkBrowserCatalog(catalog, fixtureRevision)
   note('catalog.txt', catalog)
   const health = docker('Check three healthy services', [...runtime, 'ps', '--format', '{{.Service}} {{.Health}}'])
   if (!['backend', 'db', 'frontend'].every((service) => health.split(/\r?\n/).includes(`${service} healthy`))) {

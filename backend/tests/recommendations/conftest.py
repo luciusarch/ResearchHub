@@ -10,7 +10,7 @@ from integrity.fixtures import add_project, add_user
 
 BASE = "0022_authentication_access"
 CONSENT = "0023_recommendation_consent"
-HEAD = CONSENT
+HEAD = "0024_recommendation_scoring"
 PREFIX = "researchhub_seed_rh019_"
 
 

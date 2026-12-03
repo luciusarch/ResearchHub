@@ -1,0 +1,9 @@
+PostgreSQL 18.6 | Selected authorization and audit stdout
+RH019_AUTHZ actual_logins=2 own_only=true private_fields=42501 credential_reader=42501 observer=42501
+RH019_AUTHZ actor=active_student_leader full_linked=empty full_independent=empty inactive_projects=empty member=excluded
+RH019_AUTHZ two_active_plus_history_and_inactive_projects=eligible three_active=excluded inactive=excluded nonstudent=excluded
+RH019_MIGRATION scoring=0024-0023-0024 history=preserved reader=42501 observer=42501 public_drift=rejected
+AUDIT_VALIDATION variants=22 classifications={'action': 1, 'entity_type': 1, 'entity_id': 1, 'new_object': 2, 'unexpected_old': 1, 'new_keys': 2, 'payload_id': 5, 'status': 4, 'payload_size': 1, 'boolean': 2, 'old_object': 1, 'old_keys': 1}
+AUDIT_MIGRATION 0018->0020->0018->0020 preserved_rows=5
+RH012_SECURITY app_raw=42501 app_lookup=42501 ddl=42501 audit_write=42501 reader_business=42501 owner_assumption=42501 observer_lookup=42501 public_execute=false temp_shadow=false bootstrap_rejected=true
+RH019_BROWSER_CATALOG revision=0024 policies=83 canonical_functions=7 prior_inventory_rejected=true

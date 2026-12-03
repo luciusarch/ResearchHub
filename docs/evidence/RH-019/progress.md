@@ -4,8 +4,42 @@
 
 `main` = `0e0498233ba95fbd80877dbe17c3bdbc3da063fc`. PR #34 ve #35 birleşmiş. Bu SHA için 47129626034 başarılı. RH-018 VERIFIED ve başlangıç benzersiz envanteri 401.
 
-Açık sürüm 1, yalnız kendi etkin öğrenci işlemi, sonlu veriliş/geri çekme zamanları ve örtük katılımı engelleyen NULL varsayılanlar tanımlandı. Ayrı özel ekleme geçmişi RH-010 iş olaylarını korur. Aktif lider öğrenci ve mevcut kapasite keşfi sınırlar. Özel NOLOGIN rolü ve dar şema erişimi mevcut kimlik ile çalışır. ADR-007 ağırlıkları ve 78,25 bağımsız örnek belgelendi. A2 şema ve yetki, A3 skorlama ve gerçek kabul bekliyor. [Sözleşme](../../TEAM_RECOMMENDATION.md) · [Başlangıç CI](https://github.com/luciusarch/ResearchHub/actions/runs/47129626034)
+Açık sürüm 1, yalnız kendi etkin öğrenci işlemi, sonlu veriliş/geri çekme zamanları ve örtük katılımı engelleyen NULL varsayılanlar tanımlandı. Ayrı özel ekleme geçmişi RH-010 iş olaylarını korur. Aktif lider öğrenci ve mevcut kapasite keşfi sınırlar. Özel NOLOGIN rolü ve dar şema erişimi mevcut kimlik ile çalışır. ADR-007 ağırlıkları ve 78,25 bağımsız örnek belgelendi. Bu noktada şema ve test uygulaması A2/A3’e devredildi. [Sözleşme](../../TEAM_RECOMMENDATION.md) · [Başlangıç CI](https://github.com/luciusarch/ResearchHub/actions/runs/47129626034)
 
 ## A2 · Rıza yaşam döngüsü ve yetki
 
-`0023_recommendation_consent`, üç nullable profil alanını, korunan ekleme geçmişini ve `rh_recommend` NOLOGIN sahibiyle beşeri kimliğe bağlı SQL girişlerini ekler. Tarihsel profil ve tercih düzenleme katılım sağlamıyor. PostgreSQL 18.6 üzerinde kısıtlı iki gerçek LOGIN ile sekiz rıza testi geçti. Eşzamanlı geri çekme/yeniden verme, işlem geri alması, mevcut iş audit sözleşmesi ve boş 0022↔0023 geçişi doğrulandı. Olay kaydı varken geri alma `23514` ile durdu. [Test çıktısı](consent-results.txt)
+`0023_recommendation_consent`, üç nullable profil alanını, korunan ekleme geçmişini ve `rh_recommend` NOLOGIN sahibiyle işlem kimliğine bağlı SQL girişlerini ekler. Tarihsel profil ve tercih düzenleme katılım sağlamıyor. PostgreSQL 18.6 üzerinde kısıtlı iki gerçek LOGIN ile sekiz rıza testi geçti. Eşzamanlı geri çekme/yeniden verme, işlem geri alması, mevcut iş audit sözleşmesi ve boş 0022↔0023 geçişi doğrulandı. Olay kaydı varken geri alma `23514` ile durdu. [Test çıktısı](consent-results.txt)
+
+## A3 · Kanonik puan, sıralama ve regresyon
+
+`0024_recommendation_scoring` iki STABLE INVOKER kanonik işlev ve iki dar SECURITY DEFINER geçit ekler. Doğrudan puan ve sıralama aynı lider/proje, aday ve açık rıza kapsamındadır. Dört yuva ve üç eşleşme örneği 78,25 verdi. 51 uygun adayda limit, eşitlerin kimlik sırası ve yuvarlanan puana göre sıralama sınandı. [Skor çıktısı](scoring-results.txt) · [Yetki çıktısı](authorization-results.txt)
+
+| PostgreSQL katalog ölçüsü | 0022 | 0024 |
+|---|---:|---:|
+| Genel alan tabloları / sütunları | 20 / 114 | 20 / 117 |
+| Genel alan kısıtları / indeksleri | 182 / 33 | 183 / 33 |
+| Genel ENABLE ve FORCE RLS tabloları / politikaları | 20 / 71 | 20 / 83 |
+| Özel geçmiş tablo / sütun / kısıt / indeks / politika | 0 / 0 / 0 / 0 / 0 | 1 / 5 / 10 / 1 / 1 |
+| Sağlanan yönetilen roller / kanonik işlevler | 9 / 5 | 10 / 7 |
+| Yerel iş prosedürleri / görünümler | 5 / 9 | 5 / 9 |
+
+Kısıt sayımı PostgreSQL 18’in NOT NULL kayıtlarını içerir. Yeni rol kümede önceden sağlanır ve `0023` ile veri tabanı yetki alanına alınır. Hedefte iki kanonik işlev dışında dört özel yardımcı ile beş dar giriş noktası var. Yetki testi iki kısıtlı rolü gerçek LOGIN olarak açar. Katalog çıktısında kurulumun NOLOGIN varsayılanı görülür. [Katalog](catalog.txt) · [Alembic kontrolü](revision.txt)
+
+İlk A3 koşusunda credential reader katalog denetiminin `public` ad alanına erişmeye çalıştığı görüldü. Nesne erişimi gerektirmeyen katalog sorgusuna geçildi. Genişletilen regresyon, tarihsel seed doğrulayıcısının yeni model CHECK’ini eski şemada çalıştırdığını gösterdi. Eski revizyonlara bağlı seed ve benchmark hazırlığına açık tarihsel şema seçeneği eklendi. Güncel doğrulama rıza CHECK’ini de denetler. ADR-007 incelemesinde ilk kapsamın planlama, tamamlanmış ve arşivli projelerdeki bitirilmemiş üyelikleri de saydığı bulundu. A3, mevcut yetki sahibinin dar etkin proje denetimini kullanır. Negatif ve pozitif test artık hem üyelik bitişini hem proje durumunu kapsar. Mevcut bütünlük ve yetki testlerinin katalog beklentileri yeni CHECK ve iki işlevi açıkça sayar. Eski tarayıcı kanıtı denetleyicileri özgün ve yeni revizyonu ayrı katalog beklentileriyle tanır. [Geçiş, seed ve regresyon](migration-results.txt)
+
+Son koşuda **114 test geçti**. Bunların 19’u RH-019 ve 95’i seçilmiş önceki regresyonlar. Tek uyarı Starlette TestClient’ta httpx’in kullanım dışı kalmasına ilişkin. 402 satırlık smoke veri kümesi tarihsel revizyondan güncel revizyona aynı parmak iziyle taşındı. Güncel şemadaki demo yükleme 5.279 satırlık envanteri doğruladı. Sabit tarihli demo manifesti RH-005’in `5f76aaaa20ee506c819b96a7da24b5d4feb9652b6e8feae231806962597bd807` parmak izini korudu. Demo profilleri rıza üretmez. Beş iş audit olayı ve append-only koruması ilgili regresyonlarda geçti. [Geçiş ve nihai test sonucu](migration-results.txt)
+
+### Yeniden çalıştırma
+
+Önce izole Compose projesinde rol sağlama betiğini ve Alembic’i çalıştır. Sonra aşağıdaki sınırlı seçimi çalıştır. Testler ayrı PostgreSQL veritabanları oluşturur. [Kurulum ve katalog komutları](../../../database/README.md#rh-019-öneri-kataloğu)
+
+```bash
+docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s \
+  -p no:cacheprovider --tb=short tests/recommendations tests/schema tests/authorization \
+  tests/masking_audit tests/functions tests/authentication/test_security.py \
+  tests/integrity/test_migrations.py tests/seed/test_demo.py
+python3 docs/tools/validate_foundation.py
+git diff --check
+```
+
+401 testlik başlangıç kümesi, Playwright ve RH-011 benchmark’ı Paket A kapsamı dışında bırakıldı. RH-019 ve RH-024 bütünleşik kabulü ile yeni dalın PR CI koşusu bekliyor. [Paket B başlangıcı](../../TEAM_RECOMMENDATION.md#paket-b-başlangıcı)
