@@ -55,3 +55,5 @@ RH-017 25 Vitest ve dört gerçek Chromium senaryosu ekler. Benzersiz envanter 3
 RH-017 Windows tekrarında 13 Node ve 14 Chromium testi geçti. Dört Chromium sürümü kaydı dışında 143/147 yapılandırılmış gözlem eşleşti. Benzersiz envanter 378 olarak korunur. [Özgün Windows kabulü](evidence/RH-017/windows/README.md)
 
 RH-018 19 Vitest ve dört Chromium testi ekler. Benzersiz envanter 401. Kesin para, ayrı para birimi ve yetki, klavye onayı, yerel commit ve audit, iki gerçek oturumun aynı bütçe kilidinde beklemesi ve kayıp yanıt mutabakatı doğrulanır. [Bulut kanıtı](evidence/RH-018.md) · [Windows](evidence/RH-018-windows.md)
+
+RH-018 Windows tekrarında 13 Node ve 18 Chromium testi geçti. 202/208 gözlem birebir, altı fark yalnız Chromium sürümü ve iki PostgreSQL PID değeridir. Benzersiz envanter 401. [Windows kabulü](evidence/RH-018/windows/README.md)

@@ -34,6 +34,6 @@ RH-016 **VERIFIED**. Windows ve bulut Chromium sonuçları fırsat araması, say
 
 RH-017 **VERIFIED**. PostgreSQL 18.6 ve gerçek Chromium ile iki planlama projesi, bir etkin üyelik, görev tamamlama, yeniden açma, arşiv ve bayat onay çakışması doğrulandı. Kanonik ilerleme %25,00 → %50,00 ve yeniden açılışta %25,00. Bulutta 378 benzersiz test, Windows’ta 13 Node ve 14 Chromium testi geçti. Uygulama PR #32 ve main CI başarılı. [Kabul kanıtı](evidence/RH-017.md) · [Özgün Windows kanıtı](evidence/RH-017/windows/README.md)
 
-RH-018 **TESTED**. PostgreSQL 18.6 ve Chromium ile yerel gider onayı, tam ve yetersiz bakiye, iki oturumlu bütçe kilidi ve kayıp yanıt geri okuması sınandı. 20,00 TRY onayda kanonik bakiye 42,25 → 22,25 TRY. Yarışta bir onay, bir ret ve kalan 12,25 TRY. Bulutta 401 benzersiz test. Bağımsız Windows kabulü açık. [Kabul ve katalog](evidence/RH-018.md) · [Windows](evidence/RH-018-windows.md)
+RH-018 **VERIFIED**. PostgreSQL 18.6 ve Chromium ile yerel gider onayı, tam ve yetersiz bakiye, iki oturumlu bütçe kilidi ve kayıp yanıt geri okuması sınandı. 20,00 TRY onayda kanonik bakiye 42,25 → 22,25 TRY. Yarışta bir onay, bir ret ve kalan 12,25 TRY. Bulutta 401 benzersiz test, Windows’ta 13 Node ve 18 Chromium testi geçti. PR #34 ve uygulama main CI başarılı; kapanış CI nihai yayın kapısıdır. [Kabul ve katalog](evidence/RH-018.md) · [Windows](evidence/RH-018/windows/README.md)
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

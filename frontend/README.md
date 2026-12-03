@@ -24,3 +24,5 @@ Proje çalışma alanı için `npm run test` bileşen sınamalarını, `RH017_AC
 RH-017 bağımsız Windows kabulü 13 sözleşme ve 14 gerçek Chromium testini kapsar. [Özgün kanıt](../docs/evidence/RH-017/windows/README.md)
 
 Bütçe Yönetimi kanonik proje finansını ve yetkili giderleri kullanır. `RH018_ACCEPTANCE=1` mevcut gerçek tarayıcı kabulüne finans işlem sınamalarını ekler. [Akışlar](../docs/BUDGET_MANAGEMENT.md) · [Windows](../docs/evidence/RH-018-windows.md)
+
+RH-018 bağımsız Windows kabulü: 13 Node, 18 Chromium. [Özgün kanıt](../docs/evidence/RH-018/windows/README.md)

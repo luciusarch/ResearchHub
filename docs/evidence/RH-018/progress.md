@@ -37,3 +37,7 @@ Kısıtlı PostgreSQL üzerinde dört odaklı senaryo geçti. Gerçek iki oturum
 Uygulama ve Windows kabul kaynağı `f65d722385a6d2a43cc6e7a1e795d76a68b6f52c`. Son koşuda önceki 14 ve yeni dört Chromium testi, 61 bütçe gözlemi ve 11 özgün PNG doğrulandı. Görünen kullanım çubuğu tema rengi ve arşivli görüntü ile kontrol edildi. Dört kabul doğrulayıcısı geçti. RH-017 doğrulayıcısının bağımsız kullanım biçimi önceki kanıtlar üzerinde tekrar denetlendi.
 
 Toplam 401 benzersiz test. PostgreSQL 18.6 üzerinde 258, Vitest 112, OpenAPI Node 13, Chromium 18. Python sözdizimi, TypeScript ve Vite, Compose yapılandırması, Alembic başı ve drift, kısıtlı katalog, üç servis ve belge bağlantıları geçti. Ekran görüntüleri özgün baytlarıyla korundu ve incelendi. Teslim farkı belge ve kanıt. RH-018 TESTED, bağımsız Windows kabulü açık. [Kabul raporu](../RH-018.md) · [Test envanteri](test-summary.txt) · [Windows](../RH-018-windows.md)
+
+## Windows kapanışı
+
+17 özgün girdi, SHA-256, CRC, PNG ve 208 gözlem denetlendi. 13 Node/18 Chromium geçti. PR #34 ve uygulama main CI başarılı. Kapanış dalı yalnız belge ve kanıt; son CI ve merge yayın kapısıdır. [Windows](windows/README.md)

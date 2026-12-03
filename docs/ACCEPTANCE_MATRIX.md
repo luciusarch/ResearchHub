@@ -34,3 +34,5 @@ RH-017 bulut kabulü, AC-03 ve AC-06 için yerel proje, üyelik ve görev CALL�
 RH-017 Windows ve bulut kabulü, yerel CALL, commit, audit, kapasite, kanonik görünüm, iki oturumlu çakışma ve kayıp yanıt uzlaştırması için ek AC-03/04/06/07/08/10 kanıtı sağlar. AC-01–08 VERIFIED, AC-09 TESTED, AC-10 PLANNED olarak korunur. [Özgün Windows kanıtı](evidence/RH-017/windows/README.md)
 
 RH-018, AC-03/04/06 için yerel gider onayı, kapasite ve kilit zincirini, AC-07/08 için kanonik finansı, AC-09 için ilişki kapsamını ve AC-10 için gerçek Chromium → HTTP → PostgreSQL akışını sınadı. AC-01–08 VERIFIED, AC-09 TESTED ve AC-10 PLANNED. [Bütçe deneyleri](evidence/RH-018.md)
+
+RH-018 Windows ve bulut kabulü, gerçek gider CALL, kanonik bakiye, tek audit, iki oturumlu bütçe kilidi ve yetki reddini belgeliyor. AC-01–08 VERIFIED, AC-09 TESTED, AC-10 PLANNED korunur. [Windows kanıtı](evidence/RH-018/windows/README.md)
