@@ -21,3 +21,7 @@ Onaydan önce bağlı fırsatın sahiplik kapsamı, yetkili gider satırı ve b�
 ## D · Bileşen testleri ve doğruluk incelemesi
 
 19 yeni Vitest testi ve önceki 93 test geçti. Denetimler BigInt oranı ve USD/TRY ayrımı, kesin kimlik, uyumsuz gider para birimi, sahiplik ve bağımsız proje, üç sayfalık mutabakat sınırı, eski nesil ve bilinen 200 sonrası okuma hatasını kapsıyor. Ayrı bir test işlem anındaki bakiyenin daha sonra okunan bütçeyi ezmediğini doğruladı. Testlerde Türkçe “İ” eşleşmesi, ortak yeniden deneme düğmesinin adı ve ayrıştırılmış oturum tipleri düzeltildi. TypeScript ve odaklı 19 test temiz. Tarayıcı ve PostgreSQL kabulü E kapsamında.
+
+## E · Gerçek tarayıcı kabul kaynakları
+
+Dört yeni senaryo iki finans grubunda çalışıyor. Önceki 14 Chromium testi korunurken her grubun ayrı API ömrü giriş kotasını koruyor. Veri hazırlama ilk denemede `rh004_opportunity_status` ile kapalı fırsat eklemesini reddetti. Fixture artık fırsatı açık oluşturup aynı hazırlık işleminde kapatıyor. Böylece geçmiş kabulün açık fırsat sayısı korunuyor. Kaynaklar sürümlendi. PostgreSQL, gerçek HTTP, Chromium çıktıları ve görüntüler son başarılı koşudan sonra kaydedilecek.

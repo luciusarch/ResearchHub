@@ -39,7 +39,8 @@ const env = {
   ]),
 }
 
-const includeWorkspace = process.env.RH017_ACCEPTANCE === '1'
+const includeBudget = process.env.RH018_ACCEPTANCE === '1'
+const includeWorkspace = includeBudget || process.env.RH017_ACCEPTANCE === '1'
 const includeWorkflow = includeWorkspace || process.env.RH016_ACCEPTANCE === '1'
 const includeDashboard = includeWorkflow || process.env.RH015_ACCEPTANCE === '1'
 const reuse = process.env.RH014_COMPOSE_OVERRIDE
@@ -106,6 +107,12 @@ try {
       'backend', 'python', '-m', 'core_api.workspace_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
     ])
   }
+  if (includeBudget) {
+    docker('Prepare isolated budgets and financial scenarios', [
+      ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
+      'backend', 'python', '-m', 'core_api.budget_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
+    ])
+  }
   const fixture = docker('Read private browser fixture', [...base, 'exec', '-T', 'backend', 'cat', '/tmp/rh014-fixture.json'],
     { privateResult: true })
   const state = join(scratch, 'identity.json')
@@ -152,6 +159,7 @@ try {
   const suites = [includeDashboard ? ['foundation.spec.ts', 'dashboard.spec.ts'] : ['foundation.spec.ts']]
   if (includeWorkflow) suites.push(['opportunities.spec.ts'])
   if (includeWorkspace) suites.push(['workspace.spec.ts'])
+  if (includeBudget) suites.push(['budgets.spec.ts', '--grep', '@budget-browser'], ['budgets.spec.ts', '--grep', '@budget-integrity'])
   const summaries = []
   for (const specs of suites) {
     if (summaries.length) {
