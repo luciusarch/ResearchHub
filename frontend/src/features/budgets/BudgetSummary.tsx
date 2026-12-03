@@ -16,7 +16,12 @@ export function BudgetSummary({ report }: { report: ReturnType<typeof verifiedBu
     <div className="budget-utilization">
       <div className="budget-row"><h3 id="budget-usage">Tahsis kullanımı</h3><strong>{percent}</strong></div>
       {budget.allocated_amount === '0.00' ? <p>Tahsis edilen tutar sıfır.</p>
-        : <progress aria-labelledby="budget-usage" aria-valuetext={percent} value={Number(ratio)} max={10_000} />}
+        : <>
+          <progress className="sr-only" aria-labelledby="budget-usage" aria-valuetext={percent} value={Number(ratio)} max={10_000} />
+          <div className="budget-track" aria-hidden="true">
+            <span style={{ width: `${Number(ratio) / 100}%` }} />
+          </div>
+        </>}
     </div>
     <dl className="budget-pending"><div><dt>Bekleyen giderler</dt><dd>{formatMoney(budget.pending_amount, budget.currency)}</dd></div></dl>
     <p>Bekleyen giderler kalan bütçeden düşülmez.</p>

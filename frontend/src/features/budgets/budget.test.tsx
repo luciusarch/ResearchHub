@@ -105,6 +105,8 @@ test('preserves exact pending totals and computes a bounded approved allocation 
   const progress = screen.getByRole('progressbar') as HTMLProgressElement
   expect(progress.value).toBe(5775)
   expect(progress.getAttribute('aria-valuetext')).toBe('%57,75')
+  expect((document.querySelector('.budget-track span') as HTMLElement).style.width).toBe('57.75%')
+  expect(document.querySelector('.budget-track')?.getAttribute('aria-hidden')).toBe('true')
   expect(await screen.findByText('₺20,00')).toBeTruthy()
   expect(screen.queryByText(/isteyen|fatura|karar veren/i)).toBeNull()
   expect(formatMoney(decimalFromMinorUnits(-1775n), 'TRY')).toBe('-₺17,75')

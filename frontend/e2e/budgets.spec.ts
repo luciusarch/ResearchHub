@@ -164,6 +164,10 @@ test('discovers authorized budgets, separates exact currencies and paginates sco
   await expect(amount(page, 'Bekleyen giderler')).toHaveText(formatMoney('2000000000079.98', 'TRY'))
   expect(await readBudget(page.request, owner, c.precision)).toMatchObject({ currency: 'TRY', pending_amount: '2000000000079.98', remaining_amount: '42.25' })
   expect(await page.getByRole('progressbar').getAttribute('value')).toBe('5775')
+  const colors = await page.locator('.budget-track span').evaluate((bar) => ({
+    forced: matchMedia('(forced-colors: active)').matches, fill: getComputedStyle(bar).backgroundColor,
+  }))
+  if (!colors.forced) expect(colors.fill).toBe('rgb(11, 107, 98)')
   await widths(page, 'summary')
   await axe(page, 'summary')
   await openCase(page, c.zero)

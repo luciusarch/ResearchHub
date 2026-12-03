@@ -10,7 +10,12 @@
 .budget-amounts .budget-balance { background: #ecf7f4; }
 .budget-balance dd, .budget-utilization strong { color: var(--teal-ink); }
 .budget-utilization h3, .budget-expenses h3 { margin: 0; font-size: 1rem; font-weight: 680; }
-.budget-utilization progress { display: block; width: 100%; height: 14px; margin-top: 9px; accent-color: var(--teal-ink); }
+.budget-track { height: 14px; margin-top: 9px; border-radius: 7px; overflow: hidden; background: #cee8e2; }
+.budget-track span { display: block; height: 100%; background: var(--teal-ink); }
+@media (forced-colors: active) {
+  .budget-track { border: 1px solid CanvasText; }
+  .budget-track span { background: Highlight; forced-color-adjust: none; }
+}
 .budget-pending { margin: 0; }
 .budget-expenses { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .budget-expenses li { display: grid; gap: 9px; padding: 12px; border: 1px solid var(--border); border-radius: 9px; min-width: 0; }
