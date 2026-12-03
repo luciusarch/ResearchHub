@@ -27,3 +27,7 @@ Dört etkin sütun ve ayrı geçmiş görünümü. Sunucu imleci sütun ve filtr
 ## F · İnceleme ve teslim
 
 Bayat onayda geri okuma tamamlandığında güncel durum gösteriliyor. Mobil görüntü gerçek yığılmış görev sütunlarını kapsıyor. Son kabul kaynak commit’i `147c85ef7d51781335d1f16dda26b396f5ae417e`. 258 backend, 93 Vitest, 13 Node ve 14 Chromium, toplam 378. Görüntüleme ve belge bağlantı denetimleri tamamlandı. RH-017 TESTED. Kabul matrisi AC-01–08 VERIFIED, AC-09 TESTED ve AC-10 PLANNED. [Kabul raporu](../RH-017.md) · [Windows](../RH-017-windows.md)
+
+## Windows kapanışı · A–C
+
+Özgün arşiv, 20 girdi, CRC, SHA-256 ve PNG bütünlüğü incelendi. Windows 13 Node/14 Chromium, 78 RH-017 gözlemi; bulutla 143/147 tam eşleşme. Uygulama PR #32 ve main CI başarılı. Kapanış dalı yalnız belge ve özgün kanıtları içerir; CI ve merge sonrası main kabulü nihai yayın kapısıdır. [Windows kanıtı](windows/README.md)

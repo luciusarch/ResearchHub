@@ -51,3 +51,5 @@ RH-016’da 11 Vitest ve üç Chromium senaryosu eklendi. Toplam 349 benzersiz t
 Windows kabulünde 13 Node ile 10 Chromium testi tekrarlandı. Bulutla 66/69 işaret birebir eşleşti, üç fark Chromium sürümüydü. Benzersiz test envanteri 349. [Windows ve bulut karşılaştırması](evidence/RH-016/windows/README.md)
 
 RH-017 25 Vitest ve dört gerçek Chromium senaryosu ekler. Benzersiz envanter 378. Kritik sonuçlar PostgreSQL’de ayrı gözlemciyle doğrulanır. Sınamalar yerel saat, kesin aday kimliği, kanonik ilerleme, opak imleç kapsamı, tamamlama ve geri açma, arşiv, iki oturumlu çakışma, kayıp yanıt ve rol sınırlarını kapsar. [Bulut çıktıları](evidence/RH-017.md) · [Windows kabulü](evidence/RH-017-windows.md)
+
+RH-017 Windows tekrarında 13 Node ve 14 Chromium testi geçti. Dört Chromium sürümü kaydı dışında 143/147 yapılandırılmış gözlem eşleşti. Benzersiz envanter 378 olarak korunur. [Özgün Windows kabulü](evidence/RH-017/windows/README.md)
