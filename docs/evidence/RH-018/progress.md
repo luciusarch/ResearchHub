@@ -17,3 +17,7 @@ Kanonik proje kimliği, tembel rotalar, sayfalı proje seçimi, gerçek bütçe 
 ## C · Yerel onay ve geri okuma
 
 Onaydan önce bağlı fırsatın sahiplik kapsamı, yetkili gider satırı ve bütçe yeniden okunuyor. Klavye onayı gider kimliği ile tutarı ve BigInt tahmini gösteriyor. Yerel komut boş JSON gövdesiyle bir defa gönderiliyor. Başarılı işlem, çakışma ve belirsiz yanıt güncel kayıttan ayrıldı. Yetki reddi önceki tutarları gizliyor. İlgili proje, gider, bütçe ve Dashboard sorguları oturum nesli altında yenileniyor. TypeScript ve diff denetimi geçti. Odaklı güvenlik testleri D, PostgreSQL kanıtı E kapsamında.
+
+## D · Bileşen testleri ve doğruluk incelemesi
+
+19 yeni Vitest testi ve önceki 93 test geçti. Denetimler BigInt oranı ve USD/TRY ayrımı, kesin kimlik, uyumsuz gider para birimi, sahiplik ve bağımsız proje, üç sayfalık mutabakat sınırı, eski nesil ve bilinen 200 sonrası okuma hatasını kapsıyor. Ayrı bir test işlem anındaki bakiyenin daha sonra okunan bütçeyi ezmediğini doğruladı. Testlerde Türkçe “İ” eşleşmesi, ortak yeniden deneme düğmesinin adı ve ayrıştırılmış oturum tipleri düzeltildi. TypeScript ve odaklı 19 test temiz. Tarayıcı ve PostgreSQL kabulü E kapsamında.
