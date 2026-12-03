@@ -11,8 +11,9 @@ import { workflowRead, type WorkflowSession } from '../opportunities/data'
 import { projectLabels, useWriteGuard } from './data'
 import { memberPage, Milestones, Skills, Workload } from './Sections'
 import { Team } from './Team'
+import { Kanban } from './Kanban'
 
-const workspaceSections = { overview: 'Genel Bakış', team: 'Ekip', milestones: 'Kilometre Taşları', skills: 'Beceriler', workload: 'İş Yükü' } as const
+const workspaceSections = { overview: 'Genel Bakış', team: 'Ekip', kanban: 'Kanban', milestones: 'Kilometre Taşları', skills: 'Beceriler', workload: 'İş Yükü' } as const
 
 export function ProjectProgress({ auth, id }: { auth: WorkflowSession; id: string }) {
   const progress = useQuery(workflowRead(auth, 'get_project_progress', { path: { project_id: id } }))
@@ -32,6 +33,7 @@ export function ProjectProgress({ auth, id }: { auth: WorkflowSession; id: strin
 function ProjectDetails({ auth, project, refreshing }: { auth: WorkflowSession; project: ApiSchemas['ProjectDetail']; refreshing: boolean }) {
   const [section, setSection] = useState<keyof typeof workspaceSections>('overview')
   const guard = useWriteGuard(auth)
+  const [boardRevision, setBoardRevision] = useState(0)
   const members = useQuery(memberPage(auth, project.id))
   const actor = String(auth.identity.id)
   const visible = !members.isError && members.data?.kind === 'ready' ? members.data.value.items : []
@@ -65,6 +67,8 @@ function ProjectDetails({ auth, project, refreshing }: { auth: WorkflowSession; 
     </nav>
     {section === 'team' && <Team auth={auth} project={project} role={relation?.member_role} available={available}
       guard={guard} capacity={linked?.max_team_size} />}
+    {section === 'kanban' && <Kanban auth={auth} project={project} members={visible} role={relation?.member_role}
+      writable={available} guard={guard} revision={boardRevision} refreshBoard={() => setBoardRevision((i) => i + 1)} />}
     {section === 'milestones' && <Milestones auth={auth} id={project.id} />}
     {section === 'skills' && <Skills auth={auth} id={project.id} />}
     {section === 'workload' && <Workload auth={auth} id={project.id} members={visible} />}

@@ -110,7 +110,7 @@ function MemberAddition({ auth, project, visible, available, guard }: {
     </> : <>
       <form className="workflow-actions" onSubmit={prepare}>
         <FormField id="candidate-id" label="Öğrenci kullanıcı kimliği">
-          <Input id="candidate-id" ref={field} inputMode="numeric" maxLength={19} value={candidate}
+          <Input id="candidate-id" ref={field} inputMode="numeric" value={candidate}
             disabled={!!confirm || guard.busy} onChange={(e) => setCandidate(e.target.value)} required />
         </FormField>
         <Button type="submit" variant="outline" disabled={!!confirm || !available || guard.busy}>Üyeliğe hazırlan</Button>

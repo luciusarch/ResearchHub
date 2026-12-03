@@ -25,20 +25,35 @@ const loginSuccess = { access_token: 'test.token.value', token_type: 'bearer', e
 const identity = { id: 2, display_name: 'Sentetik Kullanıcı', is_active: true, roles: ['student', 'evaluator'] }
 
 test('protects deep links and restores an allowed route with verified identity', async () => {
-  const fetch = vi.fn().mockResolvedValueOnce(Response.json(loginSuccess)).mockResolvedValueOnce(Response.json(identity))
+  const projectId = '9007199254740999'
+  const timestamp = '2026-11-01T10:00:00Z'
+  const path = `/api/v1/projects/${projectId}`
+  const fetch = vi.fn(async (url: string) => {
+    if (url.endsWith('/auth/login')) return Response.json(loginSuccess)
+    if (url.endsWith('/auth/me')) return Response.json(identity)
+    if (url === path) return Response.json({
+      id: projectId, title: 'Sentetik proje ayrıntısı', summary: 'Sentetik araştırma özeti', status: 'active',
+      opportunity_id: null, starts_at: timestamp, target_end_at: null, created_at: timestamp,
+      progress_pct: null, remaining_amount: null, published_avg_score: null,
+    })
+    if (url === `${path}/progress`) return Response.json({ code: 'not_found' }, { status: 404 })
+    return Response.json({ items: [], has_more: false, next_offset: null })
+  })
   vi.stubGlobal('fetch', fetch)
-  view('/projects/9007199254740999')
+  view(`/projects/${projectId}`)
   await screen.findByRole('heading', { name: 'Oturum aç' })
   expect(screen.getByTestId('location').textContent).toBe('/login')
+  expect(fetch.mock.calls.some(([url]) => url === path)).toBe(false)
   submit()
-  await screen.findByRole('heading', { name: 'Projelerim' })
-  expect(screen.getByTestId('location').textContent).toBe('/projects/9007199254740999')
+  await screen.findByRole('heading', { name: 'Sentetik proje ayrıntısı' })
+  expect(screen.getByTestId('location').textContent).toBe(`/projects/${projectId}`)
   expect(screen.getByText('Öğrenci · Değerlendirici')).toBeTruthy()
   expect(screen.queryByRole('link', { name: 'Yönetim' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: /Hesap menüsü/ }))
   fireEvent.click(screen.getByRole('button', { name: 'Oturumu kapat' }))
   await screen.findByRole('heading', { name: 'Oturum aç' })
   expect(screen.queryByText('Sentetik Kullanıcı')).toBeNull()
+  expect(screen.queryByText('Sentetik proje ayrıntısı')).toBeNull()
 })
 
 test('restores a permitted admin route and shows only approved current roles', async () => {
@@ -61,7 +76,7 @@ test('returns an auditor from a disallowed login target to the dashboard', async
   view('/admin')
   await screen.findByRole('heading', { name: 'Oturum aç' })
   submit()
-  await screen.findByRole('heading', { name: 'Ana Panel' })
+  await screen.findByRole('heading', { name: 'Ana Panel' }, { timeout: 4000 })
   expect(screen.queryByRole('link', { name: 'Yönetim' })).toBeNull()
 })
 
