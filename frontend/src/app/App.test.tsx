@@ -108,3 +108,65 @@ test('restricts stored destinations to recognized internal paths and permitted r
   expect(safeReturnPath('/projects/9223372036854775807', ['student'])).toBe('/projects/9223372036854775807')
   expect(safeReturnPath('/admin', ['student', 'admin'])).toBe('/admin')
 })
+
+test('saves exact nullable preferences, then reads back explicit grant, withdrawal and regrant', async () => {
+  const profile = {
+    availability_hours: null as string | null, interest_category: 'robotik' as string | null,
+    experience_count: null as number | null, current_consent_version: 1, consent_version: null as number | null,
+    consent_granted_at: null as string | null, consent_withdrawn_at: null as string | null, participating: false,
+  }
+  const writes: { path: string; body: unknown }[] = []
+  let reads = 0
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith('/auth/login')) return Response.json(loginSuccess)
+    if (url.endsWith('/auth/me')) return Response.json(identity)
+    if (url.endsWith('/profile')) {
+      reads++
+      return Response.json(profile)
+    }
+    const body = JSON.parse(String(init.body))
+    writes.push({ path: url, body })
+    if (url.endsWith('/preferences')) {
+      Object.assign(profile, body)
+      return Response.json(profile)
+    }
+    profile.participating = url.endsWith('/consent')
+    profile.consent_version = 1
+    profile.consent_granted_at = '2026-11-01T10:00:00Z'
+    profile.consent_withdrawn_at = profile.participating ? null : '2026-11-01T11:00:00Z'
+    return Response.json({ changed: true, profile })
+  }))
+  view('/settings')
+  await screen.findByRole('heading', { name: 'Oturum aç' })
+  submit()
+  await screen.findByText('Katılmıyorsunuz')
+  const checkbox = screen.getByRole<HTMLInputElement>('checkbox', { name: /sürüm 1/ })
+  expect(checkbox.checked).toBe(false)
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Rıza ver' }).disabled).toBe(true)
+  fireEvent.change(screen.getByLabelText('Haftalık uygunluk (saat)'), { target: { value: '12,50' } })
+  fireEvent.change(screen.getByLabelText('İlgi kategorisi'), { target: { value: '' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Tercihleri kaydet' }))
+  await screen.findByText('Tercihler kaydedildi.')
+  expect(screen.getByText('Katılmıyorsunuz')).toBeTruthy()
+  expect(screen.getByLabelText<HTMLInputElement>('Haftalık uygunluk (saat)').value).toBe('12.50')
+  expect(writes).toEqual([{ path: '/api/v1/team-builder/preferences', body: {
+    availability_hours: '12.50', interest_category: null, experience_count: null,
+  } }])
+
+  fireEvent.click(checkbox)
+  fireEvent.click(screen.getByRole('button', { name: 'Rıza ver' }))
+  await screen.findByText('Katılıyorsunuz')
+  fireEvent.click(screen.getByRole('button', { name: 'Rızayı geri çek' }))
+  await screen.findByText('Katılmıyorsunuz')
+  const regrant = screen.getByRole<HTMLButtonElement>('button', { name: 'Yeniden rıza ver' })
+  expect(regrant.disabled).toBe(true)
+  fireEvent.click(screen.getByRole('checkbox', { name: /sürüm 1/ }))
+  fireEvent.click(regrant)
+  await screen.findByText('Katılıyorsunuz')
+  expect(writes.slice(1)).toEqual([
+    { path: '/api/v1/team-builder/consent', body: { version: 1 } },
+    { path: '/api/v1/team-builder/withdrawal', body: {} },
+    { path: '/api/v1/team-builder/consent', body: { version: 1 } },
+  ])
+  expect(reads).toBe(5)
+})

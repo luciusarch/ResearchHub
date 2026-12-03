@@ -51,3 +51,9 @@ Yerel ve uzak dal `0c22fd8` A3’te eşleşti. Çalışma ağacı temizdi. B1–
 `0025_team_builder_reads` üç dar okuma girişini sağlar. Öğrenci kendi durumunu okur. Proje keşfi A3 kapsamının aynısını kullanır ve aday adı aynı yetkiyle çözülür. Rıza yazımları A2 komutlarını, sıralama ve tekil puan A3 işlevlerini çağırır. HTTP yanıtlarından iletişim, ham tercih ve profil geçmişi dışarıda kalır. Kapsam dışı proje ve aday aynı 404’ü alır. Yetkili projede aday yoksa 200 ve boş dizi döner.
 
 PostgreSQL 18.6 üzerinde 4 yeni HTTP ve 3 mevcut yetki testi geçti. 78,25 skoru iki HTTP okumasında eşleşti. 0025 geri alma ve yeniden yükseltme, rıza geçmişi ve kanonik puanlamayı korudu. 37 istemci işlemi üretildi. Önceki 34 OpenAPI işlemi ve paylaşılmış şemalar birebir eşleşti. 13 Node sözleşme testi geçti. [HTTP kanıtı](http-results.txt) · [OpenAPI](openapi.json) · [İşlem envanteri](endpoint-inventory.json)
+
+## B2.1 · Öneri katılım ayarları
+
+Yeni yürütücüde uzak B1 ucu `985124a75bf97437a79d15c39fc55f79b48d73f1` doğrulandı. Ayarlar ekranı, öğrenci için üç nullable tercihi ve ayrı sürüm 1 rıza işlemlerini mevcut korumalı API üzerinden sunar. Her başarılı yazımdan sonra sunucudaki durum yeniden okunur. Önceki yürütücünün commit edilmemiş çalışmalarına dayanılmadı.
+
+Odaklı `App.test.tsx` koşusunda 7 test ve TypeScript kontrolü geçti. Yeni test kesin ondalık değeri, nullable kaydı, başlangıçta işaretsiz kutuyu, tercih kaydının katılımı değiştirmemesini ve rıza/geri çekme/yeniden rıza sonrası sunucu okumalarını doğrular. Gerçek kısıtlı PostgreSQL ve Chromium kabulü B3.1 kapsamındadır.
