@@ -7,7 +7,7 @@ SELECT version_num FROM public.alembic_version;
 SELECT rolname, rolcanlogin, rolsuper, rolbypassrls, rolinherit, rolcreatedb, rolcreaterole, rolreplication
 FROM pg_catalog.pg_roles
 WHERE rolname IN ('rh_app','rh_authz','rh_command','rh_report','rh_mask','rh_observer','rh_owner',
-                  'rh_credential_owner','rh_credential_reader')
+                  'rh_credential_owner','rh_credential_reader','rh_recommend')
 ORDER BY rolname;
 
 SELECT member.rolname AS member, parent.rolname AS granted_role, m.admin_option, m.inherit_option, m.set_option
@@ -39,3 +39,11 @@ WHERE pronamespace='public'::regnamespace AND prokind='p';
 SELECT count(*) AS reporting_views FROM pg_catalog.pg_class WHERE relnamespace='public'::regnamespace AND relkind='v';
 SELECT count(*) AS canonical_business_functions FROM pg_catalog.pg_proc
 WHERE pronamespace='public'::regnamespace AND prokind='f' AND left(proname,3)='fn_';
+
+SELECT count(*) AS managed_roles FROM pg_catalog.pg_roles
+WHERE rolname IN ('rh_app','rh_authz','rh_command','rh_report','rh_mask','rh_observer','rh_owner',
+                  'rh_credential_owner','rh_credential_reader','rh_recommend');
+SELECT count(*) AS protected_consent_tables FROM pg_catalog.pg_class
+WHERE relnamespace = pg_catalog.to_regnamespace('rh_private')
+  AND relname = 'recommendation_consent_events' AND relkind = 'r'
+  AND relrowsecurity AND relforcerowsecurity;

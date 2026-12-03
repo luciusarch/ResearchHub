@@ -129,12 +129,14 @@ def _public_metadata() -> sa.MetaData:
     return schema
 
 
-@lru_cache(maxsize=1)
-def _declared_constraint_query():
+@lru_cache(maxsize=2)
+def _declared_constraint_query(historical_schema: bool):
     """Check each mapped FK and CHECK, including composite and nullable FKs."""
     queries = []
     for table in _public_metadata().sorted_tables:
         for constraint in sorted(table.constraints, key=lambda item: item.name or ""):
+            if historical_schema and constraint.name == "ck_recommendation_profiles_consent_state":
+                continue
             if isinstance(constraint, sa.ForeignKeyConstraint):
                 parent = constraint.referred_table.alias("referenced_row")
                 pairs = [(element.parent, parent.c[element.column.name]) for element in constraint.elements]
@@ -178,9 +180,9 @@ def _free_text_query():
     return sa.select(sa.func.sum(sa.union_all(*queries).subquery().c[0]))
 
 
-def validate_invariants(connection: Connection) -> dict[str, int]:
+def validate_invariants(connection: Connection, *, historical_schema: bool = False) -> dict[str, int]:
     """Report counts of invalid rows or duplicate keys, never their payloads."""
-    counts = dict(connection.execute(_declared_constraint_query()).tuples().all())
+    counts = dict(connection.execute(_declared_constraint_query(historical_schema)).tuples().all())
     parameters = {
         "email_pattern": _EMAIL,
         "password_placeholder": PASSWORD_PLACEHOLDER,

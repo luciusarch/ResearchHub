@@ -54,11 +54,15 @@ def test_forward_preserves_dataset_and_exact_historical_rollback(disposable_post
             }
             assert [r[:2] for r in after[0] if r[0] != "v_audit_events"] == [r[:2] for r in before[0]]
             assert [(r[0], r[1]) for r in after[0] if r[0] == "v_audit_events"] == [("v_audit_events", "v")]
-            assert sorted(p[0] for p in after[1]) == sorted([*(p[0] for p in before[1]), "fn_mask_phone"])
+            assert sorted(p[0] for p in after[1]) == sorted([
+                *(p[0] for p in before[1]), "fn_mask_phone",
+                "fn_calculate_team_compatibility", "fn_recommend_team_members",
+            ])
         validated = run_seed(engine, settings, settings.postgres_db, dataset, validate_only=True)
         assert validated["outcome"] == "validated" and validated["alembic_revision"] == HEAD
         assert validated["fingerprint"] == seeded["fingerprint"]
         assert validated["observed_counts"] == seeded["observed_counts"]
+        assert validated["validation"] == {**seeded["validation"], "ck_recommendation_profiles_consent_state": 0}
 
         with engine.connect() as db:
             migrate(db, BASELINE, downgrade=True)

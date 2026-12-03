@@ -4,6 +4,7 @@ import { useAuthentication } from '../auth/AuthProvider'
 import { Button } from '../components/ui/controls'
 import { Alert, Card, PageHeader } from '../components/ui/surfaces'
 import { tr } from '../i18n/tr'
+import { ParticipationSettings } from '../features/teamBuilder/ParticipationSettings'
 
 export function Settings() {
   const { session, state } = useAuthentication()
@@ -32,5 +33,7 @@ export function Settings() {
       {check === 'denied' && <Alert>{tr.forbidden}</Alert>}
       {check === 'error' && <Alert>{tr.unavailable}</Alert>}
     </Card>
+    {state.identity.roles.includes('student') &&
+      <ParticipationSettings key={state.generation} session={session} generation={state.generation} />}
   </>
 }

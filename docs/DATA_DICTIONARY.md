@@ -355,3 +355,7 @@ Para birimi listesi [iso4217 1.16.20260101 kaynak arşivindeki](https://pypi.org
 Üyelik FK’si, görev atamasını aynı projedeki üyelik satırına bağlar. RH-004, devam eden görev için aktif üyelik ve planlı görüşme için aktif danışman ataması arar. Dört ek CHECK, üyelik ve danışmanlık tarih aralıklarını, görev tamamlanma alanını ve onaylayan ile masraf sahibinin ayrılmasını denetler. `ux_project_members_active_leader` kısmi UNIQUE indeksi proje başına en fazla bir aktif lideri destekler. [Yaşam döngüsü ve işlem kuralları](DATA_INTEGRITY.md)
 
 Profilde saat kesirli olabilir, deneyim adedi tam sayıdır. Deneyim, sistem dışına ilişkin beyandır. İlgi kategorisinin onaylı değer listesi ve rıza iş akışı Katman 2’ye bırakılmıştır. Denetim aktörü NULL olduğunda sistem olayı anlaşılır. JSONB alan izin listesi ve denetim yazma yetkisi RH-010 kapsamındadır.
+
+## RH-019 açık rıza uzantısı
+
+`recommendation_profiles` 0023 sonrasında `consent_granted_at` ve `consent_withdrawn_at` (`timestamptz`) ile `consent_version` (`integer`) alanlarını taşır. Alanlar nullable ve varsayılansızdır. `ck_recommendation_profiles_consent_state` üç NULL veya sonlu veriliş, pozitif sürüm ve verilişten önce olmayan isteğe bağlı sonlu geri çekilme ister. Özel `rh_private.recommendation_consent_events` erişimi ürün alan tablolarından ayrıdır. Beş sütunlu olay geçmişi sürümü ve anı saklar. [Rıza ve skorlama](TEAM_RECOMMENDATION.md)

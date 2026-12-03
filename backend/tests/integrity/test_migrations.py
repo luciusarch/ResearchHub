@@ -7,7 +7,7 @@ from .fixtures import (
     execute, expect_error,
 )
 
-HEAD = "0022_authentication_access"
+HEAD = "0026_team_builder_context"
 
 
 def native_objects(connection):
@@ -104,7 +104,8 @@ def test_downgrade_and_reupgrade_preserve_rh003_objects_and_rows(integrity_engin
         checks = check_constraints(connection)
         objects = native_objects(connection)
         assert len(tables) == 21
-        assert len(checks) == 33
+        assert len(checks) == 34
+        assert "ck_recommendation_profiles_consent_state" in dict(checks)
         assert objects
 
     with integrity_engine.connect() as connection:

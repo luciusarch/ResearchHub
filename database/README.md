@@ -45,3 +45,18 @@ docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 `0021_performance_indexes`, `0020_audit_enforcement` üzerine dört isteğe bağlı B-tree ekler. Standart indeks oluşturma tablo yazımlarını bekletebilir. Dolu ve yoğun bir DB’de bakım penceresi planlanmalıdır. Geri alma dört isteğe bağlı indeksi kaldırır ve geçici DB’de sınandı. 29 zorunlu indeks, 20 tablo ve yetki yapısı korunur. `database/inspect_performance.sql` tanımları, geçerlilik, PK/UNIQUE, boyut ve tarama sayısını listeler. [Aday kararları](../docs/evidence/RH-011/index-decisions.md) · [Doğrulama](../docs/evidence/RH-011.md)
 
 `0022_authentication_access` iki küme rolü için ön denetim, ayrı credential şeması, dar işlev ACL’i ve bir FORCE RLS politikası ekler. Önce `database/provision_roles.sql` çalıştırılır. Yönetilen rollerin giriş bilgileri depo dışındadır. `database/inspect_authentication.sql` yalnız katalog ve ACL kayıtlarını okur. [Kimlik ve işletim sözleşmesi](../docs/AUTHENTICATION.md)
+
+## RH-019 öneri kataloğu
+
+`0023_recommendation_consent` için önce rol sağlama betiği çalıştırılır. `0024_recommendation_scoring` iki kanonik salt okuma işlevini ve bunların dar güvenlik geçitlerini ekler. Katalog çıktısı kişisel veri içermez.
+
+```bash
+docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/provision_roles.sql
+docker compose exec -T backend alembic -c ../database/alembic.ini upgrade head
+docker compose exec -T backend alembic -c ../database/alembic.ini current --check-heads
+docker compose exec -T backend alembic -c ../database/alembic.ini check
+docker compose exec -T db sh -ec 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < database/inspect_recommendations.sql
+docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/recommendations
+```
+
+`0024 → 0023` rıza geçmişini korur. `0023 → 0022` kayıtlı rıza veya geçmiş varsa `23514` ile durur. Geçiş denemeleri tek kullanımlık veritabanları içindir. [Rıza ve puan sözleşmesi](../docs/TEAM_RECOMMENDATION.md)

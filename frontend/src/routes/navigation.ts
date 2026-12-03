@@ -17,7 +17,7 @@ type RouteItem = {
 export const navigation = {
   dashboard: { path: '/dashboard', label: tr.nav.dashboard, icon: LayoutDashboard, group: 'workspace' },
   opportunities: { path: '/opportunities', label: tr.nav.opportunities, icon: BellRing, group: 'workspace' },
-  team: { path: '/team-builder', label: tr.nav.team, icon: UsersRound, group: 'workspace', phase: 'RH-019' },
+  team: { path: '/team-builder', label: tr.nav.team, icon: UsersRound, group: 'workspace' },
   projects: { path: '/projects', label: tr.nav.projects, icon: FolderKanban, group: 'workspace' },
   library: { path: '/library', label: tr.nav.library, icon: BookOpen, group: 'workspace', phase: 'RH-020' },
   mentors: { path: '/mentors', label: tr.nav.mentors, icon: GraduationCap, group: 'workspace', phase: 'RH-020' },
@@ -34,6 +34,7 @@ export const routeList: readonly RouteItem[] = Object.values(navigation)
 
 export const paths = {
   login: '/login',
+  teamDetail: '/team-builder/:projectId',
   projectDetail: '/projects/:projectId',
   budgetDetail: '/budgets/:projectId',
   opportunityDetail: '/opportunities/:opportunityId',
@@ -45,7 +46,8 @@ export function canVisit(route: RouteItem, roles: readonly Role[]) {
 }
 
 export function matchNavigation(pathname: string) {
-  const detail = /^\/(projects|opportunities|applications|budgets)\/([^/]+)$/.exec(pathname)
+  const detail = /^\/(projects|opportunities|applications|budgets|team-builder)\/([^/]+)$/.exec(pathname)
+  if (detail?.[1] === 'team-builder' && parseId(detail[2])) return navigation.team
   if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications' | 'budgets']
   return routeList.find(({ path }) => path === pathname)
 }

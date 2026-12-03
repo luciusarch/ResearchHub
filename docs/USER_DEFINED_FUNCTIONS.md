@@ -47,7 +47,7 @@ RH-010 `fn_mask_phone(text) RETURNS text` işlevini ekler. 7–15 ASCII rakamı 
 
 ## Ekip önerisi kapsamı
 
-`recommendation_profiles` kullanıcıya bağlı uygunluk saati, ilgi kategorisi ve deneyim verisini tutar. Açık rızanın hangi işlemle verildiğini, geçerliliğini ve geri çekilmesini doğrulayan uygulanabilir sözleşme eksik. İki öneri işlevi, açık rıza ve yetkili aday kapsamıyla birlikte Katman 2’de RH-019’a bırakıldı. ADR-007’nin beceri açığı, dört ağırlığı ve deterministik sıralaması bu kapsam için geçerli. [Nesne planı](SQL_OBJECTS_PLAN.md#fonksiyonlar) · [ADR-007](architecture/ADR-007.md)
+RH-008 kapanışında açık rıza ve doğrulanmış aday kapsamı eksik olduğu için iki işlev RH-019’a bırakıldı. Paket A, bu bağımlılıkları `0023_recommendation_consent` ile ve iki yerel işlevi `0024_recommendation_scoring` ile sağlar. ADR-007’nin beceri açığı, dört ağırlığı ve deterministik sıralaması uygulanır. [Öneri işlevleri](TEAM_RECOMMENDATION.md) · [ADR-007](architecture/ADR-007.md)
 
 ## Tekrar üretme
 

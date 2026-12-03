@@ -15,7 +15,7 @@ from app.db.session import Base
 from app.seed.dataset import GENERATOR_VERSION, TABLES as SEED_TABLE_ORDER, Dataset
 from app.seed.validation import distributions, validate_invariants
 
-HEAD = "0022_authentication_access"
+HEAD = "0026_team_builder_context"
 REGRESSION_REVISION = "0014_business_functions"
 LOCAL_HOSTS = {"db", "localhost", "127.0.0.1", "::1"}
 TARGET_NAME = re.compile(r"researchhub_seed_[a-z0-9_]+")
@@ -167,6 +167,9 @@ def _snapshot(connection, expected_counts, *, allow_empty=False):
     database_rows = {}
     identities = {}
     for table in TABLES:
+        if records[table.name] == 0:
+            database_rows[table.name] = []
+            continue
         observed = [
             dict(row) for row in connection.execute(
                 sa.select(table).order_by(*table.primary_key.columns)
@@ -217,10 +220,10 @@ def _insert_rows(connection, dataset):
     connection.exec_driver_sql("SET CONSTRAINTS ALL IMMEDIATE")
 
 
-def _verify(connection, rows, expected_fingerprint):
+def _verify(connection, rows, expected_fingerprint, *, historical_schema):
     if fingerprint(rows) != expected_fingerprint:
         raise SeedError("The target contents differ from the expected logical dataset.")
-    violations = validate_invariants(connection)
+    violations = validate_invariants(connection, historical_schema=historical_schema)
     failed = sorted(name for name, count in violations.items() if count)
     if failed:
         raise SeedError("Seed invariant checks failed: " + ", ".join(failed))
@@ -255,7 +258,7 @@ def run_seed(
                 outcome = "loaded"
             else:
                 outcome = "validated" if validate_only else "unchanged"
-            _verify(connection, rows, expected_fingerprint)
+            _verify(connection, rows, expected_fingerprint, historical_schema=regression_baseline)
 
     # Reacquire locks in a new transaction and compare the committed contents.
     with engine.connect().execution_options(isolation_level="READ COMMITTED") as connection:
@@ -267,7 +270,7 @@ def run_seed(
                 postgresql_version=connection.scalar(sa.text("SHOW server_version")),
                 alembic_revision=expected_revision,
                 observed_counts=_counts(rows),
-                validation=_verify(connection, rows, expected_fingerprint),
+                validation=_verify(connection, rows, expected_fingerprint, historical_schema=regression_baseline),
                 distributions=distributions(connection),
             )
     return manifest

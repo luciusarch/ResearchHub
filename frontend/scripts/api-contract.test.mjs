@@ -7,8 +7,8 @@ import test from 'node:test'
 
 const checker = 'frontend/scripts/api-contract.mjs'
 const artifact = 'frontend/src/api/generated.ts'
-const openapi = 'docs/evidence/RH-013/openapi.json'
-const inventory = 'docs/evidence/RH-013/endpoint-inventory.json'
+const openapi = 'docs/evidence/RH-019/openapi.json'
+const inventory = 'docs/evidence/RH-019/endpoint-inventory.json'
 const source = new URL('../../', import.meta.url)
 const canonical = readFileSync(new URL(artifact, source), 'utf8').replaceAll('\r\n', '\n')
 const drift = /Generated API contract differs/

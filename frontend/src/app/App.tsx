@@ -26,7 +26,8 @@ const OpportunityCenter = lazy(() => import('../features/opportunities/Opportuni
 const ApplicationCenter = lazy(() => import('../features/applications/ApplicationCenter'))
 const ProjectCenter = lazy(() => import('../features/workspace/ProjectCenter'))
 const BudgetCenter = lazy(() => import('../features/budgets/BudgetCenter'))
-const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter, budgets: BudgetCenter }
+const TeamBuilder = lazy(() => import('../features/teamBuilder/TeamBuilder'))
+const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter, budgets: BudgetCenter, team: TeamBuilder }
 
 function Workflow({ kind }: { kind: keyof typeof workflowViews }) {
   const { session, state } = useAuthentication()
@@ -79,6 +80,8 @@ export function App() {
       <Route path={paths.opportunityDetail} element={<Workflow kind="opportunities" />} />
       <Route path={navigation.applications.path} element={<Workflow kind="applications" />} />
       <Route path={paths.applicationDetail} element={<Workflow kind="applications" />} />
+      <Route path={navigation.team.path} element={<Workflow kind="team" />} />
+      <Route path={paths.teamDetail} element={<Workflow kind="team" />} />
       <Route path={navigation.projects.path} element={<Workflow kind="projects" />} />
       <Route path={paths.projectDetail} element={<Workflow kind="projects" />} />
       <Route path={navigation.budgets.path} element={<Workflow kind="budgets" />} />

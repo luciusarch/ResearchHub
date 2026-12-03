@@ -1,3 +1,4 @@
+import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 import { randomBytes } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -39,6 +40,7 @@ const env = {
   ]),
 }
 
+const includeTeamBuilder = process.env.RH019_ACCEPTANCE === '1'
 const includeBudget = process.env.RH018_ACCEPTANCE === '1'
 const includeWorkspace = includeBudget || process.env.RH017_ACCEPTANCE === '1'
 const includeWorkflow = includeWorkspace || process.env.RH016_ACCEPTANCE === '1'
@@ -81,9 +83,7 @@ try {
   docker('Install existing migrations', [...base, ...alembic, 'upgrade', 'head'])
   const revision = docker('Check migration head', [...base, ...alembic, 'current', '--check-heads'])
   const drift = docker('Check schema drift', [...base, ...alembic, 'check'])
-  if (!revision.includes('0022_authentication_access (head)') || !drift.includes('No new upgrade operations detected.')) {
-    throw new Error('Unexpected migration state')
-  }
+  const fixtureRevision = browserRevision(revision + drift)
   note('revision.txt', revision + drift)
   docker('Prepare synthetic identities', [
     ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
@@ -113,6 +113,12 @@ try {
       'backend', 'python', '-m', 'core_api.budget_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
     ])
   }
+  if (includeTeamBuilder) {
+    docker('Prepare isolated recommendation actors', [
+      ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
+      'backend', 'python', '-m', 'core_api.team_builder_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
+    ])
+  }
   const fixture = docker('Read private browser fixture', [...base, 'exec', '-T', 'backend', 'cat', '/tmp/rh014-fixture.json'],
     { privateResult: true })
   const state = join(scratch, 'identity.json')
@@ -131,11 +137,7 @@ try {
 
   const catalog = docker('Inspect runtime catalog', [...runtime, ...psql],
     { input: readFileSync(join(root, 'database/inspect_authentication.sql'), 'utf8') })
-  for (const expected of ['PostgreSQL 18.6', 'rh_app|t|f|f|f|f|f|f', 'rh_credential_reader|t|f|f|f|f|f|f',
-    'force_rls_tables\n20', 'policies\n71', 'indexes\n33', 'business_procedures\n5', 'reporting_views\n9',
-    'canonical_business_functions\n5']) {
-    if (!catalog.replaceAll('\r\n', '\n').includes(expected)) throw new Error('Unexpected restricted catalog')
-  }
+  checkBrowserCatalog(catalog, fixtureRevision)
   note('catalog.txt', catalog)
   const health = docker('Check three healthy services', [...runtime, 'ps', '--format', '{{.Service}} {{.Health}}'])
   if (!['backend', 'db', 'frontend'].every((service) => health.split(/\r?\n/).includes(`${service} healthy`))) {
@@ -160,6 +162,7 @@ try {
   if (includeWorkflow) suites.push(['opportunities.spec.ts'])
   if (includeWorkspace) suites.push(['workspace.spec.ts'])
   if (includeBudget) suites.push(['budgets.spec.ts', '--grep', '@budget-browser'], ['budgets.spec.ts', '--grep', '@budget-integrity'])
+  if (includeTeamBuilder) suites.push(['team-builder.spec.ts'])
   const summaries = []
   for (const specs of suites) {
     if (summaries.length) {

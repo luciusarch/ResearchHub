@@ -1,0 +1,12 @@
+PostgreSQL 18.6 | Selected migration and seed stdout
+RH019_MIGRATION empty=0022-0023-0022-0023 populated_downgrade=23514 history_preserved=true
+RH019_MIGRATION scoring=0024-0023-0024 history=preserved reader=42501 observer=42501 public_drift=rejected
+MIGRATION 0014_business_functions -> 0024_recommendation_scoring -> 0014_business_functions -> 0024_recommendation_scoring rows=402 fingerprint_preserved=True
+AUDIT_MIGRATION 0018->0020->0018->0020 preserved_rows=5
+RH012_SECURITY lifecycle=0021-0022-0021-0022 fingerprint_preserved=true indexes=33 force_rls=20 policies=71
+Generated reference manifest: profile seed reference_time rows fingerprint recommendation_profiles
+demo 42 2026-01-01T00:00:00Z 5279 5f76aaaa20ee506c819b96a7da24b5d4feb9652b6e8feae231806962597bd807 0
+
+Final combined selection: recommendations, schema, authorization, masking_audit, functions,
+authentication/test_security.py, integrity/test_migrations.py and seed/test_demo.py
+114 passed, 1 warning in 110.10s (0:01:50)

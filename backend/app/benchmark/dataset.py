@@ -134,7 +134,7 @@ def prepare(engine, settings, scale, profile, seed, reference):
         db.exec_driver_sql("""
             UPDATE public.tasks SET status='archived' WHERE id>6 AND status='done' AND mod(id,5)=0
         """)
-        violations = validate_invariants(db)
+        violations = validate_invariants(db, historical_schema=True)
         if any(violations.values()):
             raise ValueError("Benchmark domain invariants failed: " + ", ".join(n for n, v in violations.items() if v))
         db.exec_driver_sql(AUDIT_HISTORY)

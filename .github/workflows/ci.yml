@@ -79,6 +79,9 @@ jobs:
         timeout-minutes: 5
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/core_api
 
+      - name: Verify RH-019 consent, recommendations and restricted startup
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/recommendations
+
       - name: Run frontend type checks, tests and production build
         run: |
           docker compose exec -T frontend npm run typecheck
@@ -114,7 +117,7 @@ jobs:
             frontend:
               image: $frontend_image
           EOF
-          RH018_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
+          RH018_ACCEPTANCE=1 RH019_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
 
       - name: Verify RH-015 live dashboard and database-to-UI acceptance
         run: node frontend/scripts/dashboard-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
@@ -123,10 +126,13 @@ jobs:
         run: node frontend/scripts/opportunity-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: RH-017 project workspace and native Kanban acceptance
-        run: node frontend/scripts/workspace-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-budget
+        run: node frontend/scripts/workspace-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-budget --with-team-builder
 
       - name: RH-018 budget management and native expense approval acceptance
-        run: node frontend/scripts/budget-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
+        run: node frontend/scripts/budget-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-team-builder
+
+      - name: RH-019 consent, recommendations and browser evidence
+        run: node frontend/scripts/team-builder-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: Stop CI services
         if: always()

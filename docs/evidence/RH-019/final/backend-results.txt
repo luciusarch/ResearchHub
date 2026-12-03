@@ -1,0 +1,316 @@
+RH012_HTTP fan_out progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 cross_scope=404 spoof_body=422
+.RH012_POOL pid=1180 role=rh_app actor_a=2 actor_b=25 rollback=409 persisted_audit=0 success=200 committed_audit=1 savepoint=22012 reused=true actor_leftover=false admin_rows=1 auditor_rows=0 student_rows=0
+.RH012_HTTP member_closed=404 advisor_closed=404 evaluator=404 coordinator=404 admin=404
+.RH012_POOL dirty_pid=1213 rejected=503 replacement_pid=1215 actor_leftover=false
+...RH012_HTTP login=200 me=200 runtime=rh_app credential=rh_credential_reader inactive=401 live_roles=true
+.RH012_HTTP generic_failures=5 status=401 validation=422 limit=429
+...RH012_HTTP invalid_bearers=36 rejection=401 stale_roles_ignored=true
+....RH012_SECURITY app_raw=42501 app_lookup=42501 ddl=42501 audit_write=42501 reader_business=42501 owner_assumption=42501 observer_lookup=42501 public_execute=false temp_shadow=false bootstrap_rejected=true
+.RH012_SECURITY lifecycle=0021-0022-0021-0022 fingerprint_preserved=true indexes=33 force_rls=20 policies=71
+.BOUNDARY sqlstate=42501 statement=SET ROLE rh_owner
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_command
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_report
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+BOUNDARY sqlstate=42501 statement=CREATE ROLE rh009_must_not_exist
+BOUNDARY sqlstate=42501 statement=GRANT rh_command TO "rh009_login_191c9eb51aa74d689caf39e9d547ed81"
+BOUNDARY sqlstate=42501 statement=CREATE TABLE public.rh009_must_not_exist (id bigint)
+BOUNDARY sqlstate=42501 statement=ALTER TABLE public.users DISABLE ROW LEVEL SECURITY
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.roles(code) VALUES ('rh009_invalid')
+BOUNDARY sqlstate=42501 statement=UPDATE public.tasks SET project_id = 1 WHERE id = 1
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.project_members
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.projects
+BOUNDARY sqlstate=42501 statement=SELECT a.old_data FROM public.audit_logs a
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(actor_id) VALUES (1)
+BOUNDARY sqlstate=42501 statement=SELECT u.id FROM public.users u WHERE u.email IS NOT NULL
+BOUNDARY sqlstate=42501 statement=SELECT u.id FROM public.users u JOIN public.user_roles r ON r.user_id = u.id AND u.phone IS NOT NULL
+BOUNDARY sqlstate=42501 statement=SELECT (SELECT password_hash FROM public.users LIMIT 1)
+BOUNDARY sqlstate=42501 statement=SELECT public.rh006_has_role(1, ARRAY['admin'], false)
+BOUNDARY sqlstate=42501 statement=SELECT rh_private.report_budget(1)
+BOUNDARY sqlstate=42501 statement=SELECT * FROM public.recommendation_profiles
+POOL direct_login=rh009_login_* effective=restricted actor_a=1 actor_b=2 reused_pid=1368
+.BOUNDARY sqlstate=42501 statement=SELECT id FROM public.users
+.BOUNDARY sqlstate=42501 statement=UPDATE public.user_roles SET user_id = user_id WHERE user_id = 12
+BOUNDARY sqlstate=23514 statement=
+            INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, occurred_at)
+            VALUES (12, 'unsupported', 'project', 2, statement_timestamp())
+
+BOUNDARY sqlstate=42501 statement=
+            INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, occurred_at, new_data)
+            VALUES (13, 'project_created', 'project', 2, statement_timestamp(),
+                    '{"status":"planning","opportunity_id":null}')
+
+BOUNDARY sqlstate=42501 statement=
+            UPDATE public.project_members SET member_role = 'member'
+            WHERE project_id = 2
+
+..CALL role=rh_app actor=12 command=sp_create_project committed output={'project_id': 13}
+CALL role=rh_app actor=3 command=sp_submit_application committed output={'application_id': 6}
+CALL role=rh_app actor=3 command=sp_add_project_member committed output={'member_user_id': 12}
+CALL role=rh_app actor=2 command=sp_update_task_status committed output={'applied_status': 'in_progress'}
+CALL role=rh_app actor=17 command=sp_approve_expense committed output={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+.DENIED role=rh_app actor=16 command=sp_add_project_member state=42501 message=Project scope is not accessible
+DENIED role=rh_app actor=3 command=sp_add_project_member state=P0002 message=Eligible candidate is unavailable
+DENIED role=rh_app actor=2 command=sp_add_project_member state=23505 message=The project already has this active member
+DENIED role=rh_app actor=2 command=sp_add_project_member state=P2001 message=Active team exceeds its capacity
+DENIED role=rh_app actor=12 command=sp_submit_application state=42501 message=Project scope is not accessible
+DENIED role=rh_app actor=3 command=sp_submit_application state=P2001 message=Application must be submitted within the open opportunity window
+DENIED role=rh_app actor=23 command=sp_update_task_status state=42501 message=Task scope is not accessible
+DENIED role=rh_app actor=18 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=P2001 message=Expense exceeds the available allocation
+.REVIEW closed_unlisted_and_absent=42501 owned_closed=P2001
+.RH009_WRITER pid=1438 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"actor_active": false, "applications": 0, "audit_events": 0}, "overlap": {"b_blocked_by": [1437], "observer_pid": 1431}, "scenario": "actor_deactivation_while_waiting", "transaction_a": {"out": {"is_active": false}, "pid": 1437, "result": "committed"}, "transaction_b": {"constraint": null, "pid": 1438, "result": "rolled_back", "sqlstate": "42501"}}
+.RH009_WRITER pid=1446 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "open", "window_expired": true}, "overlap": {"b_blocked_by": [1445], "observer_pid": 1440}, "scenario": "application_window_expires_while_waiting", "transaction_a": {"out": {"status": "open"}, "pid": 1445, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1446, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1470 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH009_WRITER pid=1471 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH006_RACE {"committed_state": {"active_members": 4, "audit_events": 1, "capacity": 4, "second_candidate_added": false}, "overlap": {"b_blocked_by": [1470], "observer_pid": 1465}, "scenario": "final_team_slot", "transaction_a": {"out": {"member_user_id": 12}, "pid": 1470, "result": "committed"}, "transaction_b": {"constraint": "rh004_team_capacity", "pid": 1471, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1486 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=1487 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "approved", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1486], "observer_pid": 1473}, "scenario": "duplicate_expense_approval", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1486, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_state", "pid": 1487, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1494 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=1495 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "pending", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1494], "observer_pid": 1489}, "scenario": "shared_budget_overflow", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1494, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_insufficient_budget", "pid": 1495, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1509 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH009_WRITER pid=1510 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH006_RACE {"committed_state": {"audit_events": 1, "completed_at": null, "status": "in_progress"}, "overlap": {"b_blocked_by": [1509], "observer_pid": 1497}, "scenario": "same_expected_task_status", "transaction_a": {"out": {"applied_status": "in_progress"}, "pid": 1509, "result": "committed"}, "transaction_b": {"constraint": "rh006_stale_task_status", "pid": 1510, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1517 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH009_WRITER pid=1518 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 1, "audit_events": 1, "status": "submitted"}, "overlap": {"b_blocked_by": [1517], "observer_pid": 1512}, "scenario": "duplicate_application", "transaction_a": {"out": {"application_id": 6}, "pid": 1517, "result": "committed"}, "transaction_b": {"constraint": "uq_applications_project_id_opportunity_id", "pid": 1518, "result": "rolled_back", "sqlstate": "23505"}}
+.RH009_WRITER pid=1535 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1534], "observer_pid": 1520}, "scenario": "opportunity_close_vs_application", "transaction_a": {"out": {"status": "closed"}, "pid": 1534, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1535, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH009_WRITER pid=1543 session=researchhub effective=rh_app actor=12 call=sp_create_project
+RH006_RACE {"committed_state": {"audit_events": 0, "created_projects": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1542], "observer_pid": 1537}, "scenario": "opportunity_close_vs_project_creation", "transaction_a": {"out": {"status": "closed"}, "pid": 1542, "result": "committed"}, "transaction_b": {"constraint": "rh006_project_window", "pid": 1543, "result": "rolled_back", "sqlstate": "P2001"}}
+.MIGRATION 0014_business_functions -> 0026_team_builder_context -> 0014_business_functions -> 0026_team_builder_context rows=402 fingerprint_preserved=True
+....context=None effective=rh_app users=0 projects=0
+.context='' effective=rh_app users=0 projects=0
+.context='01' effective=rh_app users=0 projects=0
+.context='-1' effective=rh_app users=0 projects=0
+.context='0' effective=rh_app users=0 projects=0
+.context='NaN' effective=rh_app users=0 projects=0
+.context='9223372036854775808' effective=rh_app users=0 projects=0
+.context=9223372036854775807 effective=rh_app users=0 projects=0
+..REPORT effective=rh_app actor=5 project=2 direct_task_rows=1 full_progress=(4, 1, Decimal('25.00'))
+REPORT effective=rh_app actor=5 project=2 direct_expenses=0 budget=('TRY', Decimal('100.00'), Decimal('57.75'), Decimal('80.00'), Decimal('42.25')) success=(1, 1, Decimal('85.00'))
+..REPORT expense_commit actor=17 project=2 approved=77.75 remaining=22.25 rollback=42.25
+.FRH013_SECURITY mass_assignment=422 body_limit=413 exact_id=true literal_search=true audit=0
+.RH013_AUTHZ leader_tasks=6 member_tasks=1 full_progress=25.00 coordinator_own=200 unrelated=404 advisor_ended=404 member_ended=404 evaluator_role_removed=404
+.RH013_CONCURRENCY scenario=application blocked=2 writer_pids=1736,1733 http=201,409 audit=1
+.RH013_CONCURRENCY scenario=member blocked=2 writer_pids=1754,1751 http=200,409 audit=1
+.RH013_CONCURRENCY scenario=task blocked=2 writer_pids=1768,1773 http=200,409 audit=1
+.RH013_CONCURRENCY scenario=expense blocked=2 writer_pids=1780,1783 http=200,409 audit=1
+.RH013_AUTHZ hidden_unknown_equal=true closed=409 full_team=409 inactive_candidate=404 self_approval=403 independent_approval=403 insufficient=409 invalid_transition=409 audit=0
+.RH013_COMMAND application_submitted=201 duplicate=409 cross_scope=404 audit=1
+.RH013_COMMAND expense_approved=200 approved=77.75 remaining=22.25 audit=1
+..RH013_HTTP project_detail=200 child_pages=200 opportunity=200 cross_scope=404
+.RH013_REPORT fan_out_progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 large_pending=2000000000079.98 zero_allocation=0.00 fully_used=0.00 currencies=TRY,USD
+.RH013_AUTHZ masked_self=200 global_admin_scan=empty auditor_audit=403 unrelated_budget=404 masked_fields=4
+.RH013_TRANSACTION failure=deferred http=422 business=0 audit=0 clean=true replacement=False
+.RH013_TRANSACTION failure=audit http=422 business=0 audit=0 clean=true replacement=False
+.RH013_TRANSACTION failure=response http=500 business=0 audit=0 clean=true replacement=False
+.RH013_TRANSACTION failure=disconnect http=503 business=0 audit=0 clean=true replacement=True
+.RH013_COMMAND project_created=201 member_added=200 persisted=true audit=2
+.RH013_REPORT task_keyset_plan=Limit child=Index Scan scope=rh_app
+RH013_COMMAND task_update=200 completion_timestamp=true stale=409 audit=3 keyset=true
+..RH008_REVIEW {"case": "actual_role_permissions", "denied_functions": 4, "masked_view_denied": true, "missing_relation_permission_sqlstate": "42501"}
+.RH008_MIGRATION {"downgrade": "0013_reporting_views", "placeholder_restored": true, "reupgrade_mask": "r***", "upgrade": "0014_business_functions"}
+.RH008_MASK {"ascii": "F***", "characters": 4, "null": null, "supplementary": "\ud801\udc00***", "unicode": "\u015e***"}
+.RH008_MASK {"max_supported_octets": 254, "unsupported": "****", "unsupported_cases": 34}
+.RH008_REVIEW {"case": "unicode_classification", "masked": "\u015e***", "under_c": false, "under_unicode": true}
+.RH008_MASK {"active_multirole_rows": 1, "inactive_rows": 0, "masked_email": "\u015e***", "masked_phone": null, "view": "v_masked_student_profiles"}
+.RH008_DYNAMIC {"before": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "final": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "inside": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "outcome": "commit"}
+.RH008_DYNAMIC {"before": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "final": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "inside": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "outcome": "rollback"}
+.RH008_RESULT {"currency": "TRY", "fixture": "fan_out", "project_id": 2, "values": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}}
+RH008_RESULT {"currency": null, "fixture": "empty_progress", "project_id": 1, "values": {"progress": "0.00", "published_score": null, "remaining_budget": null}}
+RH008_RESULT {"currency": "TRY", "fixture": "expense_free_budget", "project_id": 6, "values": {"progress": "25.00", "published_score": null, "remaining_budget": "125.00"}}
+RH008_RESULT {"currency": "TRY", "fixture": "fully_consumed_budget", "project_id": 7, "values": {"progress": "33.33", "published_score": "87.50", "remaining_budget": "0.00"}}
+RH008_RESULT {"currency": "TRY", "fixture": "zero_allocation", "project_id": 5, "values": {"progress": "0.00", "published_score": null, "remaining_budget": "0.00"}}
+.RH008_RESULT {"fixture": "null_project", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+RH008_RESULT {"fixture": "missing_project", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+.RH008_RESULT {"excluded_tasks": 2, "fixture": "complete_progress", "progress": "100.00"}
+.RH008_RESULT {"eur_approved": "28.75", "eur_cancelled": "30.00", "fixture": "currency_and_cancellation", "try_unchanged": "42.25"}
+.RH008_RESULT {"draft_only": null, "fixture": "evaluation_boundaries", "maximum": "100.00", "minimum": "0.00", "rounded_published_mean": "50.01"}
+.RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "25.00", "relation": "tasks", "unguarded_value": "100.00", "view_value": "100.00"}
+.RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "85.00", "relation": "applications", "unguarded_value": "85.00", "view_value": "85.00"}
+.RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "85.00", "relation": "application_evaluations", "unguarded_value": "80.00", "view_value": "80.00"}
+.RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "42.25", "relation": "expenses", "unguarded_value": "100.00", "view_value": null}
+.RH008_REVIEW {"case": "inaccessible_rows", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+.....RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Independent project with active leader and limit 2.", "overlap": {"b_blocked_by": [2128], "observer_connection": 2126}, "repetition": 1, "scenario": "last_team_slot", "transaction_a": {"affected_rows": 1, "connection": 2128, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2129, "constraint": "rh004_team_capacity", "operation": "Insert another active member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Independent project with active leader and limit 2.", "overlap": {"b_blocked_by": [2132], "observer_connection": 2131}, "repetition": 2, "scenario": "last_team_slot", "transaction_a": {"affected_rows": 1, "connection": 2132, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2133, "constraint": "rh004_team_capacity", "operation": "Insert another active member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Independent project with active leader and limit 2.", "overlap": {"b_blocked_by": [2144], "observer_connection": 2143}, "repetition": 3, "scenario": "last_team_slot", "transaction_a": {"affected_rows": 1, "connection": 2144, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2145, "constraint": "rh004_team_capacity", "operation": "Insert another active member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Limit 2, one active leader and one historical member.", "overlap": {"b_blocked_by": [2148], "observer_connection": 2147}, "repetition": 1, "scenario": "slot_vs_reactivation", "transaction_a": {"affected_rows": 1, "connection": 2148, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2149, "constraint": "rh004_team_capacity", "operation": "Reactivate the historical member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"active_members": 2, "capacity": 3}, "initial_state": "Independent capacity 3 with one active leader.", "overlap": {"b_blocked_by": [2160], "observer_connection": 2159}, "repetition": 1, "scenario": "addition_vs_independent_capacity_reduction", "transaction_a": {"affected_rows": 1, "connection": 2160, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2161, "constraint": "rh004_team_capacity", "operation": "Reduce independent limit to 1", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"active_members": 2, "capacity": 3}, "initial_state": "Opportunity capacity 3 with one active leader.", "overlap": {"b_blocked_by": [2164], "observer_connection": 2163}, "repetition": 1, "scenario": "addition_vs_opportunity_capacity_reduction", "transaction_a": {"affected_rows": 1, "connection": 2164, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2165, "constraint": "rh004_team_capacity", "operation": "Reduce opportunity limit to 1", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"active_leaders": 1, "leader": 2}, "initial_state": "Archived project with capacity 3 and no active leader.", "overlap": {"b_blocked_by": [2176], "observer_connection": 2167}, "repetition": 1, "scenario": "competing_leaders", "transaction_a": {"affected_rows": 1, "connection": 2176, "constraint": null, "operation": "Insert first active leader", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2177, "constraint": "ux_project_members_active_leader", "operation": "Insert second active leader", "phase": "statement", "result": "rolled_back", "sqlstate": "23505"}}
+.RH004_RACE {"final_state": {"member_ended": true, "tasks": 0}, "initial_state": "Active member without assigned tasks.", "overlap": {"b_blocked_by": [2180], "observer_connection": 2179}, "repetition": 1, "scenario": "task_assignment_vs_membership_end", "transaction_a": {"affected_rows": 1, "connection": 2180, "constraint": null, "operation": "End the membership", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2181, "constraint": "ri_tasks_active_assignee", "operation": "Create a task assigned to that member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"member_ended": true, "tasks": 0}, "initial_state": "Active member without assigned tasks.", "overlap": {"b_blocked_by": [2184], "observer_connection": 2183}, "repetition": 2, "scenario": "task_assignment_vs_membership_end", "transaction_a": {"affected_rows": 1, "connection": 2184, "constraint": null, "operation": "End the membership", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2185, "constraint": "ri_tasks_active_assignee", "operation": "Create a task assigned to that member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"member_ended": true, "tasks": 0}, "initial_state": "Active member without assigned tasks.", "overlap": {"b_blocked_by": [2197], "observer_connection": 2195}, "repetition": 3, "scenario": "task_assignment_vs_membership_end", "transaction_a": {"affected_rows": 1, "connection": 2197, "constraint": null, "operation": "End the membership", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2198, "constraint": "ri_tasks_active_assignee", "operation": "Create a task assigned to that member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"advisor_ended": true, "sessions": 0}, "initial_state": "Active advisor without scheduled sessions.", "overlap": {"b_blocked_by": [2201], "observer_connection": 2200}, "repetition": 1, "scenario": "session_scheduling_vs_advisor_end", "transaction_a": {"affected_rows": 1, "connection": 2201, "constraint": null, "operation": "End the advisor assignment", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2202, "constraint": "ri_mentor_sessions_active_advisor", "operation": "Schedule a session with that advisor", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100 and two pending expenses of 60 each.", "overlap": {"b_blocked_by": [2212], "observer_connection": 2204}, "repetition": 1, "scenario": "two_approvals_above_budget", "transaction_a": {"affected_rows": 1, "connection": 2212, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2213, "constraint": "rh004_budget_limit", "operation": "Approve the second pending expense", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100 and two pending expenses of 60 each.", "overlap": {"b_blocked_by": [2216], "observer_connection": 2215}, "repetition": 2, "scenario": "two_approvals_above_budget", "transaction_a": {"affected_rows": 1, "connection": 2216, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2217, "constraint": "rh004_budget_limit", "operation": "Approve the second pending expense", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100 and two pending expenses of 60 each.", "overlap": {"b_blocked_by": [2220], "observer_connection": 2219}, "repetition": 3, "scenario": "two_approvals_above_budget", "transaction_a": {"affected_rows": 1, "connection": 2220, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2221, "constraint": "rh004_budget_limit", "operation": "Approve the second pending expense", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"approved_total": 60, "decided_by": 1, "first_status": "approved"}, "initial_state": "Allocation 100 and first expense pending for amount 60.", "overlap": {"b_blocked_by": [2233], "observer_connection": 2223}, "repetition": 1, "scenario": "two_approvals_of_same_expense", "transaction_a": {"affected_rows": 1, "connection": 2233, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2234, "constraint": "rh004_expense_state", "operation": "Attempt a second approval with a different decider", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100, pending expense 60, no approved expenses.", "overlap": {"b_blocked_by": [2237], "observer_connection": 2236}, "repetition": 1, "scenario": "approval_vs_budget_reduction", "transaction_a": {"affected_rows": 1, "connection": 2237, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2238, "constraint": "rh004_budget_limit", "operation": "Reduce allocation below newly approved total", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "cancelled", "second_status": "approved"}, "initial_state": "Allocation 100, approved expense 60, and another 60 pending.", "overlap": {"b_blocked_by": [2241], "observer_connection": 2240}, "repetition": 1, "scenario": "approval_vs_cancellation", "transaction_a": {"affected_rows": 1, "connection": 2241, "constraint": null, "operation": "Cancel approved expense while preserving its decision", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": 1, "connection": 2242, "constraint": null, "operation": "Approve second pending expense using released budget", "phase": null, "result": "committed", "sqlstate": null}}
+.RH004_RACE {"final_state": {"applications": 0, "status": "closed"}, "initial_state": "Open opportunity with one linked project and its active leader.", "overlap": {"b_blocked_by": [2253], "observer_connection": 2244}, "repetition": 1, "scenario": "submission_vs_opportunity_closure", "transaction_a": {"affected_rows": 1, "connection": 2253, "constraint": null, "operation": "Close the opportunity", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2254, "constraint": "rh004_application_window", "operation": "Submit application as the active leader", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.RH004_RACE {"final_state": {"milestones": 0, "start_changed": true}, "initial_state": "Project starts 2026-01-01 00:00 UTC with no tasks or milestones.", "overlap": {"b_blocked_by": [2257], "observer_connection": 2256}, "repetition": 1, "scenario": "project_date_change_vs_child_creation", "transaction_a": {"affected_rows": 1, "connection": 2257, "constraint": null, "operation": "Move the empty project's start to 2026-01-03 UTC", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 2258, "constraint": "ri_milestones_project_start", "operation": "Create a milestone on 2026-01-02 UTC", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+.............................AUDIT_REPORT actor_role=admin rows=1
+AUDIT_REPORT actor_role=auditor rows=0
+AUDIT_REPORT actor_role=student rows=0
+AUDIT_REPORT actor_role=coordinator rows=0
+AUDIT_REPORT actor_role=missing rows=0
+BOUNDARY sqlstate=42501 statement=SELECT old_data, new_data FROM public.audit_logs
+BOUNDARY sqlstate=42703 statement=SELECT old_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT new_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT phone FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT password_hash FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT token FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SELECT * FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_report
+.BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_app mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_observer mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_report mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_mask mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_command mutation_sqlstate=42501
+.AUDIT_VALIDATION variants=22 classifications={'action': 1, 'entity_type': 1, 'entity_id': 1, 'new_object': 2, 'unexpected_old': 1, 'new_keys': 2, 'payload_id': 5, 'status': 4, 'payload_size': 1, 'boolean': 2, 'old_object': 1, 'old_keys': 1}
+.AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+.AUDIT_TRANSACTION caller_rollback=5 savepoint_rollback=1 invalid_call=22023 unauthorized=42501
+.AUDIT_TRANSACTION validator_failure=23514 committed_business_rows=0 committed_audit_rows=0
+.AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+AUDIT_MIGRATION 0018->0020->0018->0020 preserved_rows=5
+.AUDIT_PREFLIGHT rejected=3 unchanged_history=True categories=action,new_keys,entity_missing
+..................MASK email=None
+MASK email='t***'
+MASK email='Ş***'
+MASK email='𐐀***'
+MASK phone='****42'
+MASK phone='****'
+MASK phone=None
+.PROFILE actor=25 visible=[25, 26]
+PROFILE actor=26 visible=[25, 26]
+PROFILE actor=30 visible=[25, 26]
+PROFILE actor=31 visible=[25, 26]
+PROFILE actor=29 visible=[29]
+PROFILE actor=28 visible=[28]
+PROFILE actor=27 visible=[]
+PROFILE actor=32 visible=[]
+PROFILE actor=None visible=[]
+PROFILE actor='001' visible=[]
+.BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+BOUNDARY sqlstate=42501 statement=SELECT email FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT phone FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT password_hash FROM public.users
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p JOIN public.users u ON u.email = p.masked_email
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p WHERE EXISTS (SELECT 1 FROM public.users u WHERE u.phone = p.masked_phone)
+BOUNDARY sqlstate=42501 statement=SELECT rh_private.can_mask_student(1)
+BOUNDARY sqlstate=42501 statement=SELECT user_id FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+................RH006_CALL {"out": {"project_id": 13}, "procedure": "sp_create_project"}
+RH006_CALL {"out": {"application_id": 6}, "procedure": "sp_submit_application"}
+RH006_CALL {"out": {"member_user_id": 12}, "procedure": "sp_add_project_member"}
+RH006_CALL {"out": {"applied_status": "in_progress"}, "procedure": "sp_update_task_status"}
+RH006_CALL {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "procedure": "sp_approve_expense"}
+RH006_AUDIT {"action": "project_created", "actor_id": 12, "entity_id": 13, "entity_type": "project", "new_data": {"opportunity_id": null, "status": "planning"}, "old_data": null}
+RH006_AUDIT {"action": "application_submitted", "actor_id": 3, "entity_id": 6, "entity_type": "application", "new_data": {"opportunity_id": 2, "project_id": 3, "status": "submitted"}, "old_data": null}
+RH006_AUDIT {"action": "member_added", "actor_id": 3, "entity_id": 3, "entity_type": "project", "new_data": {"member_user_id": 12, "reactivated": false}, "old_data": null}
+RH006_AUDIT {"action": "task_status_changed", "actor_id": 2, "entity_id": 1, "entity_type": "task", "new_data": {"status": "in_progress"}, "old_data": {"status": "todo"}}
+RH006_AUDIT {"action": "expense_approved", "actor_id": 17, "entity_id": 3, "entity_type": "expense", "new_data": {"budget_id": 1, "status": "approved"}, "old_data": {"status": "pending"}}
+................RH006_BUDGET {"approved_total": "57.75", "error": "Expense exceeds the available allocation", "expense_status": "pending", "rejected_amount": "60.00"}
+.....RH006_RACE {"committed_state": {"audit_events": 0, "created_projects": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [2905], "observer_pid": 2900}, "scenario": "opportunity_close_vs_project_creation", "transaction_a": {"out": {"status": "closed"}, "pid": 2905, "result": "committed"}, "transaction_b": {"constraint": "rh006_project_window", "pid": 2906, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH006_RACE {"committed_state": {"applications": 1, "audit_events": 1, "status": "submitted"}, "overlap": {"b_blocked_by": [2913], "observer_pid": 2908}, "scenario": "duplicate_application", "transaction_a": {"out": {"application_id": 6}, "pid": 2913, "result": "committed"}, "transaction_b": {"constraint": "uq_applications_project_id_opportunity_id", "pid": 2914, "result": "rolled_back", "sqlstate": "23505"}}
+.RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [2929], "observer_pid": 2916}, "scenario": "opportunity_close_vs_application", "transaction_a": {"out": {"status": "closed"}, "pid": 2929, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 2930, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH006_RACE {"committed_state": {"active_members": 4, "audit_events": 1, "capacity": 4, "second_candidate_added": false}, "overlap": {"b_blocked_by": [2937], "observer_pid": 2932}, "scenario": "final_team_slot", "transaction_a": {"out": {"member_user_id": 12}, "pid": 2937, "result": "committed"}, "transaction_b": {"constraint": "rh004_team_capacity", "pid": 2938, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH006_RACE {"committed_state": {"audit_events": 1, "completed_at": null, "status": "in_progress"}, "overlap": {"b_blocked_by": [2945], "observer_pid": 2940}, "scenario": "same_expected_task_status", "transaction_a": {"out": {"applied_status": "in_progress"}, "pid": 2945, "result": "committed"}, "transaction_b": {"constraint": "rh006_stale_task_status", "pid": 2946, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "approved", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [2953], "observer_pid": 2948}, "scenario": "duplicate_expense_approval", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 2953, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_state", "pid": 2954, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "pending", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [2969], "observer_pid": 2956}, "scenario": "shared_budget_overflow", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 2969, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_insufficient_budget", "pid": 2970, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH006_RACE {"committed_state": {"actor_active": false, "applications": 0, "audit_events": 0}, "overlap": {"b_blocked_by": [2977], "observer_pid": 2972}, "scenario": "actor_deactivation_while_waiting", "transaction_a": {"out": {"is_active": false}, "pid": 2977, "result": "committed"}, "transaction_b": {"constraint": null, "pid": 2978, "result": "rolled_back", "sqlstate": "42501"}}
+.RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "open", "window_expired": true}, "overlap": {"b_blocked_by": [2985], "observer_pid": 2980}, "scenario": "application_window_expires_while_waiting", "transaction_a": {"out": {"status": "open"}, "pid": 2985, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 2986, "result": "rolled_back", "sqlstate": "P2001"}}
+.RH019_CONSENT historical=opted_out edit=unchanged explicit=visible withdrawal=hidden regrant=visible events=3
+.RH019_CONSENT invalid_version=22023 invalid_state=23514 noncurrent_version=excluded
+.RH019_AUTHZ actual_logins=2 own_only=true private_fields=42501 credential_reader=42501 observer=42501
+..RH019_CONSENT grant_rollback=atomic withdrawal_rollback=atomic append_only=true actor_transaction_local=true
+.RH019_CONSENT simultaneous=blocked_then_serialized distinct_backends=true final=regranted
+.RH019_CONSENT existing_audit=project_created unchanged_payload=true history_separate=true
+.RH019_MIGRATION empty=0022-0023-0022-0023 populated_downgrade=23514 history_preserved=true
+.RH019_HTTP_CONSENT opt_in=explicit version=1 preference_only=false duplicate=no_change transitions=3
+.RH019_HTTP_RANK exact=78.25 direct=identical unauthorized=404 hidden=404 withdrawn=empty fields=minimum
+.RH019_HTTP_PRIVACY own_only=true unauthenticated=401 nonstudent=403 forged_subject=422 reader=42501
+.RH019_HTTP_MIGRATION scoring_retained=true consent_retained=true completed=404 full=404
+......RH019_CONTEXT slots=2,1 threshold=3 history=excluded gaps=2,1,0 canonical_http=agree
+.RH019_SCORE gap=4 covered=3 components=41.25,16.00,15.00,6.00 total=78.25 unconsented=excluded
+.RH019_SCORE threshold=3 lower=ignored historical=ignored gap_before=3 gap_after=2 full_gap=0
+.....RH019_SCORE unrounded_total=9.17 displayed_parts=9.18 maximum=100.00 independent_interest=0.00
+.RH019_RANK eligible=51 limits=1,50 invalid=22023 ties=user_id_asc inaccessible=empty
+.RH019_AUTHZ actor=active_student_leader full_linked=empty full_independent=empty inactive_projects=empty member=excluded
+.RH019_AUTHZ two_active_plus_history_and_inactive_projects=eligible three_active=excluded inactive=excluded nonstudent=excluded
+.RH019_MIGRATION scoring=0024-0023-0024 history=preserved reader=42501 observer=42501 public_drift=rejected
+..No new upgrade operations detected.
+................................RH007_VIEW {"budget": {"allocated_amount": "0.00", "approved_amount": "0.00", "currency": "TRY", "pending_amount": "230.56", "project_id": 5, "remaining_amount": "0.00", "utilization_pct": "0.00"}, "fixture": "zero_allocation"}
+RH007_VIEW {"budget": {"allocated_amount": "125.00", "approved_amount": "0.00", "currency": "TRY", "pending_amount": "0.00", "project_id": 6, "remaining_amount": "125.00", "utilization_pct": "0.00"}, "fixture": "expense_free_budget"}
+RH007_VIEW {"budget": {"allocated_amount": "42.42", "approved_amount": "42.42", "currency": "TRY", "pending_amount": "20.72", "project_id": 7, "remaining_amount": "0.00", "utilization_pct": "100.00"}, "fixture": "fully_consumed_budget"}
+..RH007_REVIEW {"case": "pending_sum_exceeds_amount_typmod", "pending_amount": "1999999999999.98", "sqlstate": "22003"}
+.RH007_REVIEW {"authoritative_balance": "42.25", "case": "partial_expense_rls", "guarded_view_rows": 0, "unguarded_visible_balance": "100.00"}
+..RH007_DYNAMIC {"before": {"application": {"accepted_count": 0, "application_count": 0, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "new_member": null, "new_project_progress": null, "task_assignee": {"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}}, "final": {"application": {"accepted_count": 0, "application_count": 1, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "77.75", "currency": "TRY", "pending_amount": "60.00", "project_id": 2, "remaining_amount": "22.25", "utilization_pct": "77.75"}, "new_member": {"done_count": 0, "open_count": 0, "project_id": 3, "user_id": 12}, "new_project_progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 13}, "task_assignee": {"done_count": 2, "open_count": 0, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 2, "eligible_count": 4, "progress_pct": "50.00", "project_id": 2}}, "inside": {"application": {"accepted_count": 0, "application_count": 1, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "77.75", "currency": "TRY", "pending_amount": "60.00", "project_id": 2, "remaining_amount": "22.25", "utilization_pct": "77.75"}, "new_member": {"done_count": 0, "open_count": 0, "project_id": 3, "user_id": 12}, "new_project_progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 13}, "task_assignee": {"done_count": 2, "open_count": 0, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 2, "eligible_count": 4, "progress_pct": "50.00", "project_id": 2}}, "outcome": "commit"}
+.RH007_DYNAMIC {"before": {"application": {"accepted_count": 0, "application_count": 0, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "new_member": null, "new_project_progress": null, "task_assignee": {"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}}, "final": {"application": {"accepted_count": 0, "application_count": 0, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "new_member": null, "new_project_progress": null, "task_assignee": {"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}}, "inside": {"application": {"accepted_count": 0, "application_count": 1, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "77.75", "currency": "TRY", "pending_amount": "60.00", "project_id": 2, "remaining_amount": "22.25", "utilization_pct": "77.75"}, "new_member": {"done_count": 0, "open_count": 0, "project_id": 3, "user_id": 12}, "new_project_progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 13}, "task_assignee": {"done_count": 2, "open_count": 0, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 2, "eligible_count": 4, "progress_pct": "50.00", "project_id": 2}}, "outcome": "rollback"}
+.RH007_COUNTS {"profile": "smoke", "seed": 42, "views": {"v_active_opportunities": 5, "v_masked_student_profiles": 12, "v_mentor_workload": 3, "v_project_budget_summary": 9, "v_project_progress": 12, "v_project_success_stats": 12, "v_student_skills": 46, "v_team_workload": 31}}
+RH007_VIEW {"active_members": 3, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "evaluations": 3, "fixture": "fan_out", "mentor": {"active_project_count": 3, "advisor_id": 13, "upcoming_session_count": 3}, "progress": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}, "published_evaluations": 2, "success": {"accepted_count": 1, "application_count": 1, "project_id": 2, "published_avg_score": "85.00"}, "tasks": 6, "workload": [{"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, {"done_count": 0, "open_count": 0, "project_id": 2, "user_id": 5}, {"done_count": 0, "open_count": 1, "project_id": 2, "user_id": 6}]}
+RH007_VIEW {"budget": null, "fixture": "empty_progress", "progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 1}, "success": {"accepted_count": 0, "application_count": 0, "project_id": 1, "published_avg_score": null}}
+RH007_VIEW {"fixture": "student_without_skills", "masked_profile": {"display_name": "Deniz Akarsu (Kurgu)", "masked_email": "s***", "masked_phone": null, "user_id": 12}, "skills": {"proficiency": null, "skill_id": null, "skill_label": null, "user_id": 12}}
+RH007_VIEW {"fixture": "application_ready", "opportunity": {"category": "T\u00dcB\u0130TAK 2209-B", "closes_at": "2031-12-01 20:23:02.121319+00:00", "max_team_size": 5, "opportunity_id": 2, "organizer": "ResearchHub Kurgu Ara\u015ft\u0131rma Program\u0131", "title": "[Kurgu] T\u00dcB\u0130TAK 2209-B \u2014 Ara\u015ft\u0131rma \u00e7a\u011fr\u0131s\u0131 002"}}
+......
+=================================== FAILURES ===================================
+_____________ test_actual_product_inventory_and_header_boundaries ______________
+tests/core_api/test_authorization.py:25: in test_actual_product_inventory_and_header_boundaries
+    assert sum(len(methods) for methods in products.values())==35
+E   assert 36 == 35
+E    +  where 36 = sum(<generator object test_actual_product_inventory_and_header_boundaries.<locals>.<genexpr> at 0x7fbdae50f100>)
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries
+1 failed, 285 passed, 1 deselected, 1 warning in 349.12s (0:05:49)

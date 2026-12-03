@@ -1,0 +1,32 @@
+
+> researchhub-web@0.1.0 build
+> npm run typecheck && vite build
+
+
+> researchhub-web@0.1.0 typecheck
+> tsc --noEmit
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2469 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.40 kB │ gzip:   0.27 kB
+dist/assets/workflow-BHP90XPt.css            1.46 kB │ gzip:   0.59 kB
+dist/assets/BudgetCenter-DANqNNqh.css        1.74 kB │ gzip:   0.72 kB
+dist/assets/ProjectCenter-CwqT0F0R.css       2.09 kB │ gzip:   0.75 kB
+dist/assets/DashboardPage-Cvo5ErF6.css       6.12 kB │ gzip:   1.53 kB
+dist/assets/index-7T5Y7tHW.css              25.11 kB │ gzip:   6.50 kB
+dist/assets/workflow-BnExmGFU.js             0.17 kB │ gzip:   0.17 kB
+dist/assets/format-BlZFfxvE.js               1.22 kB │ gzip:   0.63 kB
+dist/assets/data-D190oTY6.js                 1.74 kB │ gzip:   0.95 kB
+dist/assets/data-XoilIlhz.js                 2.40 kB │ gzip:   1.20 kB
+dist/assets/useQueries-BpmXEO4y.js           3.69 kB │ gzip:   1.58 kB
+dist/assets/ApplicationCenter-CscuNeiC.js    4.85 kB │ gzip:   1.95 kB
+dist/assets/TeamBuilder-kqLXbnoP.js          5.55 kB │ gzip:   2.16 kB
+dist/assets/OpportunityCenter-B65dYjhV.js   14.71 kB │ gzip:   5.03 kB
+dist/assets/BudgetCenter-Kk9wcE4Q.js        14.89 kB │ gzip:   5.16 kB
+dist/assets/ProjectCenter-C0jctxxS.js       34.62 kB │ gzip:  10.10 kB
+dist/assets/index-DFC4YT3u.js              360.53 kB │ gzip: 112.64 kB
+dist/assets/DashboardPage-DOqDDPZ8.js      396.09 kB │ gzip: 117.49 kB
+✓ built in 8.70s
