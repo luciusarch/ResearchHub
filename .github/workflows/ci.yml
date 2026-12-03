@@ -123,7 +123,7 @@ jobs:
         run: node frontend/scripts/opportunity-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: RH-017 project workspace and native Kanban acceptance
-        run: node frontend/scripts/workspace-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
+        run: node frontend/scripts/workspace-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-budget
 
       - name: RH-018 budget management and native expense approval acceptance
         run: node frontend/scripts/budget-evidence.mjs "$RUNNER_TEMP/rh014-evidence"

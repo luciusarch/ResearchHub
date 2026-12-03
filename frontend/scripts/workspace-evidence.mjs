@@ -6,7 +6,10 @@ const folder = process.argv[2]
 assert.ok(folder, 'Provide the browser evidence directory')
 const read = (name) => readFileSync(join(folder, name), 'utf8').replaceAll('\r\n', '\n')
 const output = read('browser-results.txt')
-assert.deepEqual([...output.matchAll(/^\s+(\d+) passed \(/gm)].map((match) => Number(match[1])), [7, 3, 4])
+const mode = process.argv[3]
+assert.ok(mode === undefined || mode === '--with-budget', 'Unexpected browser evidence mode')
+const groups = mode === '--with-budget' ? [7, 3, 4, 2, 2] : [7, 3, 4]
+assert.deepEqual([...output.matchAll(/^\s+(\d+) passed \(/gm)].map((match) => Number(match[1])), groups)
 assert.doesNotMatch(output, /^\s+\d+ (failed|skipped|flaky|did not run)\b/m)
 assert.equal(read('revision.txt').trim(), '0022_authentication_access (head)\nNo new upgrade operations detected.')
 assert.equal(read('services.txt').trim(), 'backend healthy\ndb healthy\nfrontend healthy')
