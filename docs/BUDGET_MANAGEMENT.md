@@ -27,3 +27,7 @@ Bilinen HTTP 200 işlem sonucunu saklar. Geri okuma aksarsa başarılı commit b
 Yazım beklerken eşzamanlı istemci eylemi önlenir. Oturum nesli değiştiğinde eski özel sorgular ve mutasyon yanıtları yeni hesaba aktarılmaz. Bütçe, giderler, proje ve Dashboard ilgili oturum kapsamında yenilenir. [Oturum modeli](FRONTEND_FOUNDATION.md)
 
 Kayıtlar dar ekranda kartlara döner. Girişler, filtre, sayfalama ve iki aşamalı onay klavyeyle çalışır. Kullanım çubuğu erişilebilir kesin oran taşır. Kayıtlı `rejected` görünür. Ürün komutu yalnız onaydır. Gider oluşturma, düzenleme, silme, ret ve iptal, tahsis ve para birimi değişimi ile bağımsız proje onayı mevcut komut kapsamının dışındadır. [Bulut kabulü](evidence/RH-018.md) · [Windows kılavuzu](evidence/RH-018-windows.md)
+
+## Windows kabulü
+
+13 Node ve 18 Chromium testi geçti. Finansal sonuçlar ve bütçe kilidi bulutla eşleşti. [Windows karşılaştırması](evidence/RH-018/windows/README.md)

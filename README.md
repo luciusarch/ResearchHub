@@ -30,3 +30,5 @@ Yetkili aktörler proje bütçesini, gider kayıtlarını ve yerel gider onayın
 Lisans için [LICENSE](LICENSE) dosyasına bakın.
 
 [RH-017 özgün Windows çalışma alanı ve Kanban doğrulaması](docs/evidence/RH-017/windows/README.md).
+
+[RH-018 özgün Windows bütçe doğrulaması](docs/evidence/RH-018/windows/README.md).

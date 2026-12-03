@@ -118,3 +118,7 @@ Paket kurulumunda `EIDLETIMEOUT` veya `ECONNRESET` görülürse asıl npm çıkt
 npm ping
 docker run --rm node:22.23.0-bookworm-slim@sha256:d9f850096136edbc402debdd8729579a288aac64574ada0ff4db26b6ae58b0b2 npm ping
 ```
+
+## Gerçekleşen kabul
+
+13 Node, 18 Chromium ve 17 özgün dosya teslim edildi. [Windows sonuçları](RH-018/windows/README.md)
