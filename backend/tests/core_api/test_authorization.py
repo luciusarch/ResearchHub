@@ -22,7 +22,7 @@ def test_actual_product_inventory_and_header_boundaries(auth_api):
     for url, methods in schema["paths"].items():
         if url.startswith("/api/v1/") and url not in ("/api/v1/auth/login","/api/v1/auth/me","/api/v1/info"):
             products[url]=methods
-    assert sum(len(methods) for methods in products.values())==29
+    assert sum(len(methods) for methods in products.values())==35
     assert all("/test/" not in url for url in schema["paths"])
     assert schema["components"]["securitySchemes"]["BearerAuth"]=={"type":"http","scheme":"bearer","bearerFormat":"JWT"}
     assert "security" not in schema["paths"]["/api/v1/auth/login"]["post"]
@@ -35,7 +35,7 @@ def test_actual_product_inventory_and_header_boundaries(auth_api):
             operation_ids.add(contract["operationId"])
             assert contract["security"]==[{"BearerAuth":[]}]
             assert client.request(method,re.sub(r"{[^}]+}","1",path)).status_code==401
-    assert len(operation_ids)==29
+    assert len(operation_ids)==35
     login=client.post("/api/v1/auth/login",json={"email":api.email,"password":api.password})
     assert login.status_code==200
     token=login.json()["access_token"]
@@ -49,7 +49,7 @@ def test_actual_product_inventory_and_header_boundaries(auth_api):
     with api.db.begin() as db:
         db.execute(text("UPDATE public.users SET is_active=false WHERE id=:id"),{"id":api.user})
     assert client.get(target,headers={"Authorization":"Bearer "+token}).status_code==401
-    print("RH013_SECURITY product_routes=29 protected=29 malformed=401 expired=401 inactive=401 bootstrap_routes=0")
+    print("RH013_SECURITY product_routes=35 protected=35 malformed=401 expired=401 inactive=401 bootstrap_routes=0")
 
 
 def test_mass_assignment_and_bounded_input_do_not_write(auth_api):

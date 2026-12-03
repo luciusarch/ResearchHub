@@ -7,7 +7,7 @@ from .fixtures import (
     execute, expect_error,
 )
 
-HEAD = "0024_recommendation_scoring"
+HEAD = "0025_team_builder_reads"
 
 
 def native_objects(connection):

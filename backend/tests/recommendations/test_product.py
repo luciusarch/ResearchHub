@@ -1,0 +1,155 @@
+from secrets import token_urlsafe
+
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import SecretStr
+
+from app.benchmark.dataset import migrate
+from app.core.config import Settings
+from app.main import create_app
+from integrity.fixtures import add_member, add_project, execute
+from .test_consent import events, rejects
+from .test_scoring import linked_project, proficiency, required_skills
+
+PROFILE = "/api/v1/team-builder/profile"
+PREFERENCES = "/api/v1/team-builder/preferences"
+CONSENT = "/api/v1/team-builder/consent"
+WITHDRAWAL = "/api/v1/team-builder/withdrawal"
+
+
+@pytest.fixture
+def api(recommendation_db, disposable_login_passwords):
+    db = recommendation_db
+    with db.owner.connect() as connection:
+        migrate(connection, "0025_team_builder_reads")
+    settings = Settings(
+        postgres_db=db.owner.url.database,
+        postgres_user="rh_app",
+        postgres_password=SecretStr(disposable_login_passwords["rh_app"]),
+        auth_credentials_password=SecretStr(disposable_login_passwords["rh_credential_reader"]),
+        auth_signing_key=SecretStr(token_urlsafe(32)),
+        auth_enabled=True,
+        postgres_pool_size=1,
+        postgres_max_overflow=0,
+    )
+    app = create_app(settings)
+    with TestClient(app, raise_server_exceptions=False) as client:
+        yield client, db, lambda user: {"Authorization": "Bearer " + app.state.tokens.issue(user)}
+
+
+def rankings(project):
+    return f"/api/v1/projects/{project}/recommendations"
+
+
+def test_explicit_version_idempotency_preferences_and_atomic_history(api):
+    client, db, headers = api
+    candidate = db.people.candidate
+    actor = headers(candidate)
+    initial = client.get(PROFILE, headers=actor)
+    assert initial.status_code == 200
+    assert initial.headers["cache-control"] == "private, no-store"
+    assert initial.json() == {
+        "current_consent_version": 1, "consent_version": None, "consent_granted_at": None,
+        "consent_withdrawn_at": None, "participating": False, "availability_hours": "8",
+        "interest_category": "Computing", "experience_count": 3,
+    }
+    saved = client.patch(PREFERENCES, json={
+        "availability_hours": "6.125", "interest_category": "Computing", "experience_count": None,
+    }, headers=actor)
+    assert saved.status_code == 200 and saved.json()["participating"] is False
+    assert saved.json()["availability_hours"] == "6.125"
+    assert client.post(CONSENT, json={"version": 2}, headers=actor).status_code == 400
+    accepted = client.post(CONSENT, json={"version": 1}, headers=actor)
+    assert accepted.status_code == 200 and accepted.json()["changed"]
+    assert accepted.json()["profile"]["participating"]
+    assert client.post(CONSENT, json={"version": 1}, headers=actor).json()["changed"] is False
+    assert client.post(WITHDRAWAL, json={}, headers=actor).json()["profile"]["participating"] is False
+    assert client.post(WITHDRAWAL, json={}, headers=actor).json()["changed"] is False
+    assert client.post(CONSENT, json={"version": 1}, headers=actor).json()["changed"]
+    with db.owner.connect() as connection:
+        assert [row.event_kind for row in events(connection, candidate)] == ["granted", "withdrawn", "granted"]
+    print("RH019_HTTP_CONSENT opt_in=explicit version=1 preference_only=false duplicate=no_change transitions=3")
+
+
+def test_rank_and_direct_compatibility_share_only_authorized_projection(api):
+    client, db, headers = api
+    p = db.people
+    with db.owner.begin() as connection:
+        project, coordinator = linked_project(connection, p)
+        for skill in required_skills(connection, project, (2, 1, 1)):
+            proficiency(connection, p.candidate, skill, 3)
+            proficiency(connection, p.other, skill, 3)
+        add_member(connection, project, p.outsider)
+    lead = headers(p.leader)
+    other_actor = headers(p.other)
+    target = rankings(project)
+    assert client.get(target, headers=lead).json() == {"items": []}
+    assert client.patch(PREFERENCES, json={
+        "availability_hours": "8", "interest_category": "Computing", "experience_count": 3,
+    }, headers=other_actor).status_code == 200
+    assert client.post(CONSENT, json={"version": 1}, headers=headers(p.candidate)).status_code == 200
+    response = client.get(target, headers=lead)
+    assert response.status_code == 200 and response.headers["cache-control"] == "private, no-store"
+    item, = response.json()["items"]
+    assert item["user_id"] == str(p.candidate) and item["total_score"] == "78.25"
+    assert item["display_name"] == "Fixture"
+    assert set(item) == {"user_id", "display_name", "total_score", "explanation"}
+    assert item["explanation"] == {
+        "coverage_score": "41.25", "availability_score": "16.00", "interest_score": "15.00",
+        "experience_score": "6.00", "total_gap": "4", "covered_slots": "3",
+        "matched_skills": [
+            {"skill_id": str(n), "skill_label": f"Skill {n}", "gap": gap}
+            for n, gap in enumerate((2, 1, 1), start=1)
+        ],
+    }
+    assert client.get(f"{target}/{p.candidate}", headers=lead).json() == item
+    denied = client.get(rankings(999999), headers=lead)
+    for user in (p.outsider, p.admin, p.advisor, p.other, coordinator):
+        result = client.get(target, headers=headers(user))
+        assert result.status_code == 404 and result.json() == denied.json()
+        assert client.get(f"{target}/{p.candidate}", headers=headers(user)).json() == denied.json()
+    assert client.get(f"{target}/{p.other}", headers=lead).json() == denied.json()
+    for limit in (0, 51, -1):
+        assert client.get(target, headers=lead, params={"limit": limit}).status_code == 422
+    assert client.post(WITHDRAWAL, json={}, headers=headers(p.candidate)).status_code == 200
+    assert client.get(target, headers=lead).json() == {"items": []}
+    assert client.get(f"{target}/{p.candidate}", headers=lead).status_code == 404
+    print("RH019_HTTP_RANK exact=78.25 direct=identical unauthorized=404 hidden=404 withdrawn=empty fields=minimum")
+
+
+def test_profile_is_self_only_and_inactive_or_nonstudent_are_denied(api):
+    client, db, headers = api
+    target = rankings(db.people.project)
+    assert client.get(PROFILE).status_code == 401 and client.get(target).status_code == 401
+    assert client.get(PROFILE, headers=headers(db.people.admin)).status_code == 403
+    assert client.get(PROFILE, headers=headers(db.people.inactive)).status_code == 401
+    actor = headers(db.people.other)
+    assert client.get(PROFILE, headers=actor).json()["availability_hours"] is None
+    assert client.post(CONSENT, json={"version": 1, "user_id": str(db.people.candidate)}, headers=actor).status_code == 422
+    assert client.post(WITHDRAWAL, json={"user_id": str(db.people.candidate)}, headers=actor).status_code == 422
+    assert client.patch(PREFERENCES, json={"availability_hours": 5, "interest_category": None,
+                                           "experience_count": None}, headers=actor).status_code == 422
+    assert client.get(PROFILE, headers=headers(db.people.candidate)).json()["availability_hours"] == "8"
+    with db.reader.begin() as connection:
+        rejects(connection, "SELECT * FROM rh_team.get_recommendation_profile()")
+        rejects(connection, "SELECT rh_team.recommendation_candidate_name(1,1)")
+    print("RH019_HTTP_PRIVACY own_only=true unauthenticated=401 nonstudent=403 forged_subject=422 reader=42501")
+
+
+def test_product_reads_downgrade_without_removing_consent_or_scoring(api):
+    client, db, headers = api
+    target = rankings(db.people.project)
+    assert client.post(CONSENT, json={"version": 1}, headers=headers(db.people.candidate)).status_code == 200
+    with db.owner.connect() as connection:
+        migrate(connection, "0024_recommendation_scoring", downgrade=True)
+        assert connection.exec_driver_sql("SELECT to_regprocedure('rh_team.get_recommendation_profile()')").scalar_one() is None
+        assert [row.event_kind for row in events(connection, db.people.candidate)] == ["granted"]
+        connection.rollback()
+        migrate(connection, "0025_team_builder_reads")
+    assert client.get(target, headers=headers(db.people.leader)).json()["items"][0]["user_id"] == str(db.people.candidate)
+    with db.owner.begin() as connection:
+        full = add_project(connection, db.people.leader, capacity=1, state="active")
+        execute(connection, "UPDATE public.projects SET status='completed' WHERE id=:id", id=db.people.project)
+    for project in (db.people.project, full):
+        assert client.get(rankings(project), headers=headers(db.people.leader)).status_code == 404
+    print("RH019_HTTP_MIGRATION scoring_retained=true consent_retained=true completed=404 full=404")

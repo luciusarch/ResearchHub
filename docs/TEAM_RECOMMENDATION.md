@@ -60,3 +60,18 @@ Kategori karşılaştırması tam eşleşmedir. Büyük/küçük harf, Unicode y
 ## Paket B başlangıcı
 
 Doğrulanmış işlem kimliğiyle mevcut üç rıza/tercih komutunu ve iki öneri işlevini FastAPI sözleşmesine bağla. Var olan yetkili güvenli projeksiyonlardan aday tanıtımını kur. UI’de rıza sürümünü, geri çekmeyi, açıklamayı ve erişim yokluğunu görünür kıl. Ardından OpenAPI, istemci sözleşmesi, rol sınırları ve uçtan uca kabulü doğrula. RH-024 akademik bağımlılığı yol haritasında kalır.
+
+## Paket B HTTP sözleşmesi
+
+`0025_team_builder_reads`, `rh_team` altında öz profil, proje keşif kapsamı ve aday görünür adı için üç salt okuma geçidi ekler. Her birinde işlem aktörü kullanılır. Aday adı mevcut proje ve aday uygunluğuyla aynı SQL anlık görüntüsünde çözülür. Geçitlerin `PUBLIC` veya credential reader yürütme yetkisi yoktur. `0025 → 0024`, yalnız bu okumaları ve görünür ad sütun yetkisini kaldırır.
+
+| Yöntem / yol | Sözleşme |
+|---|---|
+| GET `/api/v1/team-builder/profile` | Kendi rıza sürümü, zamanları, katılım durumu ve tercihleri. İlk kullanımda boş tercihler ve katılım kapalı. |
+| PATCH `/api/v1/team-builder/preferences` | Üç nullable tercihi birlikte kaydeder. Saat, kesin ondalık metindir. İlgi kategorisi 120 karakterle ve deneyim PostgreSQL integer aralığıyla sınırlı. |
+| POST `/api/v1/team-builder/consent` | Açık `version` değeri ister. Değişiklik bayrağı ve güncel kendi profili döner. |
+| POST `/api/v1/team-builder/withdrawal` | Boş nesneyle açık geri çekme. Değişiklik bayrağı ve güncel kendi profili döner. |
+| GET `/api/v1/projects/{project_id}/recommendations` | 1–50 limit, varsayılan 10. Yetkili boş sonuç 200. Kapsam dışı, dolu, etkin olmayan veya bulunmayan proje ortak 404. |
+| GET `/api/v1/projects/{project_id}/recommendations/{candidate_id}` | Aynı kapsamlı tekil puan. Kapsam dışı veya bulunmayan proje/aday ortak 404. |
+
+Korumalı istekler bearer kimliği ister. Kişisel işlemlerde etkin öğrenci rolü gerekir. Yanıtlarda `Cache-Control: private, no-store` kullanılır. Aday kimliği, toplam ve katkı puanları metin olarak aktarılır. Aday görünür adı ve eşleşen beceri açıklaması paylaşılır. [OpenAPI](evidence/RH-019/openapi.json) · [HTTP kanıtı](evidence/RH-019/http-results.txt)

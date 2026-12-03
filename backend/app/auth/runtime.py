@@ -116,8 +116,14 @@ def check_recommendation_boundary(db: Connection, expected: str) -> None:
         ("public", "fn_calculate_team_compatibility", "bigint, bigint"),
         ("public", "fn_recommend_team_members", "bigint, integer"),
     }
-    if (safe is not True or len(routines) != len(contracts)
-            or {(row.nspname, row.proname, row.arguments) for row in routines} != contracts
+    product_reads = {
+        ("rh_team", "get_recommendation_profile", ""),
+        ("rh_team", "can_discover_recommendations", "bigint"),
+        ("rh_team", "recommendation_candidate_name", "bigint, bigint"),
+    }
+    installed = {(row.nspname, row.proname, row.arguments) for row in routines}
+    if (safe is not True or len(routines) != len(installed)
+            or installed not in (contracts, contracts | product_reads)
             or any(not row.protected or row.executable != (expected == BUSINESS_ROLE) for row in routines)):
         raise RuntimeIdentityError("Unexpected PostgreSQL recommendation privileges.")
 

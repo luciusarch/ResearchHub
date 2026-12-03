@@ -18,11 +18,11 @@ Tüm ürün yolları `/api/v1` altında, kimlik doğrulaması etkin çalışma m
 
 Ürün JSON kimlikleri kanonik onluk bigint dizgileridir. `auth/me` önceki sözleşmesini korur. Parasal alanlar kesirli sayısal metindir. Liste zarfları `items`, `has_more`, `next_offset` ve `next_cursor` taşır. Diğer listeler 25 varsayılan, en fazla 100 satır ve sınırlı offset kullanır. Görev listesi `updated_at DESC, id DESC` anahtarına göre ilerler. Her sayfa ayrı güncel işlemde görünürlük uygular.
 
-Gider koleksiyonu bütçe/proje bağını mevcut `budgets` RLS’siyle çözer. Bütçe kapsamına giremeyen aktör bu proje koleksiyonunda 404 alır. Başka bir görünür kapsama ait olmayan bütçe ve eksik bütçe aynı hata sözleşmesini kullanır. Araştırma/mentor yazımları RH-020, öneri/aday keşfi RH-019 ve ek görev/başvuru/finans mutasyonları ilgili ürün modüllerinin komut sözleşmelerinde ele alınır.
+Gider koleksiyonu bütçe/proje bağını mevcut `budgets` RLS’siyle çözer. Bütçe kapsamına giremeyen aktör bu proje koleksiyonunda 404 alır. Başka bir görünür kapsama ait olmayan bütçe ve eksik bütçe aynı hata sözleşmesini kullanır. Araştırma/mentor yazımları RH-020, öneri/aday keşfi RH-019 Paket B’de uygulanır ve ek görev/başvuru/finans mutasyonları ilgili ürün modüllerinin komut sözleşmelerinde ele alınır.
 
 ## İstemci entegrasyonu
 
-Auth etkin Compose overlay kullanıldığında aşağıdaki 29 ürün işlemi kaydolur. Health, metadata, giriş ve öz kimlik sözleşmeleri ayrıca OpenAPI çıktısında yer alır. Korumalı işlemlerde `Authorization: Bearer <access token>` kullanılır. 401 geçersiz, pasif veya süresi geçmiş kimliğe işaret eder. Proje ve alt kaynak RLS sonuçları her istekte yeniden değerlendirilir. [OpenAPI](evidence/RH-013/openapi.json) · [İşlem envanteri](evidence/RH-013/endpoint-inventory.json)
+Aşağıdaki envanter RH-013’ün 29 ürün işlemini belgeler. RH-019 altı ürün işlemi ekler. Güncel toplam 35’tir. Health, metadata, giriş ve öz kimlik sözleşmeleri ayrıca OpenAPI çıktısında yer alır. Korumalı işlemlerde `Authorization: Bearer <access token>` kullanılır. 401 geçersiz, pasif veya süresi geçmiş kimliğe işaret eder. Proje ve alt kaynak RLS sonuçları her istekte yeniden değerlendirilir. [Güncel OpenAPI](evidence/RH-019/openapi.json) · [Güncel işlem envanteri](evidence/RH-019/endpoint-inventory.json)
 
 | Yöntem | `/api/v1` altındaki yol | Çıktı ve kaynak |
 |---|---|---|
@@ -83,3 +83,7 @@ RH-016, `list_opportunities`, `get_opportunity`, proje/üyelik görünümleri ve
 RH-017 mevcut `create_project`, `add_project_member` ve `update_task_status` işlemlerinin yanı sıra proje, üye, kilometre taşı, beceri, görev, iş yükü ve kanonik ilerleme okumalarını bağlar. API envanteri ve oluşturulan sözleşme korunur. [Çalışma alanı projeksiyonları ve yerel yordamlar](PROJECT_WORKSPACE.md)
 
 RH-018 yetkili proje seçimini, kanonik `get_project_budget`, RLS sınırlı `list_project_expenses` ve boş onay gövdeli `approve_expense` işlemlerine bağlar. Kayıtlı ret bir gider durumudur. Kullanıcı yazımı, mevcut yerel onay sözleşmesiyle sınırlıdır. [Bütçe Yönetimi](BUDGET_MANAGEMENT.md)
+
+## Ekip önerileri
+
+RH-019 kişisel rıza/tercih komutlarını ve iki kanonik PostgreSQL puanlama okumasını `AuthenticatedWork` üzerinden açar. Yanıtlar önbelleğe alınmaz. Aday tanıtımı doğrulanmış aday kimliği ve görünür adla sınırlıdır. [HTTP ve yetki sözleşmesi](TEAM_RECOMMENDATION.md#paket-b-http-sözleşmesi)
