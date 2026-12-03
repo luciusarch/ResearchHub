@@ -19,9 +19,8 @@ const budget: Budget = {
   remaining_amount: '42.25', pending_amount: '2000000000079.98', utilization_pct: '57.75',
 }
 const updated = { ...budget, approved_amount: '77.75', remaining_amount: '22.25', pending_amount: '2000000000059.98', utilization_pct: '77.75' }
-const project = { id, title: 'Kurgu araştırma bütçesi', state: 'active', opportunity_id: '8', summary: 'Araştırma',
+const listing = { id, title: 'Kurgu araştırma bütçesi', opportunity_id: '8', summary: 'Araştırma',
   status: 'active', starts_at: date, target_end_at: null, created_at: date }
-const { state: _state, ...listing } = project
 const detail = { ...listing, progress_pct: null, remaining_amount: '42.25', published_avg_score: null }
 const expense: Expense = { id: expenseId, category: 'Kurgu Laboratuvar Donanımı', amount: '20.00', currency: 'TRY',
   status: 'pending', submitted_at: date, decided_at: null }
@@ -112,6 +111,7 @@ test('preserves exact pending totals and computes a bounded approved allocation 
   expect(verifiedBudget({ ...budget, allocated_amount: '3.00', approved_amount: '1.00', remaining_amount: '2.00', utilization_pct: '33.33' }, id).ratio).toBe(3333n)
   expect(() => verifiedBudget({ ...budget, remaining_amount: '22.25' }, id)).toThrow()
   expect(() => verifiedBudget({ ...budget, utilization_pct: '57.76' }, id)).toThrow()
+  expect(() => verifiedBudget({ ...budget, pending_amount: '00.00' }, id)).toThrow()
   expect(() => verifiedExpenses(page([{ ...expense, currency: 'USD' }]), budget)).toThrow()
 })
 

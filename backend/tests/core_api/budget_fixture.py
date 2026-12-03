@@ -75,8 +75,8 @@ def finance_cases(db, actors):
             """), {"actor": owner, "id": rejected})
             case.update(
                 rejected=rejected,
-                self=named_expense(db, budget, owner, "5.00", "Kurgu koordinatörün kendi gideri"),
-                own=named_expense(db, budget, leader, "1.00", "Kurgu proje liderinin gideri"),
+                self=named_expense(db, budget, owner, "5.00", "Kurgu veri aktarımı gideri"),
+                own=named_expense(db, budget, leader, "1.00", "Kurgu ekip depolama gideri"),
                 target=named_expense(db, budget, member, "20.00", "Kurgu saha ölçüm düzeneği"),
             )
         elif key == "precision":

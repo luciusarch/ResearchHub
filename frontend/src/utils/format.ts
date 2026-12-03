@@ -11,7 +11,7 @@ function parts(value: string | null | undefined) {
 }
 
 export function minorUnits(value: string) {
-  return /^\d+\.\d{2}$/.test(value) ? BigInt(value.replace('.', '')) : undefined
+  return /^(?:0|[1-9]\d*)\.\d{2}$/.test(value) ? BigInt(value.replace('.', '')) : undefined
 }
 
 export function formatMoney(value: string | null | undefined, currency: string): string {

@@ -25,3 +25,9 @@ Onaydan önce bağlı fırsatın sahiplik kapsamı, yetkili gider satırı ve b�
 ## E · Gerçek tarayıcı kabul kaynakları
 
 Dört yeni senaryo iki finans grubunda çalışıyor. Önceki 14 Chromium testi korunurken her grubun ayrı API ömrü giriş kotasını koruyor. Veri hazırlama ilk denemede `rh004_opportunity_status` ile kapalı fırsat eklemesini reddetti. Fixture artık fırsatı açık oluşturup aynı hazırlık işleminde kapatıyor. Böylece geçmiş kabulün açık fırsat sayısı korunuyor. Kaynaklar sürümlendi. PostgreSQL, gerçek HTTP, Chromium çıktıları ve görüntüler son başarılı koşudan sonra kaydedilecek.
+
+## E · İnceleme düzeltmeleri ve odaklı doğrulama
+
+Tarayıcı liste senaryosu durum metninde hem seçenek hem rozeti eşleştirdi. Arama gerçek gider listesine sınırlandı. Görsel inceleme yerel Chromium kullanım çubuğunun tema rengine uymadığını gösterdi. Semantik `progress` denetimi tema renkleriyle biçimlendirildi. Kanonik ondalık denetimi başında gereksiz sıfır bulunan metni reddediyor. Sentetik gider kategorileri rol veya talep eden kimliği ima etmeyen başlıklar kullanıyor.
+
+Kısıtlı PostgreSQL üzerinde dört odaklı senaryo geçti. Gerçek iki oturumun aynı bütçe kilidinde beklediği gözlendi. 200 ve 409, bir onay ve bir audit, kalan 12,25 TRY. Gerçek upstream 200’den sonra kayıp yanıt enjeksiyonunda tek POST ve yetkili onaylı satır bulundu. Tüm önceki gruplarla son sürümlü koşu F öncesinde yürütülecek.

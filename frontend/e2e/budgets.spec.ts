@@ -184,6 +184,9 @@ test('discovers authorized budgets, separates exact currencies and paginates sco
   await openCase(page, c.primary)
   const first = await readExpenses(page.request, owner, c.primary, { offset: 0, limit: 12 })
   expect(first).toMatchObject({ has_more: true, next_offset: 12 })
+  for (const item of first.items) {
+    expect(Object.keys(item).sort()).toEqual(['amount', 'category', 'currency', 'decided_at', 'id', 'status', 'submitted_at'])
+  }
   await expect(page.getByText('Bu sayfada 12 gider')).toBeVisible()
   await page.getByRole('heading', { name: 'Gider kayıtları' }).evaluate((heading) => heading.scrollIntoView({ block: 'start' }))
   await photo(page, 'expenses')
@@ -199,7 +202,7 @@ test('discovers authorized budgets, separates exact currencies and paginates sco
   expect(ids).toEqual([...ids].sort((a, b) => BigInt(a) > BigInt(b) ? -1 : 1))
   await page.getByLabel('Gider durumu').selectOption('rejected')
   await expect(page.getByText('Kurgu reddedilen gider', { exact: true })).toBeVisible()
-  await expect(page.getByText('Reddedildi', { exact: true })).toBeVisible()
+  await expect(page.locator('.budget-expenses').getByText('Reddedildi', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /onaya hazırla/ })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Önceki', exact: true })).toBeDisabled()
 
@@ -263,7 +266,9 @@ test('approves by keyboard, verifies commit and refreshed reads, and exercises e
   await page.getByLabel('Gider durumu').selectOption('approved')
   await expect(page.getByText(targetCategory, { exact: true })).toBeVisible()
   const filtered = await readExpenses(page.request, headers, c.primary, { status: 'approved' })
-  expect(filtered.items.find((row) => row.id === c.primary.target)?.decided_at).toBeTruthy()
+  const decision = filtered.items.find((row) => row.id === c.primary.target)?.decided_at
+  expect(decision).toBeTruthy()
+  expect(Date.parse(decision!)).toBe(Date.parse(expense.decided!))
   await photo(page, 'approved', true)
   await page.getByRole('link', { name: 'Proje çalışma alanı' }).click()
   await expect(page.getByRole('link', { name: 'Proje bütçesini görüntüle' })).toHaveAttribute('href', `/budgets/${c.primary.project}`)
@@ -296,6 +301,7 @@ test('approves by keyboard, verifies commit and refreshed reads, and exercises e
   expect(exact.status()).toBe(200)
   expect(await exact.json()).toEqual({ expense_status: 'approved', remaining_amount: '0.00' })
   await expect(amount(page, 'Kalan bütçe')).toHaveText('₺0,00')
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '%100,00')
   expect(databaseBudget(c.exact)).toMatchObject({ approved_amount: '100.00', allocated_amount: '100.00',
     remaining_amount: '0.00', pending_amount: '0.00', utilization_pct: '100.00' })
   expect(databaseExpense(c.exact.target)).toMatchObject({ audit: 1, matched: 1 })
@@ -325,6 +331,7 @@ test('rejects duplicates, nonpending, self approval and actors without scope @bu
     .map((id) => [id, databaseExpense(id)] as const)
   await expectRejection(request, c.primary.baseline, owner, 409)
   await expectRejection(request, c.primary.rejected, owner, 409)
+  expect(databaseExpense(c.primary.self)).toMatchObject({ requester: actors.owner, status: 'pending', audit: 0 })
   await expectRejection(request, c.primary.self, owner, 403)
   await expectRejection(request, c.independent.target, owner, 403)
   await expectRejection(request, '9223372036854775807', owner, 403)
