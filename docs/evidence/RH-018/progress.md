@@ -1,0 +1,11 @@
+# RH-018 · Kontrol noktaları
+
+## A · Finans sözleşmesi ve taban
+
+`main` gerçekten `729fe70a46c3f09db175cd1cfafc81f0ff43a8a5`. Uygulama PR #32 (`4bba91a8ccbb1c00a138b2dda55db8b0a3ac7e90`) ve Windows kapanışı PR #33 birleşmiş. 47099585092 koşusu bu main commit’i için başarılı. RH-017 VERIFIED. Başlangıç envanteri 258 backend, 93 Vitest, 13 Node ve 14 Chromium, toplam 378. [Main CI](https://github.com/luciusarch/ResearchHub/actions/runs/47099585092) · [Önceki Windows kanıtı](../RH-017/windows/README.md)
+
+`/budgets` yetkili proje sayfasından seçim sunacak. `/budgets/:projectId` kanonik bigint kimliğiyle tam bütçe görünümünü ve bağımsız RLS gider koleksiyonunu açacak. 404 için aynı güvenli metin kullanılacak. Gider tablosundan hesap türetilmeyecek. Paralar iki kesirli metin ve BigInt, grafik oranı sınırlı sayısal geometri. Harcamalar kendi bütçe para biriminde.
+
+Yazım, koordinatör rolü ve bağlı fırsatın yetkili sahiplik okuması ile hazırlanacak. Yerel `sp_approve_expense` sahiplik, öz-onay, durum ve kapasiteyi denetler. Kilit sırası fırsat, bütçe, gider. Başarılı, çakışan ve belirsiz sonuçlarda gerçek yetkili geri okuma olacak. Ayrı sentetik ilişkiler önceki 14 browser testinin kapsamını koruyacak. Bütçe kilidini kontrol eden izole gözlem ve gerçek iki HTTP isteği eşzamanlılık kanıtını sağlayacak. [Ürün API](../../CORE_API.md) · [Yetki](../../AUTHORIZATION.md) · [Yordam](../../STORED_PROCEDURES.md)
+
+A sonu. Ekran, yazım, yeni testler ve PostgreSQL kabulü bekliyor.
