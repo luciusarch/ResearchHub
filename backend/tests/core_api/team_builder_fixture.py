@@ -12,7 +12,9 @@ from app.db.session import build_engine
 from app.seed.loader import HEAD
 from core_api.dashboard_fixture import student
 from core_api.runtime_smoke import require
-from integrity.fixtures import add_project
+from integrity.fixtures import add_opportunity, add_project
+from recommendations.conftest import account
+from recommendations.test_scoring import proficiency, required_skills
 
 
 def prepare(state: Path, database: str):
@@ -28,13 +30,21 @@ def prepare(state: Path, database: str):
             require(db.scalar(text("SELECT current_database()")) == database, "Unexpected database.")
             require(db.scalar(text("SELECT version_num FROM public.alembic_version")) == HEAD, "Unexpected revision.")
             actors = {}
-            for role, name in (("leader", "Deniz Tan (Kurgu)"), ("candidate", "Ekin Say (Kurgu)")):
+            for role, name in (("leader", "Deniz Tan (Kurgu)"), ("candidate", "Ekin Say (Kurgu)"),
+                               ("scorer", "Selin Irmak (Kurgu)")):
                 uid, credentials = student(db, f"team-builder-{role}", name)
                 actors[role] = str(uid)
                 data["actors"][f"team_builder_{role}"] = credentials
             project = add_project(db, int(actors["leader"]), capacity=4, state="active")
             db.execute(text("UPDATE public.projects SET title='Kurgu Ekip Önerisi' WHERE id=:id"), {"id": project})
-        data["team_builder"] = {**actors, "project": str(project)}
+            coordinator = account(db, "team-builder-coordinator", "coordinator")
+            opportunity = add_opportunity(db, coordinator, limit=6)
+            db.execute(text("UPDATE public.opportunities SET category='Computing' WHERE id=:id"), {"id": opportunity})
+            scored = add_project(db, int(actors["leader"]), opportunity=opportunity, state="active")
+            db.execute(text("UPDATE public.projects SET title='Kurgu Beceri Eşleştirmesi' WHERE id=:id"), {"id": scored})
+            for skill in required_skills(db, scored, (2, 1, 1)):
+                proficiency(db, int(actors["scorer"]), skill, 3)
+        data["team_builder"] = {**actors, "project": str(project), "scored": str(scored)}
         state.write_text(json.dumps(data), encoding="utf-8")
     finally:
         engine.dispose()

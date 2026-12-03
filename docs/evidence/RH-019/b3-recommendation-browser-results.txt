@@ -1,0 +1,34 @@
+
+Running 4 tests using 1 worker
+
+RH014_A11Y view=login-desktop violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_A11Y view=shell-desktop violations=0 rules=- passes=23 incomplete=1 review=color-contrast
+RH014_BROWSER chromium=156.0.8078.79 login=200 me=200 keyboard=true student_admin=denied logout=true reload=login
+RH014_SECURITY cookies=0 local=0 session=0 indexeddb=0 history_bearer=false
+  ✓  1 e2e/foundation.spec.ts:75:1 › keyboard login, scoped desktop shell, logout and refresh use restricted HTTP (6.3s)
+RH014_AUTH admin_me=200 admin_shell=allowed
+  ✓  2 e2e/foundation.spec.ts:125:1 › current admin identity receives the permitted module shell (1.3s)
+RH014_A11Y view=login-mobile violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_RESPONSIVE width=360 scroll=360 navigation=drawer
+RH014_RESPONSIVE width=390 scroll=390 navigation=drawer
+RH014_RESPONSIVE width=768 scroll=768 navigation=drawer
+RH014_RESPONSIVE width=1024 scroll=1024 navigation=sidebar
+RH014_RESPONSIVE width=1280 scroll=1280 navigation=sidebar
+RH014_RESPONSIVE width=1440 scroll=1440 navigation=sidebar
+RH014_A11Y view=mobile-drawer violations=0 rules=- passes=12 incomplete=0 review=-
+RH014_BROWSER drawer=modal escape=true restore=true backdrop=true route_close=true health_proxy=200 reduced_motion=true compact_login=true
+  ✓  3 e2e/foundation.spec.ts:136:1 › six widths, native focus restoration, navigation and same-origin health (4.4s)
+RH014_SESSION live_inactive_me=401 safe_login_notice=true private_shell=cleared
+  ✓  4 e2e/foundation.spec.ts:198:1 › a real backend 401 on current identity clears the private browser session (1.5s)
+
+  4 passed (15.4s)
+
+
+Running 2 tests using 1 worker
+
+RH019_CONSENT preferences_only=false version=1 duplicate=noop withdrawn=excluded post_withdrawal_edit=excluded regrant=eligible events=granted,withdrawn,granted atomic=true sessions=isolated
+  ✓  1 e2e/team-builder.spec.ts:104:1 › explicit consent, withdrawal and regrant agree across isolated sessions and private history (7.2s)
+RH019_RECOMMENDATION sql_http_ui=78.25 parts=41.25,16.00,15.00,6.00 scope=404 limits=1,50 invalid=422 withdrawn=excluded manual_membership=200 audit=1 member=excluded cache=isolated
+  ✓  2 e2e/team-builder.spec.ts:203:1 › SQL, HTTP and UI agree on recommendations and membership remains a separate decision (4.6s)
+
+  2 passed (13.4s)

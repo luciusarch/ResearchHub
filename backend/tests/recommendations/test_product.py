@@ -8,9 +8,10 @@ from app.auth.runtime import RuntimeIdentityError, initialize
 from app.benchmark.dataset import migrate
 from app.core.config import Settings
 from app.main import create_app
-from integrity.fixtures import add_member, add_project, execute
+from integrity.fixtures import LATER, add_member, add_project, execute
 from .test_consent import events, rejects
-from .test_scoring import linked_project, proficiency, required_skills
+from .conftest import actor
+from .test_scoring import linked_project, proficiency, required_skills, score
 
 PROFILE = "/api/v1/team-builder/profile"
 PREFERENCES = "/api/v1/team-builder/preferences"
@@ -259,3 +260,50 @@ def test_fresh_startup_rejects_invalid_context_routine(recommendation_db, runtim
     with pytest.raises(RuntimeError, match="Required restricted PostgreSQL authentication connections unavailable"):
         with TestClient(create_app(runtime_settings)):
             pytest.fail("Restricted startup accepted an invalid context routine")
+
+
+def test_context_matches_canonical_gaps_at_threshold_and_full_coverage(recommendation_db, runtime_settings):
+    db = recommendation_db
+    people = db.people
+    with db.owner.connect() as connection:
+        migrate(connection, "0026_team_builder_context")
+    with db.owner.begin() as connection:
+        first, second = required_skills(connection, people.project, (2, 1))
+        add_member(connection, people.project, people.other, ended=LATER)
+        add_member(connection, people.project, people.outsider)
+        proficiency(connection, people.other, first, 5)
+        proficiency(connection, people.leader, first, 2)
+        proficiency(connection, people.leader, second, 3)
+        proficiency(connection, people.candidate, first, 3)
+
+    app = create_app(runtime_settings)
+    with TestClient(app) as client:
+        def headers(user):
+            return {"Authorization": "Bearer " + app.state.tokens.issue(user)}
+
+        context_path = f"/api/v1/projects/{people.project}/recommendation-context"
+        no_candidates = client.get(context_path, headers=headers(people.leader)).json()
+        assert client.get(rankings(people.project), headers=headers(people.leader)).json() == {"items": []}
+        assert (no_candidates["capacity"], no_candidates["active_members"], no_candidates["remaining_capacity"]) == (4, 2, 2)
+        assert [skill["qualified_active_members"] for skill in no_candidates["required_skills"]] == ["0", "1"]
+        assert [skill["gap"] for skill in no_candidates["required_skills"]] == [2, 0]
+        assert client.post(CONSENT, json={"version": 1}, headers=headers(people.candidate)).status_code == 200
+
+        def compare(total, gaps):
+            context = client.get(context_path, headers=headers(people.leader)).json()
+            item, = client.get(rankings(people.project), headers=headers(people.leader)).json()["items"]
+            with db.app.begin() as connection:
+                actor(connection, people.leader)
+                canonical = score(connection, people.project, people.candidate)
+            assert context["total_gap"] == item["explanation"]["total_gap"] == str(canonical.total_gap) == str(total)
+            assert [skill["gap"] for skill in context["required_skills"]] == gaps
+            assert item["explanation"]["matched_skills"] == canonical.matched_skills
+
+        compare(2, [2, 0])
+        with db.owner.begin() as connection:
+            proficiency(connection, people.leader, first, 3)
+        compare(1, [1, 0])
+        with db.owner.begin() as connection:
+            proficiency(connection, people.outsider, first, 4)
+        compare(0, [0, 0])
+    print("RH019_CONTEXT slots=2,1 threshold=3 history=excluded gaps=2,1,0 canonical_http=agree")
