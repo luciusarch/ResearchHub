@@ -26,3 +26,5 @@ RH-017 bağımsız Windows kabulü 13 sözleşme ve 14 gerçek Chromium testini 
 Bütçe Yönetimi kanonik proje finansını ve yetkili giderleri kullanır. `RH018_ACCEPTANCE=1` mevcut gerçek tarayıcı kabulüne finans işlem sınamalarını ekler. [Akışlar](../docs/BUDGET_MANAGEMENT.md) · [Windows](../docs/evidence/RH-018-windows.md)
 
 RH-018 bağımsız Windows kabulü: 13 Node, 18 Chromium. [Özgün kanıt](../docs/evidence/RH-018/windows/README.md)
+
+RH-019 Windows kabulü: 15 özgün Node, 20 Chromium; dört ek doğrulayıcı regresyonu. [Kanıt](../docs/evidence/RH-019/windows/README.md)

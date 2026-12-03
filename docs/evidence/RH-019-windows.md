@@ -77,8 +77,25 @@ try {
     Check 'RH-017 browser evidence'
     $validation += @(node frontend/scripts/budget-evidence.mjs $evidence --with-team-builder)
     Check 'RH-018 browser evidence'
-    $validation += @(node frontend/scripts/team-builder-evidence.mjs $evidence)
-    Check 'RH-019 browser evidence'
+    # The pinned application commit predates the cross-platform parser fix.
+    $validator = Join-Path $checkout 'frontend/scripts/team-builder-evidence.mjs'
+    $fixed = Join-Path $checkout 'frontend/scripts/team-builder-evidence-windows-temp.mjs'
+    if (Test-Path $fixed) { throw 'Temporary validator already exists' }
+    $source = [IO.File]::ReadAllText($validator)
+    $old = @'
+assert.equal((teamGroup.match(/✓[^\r\n]*e2e\/team-builder\.spec\.ts:/g) || []).length, 2)
+'@
+    $new = @'
+// Playwright uses a checkmark and slash on Linux, and ok and backslash on Windows.
+const successfulTeamTests = [...teamGroup.matchAll(/^[ \t]*(?:\u2713|ok)[ \t]+([12])[ \t]+e2e[\\/]team-builder\.spec\.ts:\d+:\d+[^\r\n]*$/gm)]
+assert.deepEqual(successfulTeamTests.map(m => Number(m[1])).sort(), [1, 2], 'Two distinct Team Builder successes required')
+'@
+    if (-not $source.Contains($old)) { throw 'Unexpected pinned validator' }
+    [IO.File]::WriteAllText($fixed, $source.Replace($old, $new), $utf8)
+    try {
+        $validation += @(node $fixed $evidence)
+        Check 'RH-019 browser evidence'
+    } finally { Remove-Item -LiteralPath $fixed }
     [IO.File]::WriteAllLines((Join-Path $evidence 'browser-validation.txt'), [string[]]$validation, $utf8)
     if ((Get-Content -Raw -Encoding utf8 (Join-Path $evidence 'commit.txt')).Trim() -ne $commit) {
         throw 'Unexpected evidence commit'
@@ -115,3 +132,7 @@ Remove-Item -LiteralPath $evidence, $bundle -Recurse
 ```
 
 Beklenen koşu 15 Node testi ve 20 Chromium testidir. Arşiv, bloktaki yedi özgün metin dosyasını ve üç RH-019 PNG’yi içerir. Test süreleri ve PostgreSQL oturum kimlikleri koşuya göre değişebilir. Windows kabulü, ZIP içeriği, commit, dosya boyutu ve SHA-256 değeri bağımsız koşudan sonra doğrulanınca kayda alınır.
+
+## Gerçekleşen kabul ve doğrulayıcı uyumluluğu
+
+Sabit uygulama commit’i üzerinde 15 Node ve 20 Chromium testi geçti. Yukarıdaki geçici parser uyarlaması, özgün Windows çıktısını değiştirmez; kalıcı düzeltme kapanış dalında test edilir. Dört yeni doğrulayıcı testi ayrı kapanış regresyonudur. [Windows kanıtı](RH-019/windows/README.md)
