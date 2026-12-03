@@ -9,3 +9,7 @@
 Yazım, koordinatör rolü ve bağlı fırsatın yetkili sahiplik okuması ile hazırlanacak. Yerel `sp_approve_expense` sahiplik, öz-onay, durum ve kapasiteyi denetler. Kilit sırası fırsat, bütçe, gider. Başarılı, çakışan ve belirsiz sonuçlarda gerçek yetkili geri okuma olacak. Ayrı sentetik ilişkiler önceki 14 browser testinin kapsamını koruyacak. Bütçe kilidini kontrol eden izole gözlem ve gerçek iki HTTP isteği eşzamanlılık kanıtını sağlayacak. [Ürün API](../../CORE_API.md) · [Yetki](../../AUTHORIZATION.md) · [Yordam](../../STORED_PROCEDURES.md)
 
 A sonu. Ekran, yazım, yeni testler ve PostgreSQL kabulü bekliyor.
+
+## B · Bütçe Yönetimi ve yetkili okumalar
+
+Kanonik proje kimliği, tembel rotalar, sayfalı proje seçimi, gerçek bütçe özeti ve sunucu gider filtreleri eklendi. BigInt tutarlılık denetimi tahsis, onay, kalan ve kullanım oranını doğruluyor. Bekleyen toplam ayrı gösteriliyor. Sıfır tahsis ve erişilemeyen proje durumları ayrıldı. Dashboard ve yetkili çalışma alanından bağlantılar eklendi. TypeScript ve `git diff --check` geçti. Yerel onay ve geri okuma C kapsamında.

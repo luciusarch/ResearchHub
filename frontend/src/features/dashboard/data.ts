@@ -3,6 +3,7 @@ import { ApiError } from '../../api/http'
 import type { ApiSchemas } from '../../api/generated'
 import type { OperationInput, OperationResult } from '../../api/operations'
 import { privateQuery } from '../../api/queries'
+import { minorUnits } from '../../utils/format'
 import type { Session } from '../../auth/session'
 
 export type Dashboard = ApiSchemas['Dashboard']
@@ -11,10 +12,6 @@ export type ProjectStatus = keyof Dashboard['visible_projects_by_status']
 type DashboardOperation = 'get_dashboard_summary' | 'list_opportunities' | 'get_project'
 
 export type ReadSnapshot<T> = { kind: 'ready'; value: T } | { kind: 'denied' | 'invalid' }
-
-export function minorUnits(value: string) {
-  return /^\d+\.\d{2}$/.test(value) ? BigInt(value.replace('.', '')) : undefined
-}
 
 export function verifySummary(summary: Dashboard) {
   const counts = [summary.visible_active_project_count, summary.visible_open_task_count, summary.open_opportunity_count]

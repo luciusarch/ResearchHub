@@ -10,6 +10,10 @@ function parts(value: string | null | undefined) {
   return match ? { negative: match[1] === '-', integer: BigInt(match[2]), fraction: match[3] } : undefined
 }
 
+export function minorUnits(value: string) {
+  return /^\d+\.\d{2}$/.test(value) ? BigInt(value.replace('.', '')) : undefined
+}
+
 export function formatMoney(value: string | null | undefined, currency: string): string {
   const exact = parts(value)
   if (!exact || !/^[A-Z]{3}$/.test(currency)) return empty

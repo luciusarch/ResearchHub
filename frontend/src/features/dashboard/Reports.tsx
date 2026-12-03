@@ -1,7 +1,8 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import { Link } from 'react-router-dom'
 import { Badge, Card, DataState } from '../../components/ui/surfaces'
-import { formatCount, formatMoney } from '../../utils/format'
-import { minorUnits, type Dashboard, type Finance, type ProjectStatus } from './data'
+import { formatCount, formatMoney, minorUnits } from '../../utils/format'
+import type { Dashboard, Finance, ProjectStatus } from './data'
 
 const statuses: readonly { code: ProjectStatus; label: string }[] = [
   { code: 'planning', label: 'Planlanıyor' },
@@ -91,6 +92,7 @@ export function BudgetReport({ budgets, selected, choose }: {
         </tr>)}</tbody>
       </table>
       <p className="dashboard-detail dashboard-budget-note">Bekleyen giderler ayrı gösterilir.</p>
+      <Link to="/budgets">Bütçe Yönetimine git</Link>
     </> : <DataState state="empty" message="Görüntülenebilir bütçe yok." />}
   </Card>
 }

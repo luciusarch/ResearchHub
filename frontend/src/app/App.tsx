@@ -25,7 +25,8 @@ function Protected() {
 const OpportunityCenter = lazy(() => import('../features/opportunities/OpportunityCenter'))
 const ApplicationCenter = lazy(() => import('../features/applications/ApplicationCenter'))
 const ProjectCenter = lazy(() => import('../features/workspace/ProjectCenter'))
-const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter }
+const BudgetCenter = lazy(() => import('../features/budgets/BudgetCenter'))
+const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter, budgets: BudgetCenter }
 
 function Workflow({ kind }: { kind: keyof typeof workflowViews }) {
   const { session, state } = useAuthentication()
@@ -80,6 +81,8 @@ export function App() {
       <Route path={paths.applicationDetail} element={<Workflow kind="applications" />} />
       <Route path={navigation.projects.path} element={<Workflow kind="projects" />} />
       <Route path={paths.projectDetail} element={<Workflow kind="projects" />} />
+      <Route path={navigation.budgets.path} element={<Workflow kind="budgets" />} />
+      <Route path={paths.budgetDetail} element={<Workflow kind="budgets" />} />
       {routeList.filter(({ phase }) => phase).map((route) => <Route key={route.path} path={route.path} element={<Module route={route} />} />)}
     </Route>
     <Route path="*" element={<Unknown />} />
