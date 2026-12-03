@@ -1,0 +1,4 @@
+Türetilmiş gözlemler. Kaynak browser-results.txt
+RH018_INSUFFICIENT http=409 amount=60.00 remaining=42.25 status=pending audit_delta=0
+RH018_DUPLICATE http=409 audit_delta=0 metadata_unchanged=true
+RH018_NONPENDING rejected=409 audit_delta=0

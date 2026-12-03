@@ -1,0 +1,8 @@
+Türetilmiş gözlemler. Kaynak browser-results.txt
+RH018_BUDGET project_filter=200 title_match=true authorized_report=200 missing_distinct=true
+RH018_CURRENCY primary=TRY separate=USD fx=false
+RH018_PRECISION pending=2000000000079.98 remaining=42.25 ratio=57.75
+RH018_ZERO currency=USD allocated=0.00 utilization=0.00 chart=absent
+RH018_EMPTY currency=USD allocated=250.00 pending=0.00 rows=0
+RH018_EXPENSE_PAGE first=12 next_offset=12 second=5 unique=17 ordered=true status=rejected reset=true
+RH018_SCOPE coordinator_rows=17 leader_rows=1 canonical_equal=true member_budget=404 member_expenses=404

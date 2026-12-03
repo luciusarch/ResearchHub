@@ -22,3 +22,5 @@ Fırsat ve Başvuru Merkezleri doğrulanmış oturumda çalışır. `RH016_ACCEP
 Proje çalışma alanı için `npm run test` bileşen sınamalarını, `RH017_ACCEPTANCE=1` kısıtlı Compose ile yerel akışları kapsar. [Çalışma alanı sözleşmesi](../docs/PROJECT_WORKSPACE.md) · [Windows](../docs/evidence/RH-017-windows.md)
 
 RH-017 bağımsız Windows kabulü 13 sözleşme ve 14 gerçek Chromium testini kapsar. [Özgün kanıt](../docs/evidence/RH-017/windows/README.md)
+
+Bütçe Yönetimi kanonik proje finansını ve yetkili giderleri kullanır. `RH018_ACCEPTANCE=1` mevcut gerçek tarayıcı kabulüne finans işlem sınamalarını ekler. [Akışlar](../docs/BUDGET_MANAGEMENT.md) · [Windows](../docs/evidence/RH-018-windows.md)

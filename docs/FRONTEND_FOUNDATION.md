@@ -44,3 +44,5 @@ RH-015 ana paneli ayrı yüklenen rota parçasıdır. QueryClient paylaşılır.
 RH-016, dört korumalı liste ve ayrıntı rotasında ortak nesil anahtarları, tembel yükleme, güvenli kayıt geri dönüşü ve yazım sonucu mutabakatını kullanır. [Sözleşme](OPPORTUNITIES_APPLICATIONS.md)
 
 RH-017 çalışma alanı aynı tembel rota yüklemesini ve oturum nesli sınırını kullanır. Yalnız ilgili proje, görev ve Dashboard anahtarları yenilenir. Yazımlar istemci tarafından otomatik tekrarlanmaz. Eski hesaptan kalan sonuç, yeni hesapta durum veya navigasyon değiştiremez. [Çalışma alanı](PROJECT_WORKSPACE.md)
+
+RH-018 tembel `/budgets` ve kanonik proje ayrıntı rotasını ekler. Oturum nesli, yetkili sahiplik, gerçek commit geri okuması ve kesin BigInt tutarlar korunur. [Bütçe Yönetimi](BUDGET_MANAGEMENT.md)

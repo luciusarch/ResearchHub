@@ -81,3 +81,5 @@ RH-015 dashboard okuması `get_dashboard_summary`, yayımlanan kapsamda üç `li
 RH-016, `list_opportunities`, `get_opportunity`, proje/üyelik görünümleri ve başvuru okuma/yazma işlemlerini bağlar. Gönderim gövdesi boş ve proje kimliği kanonik. Yayın görünümündeki NULL alanlar korunur, yerel CALL yetki ve işlemi belirler. [Ürün akışı](OPPORTUNITIES_APPLICATIONS.md)
 
 RH-017 mevcut `create_project`, `add_project_member` ve `update_task_status` işlemlerinin yanı sıra proje, üye, kilometre taşı, beceri, görev, iş yükü ve kanonik ilerleme okumalarını bağlar. API envanteri ve oluşturulan sözleşme korunur. [Çalışma alanı projeksiyonları ve yerel yordamlar](PROJECT_WORKSPACE.md)
+
+RH-018 yetkili proje seçimini, kanonik `get_project_budget`, RLS sınırlı `list_project_expenses` ve boş onay gövdeli `approve_expense` işlemlerine bağlar. Kayıtlı ret bir gider durumudur. Kullanıcı yazımı, mevcut yerel onay sözleşmesiyle sınırlıdır. [Bütçe Yönetimi](BUDGET_MANAGEMENT.md)

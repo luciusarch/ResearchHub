@@ -1,0 +1,4 @@
+Türetilmiş gözlemler. Kaynak browser-results.txt
+RH018_SELF_APPROVAL http=403 status=pending audit_delta=0
+RH018_AUTHZ leader=403 member=403 advisor=403 unrelated_coordinator=403 admin=403 missing=403 unauthorized_reads=404 audit_delta=0
+RH018_INDEPENDENT http=403 status=pending audit_delta=0 balance_unchanged=true

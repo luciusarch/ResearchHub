@@ -31,3 +31,9 @@ Dört yeni senaryo iki finans grubunda çalışıyor. Önceki 14 Chromium testi 
 Tarayıcı liste senaryosu durum metninde hem seçenek hem rozeti eşleştirdi. Arama gerçek gider listesine sınırlandı. Görsel inceleme yerel Chromium kullanım çubuğunun tema rengine uymadığını gösterdi. Semantik `progress` denetimi tema renkleriyle biçimlendirildi. Kanonik ondalık denetimi başında gereksiz sıfır bulunan metni reddediyor. Sentetik gider kategorileri rol veya talep eden kimliği ima etmeyen başlıklar kullanıyor.
 
 Kısıtlı PostgreSQL üzerinde dört odaklı senaryo geçti. Gerçek iki oturumun aynı bütçe kilidinde beklediği gözlendi. 200 ve 409, bir onay ve bir audit, kalan 12,25 TRY. Gerçek upstream 200’den sonra kayıp yanıt enjeksiyonunda tek POST ve yetkili onaylı satır bulundu. Tüm önceki gruplarla son sürümlü koşu F öncesinde yürütülecek.
+
+## F · Regresyon, özgün kanıt ve teslim
+
+Uygulama ve Windows kabul kaynağı `f65d722385a6d2a43cc6e7a1e795d76a68b6f52c`. Son koşuda önceki 14 ve yeni dört Chromium testi, 61 bütçe gözlemi ve 11 özgün PNG doğrulandı. Görünen kullanım çubuğu tema rengi ve arşivli görüntü ile kontrol edildi. Dört kabul doğrulayıcısı geçti. RH-017 doğrulayıcısının bağımsız kullanım biçimi önceki kanıtlar üzerinde tekrar denetlendi.
+
+Toplam 401 benzersiz test. PostgreSQL 18.6 üzerinde 258, Vitest 112, OpenAPI Node 13, Chromium 18. Python sözdizimi, TypeScript ve Vite, Compose yapılandırması, Alembic başı ve drift, kısıtlı katalog, üç servis ve belge bağlantıları geçti. Ekran görüntüleri özgün baytlarıyla korundu ve incelendi. Teslim farkı belge ve kanıt. RH-018 TESTED, bağımsız Windows kabulü açık. [Kabul raporu](../RH-018.md) · [Test envanteri](test-summary.txt) · [Windows](../RH-018-windows.md)

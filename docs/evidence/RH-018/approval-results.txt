@@ -1,0 +1,7 @@
+Türetilmiş gözlemler. Kaynak browser-results.txt
+RH018_APPROVAL http=200 procedure=sp_approve_expense amount=20.00 currency=TRY keyboard=true
+RH018_DATABASE status=approved decided_by_match=true decided_at_present=true audit_delta=1 audit_timestamp_match=true
+RH018_BALANCE allocated=100.00 before_approved=57.75 after_approved=77.75 before_remaining=42.25 after_remaining=22.25 before_pending=26.00 after_pending=6.00
+RH018_READBACK response=22.25 database=22.25 http=22.25 ui=22.25 approved_filter=true
+RH018_DASHBOARD try_remaining_delta=-20.00 usd_unchanged=true workspace_remaining=22.25
+RH018_EXACT_BALANCE http=200 amount=42.25 remaining=0.00 utilization=100.00 pending=0.00 audit_delta=1

@@ -1,0 +1,3 @@
+Türetilmiş gözlemler. Kaynak browser-results.txt
+RH018_A11Y view=summary violations=0 passes=20 incomplete=-
+RH018_A11Y view=confirmation violations=0 passes=20 incomplete=-
