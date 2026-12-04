@@ -2,7 +2,7 @@
 
 ## Mimari ve kapsam
 
-Tüm ürün yolları `/api/v1` altında, kimlik doğrulaması etkin çalışma modunda kaydolur. Doğrulanmış bearer subject ve güncel aktif hesap, RH-012’nin işlem yerel aktör bağıyla aynı kısıtlı `rh_app` bağlantısında kullanılır. Beş yazma yolu PostgreSQL `CALL` ile çalışır. Yanıt modeli açık işlem içinde doğrulanır ve başarı cevabı bağımlılık işlemi commit ettikten sonra gönderilir. Audit olayı prosedürün işlemine aittir. Katalog sözleşmesi `0022_authentication_access`. [Yetki](AUTHORIZATION.md) · [Prosedürler](STORED_PROCEDURES.md) · [Raporlar](DATABASE_VIEWS.md)
+Tüm ürün yolları `/api/v1` altında, kimlik doğrulaması etkin çalışma modunda kaydolur. Doğrulanmış bearer subject ve güncel aktif hesap, RH-012’nin işlem yerel aktör bağıyla aynı kısıtlı `rh_app` bağlantısında kullanılır. On bir yazma yolu PostgreSQL `CALL` ile çalışır. Yanıt modeli açık işlem içinde doğrulanır ve başarı cevabı bağımlılık işlemi commit ettikten sonra gönderilir. Audit olayı prosedürün işlemine aittir. Güncel katalog sözleşmesi `0030_library_runtime_contract`. [Yetki](AUTHORIZATION.md) · [Prosedürler](STORED_PROCEDURES.md) · [Raporlar](DATABASE_VIEWS.md)
 
 | Ürün alanı | Yollar ve PostgreSQL sınırı |
 |---|---|
@@ -13,7 +13,7 @@ Tüm ürün yolları `/api/v1` altında, kimlik doğrulaması etkin çalışma m
 | Başvuru | Liste/detay ve proje üzerinden gönderim. Taslak değerlendirme alanları projeksiyon dışında. |
 | Finans | Kanonik bütçe özeti ve yetkili bütçe üzerinden görünen gider satırları. Onay yerel prosedür. |
 | Rapor | İlerleme, ekip yükü, başarı, dashboard. Tam kanonik toplamlar ile görünür detay sayaçları ayrı. |
-| Araştırma ve mentor | Kaynak listesi, danışman yükü ve öz görüşmeler. Dış URL’ler yalnız veri olarak döner. |
+| Araştırma ve mentor | Sürümlü kaynak ve danışman yazımları, güncel atamalar, tamamlanmış geri bildirim ve kanonik danışman yükü. Dış URL’ler yalnız veri olarak döner. |
 | Beceri ve mahremiyet | Beceri kataloğu, öz beceri, maskeli ilişkili öğrenci profili, yönetici audit metadata. |
 
 Ürün JSON kimlikleri kanonik onluk bigint dizgileridir. `auth/me` önceki sözleşmesini korur. Parasal alanlar kesirli sayısal metindir. Liste zarfları `items`, `has_more`, `next_offset` ve `next_cursor` taşır. Diğer listeler 25 varsayılan, en fazla 100 satır ve sınırlı offset kullanır. Görev listesi `updated_at DESC, id DESC` anahtarına göre ilerler. Her sayfa ayrı güncel işlemde görünürlük uygular.
@@ -22,7 +22,7 @@ Gider koleksiyonu bütçe/proje bağını mevcut `budgets` RLS’siyle çözer. 
 
 ## İstemci entegrasyonu
 
-Aşağıdaki envanter RH-013’ün 29 ürün işlemini belgeler. RH-019 altı ürün işlemi ekler. Güncel toplam 35’tir. Health, metadata, giriş ve öz kimlik sözleşmeleri ayrıca OpenAPI çıktısında yer alır. Korumalı işlemlerde `Authorization: Bearer <access token>` kullanılır. 401 geçersiz, pasif veya süresi geçmiş kimliğe işaret eder. Proje ve alt kaynak RLS sonuçları her istekte yeniden değerlendirilir. [Güncel OpenAPI](evidence/RH-019/openapi.json) · [Güncel işlem envanteri](evidence/RH-019/endpoint-inventory.json)
+Aşağıdaki tablo RH-013’ün 29 ürün işlemini belgeler. RH-019 yedi, RH-020 dört okuma ve altı yazım olmak üzere on ürün işlemi ekler. Güncel toplam 46 ürün işlemi, giriş ve öz kimlik dahil 48 üretilen istemci işlemi ve sağlık ile metadata dahil 51 OpenAPI işlemidir. Korumalı işlemlerde `Authorization: Bearer <access token>` kullanılır. 401 geçersiz, pasif veya süresi geçmiş kimliğe işaret eder. Proje ve alt kaynak RLS sonuçları her istekte yeniden değerlendirilir. [Güncel OpenAPI](evidence/RH-020/openapi.json) · [Güncel işlem envanteri](evidence/RH-020/endpoint-inventory.json) · [RH-020 uçları](LIBRARY_MENTOR.md)
 
 | Yöntem | `/api/v1` altındaki yol | Çıktı ve kaynak |
 |---|---|---|

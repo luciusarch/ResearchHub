@@ -1,0 +1,59 @@
+0030_library_runtime_contract (head)
+No new upgrade operations detected.
+PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+version_num
+0030_library_runtime_contract
+force_rls_tables
+20
+policies
+91
+indexes
+33
+business_procedures
+11
+reporting_views
+9
+canonical_business_functions
+8
+managed_roles
+10
+protected_consent_tables
+1
+Live export matches committed artifacts byte for byte.
+
+> researchhub-web@0.1.0 contract:check
+> node scripts/api-contract.mjs --check
+
+RH020_API operations=48 products=46 auth=2 protected=47 drift=0
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs
+
+✔ the committed LF contract passes without a rewrite (43.542565ms)
+✔ RH-020 adds ten operations and preserves the original operations and schemas (5.177787ms)
+✔ the equivalent CRLF contract passes and preserves CRLF bytes (44.758752ms)
+✔ rejects field drift in a CRLF checkout without rewriting it (44.213472ms)
+✔ rejects type drift in a CRLF checkout without rewriting it (40.817425ms)
+✔ rejects enum drift in a CRLF checkout without rewriting it (52.524577ms)
+✔ rejects missing operation drift in a CRLF checkout without rewriting it (44.395419ms)
+✔ rejects operation metadata drift in a CRLF checkout without rewriting it (35.231576ms)
+✔ rejects trailing content drift in a CRLF checkout without rewriting it (37.260924ms)
+✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion (148.462704ms)
+✔ rejects a source inventory mismatch even with an exact generated contract (36.440701ms)
+✔ explicit generation still emits the committed canonical LF bytes (39.920351ms)
+✔ emits the finite sparse status dictionary type and runtime metadata (40.663239ms)
+✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object (71.778234ms)
+✔ accepts current and historical browser revisions (4.431975ms)
+✔ rejects wrong revision, schema drift and changed catalog values (1.393117ms)
+✔ RH-019 accepts the original Windows browser archive without changing its bytes (43.617231ms)
+✔ RH-019 accepts original Linux browser evidence (38.633961ms)
+✔ RH-019 rejects missing, duplicate and wrong-spec success records (120.906044ms)
+✔ RH-019 rejects failed or skipped runs and changed canonical score (118.437838ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 782.978341

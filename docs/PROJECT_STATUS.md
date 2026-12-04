@@ -38,6 +38,6 @@ RH-018 **VERIFIED**. PostgreSQL 18.6 ve Chromium ile yerel gider onayı, tam ve 
 
 RH-019 **VERIFIED**. PostgreSQL 18.6, iki kısıtlı LOGIN, FastAPI ve Chromium ile açık rıza, kanonik 78,25 puanı, elle üyelik audit’i ve oturum yalıtımı doğrulandı. Bulutta 435 benzersiz test, Windows’ta 15 Node ve 20 Chromium geçti. Dört yeni doğrulayıcı testi ile 439 benzersiz envanter. Uygulama PR #36 ve main CI başarılı. Kapanış CI yayın kapısıdır; RH-024 akademik bağımlılığı korunur. [Bulut kabulü](evidence/RH-019.md) · [Windows doğrulaması](evidence/RH-019/windows/README.md)
 
-RH-020 **IN_PROGRESS**. L1, aktif proje liderine kaynak ekleme ve sürümlü düzenleme komutları sağlar. L2, atanmış danışmana dört görüşme komutu ve proje katılımcılarına tamamlanmış geri bildirim sorgusu ekler. Yetki, eşzamanlı yazım ve atomik audit PostgreSQL 18.6 üzerinde doğrulandı. HTTP ve tarayıcı bütünleşmesi sonraki aşamadadır. RH-024 bağımlılığı korunur. [Kütüphane ve danışman sözleşmesi](LIBRARY_MENTOR.md) · [L1 ve L2 kanıtı](evidence/RH-020/progress.md)
+RH-020 **IN_PROGRESS**. L1 ve L2 PostgreSQL komutları, L3 altında dört kimlik doğrulamalı okuma ve altı yazımla sunulur. Kütüphane, danışman ve tamamlanmış geri bildirim kapsamı kısıtlı HTTP akışıyla doğrulandı. Arayüz ve tarayıcı bütünleşmesi sonraki aşamadadır. RH-024 bağımlılığı korunur. [Kütüphane ve danışman sözleşmesi](LIBRARY_MENTOR.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.

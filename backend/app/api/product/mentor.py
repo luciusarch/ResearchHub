@@ -61,9 +61,12 @@ def assigned_projects(work: AuthenticatedWork, query: Paging) -> Page[AssignedMe
     return offset_page(work, AssignedMentorProject, """
         SELECT p.id AS project_id, p.title, p.status
         FROM public.project_advisors AS a JOIN public.projects AS p ON p.id=a.project_id
-        WHERE :advisor AND a.advisor_id=:actor AND a.ended_at IS NULL
+        WHERE a.advisor_id=:actor AND a.ended_at IS NULL AND EXISTS (
+            SELECT FROM public.user_roles AS ur JOIN public.roles AS r ON r.id=ur.role_id
+            WHERE ur.user_id=:actor AND r.code='advisor'
+        )
         ORDER BY p.id
-    """, query, advisor="advisor" in work.identity.roles, actor=work.identity.id)
+    """, query, actor=work.identity.id)
 
 
 @router.get("/mentor/managed-sessions", operation_id="list_managed_mentor_sessions")

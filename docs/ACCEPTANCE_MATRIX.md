@@ -42,3 +42,5 @@ RH-019 Paket A, AC-08’e iki yerel öneri işlevi ve AC-09’a rıza, etkin lid
 RH-020 L1, AC-03/04 için proje kapsamlı DOI tekilliği ve kayıp güncelleme korumasını, AC-06/09 için kısıtlı LOGIN üzerinden iki yerel CALL ve atomik audit davranışını sınadı. AC-07 ve AC-10 için RH-020 ürün kabulü sonraki aşamalardadır. [L1 kanıtı](evidence/RH-020/progress.md)
 
 RH-020 L2, AC-03/04/06/09 için atama ve planlama yarışlarını, dört yerel CALL ile tamamlanmış geri bildirim kapsamını sınadı. AC-07 için kanonik danışman iş yükünün geçişlere tepkisi PostgreSQL üzerinde doğrulandı. HTTP ve arayüz kabulü sonraki aşamadadır. [L2 kanıtı](evidence/RH-020/progress.md)
+
+RH-020 L3, AC-03/06/09 için sürümlü kaynak ve danışman komutlarını, yetkili geri bildirim sorgusunu ve kısıtlı FastAPI başlangıcını HTTP üzerinden sınadı. AC-10 için tarayıcı kabulü sonraki aşamadadır. [L3 kanıtı](evidence/RH-020/progress.md)

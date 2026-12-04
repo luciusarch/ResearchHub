@@ -75,11 +75,12 @@ def test_0027_round_trip_preserves_business_library_consent_and_session_history(
                     SELECT DISTINCT session_version, changed_at FROM public.mentor_sessions
                 """).all() == [(1, None)]
             db.rollback()
+        migrate(db, "head")
         config = Config(str(ALEMBIC))
         config.attributes["connection"] = db
         command.check(config)
     print(f"RH020_L2_MIGRATION previous={PREVIOUS} head={HEAD} round_trip=ok sessions={len(old_sessions)} "
-          "business_audit=5 resource_audit=2 consent=2 drift=0")
+          "business_audit=5 resource_audit=2 consent=2 latest_head_drift=0")
 
 
 def test_downgrade_fails_closed_when_mentor_audit_exists(mentor):
@@ -87,11 +88,12 @@ def test_downgrade_fails_closed_when_mentor_audit_exists(mentor):
         runtime_actor(db, mentor.advisor)
         execute(db, SCHEDULE, project=mentor.project, time=FUTURE).one()
     with mentor.owner.connect() as db:
+        installed_head = revision(db)
         previous = db.exec_driver_sql(AUDIT).all()
         db.rollback()
         with expect_error("P0001"):
             migrate(db, PREVIOUS, downgrade=True)
-        assert revision(db) == HEAD
+        assert revision(db) == installed_head
         assert db.exec_driver_sql(AUDIT).all() == previous
         assert db.exec_driver_sql("""
             SELECT count(*) FROM pg_trigger

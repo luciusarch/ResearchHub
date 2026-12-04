@@ -67,3 +67,17 @@ L2 tabanı `c29bc5480f09e834bb1fb3ca44ce03560ba91747`. PostgreSQL 18.6 atılabil
 ## L3.2 · Danışman API’si
 
 Altı odaklı kontrol, PostgreSQL 18.6 ve gerçek kısıtlı LOGIN’lerle dört yerel CALL, eski sürüm ve terminal durum reddi, güncel atama keşfi, eski token ile atama kaybı, tamamlanmış geri bildirim ve iki rollback durumunu doğruladı. Eski planlanmış ve iptal edilmiş geri bildirim proje sorgusunda gizli kaldı. L3.2 veritabanı değişikliği getirmedi. Canlı OpenAPI envanteri 46 ürün işlemi ve 51 toplam işlem gösterdi. [L3.2 test çıktısı](l32-api-results.txt)
+
+## L3.3 · Sözleşme ve kısıtlı HTTP başlangıcı
+
+PostgreSQL 18.6 üzerinde `0030_library_runtime_contract` head ve Alembic şema denetimi geçti. Migrasyon, L3.1’deki sürüm okuma izninin kısıtlı başlangıçta zorunlu olduğunu işaretleyen katalog açıklaması ekler. Katalog 20 FORCE RLS alan tablosu, 91 public politika, 33 indeks, 11 yordam, dokuz görünüm, sekiz kanonik fonksiyon, 10 yönetilen rol ve bir özel FORCE RLS rıza tablosu gösterdi.
+
+Canlı OpenAPI ve işlem envanteri kayıtlı dosyalarla birebir eşleşti. Önceki 41 işlemin, ortak şemaların ve güvenlik şemasının tamamı aynı kaldı. Dört okuma ve altı yazım eklendi. Toplamlar 46 ürün, 48 üretilmiş istemci ve 51 OpenAPI işlemidir. 20 Node testi ile oluşturulan TypeScript istemcisinin tip denetimi geçti. [Sözleşme ve katalog çıktısı](l33-contract-and-catalog.txt)
+
+Son odaklı koşuda 31 test geçti. Buna dahil 17 başlangıç testinde 15 uygunsuz katalog değişikliği başlatmayı engelledi ve son revizyon dahil sekiz desteklenen başlangıç sözleşmesi çalıştı. Önceki öneri sınırı, puanlama yordamları tamamlanmadan `0023` ara revizyonunu desteklemez.
+
+Yeni Uvicorn süreci loopback TCP üzerinden gerçek `rh_app` ve `rh_credential_reader` LOGIN’leriyle açıldı. Liveness, readiness, login ve auth/me `200` döndürdü. Sürümlü kaynak okuması, kaynak oluşturma ve düzenleme, atanmış proje keşfi, planlama ve tamamlama, tamamlanmış geri bildirim ve `401/403/404` reddi görüldü. Başlangıç çıktısında kimlik bilgileri ve token değerleri tutulmadı. [Odaklı PostgreSQL, başlangıç ve TCP testleri](l33-focused-results.txt)
+
+Seçilmiş API, yetkilendirme, kimlik doğrulama, kütüphane, danışman, audit, şema ve öneri paketlerinde 194 test geçti. Bu koşu, odaklı koşudaki testleri de içerir. Her iki pytest koşusunda mevcut Starlette TestClient/httpx kullanım dışı bırakma uyarısı görüldü. Belge doğrulaması ve `git diff --check` geçti.
+
+Geliştirme veritabanı `0026_team_builder_context` revizyonunda kaldı. Tam tarayıcı kabulü ve tam regresyon kapanışı sonraki aşamadadır. RH-020 **IN_PROGRESS** ve RH-024 bağımlılığı korunur.

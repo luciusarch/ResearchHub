@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from app.api.product import mentor
 from app.benchmark.dataset import migrate
-from integrity.fixtures import add_advisor, add_project, add_user, execute
+from integrity.fixtures import add_advisor, add_member, add_project, add_user, execute
 from .test_work import headers
 
 
@@ -134,6 +134,16 @@ def test_project_feedback_hides_legacy_drafts_and_cancelled_content(mentor_http)
     own = fx.client.get("/api/v1/mentor/sessions", headers=fx.advisor).json()["items"]
     assert {item["status"] for item in own} == {"scheduled", "cancelled"}
     assert {item["feedback"] for item in own} == {"Synthetic legacy draft"}
+
+
+def test_current_project_membership_cannot_replace_revoked_advisor_role(mentor_http):
+    fx = mentor_http
+    with fx.api.db.begin() as db:
+        add_member(db, fx.project, fx.advisor_id)
+        execute(db, "DELETE FROM public.user_roles WHERE user_id=:advisor", advisor=fx.advisor_id)
+    assert fx.client.get(fx.root, headers=fx.advisor).status_code == 200
+    assert fx.client.get("/api/v1/mentor/assigned-projects", headers=fx.advisor).json()["items"] == []
+    assert fx.client.post(fx.root + "/mentor-sessions", headers=fx.advisor, json=START).status_code == 403
 
 
 @pytest.mark.parametrize("failure, status", [("audit", 422), ("response", 500)])

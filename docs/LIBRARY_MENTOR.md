@@ -1,6 +1,6 @@
 # RH-020 · Araştırma Kütüphanesi ve Danışman Merkezi
 
-RH-020 **IN_PROGRESS**. L1 araştırma kaynağı yazımlarını, L2 danışman görüşmesi yazımlarını ve tamamlanmış geri bildirim sorgusunu kapsar. HTTP ve arayüz bütünleşmesi sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [L1 ve L2 kanıtı](evidence/RH-020/progress.md)
+RH-020 **IN_PROGRESS**. L1 araştırma kaynağı yazımlarını, L2 danışman görüşmesi yazımlarını ve tamamlanmış geri bildirim sorgusunu, L3 bu işlevlerin kimlik doğrulamalı HTTP sözleşmesini kapsar. Arayüz bütünleşmesi sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
 
 ## L1 komutları
 
@@ -86,3 +86,9 @@ Kimlik ve sürüm değerleri pozitif ondalık metindir. Başlık, DOI, URL ve no
 | GET `/projects/{project_id}/mentor-feedback` | Sayfalı tamamlanmış geri bildirim. Satırda yalnız `session_id`, `scheduled_at`, `feedback`. |
 
 Zaman girdileri açık saat dilimi içeren RFC 3339 biçimindedir. L2’nin atama ve proje kuralları geçerlidir. Sayfalama varsayılan 25, en çok 100 satırdır. Yetkisiz geri bildirim okuması `404`, kapsam dışı yazım `403`, eski sürüm ve terminal yazımı `409` döndürür. Mevcut danışman listesi ve kanonik iş yükü sözleşmeleri korunur.
+
+## L3.3 sözleşme ve kısıtlı başlangıç
+
+`0030_library_runtime_contract` sürümlü kaynak okuma izninin güncel kısıtlı başlangıç için zorunlu olduğunu PostgreSQL katalog açıklamasında işaretler. Başlangıç, kurulu her RH-020 yordamının imzasını, sahibini, `SECURITY DEFINER` özelliğini, sabit arama yolunu, satır güvenliğini ve yürütme izinlerini doğrular. Hem `rh_app` hem de `rh_credential_reader` için ham yazım izinlerini reddeder. Eski revizyonların kendi rutin ve izin sözleşmeleri geçerliliğini korur. L3 HTTP doğrulaması yeni revizyonu kullanır.
+
+Altı yeni yazım 64 KiB istek sınırını ve mevcut işlem yerel aktör bağını kullanır. İşlem başarı yanıtı doğrulandıktan sonra commit edilir ve otomatik tekrar yapılmaz. Eski yönetici audit uç noktası beş RH-013 olay tipini sunmaya devam eder. Yeni audit olayları PostgreSQL’de atomik olarak saklanır. [OpenAPI](evidence/RH-020/openapi.json) · [İşlem envanteri](evidence/RH-020/endpoint-inventory.json)
