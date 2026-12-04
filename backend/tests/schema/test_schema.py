@@ -11,7 +11,7 @@ from app.db import models
 from app.db.session import Base
 from .conftest import migration_config
 
-HEAD = "0026_team_builder_context"
+HEAD = "0027_library_resource_commands"
 RH003_HEAD = "0008_currency_codes"
 BOOTSTRAP = "0001_bootstrap"
 DOMAIN_TABLES = set("""
@@ -126,7 +126,9 @@ def assert_model_catalog(connection):
             if expected.name == "id":
                 assert actual["identity"]["always"] is True
             else:
-                assert "identity" not in actual and actual["default"] is None
+                assert "identity" not in actual
+                default = str(expected.server_default.arg) if expected.server_default else None
+                assert actual["default"] == default
 
     command.check(migration_config(connection))
     assert_check_and_index_definitions(connection)

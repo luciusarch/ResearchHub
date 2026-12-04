@@ -90,6 +90,7 @@ class ResearchResource(Base):
     url: Mapped[str | None] = mapped_column(sa.Text())
     notes: Mapped[str | None] = mapped_column(sa.Text())
     created_by: Mapped[int] = mapped_column(sa.BigInteger())
+    edit_version: Mapped[int] = mapped_column(sa.BigInteger(), server_default=sa.text("1"))
 
     __table_args__ = (
         sa.ForeignKeyConstraint(

@@ -1,4 +1,4 @@
-import { browserRevision } from './browser-schema.mjs'
+import { assertTeamBuilderRevision, browserRevision } from './browser-schema.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -15,7 +15,7 @@ if (mode.endsWith('--with-team-builder')) groups.push(2)
 assert.deepEqual([...output.matchAll(/^\s+(\d+) passed \(/gm)].map((match) => Number(match[1])), groups)
 assert.doesNotMatch(output, /^\s+\d+ (failed|skipped|flaky|did not run)\b/m)
 const revision = browserRevision(read('revision.txt'))
-if (mode.endsWith('--with-team-builder')) assert.equal(revision, '0026_team_builder_context')
+if (mode.endsWith('--with-team-builder')) assertTeamBuilderRevision(revision)
 assert.equal(read('services.txt').trim(), 'backend healthy\ndb healthy\nfrontend healthy')
 assert.match(read('catalog.txt'), /^PostgreSQL 18\.6\b/m)
 

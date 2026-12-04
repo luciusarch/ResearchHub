@@ -223,6 +223,7 @@ E-posta ve DOI tekilliği `lower(btrim(değer))` ifadesini kullanır. Uçlardaki
 | `url` | `text` | Evet | — |
 | `notes` | `text` | Evet | — |
 | `created_by` | `bigint` | Hayır | — |
+| `edit_version` | `bigint` | Hayır | 1 (RH-020 L1) |
 
 - CHECK `ck_research_resources_doi_nonblank`. DOI verildiyse boş veya yalnız U+0020 boşluk içeremez.
 - CHECK `ck_research_resources_locator`. DOI veya kırpılınca boş kalmayan URL gerekir.
@@ -230,6 +231,7 @@ E-posta ve DOI tekilliği `lower(btrim(değer))` ifadesini kullanır. Uçlardaki
 - `fk_research_resources_project_id_projects`. `FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT`.
 - `pk_research_resources`. `PRIMARY KEY (id)`.
 - Tekil ifade indeksi `ux_research_resources_project_doi_normalized`. `(project_id, lower(btrim(doi)))`.
+- RH-020 L1 kaynak kimliğini, proje kimliğini, oluşturucuyu ve özgün DOI değerini korur. Başarılı düzenleme `edit_version` değerini bir artırır. [Komut sözleşmesi](LIBRARY_MENTOR.md)
 
 ## `mentor_sessions`
 

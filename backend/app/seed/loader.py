@@ -15,13 +15,19 @@ from app.db.session import Base
 from app.seed.dataset import GENERATOR_VERSION, TABLES as SEED_TABLE_ORDER, Dataset
 from app.seed.validation import distributions, validate_invariants
 
-HEAD = "0026_team_builder_context"
+HEAD = "0027_library_resource_commands"
 REGRESSION_REVISION = "0014_business_functions"
 LOCAL_HOSTS = {"db", "localhost", "127.0.0.1", "::1"}
 TARGET_NAME = re.compile(r"researchhub_seed_[a-z0-9_]+")
 # The generator order also represents business dependencies outside the FK
 # graph. For example, an application requires an existing active leader.
 TABLES = tuple(Base.metadata.tables[name] for name in SEED_TABLE_ORDER)
+# Database-managed edit counters are outside the historical business fingerprint.
+SEED_COLUMNS = {
+    table.name: tuple(column for column in table.columns
+                      if (table.name, column.name) != ("research_resources", "edit_version"))
+    for table in TABLES
+}
 LOCK_LIST = ", ".join(f'public."{table.name}"' for table in sorted(TABLES, key=lambda t: t.name))
 
 
@@ -75,7 +81,7 @@ def fingerprint(rows):
         raise SeedError("The dataset must describe all 20 domain tables.")
     canonical = {}
     for table in TABLES:
-        names = list(table.columns.keys())
+        names = [column.name for column in SEED_COLUMNS[table.name]]
         allowed_names = set(names)
         keys = tuple(table.primary_key.columns.keys())
         records = rows[table.name]
@@ -172,7 +178,7 @@ def _snapshot(connection, expected_counts, *, allow_empty=False):
             continue
         observed = [
             dict(row) for row in connection.execute(
-                sa.select(table).order_by(*table.primary_key.columns)
+                sa.select(*SEED_COLUMNS[table.name]).order_by(*table.primary_key.columns)
             ).mappings()
         ]
         database_rows[table.name] = observed

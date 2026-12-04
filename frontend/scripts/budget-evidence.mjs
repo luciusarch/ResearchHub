@@ -1,4 +1,4 @@
-import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
+import { assertTeamBuilderRevision, browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -13,7 +13,7 @@ const groups = mode ? [7, 3, 4, 2, 2, 2] : [7, 3, 4, 2, 2]
 assert.deepEqual([...output.matchAll(/^\s+(\d+) passed \(/gm)].map((match) => Number(match[1])), groups)
 assert.doesNotMatch(output, /^\s+\d+ (failed|skipped|flaky|did not run)\b/m)
 const revision = browserRevision(read('revision.txt'))
-if (mode) assert.equal(revision, '0026_team_builder_context')
+if (mode) assertTeamBuilderRevision(revision)
 assert.deepEqual(read('services.txt').trim().split('\n').sort(), ['backend healthy', 'db healthy', 'frontend healthy'])
 checkBrowserCatalog(read('catalog.txt'), revision)
 

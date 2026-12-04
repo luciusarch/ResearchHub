@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
+import { assertTeamBuilderRevision, browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 
 const directory = process.argv[2]
 assert.ok(directory, 'Usage: node frontend/scripts/team-builder-evidence.mjs <evidence-directory>')
 const read = (name) => readFileSync(join(directory, name), 'utf8')
 
 const revision = browserRevision(read('revision.txt'))
-assert.equal(revision, '0026_team_builder_context')
+assertTeamBuilderRevision(revision)
 checkBrowserCatalog(read('catalog.txt'), revision)
 const services = read('services.txt').trim().split(/\r?\n/).sort()
 assert.deepEqual(services, ['backend healthy', 'db healthy', 'frontend healthy'])

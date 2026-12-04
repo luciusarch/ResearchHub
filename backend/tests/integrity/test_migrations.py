@@ -7,7 +7,7 @@ from .fixtures import (
     execute, expect_error,
 )
 
-HEAD = "0026_team_builder_context"
+HEAD = "0027_library_resource_commands"
 
 
 def native_objects(connection):

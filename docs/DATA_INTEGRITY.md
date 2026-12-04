@@ -74,3 +74,7 @@ Yazılabilir bir CTE’de bağlı çocuk işlenmeden önce doğrulama için gere
 3. Bütçeyi doğru para birimiyle açın. Masrafı pending kaydedin, sonra farklı aktörle karar verin. Onay toplamının tahsis içinde kalmasını sağlayın. Düzeltmede onaylı satırı iptal edip ayrı istek oluşturun.
 4. Sentetik başvuru için gerçek yükleme anını içeren açık fırsat penceresi kullanın. Sabit sentetik `submitted_at` değeri aynı pencereye düşmeli ve kabul anından ileri olmamalı. Tarihsel senaryoda önce bu koşullarla geçerli başvuru yapın, sonra fırsatı kapatıp geçişleri uygulayın. Kabul kuralı sistem saati ile sınandığından tekrar üretilebilir yükleme aralığı veri setiyle birlikte belgelenmelidir.
 5. RH-006 prosedürleri kilit sırasına uyar, beklenen eski durumu sınar ve işlemi çağırana bırakır. `sp_update_task_status` done’a girerken `completed_at` yazar, yeniden açarken temizler, arşivlenen tamamlanma geçmişini korur. Aktör ve denetim olayı komut katmanında belirlenir. [Planlanan SQL sözleşmeleri](SQL_OBJECTS_PLAN.md)
+
+## RH-020 L1 kaynak yazımları
+
+Kaynak ekleme ve düzenleme, mevcut ekip kilit sırasını izler. Beklenen düzenleme sürümü kaynak satırı kilitliyken karşılaştırılır. Eski sürüm `P2001` ve `rh020_stale_resource`, değişmez kimlik yazımı `P2001` ve `rh020_resource_identity`, aynı projedeki normalize DOI çakışması `23505` ve `ux_research_resources_project_doi_normalized` döndürür. Kaynak ve audit yazımı aynı işlemde tamamlanır. [Komutlar ve kabul kanıtı](LIBRARY_MENTOR.md)
