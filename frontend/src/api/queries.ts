@@ -21,17 +21,25 @@ export function privateMutation<K extends WriteOperation>(session: Session, gene
   }
 }
 
+const analyticsOperations = ['get_analytics_summary', 'list_analytics_projects'] as const
+
+export function invalidateAnalytics(client: QueryClient, generation: number) {
+  return Promise.all(analyticsOperations.map((operation) =>
+    client.invalidateQueries({ queryKey: namespace(generation, operation) })))
+}
+
 const invalidations = {
   task: ['get_task', 'list_project_tasks', 'get_project', 'get_project_progress', 'list_project_workload', 'get_dashboard_summary'],
   expense: ['list_project_expenses', 'get_project_budget', 'get_project', 'get_dashboard_summary'],
 } as const satisfies Record<string, ReadOperation[]>
 
 export async function invalidateAfterWrite(client: QueryClient, generation: number, entity: keyof typeof invalidations, projectId?: string) {
-  await Promise.all(invalidations[entity].map((operation) => client.invalidateQueries({
+  const keys = invalidations[entity].map((operation) => client.invalidateQueries({
     queryKey: projectId && operation !== 'get_dashboard_summary' && operation !== 'get_task'
       ? [...namespace(generation, operation), { path: { project_id: projectId } }]
       : namespace(generation, operation),
-  })))
+  }))
+  await Promise.all([...keys, invalidateAnalytics(client, generation)])
 }
 
 export async function invalidateApplication(client: QueryClient, generation: number, projectId: string, applicationId: string) {
@@ -46,7 +54,7 @@ export async function invalidateApplication(client: QueryClient, generation: num
     client.invalidateQueries({ queryKey: [...namespace(generation, 'get_project'), projectMatch] }),
     client.invalidateQueries({ queryKey: [...namespace(generation, 'get_project_success'), projectMatch] }),
   ]
-  await Promise.all(entries)
+  await Promise.all([...entries, invalidateAnalytics(client, generation)])
 }
 
 export async function invalidateWorkspace(
@@ -63,6 +71,7 @@ export async function invalidateWorkspace(
   if (change === 'member') keys.push(projectKey('list_project_members'))
   if (change === 'task' && taskId) keys.push([...namespace(generation, 'get_task'), { path: { task_id: taskId } }])
   await Promise.all([
+    invalidateAnalytics(client, generation),
     ...keys.map((queryKey) => client.invalidateQueries({ queryKey })),
     ...(change === 'task' ? [client.invalidateQueries({ queryKey: projectKey('list_project_tasks'), refetchType: 'none' })] : []),
   ])

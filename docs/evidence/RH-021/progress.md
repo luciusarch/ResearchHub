@@ -11,3 +11,11 @@ PostgreSQL 18.6 üzerinde izole test veritabanında dokuz test geçti. Alembic `
 ## A2.1 · Özet ve proje koleksiyonu
 
 Üç odaklı Vitest testi, korumalı özet, sunucu oranları, ayrı para birimleri, büyük tutar, boş raporlar ve sunucu ofsetini doğruladı. İlk koşuda durum etiketi hem seçenek hem grafik metninde bulundu. Test grafik açıklamasındaki terime daraltıldı. TypeScript ve Vite üretim derlemesi geçti. [Özgün çıktı](a21.txt)
+
+## A2.2 · Doğrudan proje ve iş yükü
+
+Korumalı proje bağlantısı, ekip ve danışman sayfaları, büyük ondalık kimlikler, erişilebilir ilerleme değerleri, geçici hata, kapsam kaybı, proje ve oturum yalıtımı ile yazım sonrası analitik yenilemesi taklit HTTP kullanan odaklı Vitest koşusunda sınandı. Önceki Mentor Merkezi, uygulama rotaları ve API istemcisi denetimleri de aynı koşuya dahil edildi. [Vitest, TypeScript ve Vite](a22.txt) · [Node sözleşme testleri](a22-node.txt)
+
+A1 API ve PostgreSQL sözleşmesi korunur. Gerçek PostgreSQL üzerinden Chromium kabulü A3 kapsamındadır. RH-021 **IN_PROGRESS**, RH-024 bağımlılığı korunur.
+
+Son koşuda dokuzu analitik olmak üzere 63 Vitest testi geçti. TypeScript, Vite 7.3.8 üretim derlemesi, 26 Node testi ve OpenAPI fark denetimi geçti. Bir ara koşuda ekip üyesi sorgusuna yanlış bölümden başvurulması iki testi durdurdu. Başvuru kendi bileşenine alındı ve odaklı koşu tekrar geçti. [Ara koşu hatası](a22-initial.txt)

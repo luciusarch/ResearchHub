@@ -5,3 +5,7 @@
 .analytics-projects { list-style: none; padding: 0; display: grid; gap: 12px; overflow-wrap: anywhere; }
 .analytics-projects a, .analytics a { color: #19459d; text-decoration: underline; }
 .analytics-chart { width: 100%; min-width: 0; height: 200px; }
+.analytics-comparison { list-style: none; padding: 0; display: grid; gap: 8px; overflow-wrap: anywhere; }
+.analytics-comparison meter { display: block; width: 100%; accent-color: #0b6b62; }
+.analytics-table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+.analytics-table th, .analytics-table td { text-align: left; padding: 6px; border-bottom: 1px solid #dbe5ef; }

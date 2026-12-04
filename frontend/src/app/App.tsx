@@ -94,6 +94,7 @@ export function App() {
       <Route path={navigation.mentors.path} element={<Workflow kind="mentors" />} />
       <Route path={paths.mentorDetail} element={<Workflow kind="mentors" />} />
       <Route path={navigation.analytics.path} element={<Workflow kind="analytics" />} />
+      <Route path={paths.analyticsDetail} element={<Workflow kind="analytics" />} />
       {routeList.filter(({ phase }) => phase).map((route) => <Route key={route.path} path={route.path} element={<Module route={route} />} />)}
     </Route>
     <Route path="*" element={<Unknown />} />

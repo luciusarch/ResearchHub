@@ -1,54 +1,24 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts'
-import type { ApiSchemas } from '../../api/generated'
 import { Button, FormField, Input } from '../../components/ui/controls'
 import { Alert, Card, PageHeader } from '../../components/ui/surfaces'
-import { formatMoney, formatPercent } from '../../utils/format'
+import { parseId } from '../../utils/identifier'
+import { NotFound } from '../../pages/Foundation'
+import { AnalyticsDetail, MentorWorkload } from './AnalyticsDetail'
+import { available, Stale } from './readState'
+import { FinanceValues, ProjectValues, rate, unavailable, type ProjectReport } from './values'
 import { Pagination, ReadState, useOffsets } from '../opportunities/controls'
 import { PAGE_SIZE, pageNext, searchValue, workflowRead, type WorkflowSession } from '../opportunities/data'
 import { projectLabels } from '../workspace/data'
 import '../opportunities/workflow.css'
 import './analytics.css'
 
-export const unavailable = 'Yetkili rapor bulunamadı'
-export const rate = (value: string | null) => value === null ? 'Veri yok' : formatPercent(value)
-export type ProjectReport = ApiSchemas['AnalyticsProject']
-
-export function FinanceValues({ report, currency }: {
-  report: Pick<ProjectReport, 'allocated_amount' | 'approved_amount' | 'pending_amount' | 'remaining_amount'>; currency: string
-}) {
-  const item = (name: string, value: string | null) => <div><dt>{name}</dt><dd>{value === null ? unavailable : formatMoney(value, currency)}</dd></div>
-  return <dl className="analytics-values">
-    {item('Tahsis', report.allocated_amount)}
-    {item('Onaylanan gider', report.approved_amount)}
-    {item('Bekleyen gider', report.pending_amount)}
-    {item('Kalan bakiye', report.remaining_amount)}
-  </dl>
-}
-
-export function ProjectValues({ report }: { report: ProjectReport }) {
-  return <>
-    <p>{projectLabels[report.status]}</p>
-    <p>Görev ilerlemesi {report.progress_pct === null ? unavailable : rate(report.progress_pct)}
-      {report.eligible_count !== null && <> · {report.done_count} / {report.eligible_count} görev</>}</p>
-    {report.application_count === null ? <p>Başarı · {unavailable}</p> : <>
-      <p>{report.accepted_count} kabul / {report.application_count} başvuru</p>
-      <p>{report.published_avg_score === null ? 'Değerlendirme yayımlanmamış' : 'Yayımlanmış değerlendirme puanı ' + report.published_avg_score}</p>
-    </>}
-    {report.currency === null ? <p>Finans · {unavailable}</p> : <>
-      <h4>{report.currency}</h4>
-      <FinanceValues report={report} currency={report.currency} />
-      {report.allocated_amount === '0.00' ? <p>Tahsis sıfır</p> : report.utilization_pct !== null && <p>Bütçe kullanımı {rate(report.utilization_pct)}</p>}
-    </>}
-  </>
-}
-
 function Overview({ auth }: { auth: WorkflowSession }) {
   const query = useQuery(workflowRead(auth, 'get_analytics_summary', {}))
-  const summary = query.data?.kind === 'ready' ? query.data.value : undefined
-  if (!summary) return <Card><ReadState kind={query.isError ? 'error' : query.data?.kind}
+  const summary = available(query)
+  if (!summary) return <Card><ReadState kind={query.isError ? 'error' : query.data?.kind === 'ready' ? undefined : query.data?.kind}
     missing={unavailable} retry={() => void query.refetch()} /></Card>
   const status = (Object.keys(projectLabels) as Array<keyof typeof projectLabels>)
     .map((key) => ({ label: projectLabels[key], count: summary.projects_by_status[key] ?? 0 }))
@@ -56,7 +26,7 @@ function Overview({ auth }: { auth: WorkflowSession }) {
     <Card className="workflow-card">
       <div className="workflow-actions"><h2>Tüm yetkili projeler</h2>
         <Button variant="outline" disabled={query.isFetching} onClick={() => void query.refetch()}>Özeti yenile</Button></div>
-      {query.isError && <Alert>Özet güncellenemedi. Son doğrulanan değerler gösteriliyor.</Alert>}
+      <Stale query={query} />
       <dl className="analytics-values">
         <div><dt>Yetkili projeler</dt><dd>{summary.project_count}</dd></div>
         <div><dt>Genel görev ilerlemesi</dt><dd>{rate(summary.progress_pct)} · {summary.done_count} / {summary.eligible_count} görev</dd></div>
@@ -70,7 +40,7 @@ function Overview({ auth }: { auth: WorkflowSession }) {
       {summary.project_count > 0 ? <>
         <div aria-hidden="true" className="analytics-chart">
           <ResponsiveContainer width="100%" height={200}>
-            <BarChart data={status}><XAxis dataKey="label" /><YAxis allowDecimals={false} />
+            <BarChart data={status} accessibilityLayer={false}><XAxis dataKey="label" /><YAxis allowDecimals={false} />
               <Bar dataKey="count" fill="#2563EB" isAnimationActive={false} /></BarChart>
           </ResponsiveContainer>
         </div>
@@ -94,7 +64,7 @@ function Projects({ auth }: { auth: WorkflowSession }) {
   const [status, setStatus] = useState<ProjectReport['status']>()
   const [invalid, setInvalid] = useState(false)
   const query = useQuery(workflowRead(auth, 'list_analytics_projects', { query: { q, status, limit: PAGE_SIZE, offset: paging.offset } }))
-  const page = query.data?.kind === 'ready' ? query.data.value : undefined
+  const page = available(query)
   return <Card className="workflow-card">
     <h2>Proje raporları</h2>
     <form aria-label="Proje filtreleri" className="workflow-actions" onSubmit={(event) => {
@@ -120,24 +90,48 @@ function Projects({ auth }: { auth: WorkflowSession }) {
     </form>
     {invalid && <Alert>Arama metnini kontrol edin.</Alert>}
     {page ? <>
-      {query.isError && <Alert>Proje listesi güncellenemedi. Son doğrulanan değerler gösteriliyor.</Alert>}
+      <Stale query={query} />
       <p>Gösterilen proje sayısı {page.items.length}</p>
+      <PageComparison items={page.items} />
       {page.items.length === 0 && <p>Veri yok</p>}
       <ul className="analytics-projects">{page.items.map((report) => <li key={report.id}>
-        <h3><Link to={'/projects/' + report.id}>{report.title}</Link></h3>
+        <h3><Link to={'/analytics/' + report.id}>{report.title}</Link></h3>
         <ProjectValues report={report} />
       </li>)}</ul>
       <Pagination count={page.items.length} noun="proje" hasMore={page.has_more}
         next={pageNext(page, paging.offset)} paging={paging} disabled={query.isFetching} />
-    </> : <ReadState kind={query.isError ? 'error' : query.data?.kind} missing={unavailable}
+    </> : <ReadState kind={query.isError ? 'error' : query.data?.kind === 'ready' ? undefined : query.data?.kind} missing={unavailable}
       retry={() => void query.refetch()} />}
   </Card>
 }
 
+function PageComparison({ items }: { items: ProjectReport[] }) {
+  const values = items.flatMap((item) => {
+    const percent = item.progress_pct
+    if (percent === null || !/^\d{1,3}\.\d{2}$/.test(percent) || Number(percent) > 100) return []
+    return [{ id: item.id, title: item.title, label: rate(percent), value: Number(percent) }]
+  })
+  return <section aria-label="Bu sayfadaki proje ilerlemeleri">
+    <h3>Bu sayfadaki proje ilerlemeleri</h3>
+    {values.length === 0 ? <p>Veri yok</p> : <ul className="analytics-comparison">{values.map((row) => <li key={row.id}>
+      <span>{row.title} · {row.label}</span>
+      <meter min={0} max={100} value={row.value} aria-label={row.title + ' ilerlemesi'} aria-valuetext={row.label} />
+    </li>)}</ul>}
+  </section>
+}
+
 export default function AnalyticsCenter(auth: WorkflowSession) {
+  const { projectId } = useParams()
+  const { pathname } = useLocation()
+  const id = parseId(projectId)
+  if (projectId !== undefined && (!id || pathname !== '/analytics/' + id)) return <NotFound href="/analytics" />
+  const mentor = auth.identity.roles.includes('advisor') || auth.identity.roles.includes('coordinator')
   return <div className="workflow analytics">
-    <PageHeader title="Analitik ve Başarı Raporları" />
-    <Overview auth={auth} />
-    <Projects auth={auth} />
+    {id ? <AnalyticsDetail key={id} auth={auth} id={id} /> : <>
+      <PageHeader title="Analitik ve Başarı Raporları" />
+      <Overview auth={auth} />
+      <Projects auth={auth} />
+      {mentor && <MentorWorkload auth={auth} />}
+    </>}
   </div>
 }

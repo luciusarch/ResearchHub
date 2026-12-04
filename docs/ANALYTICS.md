@@ -17,3 +17,9 @@ Bütçe ve başarı satırları etkin lider ya da yetkili koordinatör ilişkisi
 ## A2.1 · Analitik özeti
 
 `/analytics` oturum açıldıktan sonra sunucunun genel oranlarını, pay ve paydaları, rapor kapsamını ve para birimlerine ayrılmış finansı gösterir. Proje listesi kendi arama, durum ve sayfalama durumuna sahiptir. Durum grafiğinin değerleri metin olarak da sunulur.
+
+## A2.2 · Proje ve iş yükü
+
+`/analytics/:projectId` önce yetkili proje bağlamını doğrular. Ardından ilerleme, başarı, bütçe ve ekip iş yükünü mevcut kapsamlı uçlardan okur. Doğrudan bağlantı proje koleksiyonunu taramaz. Ekip yükündeki kullanıcılar, yetkili üye sayfasında ad bulunduğunda adla, diğer durumlarda tam kimlikle gösterilir. Koordinatör ve danışmanlara sunucu kapsamındaki sayfalı danışman yükü sunulur.
+
+Görev, başvuru, gider ve danışman yazımı sonrasında mevcut sorgu yenileme mekanizması analitik özetini ve koleksiyonunu da günceller. Oturum, proje ve sayfa değişiklikleri veriyi ayrı anahtarlarda tutar. `503` yanıtında son doğrulanmış değer ekranda açık uyarıyla kalabilir. Yetki veya yanıt doğrulaması kaybında ilgili veri gösterimden kaldırılır. Bu görünümdeki ilerleme karşılaştırması yalnız açık sayfanın anlık değerlerini içerir ve her çubuğun metin karşılığı vardır.

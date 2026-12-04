@@ -39,6 +39,7 @@ export const paths = {
   budgetDetail: '/budgets/:projectId',
   libraryDetail: '/library/:projectId',
   mentorDetail: '/mentors/:projectId',
+  analyticsDetail: '/analytics/:projectId',
   opportunityDetail: '/opportunities/:opportunityId',
   applicationDetail: '/applications/:applicationId',
 }
@@ -48,8 +49,8 @@ export function canVisit(route: RouteItem, roles: readonly Role[]) {
 }
 
 export function matchNavigation(pathname: string) {
-  const detail = /^\/(projects|opportunities|applications|budgets|library|mentors|team-builder)\/([^/]+)$/.exec(pathname)
+  const detail = /^\/(projects|opportunities|applications|budgets|library|mentors|analytics|team-builder)\/([^/]+)$/.exec(pathname)
   if (detail?.[1] === 'team-builder' && parseId(detail[2])) return navigation.team
-  if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications' | 'budgets' | 'library' | 'mentors']
+  if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications' | 'budgets' | 'library' | 'mentors' | 'analytics']
   return routeList.find(({ path }) => path === pathname)
 }
