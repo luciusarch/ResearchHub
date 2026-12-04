@@ -1,0 +1,15 @@
+# RH-021 · Yetkili Analitik
+
+Proje kapsamı `projects` satır güvenliğinden gelir. İlerleme, başarı ve bütçe yalnız mevcut güvenlik bariyerli görünümlerin döndürdüğü satırlardan okunur. Öğrenci, lider, danışman, koordinatör ve değerlendirici ilişkileri mevcut politikalara tabidir. Yönetici rolü tek başına rapor erişimi sağlamaz.
+
+- Durum toplamları görünür projeleri sayar. İlerleme kapsamı bulunan raporlar üzerinden tamamlanan görev toplamı uygun görev toplamına bölünür ve yüzde iki ondalığa yuvarlanır. Payda sıfırsa sonuç boştur.
+- Kabul oranı yetkili başarı raporlarındaki kabul edilen başvuruların tüm başvurulara oranıdır. Başvuru yoksa yüzde boştur. Yayımlanmış not önce başvuru içinde, sonra proje içinde eşit ağırlıkla ortalanır. Projeler arasında not ortalaması üretilmez.
+- Bütçe toplamları yalnız yetkili rapor satırlarından ve her para birimi için ayrı hesaplanır. Bekleyen gider onaylanan giderden ayrıdır. Tüm tutarlar ondalık metindir.
+- Proje listesi başlık ve durum filtresiyle kimliğe göre sayfalanır. Rapor alanlarındaki boş değer, sayısal sıfırdan ayrılır. Kapsam sayaçları rapor satırı bulunan proje sayısını gösterir.
+
+## API
+
+- `GET /api/v1/analytics/summary` tüm yetkili projelerin anlık toplamlarını ve ilerleme, başarı, finans raporu kapsamlarını tek PostgreSQL sorgusunda döndürür. Başvuru sayısı kabul oranının paydasıdır. Durum sözlüğünde yalnız mevcut gruplar yer alır.
+- `GET /api/v1/analytics/projects` için `q` en çok 120 karakter, `limit` 1–100 ve `offset` 0–10000 aralığındadır. `status` proje durumlarıyla sınırlıdır. Proje kimlikleri ondalık metin, tutarlar iki ondalık haneli metindir.
+
+Bütçe ve başarı satırları etkin lider ya da yetkili koordinatör ilişkisine göre kanonik görünümlerden gelir. Birden fazla rolün etkisi mevcut politikalarla hesaplanır. Yetkili ekip ve danışman iş yükü için mevcut uçlar kullanılabilir. Kapsam, mevcut durumun anlık görüntüsüdür. [Yetki sözleşmesi](AUTHORIZATION.md) · [Aşama kanıtları](evidence/RH-021/progress.md)

@@ -89,3 +89,5 @@ RH-018 yetkili proje seçimini, kanonik `get_project_budget`, RLS sınırlı `li
 RH-019 kişisel rıza/tercih komutlarını ve iki kanonik PostgreSQL puanlama okumasını `AuthenticatedWork` üzerinden açar. Yanıtlar önbelleğe alınmaz. Aday tanıtımı doğrulanmış aday kimliği ve görünür adla sınırlıdır. [HTTP ve yetki sözleşmesi](TEAM_RECOMMENDATION.md#paket-b-http-sözleşmesi)
 
 Proje seçimi sonrası `GET /api/v1/projects/{project_id}/recommendation-context` adaylardan bağımsız, toplu kapasite ve beceri bağlamı sağlar. Bu okuma öneri sıralamasıyla aynı proje yetkisine tabidir. [Proje öneri bağlamı](TEAM_RECOMMENDATION.md#proje-öneri-bağlamı)
+
+RH-021 A1 iki yetkili okuma ekler. `GET /analytics/summary` görünür proje ve kanonik rapor toplamlarını döndürür. `GET /analytics/projects` başlık ve durum filtreli, sıralı bir koleksiyondur. Envanter 48 ürün, 50 istemci ve 53 OpenAPI işlemidir. [Analitik sözleşmesi](ANALYTICS.md)

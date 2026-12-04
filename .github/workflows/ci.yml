@@ -105,8 +105,8 @@ jobs:
         run: |
           docker compose exec -T backend python -m app.api.export_contract openapi > "$RUNNER_TEMP/researchhub-openapi.json"
           docker compose exec -T backend python -m app.api.export_contract inventory > "$RUNNER_TEMP/researchhub-inventory.json"
-          cmp "$RUNNER_TEMP/researchhub-openapi.json" docs/evidence/RH-020/openapi.json
-          cmp "$RUNNER_TEMP/researchhub-inventory.json" docs/evidence/RH-020/endpoint-inventory.json
+          cmp "$RUNNER_TEMP/researchhub-openapi.json" docs/evidence/RH-021/openapi.json
+          cmp "$RUNNER_TEMP/researchhub-inventory.json" docs/evidence/RH-021/endpoint-inventory.json
           npm --prefix frontend run contract:check
           npm --prefix frontend run contract:test
 
@@ -142,7 +142,7 @@ jobs:
         run: node frontend/scripts/team-builder-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh020
 
       - name: RH-020 real Research Library and Mentor Center acceptance
-        run: node frontend/scripts/library-mentor-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
+        run: node frontend/scripts/library-mentor-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --analytics-contract
 
       - name: Stop CI services
         if: always()

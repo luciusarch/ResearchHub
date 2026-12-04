@@ -1,0 +1,4 @@
+E   psycopg.ProgrammingError: New tasks must start in todo
+E   sqlalchemy.exc.ProgrammingError: (psycopg.ProgrammingError) New tasks must start in todo
+E   psycopg.ProgrammingError: Active team exceeds its capacity
+E   sqlalchemy.exc.ProgrammingError: (psycopg.ProgrammingError) Active team exceeds its capacity

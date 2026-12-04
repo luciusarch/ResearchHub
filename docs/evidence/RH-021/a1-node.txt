@@ -1,0 +1,38 @@
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs scripts/library-mentor-evidence.test.mjs
+
+✔ the committed LF contract passes without a rewrite (54.905358ms)
+✔ RH-021 adds two operations and preserves the original operations and schemas (7.291801ms)
+✔ the equivalent CRLF contract passes and preserves CRLF bytes (40.624339ms)
+✔ rejects field drift in a CRLF checkout without rewriting it (38.571322ms)
+✔ rejects type drift in a CRLF checkout without rewriting it (39.812946ms)
+✔ rejects enum drift in a CRLF checkout without rewriting it (42.600062ms)
+✔ rejects missing operation drift in a CRLF checkout without rewriting it (68.238981ms)
+✔ rejects operation metadata drift in a CRLF checkout without rewriting it (40.092729ms)
+✔ rejects trailing content drift in a CRLF checkout without rewriting it (39.637156ms)
+✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion (201.291156ms)
+✔ rejects a source inventory mismatch even with an exact generated contract (42.313379ms)
+✔ explicit generation still emits the committed canonical LF bytes (35.660302ms)
+✔ emits the finite sparse status dictionary type and runtime metadata (35.270877ms)
+✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object (70.396097ms)
+✔ accepts current and historical browser revisions (9.241561ms)
+✔ rejects wrong revision, schema drift and changed catalog values (1.31353ms)
+✔ RH-020 accepts the archived browser records and the extended Linux inventory (6.392172ms)
+✔ RH-020 accepts equivalent CRLF, Windows separators and ok records (3.732954ms)
+✔ RH-020 rejects failed, skipped, flaky and missing groups (3.552488ms)
+✔ RH-020 rejects duplicates, wrong specs and unrecognized successful titles (1.222626ms)
+✔ RH-020 rejects overflow, axe violations and missing keyboard observations (2.149715ms)
+✔ RH-019 accepts the original Windows browser archive without changing its bytes (43.529995ms)
+✔ RH-019 accepts original Linux browser evidence (45.332128ms)
+✔ RH-019 rejects missing, duplicate and wrong-spec success records (111.625997ms)
+✔ RH-019 rejects failed or skipped runs and changed canonical score (130.599766ms)
+✔ RH-019 selects the Team Builder spec even when three RH-020 groups follow it (38.936791ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 819.795988

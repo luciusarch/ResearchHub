@@ -1,0 +1,27 @@
+18.6 (Debian 18.6-1.pgdg12+2)
+0030_library_runtime_contract (head)
+No new upgrade operations detected.
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /opt/researchhub/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports PASSED [ 11%]
+tests/core_api/test_analytics.py::test_analytics_pagination_and_scope PASSED [ 22%]
+tests/core_api/test_analytics.py::test_weighted_totals_and_exact_currency_coverage PASSED [ 33%]
+tests/core_api/test_analytics.py::test_member_report_scope_changes_under_existing_token PASSED [ 44%]
+tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries PASSED [ 55%]
+tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write PASSED [ 66%]
+tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation PASSED [ 77%]
+tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics PASSED [ 88%]
+tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 9 passed, 1 warning in 10.62s =========================
