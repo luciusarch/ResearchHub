@@ -1,0 +1,16 @@
+.library-center { min-width: 0; }
+.library-heading, .library-search { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.library-heading { align-items: center; }
+.library-search { align-items: end; }
+.library-search .form-field { flex: 1 1 245px; min-width: 0; }
+.library-search .input { width: 100%; min-width: 0; }
+.library-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr)); gap: 10px; }
+.library-summary > div { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #f4f7fb; }
+.library-summary dt, .library-fields dt { color: var(--muted); font-size: .82rem; }
+.library-summary dd { margin: 4px 0 0; font-size: 1.18rem; font-weight: 750; color: var(--teal-ink); }
+.library-fields { display: grid; gap: 8px; min-width: 0; }
+.library-fields dd { margin: 2px 0 0; }
+.library-notes { white-space: pre-wrap; }
+.library-detail { border-top: 1px solid var(--border); padding-top: 10px; }
+.library-detail summary { color: #19459d; cursor: pointer; padding-block: 6px; }
+.library-detail[open] summary { margin-bottom: 8px; }

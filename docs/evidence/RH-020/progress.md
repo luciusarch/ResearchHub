@@ -81,3 +81,7 @@ Yeni Uvicorn süreci loopback TCP üzerinden gerçek `rh_app` ve `rh_credential_
 Seçilmiş API, yetkilendirme, kimlik doğrulama, kütüphane, danışman, audit, şema ve öneri paketlerinde 194 test geçti. Bu koşu, odaklı koşudaki testleri de içerir. Her iki pytest koşusunda mevcut Starlette TestClient/httpx kullanım dışı bırakma uyarısı görüldü. Belge doğrulaması ve `git diff --check` geçti.
 
 Geliştirme veritabanı `0026_team_builder_context` revizyonunda kaldı. Tam tarayıcı kabulü ve tam regresyon kapanışı sonraki aşamadadır. RH-020 **IN_PROGRESS** ve RH-024 bağımlılığı korunur.
+
+## L4.1 · Kütüphane okumaları
+
+L3 tabanı `7351b73f1e82e6cbcc40139d27fab0ba9475d8aa`. Mevcut sabit frontend imajı kullanıldı. Beş Vitest testi yetkili proje seçimini, sunucu ofsetlerini, doğrudan rotayı, başlık/DOI aramasını, sayfa özetini ve oturum/proje yalıtımını doğruladı. TypeScript, belge doğrulaması ve `git diff --check` geçti. Testler ağ yanıtlarını taklit eder. [L4.1 çıktısı](l41-ui-results.txt)

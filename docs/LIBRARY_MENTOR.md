@@ -92,3 +92,7 @@ Zaman girdileri açık saat dilimi içeren RFC 3339 biçimindedir. L2’nin atam
 `0030_library_runtime_contract` sürümlü kaynak okuma izninin güncel kısıtlı başlangıç için zorunlu olduğunu PostgreSQL katalog açıklamasında işaretler. Başlangıç, kurulu her RH-020 yordamının imzasını, sahibini, `SECURITY DEFINER` özelliğini, sabit arama yolunu, satır güvenliğini ve yürütme izinlerini doğrular. Hem `rh_app` hem de `rh_credential_reader` için ham yazım izinlerini reddeder. Eski revizyonların kendi rutin ve izin sözleşmeleri geçerliliğini korur. L3 HTTP doğrulaması yeni revizyonu kullanır.
 
 Altı yeni yazım 64 KiB istek sınırını ve mevcut işlem yerel aktör bağını kullanır. İşlem başarı yanıtı doğrulandıktan sonra commit edilir ve otomatik tekrar yapılmaz. Eski yönetici audit uç noktası beş RH-013 olay tipini sunmaya devam eder. Yeni audit olayları PostgreSQL’de atomik olarak saklanır. [OpenAPI](evidence/RH-020/openapi.json) · [İşlem envanteri](evidence/RH-020/endpoint-inventory.json)
+
+## L4.1 kütüphane okumaları
+
+`/library`, oturumun erişebildiği projeleri listeler. `/library/:projectId` yetkili proje bağlamını ve kaynaklarını açar. Başlık veya DOI araması sunucuda çalışır. Her iki liste sunucunun `next_offset` değerini kullanır. Kaynak özeti yalnız ekranda gösterilen sayfayı sayar. Kimlikler ve sürümler metin olarak korunur.
