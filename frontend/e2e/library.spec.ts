@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { checkLayout } from './rh020-layout'
 import { database, login, readFixture, requestWrite, screenshot, setting } from './rh020-support'
 
 type Library = Record<'first' | 'other' | 'locked' | 'editing' | 'loss' | 'original' | 'leader' | 'member', string>
@@ -123,7 +124,15 @@ test('library discovery, server paging, locators and committed creation agree', 
   await expect(page.getByRole('heading', { name: 'Kurgu karşılaştırma kaynağı' })).toBeVisible()
   expect(ack).toBeDefined()
   console.log('RH020_LIBRARY discovery=true paging=12,1 search=server duplicate=409 cross_project=201 missing=400 unsafe=blocked notes=plain')
+  await checkLayout(page, 'library', '.library-center', 'library-mobile')
   await screenshot(page, 'library-desktop')
+  const open = page.getByRole('button', { name: 'Kaynak ekle' })
+  await open.press('Enter')
+  await checkLayout(page, 'library-form', '.library-editor', 'library-form-mobile')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(open).toBeFocused()
+  console.log('RH020_KEYBOARD view=library-form open=enter close=escape focus_restored=true')
 })
 
 test('library stale edit, explicit review and leadership loss preserve database identity', async ({ page, browser }) => {

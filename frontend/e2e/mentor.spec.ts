@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { checkLayout } from './rh020-layout'
 import { database, login, readFixture, requestWrite, screenshot, setting } from './rh020-support'
 
 type Mentor = Record<'main' | 'private' | 'recovery_project' | 'advisor' | 'unrelated' | 'unassigned' |
@@ -153,7 +154,15 @@ test('mentor workflow uses native commands, exact versions and canonical workloa
   console.log(`RH020_MENTOR action=complete status=200 id=${first} version=4 audit_delta=1`)
   console.log(`RH020_MENTOR action=cancel status=200 id=${second} version=2 audit_delta=1`)
   console.log('RH020_MENTOR_WORKLOAD sequence=0,1,2,2,1,0 db_api_ui=true terminal=409')
+  await checkLayout(page, 'mentor', '.mentor-center', 'mentor-mobile')
   await screenshot(page, 'mentor-desktop')
+  const open = page.getByRole('button', { name: 'Görüşme planla' })
+  await open.press('Enter')
+  await checkLayout(page, 'mentor-form', '.mentor-editor', 'mentor-form-mobile')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(open).toBeFocused()
+  console.log('RH020_KEYBOARD view=mentor-form open=enter close=escape focus_restored=true')
 
   const draft = await plan(page, '2090-12-02T14:00')
   database("UPDATE public.project_advisors SET ended_at=clock_timestamp() WHERE project_id=:'id' AND advisor_id=:'advisor';",
@@ -240,6 +249,7 @@ test('mentor participant and role boundaries keep project and account data isola
     await coordinatorContext.close()
   }
   console.log('RH020_MENTOR_PRIVACY student=403 coordinator=403 admin=403 unassigned=403 unrelated=403 feedback_unauthorized=404 completed_only=true account_isolated=true plain_text=true')
+  await checkLayout(page, 'mentor-feedback', '.mentor-center', 'mentor-feedback-mobile')
   await screenshot(page, 'mentor-feedback-desktop')
 })
 
