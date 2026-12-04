@@ -2,7 +2,7 @@ import { checkLayout } from './rh020-layout'
 import { expect, test, type APIRequestContext } from '@playwright/test'
 import { database, login, readFixture, requestWrite, screenshot } from './rh020-support'
 
-type Fixture = Record<'finance' | 'zero' | 'fan' | 'second' | 'leader' | 'member' | 'advisor' | 'coordinator' | 'admin' | 'observer' | 'task' | 'expense', string>
+type Fixture = Record<'large_member' | 'finance' | 'zero' | 'fan' | 'second' | 'leader' | 'member' | 'advisor' | 'coordinator' | 'admin' | 'observer' | 'task' | 'expense', string>
 const fixture = readFixture<{ analytics: Fixture }>()
 const f = fixture.analytics
 const api = '/api/v1'
@@ -81,7 +81,7 @@ test('canonical weighted overview, exact money and direct workload @canonical', 
   expect(first.has_more).toBe(true)
   const next = page.waitForResponse((res) => res.url().includes('/analytics/projects?') &&
     new URL(res.url()).searchParams.get('offset') === String(first.next_offset))
-  await page.getByRole('button', { name: 'Sonraki' }).click()
+  await page.getByRole('button', { name: 'Sonraki' }).press('Enter')
   expect((await next).status()).toBe(200)
   await page.getByLabel('Proje durumu').selectOption('active')
   await page.getByRole('searchbox', { name: 'Proje başlığı' }).fill('Analitik Döviz')
@@ -92,7 +92,17 @@ test('canonical weighted overview, exact money and direct workload @canonical', 
   await expect(page.getByRole('meter', { name: 'Kurgu Analitik Döviz ilerlemesi' })).toHaveAttribute('aria-valuetext', '%0,00')
   await page.getByRole('link', { name: 'Kurgu Analitik Döviz' }).press('Enter')
   await expect(page.getByText('Tahsis sıfır')).toBeVisible()
-  await expect(page.getByRole('table', { name: 'Aktif proje üyelerinin görevleri' })).toBeVisible()
+  const team = page.getByRole('table', { name: 'Aktif proje üyelerinin görevleri' })
+  await expect(team).toBeVisible()
+  const members = await get<{ items: { user_id: string; display_name: string | null }[] }>(
+    page.request, resource(f.second) + '/members', auth)
+  const large = members.items.find((member) => member.user_id === '9007199254741511')!
+  expect(large.user_id).toBe(f.large_member)
+  const workload = await get<{ items: { user_id: string; open_count: number; done_count: number }[] }>(
+    page.request, resource(f.second) + '/workload', auth)
+  expect(workload.items.find((member) => member.user_id === f.large_member))
+    .toMatchObject({ open_count: 0, done_count: 0 })
+  await expect(team.getByRole('rowheader', { name: large.display_name || 'Üye #' + large.user_id })).toBeVisible()
   console.log(`RH021_CANONICAL projects=${summary.project_count} done=${summary.done_count} eligible=${summary.eligible_count} weighted=${summary.progress_pct} unweighted=${unweighted} accepted=${summary.accepted_count} applications=${summary.application_count} fan_progress=25.00 score=85.00 pending=2000000000079.98 remaining=42.25`)
 })
 
@@ -120,7 +130,11 @@ test('restricted roles and existing-token scope loss @canonical', async ({ page 
     const empty = await get<Summary>(page.request, summaryPath, auth)
     expect(empty).toMatchObject({ project_count: 0, progress_pct: null, acceptance_pct: null })
     expect((await get<Projects>(page.request, collection, auth)).items).toEqual([])
-    expect((await page.request.get(resource(f.second), { headers: auth })).status()).toBe(404)
+    const denied = await page.request.get(resource(f.second), { headers: auth })
+    const missing = await page.request.get(resource('9223372036854775807'), { headers: auth })
+    expect(denied.status()).toBe(404)
+    expect(missing.status()).toBe(404)
+    expect(await denied.json()).toEqual(await missing.json())
   }
   database(`UPDATE public.project_members SET ended_at=clock_timestamp() WHERE project_id=:'id' AND user_id=:'actor';`,
     { id: f.second, actor: f.member }, true)
@@ -128,6 +142,11 @@ test('restricted roles and existing-token scope loss @canonical', async ({ page 
   await page.getByRole('button', { name: 'Proje kapsamını yenile' }).click()
   await expect(page.getByText('Proje raporu görüntülenemiyor.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Kurgu Analitik Döviz' })).toHaveCount(0)
+  await page.getByRole('button', { name: /Hesap menüsü/ }).click()
+  await page.getByRole('button', { name: 'Oturumu kapat' }).click()
+  await login(page, fixture, 'analytics-outsider', '/analytics')
+  await expect(page.getByText('Gösterilen proje sayısı 0')).toBeVisible()
+  await expect(page.getByText('Kurgu Analitik Döviz')).toHaveCount(0)
   console.log('RH021_SCOPE member_progress=true hidden_finance=true coordinator=true advisor=true admin=404 outsider=404 revoked=404 direct_collection_reads=0')
 })
 
@@ -186,6 +205,9 @@ test('native task completion updates analytics without reload @changes', async (
   expect(await workload()).toBe(doneBefore + 1)
   await page.goBack()
   await expect(page.getByText('Görev ilerlemesi %50,00 · 2 / 4 görev')).toBeVisible()
+  const team = page.getByRole('table', { name: 'Aktif proje üyelerinin görevleri' })
+  await expect.poll(async () => (await team.locator('tbody tr td:last-child').allTextContents())
+    .reduce((sum, value) => sum + Number(value), 0)).toBe(doneBefore + 1)
   await page.getByRole('link', { name: 'Analitik özetine dön' }).click()
   const aggregate = await get<Summary>(page.request, summaryPath, auth)
   expect(aggregate).toMatchObject({ done_count: 4, eligible_count: 13, progress_pct: '30.77' })

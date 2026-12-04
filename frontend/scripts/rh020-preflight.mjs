@@ -21,7 +21,7 @@ try {
   })
   assert.ok(login.access_token)
   const me = await request('/api/v1/auth/me', { headers: { Authorization: 'Bearer ' + login.access_token } })
-  if (fixture.library) assert.equal(String(me.id), fixture.library.leader)
+  if (fixture.library && !fixture.analytics) assert.equal(String(me.id), fixture.library.leader)
   assert.ok(Number.isSafeInteger(me.id) && me.id > 0)
   assert.ok(me.is_active && me.roles.includes('student'))
   if (fixture.analytics) {

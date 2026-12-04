@@ -31,3 +31,7 @@ Sentetik senaryoda 17 yetkili projede 13 uygun görevin üçü tamamlandı. Gene
 ## A3.2 · Yazım sonrası doğrulama
 
 Mevcut Kanban işlemi, kanonik görev ilerlemesini %25,00’dan %50,00’a ve genel ağırlıklı oranı %30,77’ye çıkardı. Ayrı gider senaryosunda onaylanan tutar 57,75’ten 77,75 TRY’ye, kalan tutar 42,25’ten 22,25 TRY’ye geçti. Bekleyen tutar 20,00’dan 0,00 TRY’ye indi. Her yazım bir audit olayı oluşturdu. İki senaryoda ekran, uygulama içi gezinmeyle güncel raporu gösterdi. [Özgün Chromium çıktısı](evidence/RH-021/a32/browser-results.txt)
+
+## A3.3 · Birleşik kanıt doğrulaması
+
+`RH021_ACCEPTANCE=1` önceki 27 ve yeni altı Chromium senaryosunu 11 grupta çalıştırır. `RH021_FOCUS` için `canonical`, `changes` ve `both` desteklenir. RH-020 bağımsız ve odaklı modları korunur. Birleşik doğrulayıcılar `--with-rh021` ile eski grupları ve güncel envanteri doğrular. Yeni analitik doğrulayıcısı sayısal gözlemleri, ekran genişliklerini, axe sonuçlarını, PNG envanterini, katalog ve canlı OpenAPI’yi denetler. [Birleşik çıktı](evidence/RH-021/a33/browser-results.txt) · [Doğrulama](evidence/RH-021/a33/browser-validation.txt)

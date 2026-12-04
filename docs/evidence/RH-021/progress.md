@@ -33,3 +33,13 @@ Altı Chromium senaryosu geçti. Native görev durum yazımı `200` döndürdü.
 Analitik özeti, koleksiyon, proje ayrıntısı, ekip ve danışman yükü 360, 390, 768, 1024, 1280 ve 1440 pikselde sınandı. 30 taşma denetimi geçti. On odaklı axe taramasında sıfır ihlal, özetin iki taramasında birer `color-contrast` incelemesi kaydedildi. Bu ölçümler tam erişilebilirlik sertifikasyonu kapsamına girmez. Klavyeyle arama, yenileme, proje bağlantısı ve iki komut onayı çalıştı. Deney amacıyla üretilen `503` eski veriyi uyarıyla gösterdi. Gerçek yeniden okuma `200` ile uyarıyı kaldırdı.
 
 İlk koşuda atanmamış görevin tamamlanması proje toplamını artırdı ve üye yükünü değiştirmedi. Fixture görevi etkin üyeye atayacak şekilde düzeltildi. Özet seçicisi proje kartındaki benzer değerden tam eşleşmeyle ayrıldı. [İlk hatalar](a32/initial-failures.txt) · [Tarayıcı](a32/browser-results.txt) · [Mobil özet](a32/screenshots/rh021-analytics-overview-mobile.png) · [Masaüstü proje raporu](a32/screenshots/rh021-analytics-detail-desktop.png)
+
+## A3.3 · Çapraz platform araçları ve CI
+
+A3.2 tabanı `832b325c9689ff0160711a3c5441a43a45cb492d`. Birleşik Linux Chromium koşusunda 33 senaryo geçti. Önceki 27 senaryo ve altı analitik senaryosu gerçek kısıtlı TCP ve PostgreSQL ile doğrulandı. Proje ve üye kimlikleri 53 bit üzerinde korundu. Tam kullanıcı kimliği üye API’sinde ve iş yükü API’sinde eşleşti. Oturum değişimi ve kapsam dışı ile eksik proje yanıtlarının eşitliği tarayıcıda sınandı. Taslak puanlar fan-out değerine katılmadı.
+
+İlk birleşik hazırlıkta ortak fixture işlemi veritabanı hatası verdi. Proje sırası hazırlığında DDL yerine `setval` kullanıldı ve önceki sayaç geri yüklendi. Karma TCP ön kontrolü seçilen analitik hesabının kimliğine bağlandı. Büyük kimlikli üyenin zorunlu oluşturulma zamanı eksik olduğunda PostgreSQL `23502` döndürdü. Fixture alanı tamamlandı. Bu hatalar tarayıcı senaryolarından önce oluştu. [Özgün hazırlık hataları](a33/initial-failures.txt)
+
+31 Node testi ve belge, TypeScript, sözleşme farkı ve Git kontrolleri geçti. Kayıtlı Linux ve Windows RH-020 arşivleri özgün dosyalarla doğrulandı. Yeni doğrulayıcı LF/CRLF, iki başarı işareti ve yol ayırıcısını kabul eder. Hatalı grup, test adı, yinelenen kayıt, sayısal değer ve PNG boyutu reddedilir. RH-020 grupları gerçek spec ve test kayıtlarıyla seçilir. CI, `RH021_ACCEPTANCE=1` ve tüm uygulanabilir doğrulayıcılara bağlandı. RH-011 smoke adımı, akademik durumlar ve RH-024 bağımlılığı korundu. [Birleşik Chromium](a33/browser-results.txt) · [Doğrulayıcılar](a33/browser-validation.txt) · [Node](a33/node-results.txt) · [Arşiv denetimi](a33/archived-validation.txt)
+
+Bu aşama **IN_PROGRESS** durumunu korur. A4 tam regresyonu, teslim PR’ı ve bağımsız Windows koşusu açık.

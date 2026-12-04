@@ -40,9 +40,10 @@ const env = {
   ]),
 }
 
+const rh021 = process.env.RH021_ACCEPTANCE === '1'
 const rh021Focus = process.env.RH021_FOCUS
-if (rh021Focus && !['canonical', 'changes', 'both'].includes(rh021Focus)) throw new Error('Unknown RH-021 focus')
-const rh020 = process.env.RH020_ACCEPTANCE === '1'
+if (rh021Focus && (rh021 || !['canonical', 'changes', 'both'].includes(rh021Focus))) throw new Error('Unknown RH-021 focus')
+const rh020 = rh021 || process.env.RH020_ACCEPTANCE === '1'
 const rh020Focus = process.env.RH020_FOCUS
 if (rh020Focus && (rh020 || !['library', 'mentor', 'both'].includes(rh020Focus))) {
   throw new Error('Unknown or conflicting RH-020 acceptance mode')
@@ -127,7 +128,7 @@ try {
     ])
   }
   if (rh020 || rh020Focus || rh021Focus) {
-    const modules = rh021Focus ? ['analytics'] : rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
+    const modules = rh021 ? ['library', 'mentor', 'analytics'] : rh021Focus ? ['analytics'] : rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
     docker('Prepare isolated RH-020 fixtures', [
       ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
       'backend', 'python', '-m', 'core_api.rh020_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
@@ -201,10 +202,10 @@ try {
     mentor: [['mentor.spec.ts', '--grep', '@mentor-write'], ['mentor.spec.ts', '--grep', '@mentor-read']],
   }
   const allRh020 = [...focused.library, ...focused.mentor]
-  const analyticsGroups = ['canonical', 'changes'].filter((group) => rh021Focus === 'both' || rh021Focus === group)
+  const analyticsGroups = ['canonical', 'changes'].filter((group) => rh021 || rh021Focus === 'both' || rh021Focus === group)
     .map((group) => ['analytics.spec.ts', '--grep', '@' + group])
   const runGroups = rh021Focus ? analyticsGroups : rh020
-    ? [...suites, ...allRh020]
+    ? [...suites, ...allRh020, ...analyticsGroups]
     : rh020Focus === 'both' ? allRh020 : rh020Focus ? focused[rh020Focus] : suites
   const summaries = []
   for (const specs of runGroups) {

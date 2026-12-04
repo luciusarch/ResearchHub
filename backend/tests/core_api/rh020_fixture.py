@@ -6,6 +6,8 @@ from pathlib import Path
 from re import fullmatch
 from secrets import token_urlsafe
 
+from sqlalchemy.exc import DBAPIError
+
 from app.auth.passwords import hash_password
 from app.core.config import Settings
 from app.db.session import build_engine
@@ -136,9 +138,17 @@ def analytics(db, data):
     observer = person(db, data, "analytics-outsider")
     admin = person(db, data, "analytics-admin", "admin")
     advisor = person(db, data, "analytics-advisor", "advisor")
-    execute(db, "ALTER TABLE projects ALTER COLUMN id RESTART WITH 9007199254741500")
+    sequence = execute(db, "SELECT last_value,is_called FROM projects_id_seq").one()
+    # Fixture modules share a transaction with deferred project triggers.
+    execute(db, "SELECT setval('projects_id_seq', 9007199254741500, false)")
     second = project(db, owner, "Kurgu Analitik Döviz", state="active")
     add_member(db, second, member)
+    large_member = execute(db, """
+        INSERT INTO users (id,email,display_name,password_hash,is_active,created_at) OVERRIDING SYSTEM VALUE
+        VALUES (9007199254741511,'rh021-large-member@example.invalid','Kurgu Büyük Kimlik Üyesi','fixture',true,clock_timestamp())
+        RETURNING id
+    """).scalar_one()
+    add_member(db, second, large_member)
     add_advisor(db, second, advisor)
     add_task(db, second)
     execute(db, "INSERT INTO budgets (project_id,currency,allocated_amount) VALUES (:id,'USD',0)", id=second)
@@ -172,7 +182,8 @@ def analytics(db, data):
         INSERT INTO application_evaluations (application_id,evaluator_id,score,published_at)
         VALUES (:app,:evaluator,0,clock_timestamp())
     """, app=application, evaluator=evaluator)
-    return dict(finance=finance, zero=zero, fan=fan, second=second, leader=owner, member=member, coordinator=coordinator,
+    execute(db, "SELECT setval('projects_id_seq', :previous, :called)", previous=sequence.last_value, called=sequence.is_called)
+    return dict(large_member=large_member, finance=finance, zero=zero, fan=fan, second=second, leader=owner, member=member, coordinator=coordinator,
                 observer=observer, admin=admin, advisor=advisor, expense=expense, task=task)
 
 
@@ -204,5 +215,7 @@ if __name__ == "__main__":
     try:
         args = parser.parse_args()
         prepare(args.state, args.database, args.module)
+    except DBAPIError as error:
+        raise SystemExit(f"Isolated fixture database error ({getattr(error.orig, 'sqlstate', None)}).") from None
     except Exception as error:
         raise SystemExit(f"RH-020 fixture preparation failed ({type(error).__name__}).") from None
