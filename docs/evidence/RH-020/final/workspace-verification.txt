@@ -1,0 +1,18 @@
+4c677ff5acc31cd5f5efcbade6dd2a999360d44c
+
+$ python3 docs/tools/validate_foundation.py
+1397 local Markdown links resolve
+27 roadmap tasks, no dependency cycles
+20 tables, 30 ER relationships, 10 diagram sources
+5 procedures, 8 views, 7 functions
+10 academic criteria, 11 ADRs
+
+$ git diff --check
+
+$ docker compose ps
+backend healthy
+db healthy
+frontend healthy
+
+$ docker compose exec -T backend alembic -c ../database/alembic.ini current --check-heads
+0026_team_builder_context (head)

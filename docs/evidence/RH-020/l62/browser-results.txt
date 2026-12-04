@@ -1,0 +1,25 @@
+
+Running 2 tests using 1 worker
+
+RH020_MENTOR action=schedule status=201 id=9007199254741011 version=1 audit=1 utc=2090-11-01T10:30:00.000Z
+RH020_MENTOR action=schedule status=201 id=9007199254741012 version=1 audit=1 utc=2090-11-02T11:30:00.000Z
+RH020_MENTOR action=reschedule status=200,409,200 id=9007199254741011 version=1,2,3 audit_delta=2
+RH020_MENTOR action=complete status=200 id=9007199254741011 version=4 audit_delta=1
+RH020_MENTOR action=cancel status=200 id=9007199254741012 version=2 audit_delta=1
+RH020_MENTOR_WORKLOAD sequence=0,1,2,2,1,0 db_api_ui=true terminal=409
+RH020_MENTOR_SCOPE assignment_ended=true ui_write_requests=0 former_advisor_http=403
+  ✓  1 e2e/mentor.spec.ts:82:1 › mentor workflow uses native commands, exact versions and canonical workload @mentor-write (4.6s)
+RH020_MENTOR_RECOVERY confirmed=201 id=9007199254741013 refresh=503 reread=verified lost_upstream=201 lost_id=9007199254741014 writes=2 audit_each=1 uncertain=true
+  ✓  2 e2e/mentor.spec.ts:246:1 › mentor confirmed refresh failure and committed lost response remain distinct @mentor-write (2.3s)
+
+  2 passed (8.2s)
+
+
+Running 2 tests using 1 worker
+
+RH020_MENTOR_PAGING assigned=12,1 upcoming=12,1 all_reset=0 own_only=true
+  ✓  1 e2e/mentor.spec.ts:171:1 › mentor assigned and managed pages use server offsets and window filtering @mentor-read (1.9s)
+RH020_MENTOR_PRIVACY student=403 coordinator=403 admin=403 unassigned=403 unrelated=403 feedback_unauthorized=404 completed_only=true account_isolated=true plain_text=true
+  ✓  2 e2e/mentor.spec.ts:202:1 › mentor participant and role boundaries keep project and account data isolated @mentor-read (5.3s)
+
+  2 passed (8.3s)

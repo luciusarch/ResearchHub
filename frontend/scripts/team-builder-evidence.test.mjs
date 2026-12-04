@@ -10,7 +10,7 @@ const validator = fileURLToPath(new URL('./team-builder-evidence.mjs', import.me
 const windows = fileURLToPath(new URL('../../docs/evidence/RH-019/windows/', import.meta.url))
 const linux = fileURLToPath(new URL('../../docs/evidence/RH-019/final/', import.meta.url))
 const success = /^[ \t]*(?:\u2713|ok)[ \t]+([12])[ \t]+e2e[\\/]team-builder\.spec\.ts:\d+:\d+[^\r\n]*$/gm
-const validate = (folder) => spawnSync(process.execPath, [validator, folder], { encoding: 'utf8' })
+const validate = (folder, ...options) => spawnSync(process.execPath, [validator, folder, ...options], { encoding: 'utf8' })
 function accepts(folder) {
   const result = validate(folder)
   assert.equal(result.status, 0, result.stderr || result.error?.message)
@@ -49,4 +49,22 @@ test('RH-019 rejects failed or skipped runs and changed canonical score', () => 
   rejects(s => s.replace(/2 passed \([^\r\n]+\)(?![\s\S]*2 passed \()/, '2 failed (1s)'), /failed\|skipped/)
   rejects(s => s.replace(/2 passed \([^\r\n]+\)(?![\s\S]*2 passed \()/, '2 skipped (1s)'), /failed\|skipped/)
   rejects(s => s.replace('sql_http_ui=78.25', 'sql_http_ui=78.26'), /RH019_RECOMMENDATION/)
+})
+
+
+test('RH-019 selects the Team Builder spec even when three RH-020 groups follow it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'rh020-team-builder-test-'))
+  try {
+    for (const file of ['catalog.txt', 'revision.txt', 'services.txt', 'screenshots']) {
+      cpSync(join(windows, file), join(dir, file), { recursive: true })
+    }
+    const evidence = '../../docs/evidence/RH-020/'
+    const extra = ['l61/browser-results.txt', 'l62/browser-results.txt']
+      .map((name) => readFileSync(new URL(evidence + name, import.meta.url), 'utf8'))
+      .map((log) => log.replaceAll('✓', 'ok').replaceAll('e2e/', 'e2e\\').replace(/\r?\n/g, '\r\n'))
+    writeFileSync(join(dir, 'browser-results.txt'), [readFileSync(join(windows, 'browser-results.txt'), 'utf8'), ...extra].join('\r\n'))
+    const result = validate(dir, '--with-rh020')
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(result.stdout, /RH019_EVIDENCE chromium_tests=2/)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })

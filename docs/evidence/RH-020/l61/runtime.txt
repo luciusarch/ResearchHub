@@ -1,0 +1,3 @@
+rh_app|rh_app
+rh_credential_reader|rh_credential_reader
+RH020_TCP live=200 ready=200 login=200 auth_me=200 restricted_actor_verified=true

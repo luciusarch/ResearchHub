@@ -1,0 +1,17 @@
+RH015_ACCEPTANCE browser_tests=7 observations=16 dashboard_screenshots=8
+RH016_ACCEPTANCE foundation=7 workflow=3 observations=38 screenshots=10
+RH017_ACCEPTANCE existing=10 workspace=4 observations=78 screenshots=14
+RH018_ACCEPTANCE existing=14 budget=4 observations=61 screenshots=11
+RH019_SCREENSHOT rh019-consent-regranted.png 1132x682
+RH019_SCREENSHOT rh019-ranking-desktop.png 1440x1413
+RH019_SCREENSHOT rh019-ranking-mobile.png 360x1643
+RH019_EVIDENCE chromium_tests=2 responsive_checks=12 axe_scans=4 screenshots=3
+RH020_SCREENSHOT rh020-library-desktop.png 1440x900
+RH020_SCREENSHOT rh020-library-mobile.png 360x900
+RH020_SCREENSHOT rh020-library-form-mobile.png 360x900
+RH020_SCREENSHOT rh020-mentor-desktop.png 1440x900
+RH020_SCREENSHOT rh020-mentor-mobile.png 360x900
+RH020_SCREENSHOT rh020-mentor-form-mobile.png 360x900
+RH020_SCREENSHOT rh020-mentor-feedback-desktop.png 1440x900
+RH020_SCREENSHOT rh020-mentor-feedback-mobile.png 360x900
+RH020_EVIDENCE chromium_tests=27 rh020_tests=7 responsive_checks=30 axe_scans=10 keyboard_checks=2 screenshots=8

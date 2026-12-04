@@ -1,4 +1,5 @@
-import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
+import { rh020BrowserCounts } from './browser-groups.mjs'
+import { assertTeamBuilderRevision, browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -8,12 +9,12 @@ assert.ok(folder, 'Provide the browser evidence directory')
 const read = (name) => readFileSync(join(folder, name), 'utf8').replaceAll('\r\n', '\n')
 const output = read('browser-results.txt')
 const mode = process.argv.slice(3).join(' ')
-assert.ok(['', '--with-team-builder'].includes(mode), 'Unexpected browser evidence mode')
-const groups = mode ? [7, 3, 4, 2, 2, 2] : [7, 3, 4, 2, 2]
+assert.ok(['', '--with-team-builder', '--with-rh020'].includes(mode), 'Unexpected browser evidence mode')
+const groups = mode === '--with-rh020' ? rh020BrowserCounts : mode ? [7, 3, 4, 2, 2, 2] : [7, 3, 4, 2, 2]
 assert.deepEqual([...output.matchAll(/^\s+(\d+) passed \(/gm)].map((match) => Number(match[1])), groups)
 assert.doesNotMatch(output, /^\s+\d+ (failed|skipped|flaky|did not run)\b/m)
 const revision = browserRevision(read('revision.txt'))
-if (mode) assert.equal(revision, '0026_team_builder_context')
+if (mode) assertTeamBuilderRevision(revision)
 assert.deepEqual(read('services.txt').trim().split('\n').sort(), ['backend healthy', 'db healthy', 'frontend healthy'])
 checkBrowserCatalog(read('catalog.txt'), revision)
 

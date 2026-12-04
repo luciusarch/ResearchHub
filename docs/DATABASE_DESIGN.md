@@ -26,3 +26,9 @@ Geliştirme ayrıntıları [normalizasyon](NORMALIZATION.md), [rutin sözleşmel
 Görev ve kilometre taşı teslim zamanları proje başlangıcından önce olamaz. Bir görev veya kilometre taşı kaydedildikten sonra proje başlangıç tarihi sabitlenir. Bu koruma çocuk yazımlarıyla aynı proje satırına kilit alır. Alt görev hiyerarşisi, döngü ve aynı proje kapsamı kuralı tasarlandıktan sonra değerlendirilecek.
 
 Kaynak 02 ve 04 proje oluşturmayı bütçe ile birleştirir. MVP önerisinde proje oluşturucu lider olur, tahsis kararı ise ayrı finans yetkisindedir. Bütçesiz proje geçerli olup Dashboard bütçe durumu bu durumda boş gösterilir.
+
+## RH-020 kaynak ve görüşme sürümleri
+
+Kaynaklar mevcut `research_resources` tablosunda kalır. Kaynak kimliği, proje, oluşturucu ve ilk DOI korunur. DOI tekilliği proje içinde `lower(btrim(doi))` üzerinden sağlanır. `mentor_sessions`, mevcut proje ve danışman ilişkisine bağlıdır. Görüşme kimliği ve danışman geçmişi korunur. İki tablonun sürüm alanları kayıp güncellemeyi önler. Sürüm ve durum doğrulaması PostgreSQL yordamında tamamlanır. Audit içeriği özel notları ve geri bildirimi içermez.
+
+PostgreSQL 18.6 üzerinde `0030_library_runtime_contract` head, 20 public FORCE RLS alan tablosu, 91 public RLS politikası, 33 indeks, 11 iş yordamı, dokuz rapor görünümü, sekiz kanonik işlev, 10 yönetilen rol ve bir özel rıza geçmişi tablosu doğrulandı. [RH-020 sözleşmesi](LIBRARY_MENTOR.md) · [Katalog](evidence/RH-020/final/catalog.txt)

@@ -1,0 +1,125 @@
+
+> researchhub-web@0.1.0 test
+> vitest run src/features/mentor/mentor.test.tsx src/features/library/library.test.tsx src/app/App.test.tsx
+
+
+ RUN  v3.2.7 /opt/researchhub/frontend
+
+ ✓ src/features/library/library.test.tsx (21 tests) 3419ms
+   ✓ discovers authorized projects, uses the server offset and supports browser back  307ms
+   ✓ a fresh permission check blocks writes after permission loss in an open editor  452ms
+ ✓ src/features/mentor/mentor.test.tsx (25 tests) 4221ms
+   ✓ advisor discovery and own session pagination use only server offsets and supported windows  360ms
+   ✓ sends exact 'complete' payload and reconciles terminal records from all sessions  378ms
+   ✓ sends exact 'cancel' payload and reconciles terminal records from all sessions  765ms
+ ✓ src/app/App.test.tsx (10 tests) 4595ms
+   ✓ protects Mentor Center feedback and restores its project route after sign-in  695ms
+   ✓ restores the library deep route and opens the selector through mobile navigation  610ms
+   ✓ protects deep links and restores an allowed route with verified identity  625ms
+   ✓ restores a permitted admin route and shows only approved current roles  315ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  1275ms
+   ✓ saves exact nullable preferences, then reads back explicit grant, withdrawal and regrant  305ms
+   ✓ selects only authorized projects and displays returned scores and project context  639ms
+
+ Test Files  3 passed (3)
+      Tests  56 passed (56)
+   Start at  13:32:12
+   Duration  6.29s (transform 1.20s, setup 514ms, collect 2.00s, tests 12.23s, environment 1.66s, prepare 389ms)
+
+
+> researchhub-web@0.1.0 build
+> npm run typecheck && vite build
+
+
+> researchhub-web@0.1.0 typecheck
+> tsc --noEmit
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2481 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.40 kB │ gzip:   0.27 kB
+dist/assets/MentorCenter-CCKVjIBu.css        1.20 kB │ gzip:   0.56 kB
+dist/assets/workflow-BHP90XPt.css            1.46 kB │ gzip:   0.59 kB
+dist/assets/LibraryCenter-Bq76XrEr.css       1.57 kB │ gzip:   0.67 kB
+dist/assets/BudgetCenter-DANqNNqh.css        1.74 kB │ gzip:   0.72 kB
+dist/assets/ProjectCenter-CwqT0F0R.css       2.09 kB │ gzip:   0.75 kB
+dist/assets/DashboardPage-Cvo5ErF6.css       6.12 kB │ gzip:   1.53 kB
+dist/assets/index-7T5Y7tHW.css              25.11 kB │ gzip:   6.50 kB
+dist/assets/workflow-T7jJex1s.js             0.17 kB │ gzip:   0.16 kB
+dist/assets/format-BlZFfxvE.js               1.22 kB │ gzip:   0.63 kB
+dist/assets/data-yRm5KIAT.js                 1.74 kB │ gzip:   0.94 kB
+dist/assets/data-CuSLGhUd.js                 2.41 kB │ gzip:   1.20 kB
+dist/assets/useQueries-Cp6Mda-t.js           3.69 kB │ gzip:   1.58 kB
+dist/assets/ApplicationCenter-CLRlzK_P.js    4.85 kB │ gzip:   1.95 kB
+dist/assets/TeamBuilder-9zjQO18k.js          5.55 kB │ gzip:   2.15 kB
+dist/assets/OpportunityCenter-BS5mVhaG.js   14.71 kB │ gzip:   5.03 kB
+dist/assets/BudgetCenter-5HXm9oHp.js        14.89 kB │ gzip:   5.16 kB
+dist/assets/LibraryCenter-CmEb_hz5.js       15.93 kB │ gzip:   5.77 kB
+dist/assets/MentorCenter-BYxA1XG8.js        24.77 kB │ gzip:   7.73 kB
+dist/assets/ProjectCenter--N-dQM31.js       34.62 kB │ gzip:  10.09 kB
+dist/assets/index-DDhUlvlA.js              365.19 kB │ gzip: 113.31 kB
+dist/assets/DashboardPage-BMVSKKBm.js      396.09 kB │ gzip: 117.49 kB
+✓ built in 4.17s
+
+> researchhub-web@0.1.0 contract:check
+> node scripts/api-contract.mjs --check
+
+RH020_API operations=48 products=46 auth=2 protected=47 drift=0
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs
+
+✔ the committed LF contract passes without a rewrite (102.293154ms)
+✔ RH-020 adds ten operations and preserves the original operations and schemas (5.384924ms)
+✔ the equivalent CRLF contract passes and preserves CRLF bytes (55.813652ms)
+✔ rejects field drift in a CRLF checkout without rewriting it (46.805533ms)
+✔ rejects type drift in a CRLF checkout without rewriting it (101.442149ms)
+✔ rejects enum drift in a CRLF checkout without rewriting it (78.128694ms)
+✔ rejects missing operation drift in a CRLF checkout without rewriting it (43.882641ms)
+✔ rejects operation metadata drift in a CRLF checkout without rewriting it (47.148218ms)
+✔ rejects trailing content drift in a CRLF checkout without rewriting it (77.318799ms)
+✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion (220.551763ms)
+✔ rejects a source inventory mismatch even with an exact generated contract (55.36431ms)
+✔ explicit generation still emits the committed canonical LF bytes (58.7471ms)
+✔ emits the finite sparse status dictionary type and runtime metadata (47.674845ms)
+✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object (81.009935ms)
+✔ accepts current and historical browser revisions (7.672259ms)
+✔ rejects wrong revision, schema drift and changed catalog values (7.182526ms)
+✔ RH-019 accepts the original Windows browser archive without changing its bytes (107.894534ms)
+✔ RH-019 accepts original Linux browser evidence (50.721761ms)
+✔ RH-019 rejects missing, duplicate and wrong-spec success records (152.175741ms)
+✔ RH-019 rejects failed or skipped runs and changed canonical score (177.613004ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1132.547371
+
+$ docker compose ps
+NAME                     IMAGE                                                                                            COMMAND                  SERVICE    CREATED       STATUS                 PORTS
+researchhub-backend-1    researchhub-backend                                                                              "uvicorn app.main:cr…"   backend    7 hours ago   Up 7 hours (healthy)   127.0.0.1:8010->8000/tcp
+researchhub-db-1         postgres:18.6-bookworm@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5   "docker-entrypoint.s…"   db         7 hours ago   Up 7 hours (healthy)   5432/tcp
+researchhub-frontend-1   researchhub-frontend                                                                             "docker-entrypoint.s…"   frontend   7 hours ago   Up 7 hours (healthy)   127.0.0.1:5173->5173/tcp
+
+$ docker compose exec -T backend alembic -c ../database/alembic.ini current --check-heads
+0026_team_builder_context (head)
+
+$ curl --fail http://127.0.0.1:8010/health/live
+{"status":"alive"} HTTP 200
+
+$ curl --fail http://127.0.0.1:8010/health/ready
+{"status":"ready"} HTTP 200
+
+$ python3 docs/tools/validate_foundation.py
+1381 local Markdown links resolve
+27 roadmap tasks, no dependency cycles
+20 tables, 30 ER relationships, 10 diagram sources
+5 procedures, 8 views, 7 functions
+10 academic criteria, 11 ADRs
+
+$ git diff --check && git diff --cached --check

@@ -38,3 +38,15 @@ RH-018, AC-03/04/06 için yerel gider onayı, kapasite ve kilit zincirini, AC-07
 RH-018 Windows ve bulut kabulü, gerçek gider CALL, kanonik bakiye, tek audit, iki oturumlu bütçe kilidi ve yetki reddini belgeliyor. AC-01–08 VERIFIED, AC-09 TESTED, AC-10 PLANNED korunur. [Windows kanıtı](evidence/RH-018/windows/README.md)
 
 RH-019 Paket A, AC-08’e iki yerel öneri işlevi ve AC-09’a rıza, etkin lider kapsamı ve kısıtlı LOGIN kanıtı ekler. AC-01–08 VERIFIED, AC-09 TESTED ve AC-10 PLANNED durumları korunur. Paket B bulut kabulünde 78,25 puanı PostgreSQL, HTTP ve Chromium’da eşleşti. Özel rıza geçmişi, kısıtlı başlangıç, kapsam dışı adayların elenmesi ve ayrı yerel üyelik audit’i doğrulandı. Bağımsız Windows kabulü geçti; kapanış CI ve birleşim sonrası CI yayın kapısıdır. [Windows kanıtı](evidence/RH-019/windows/README.md) · [Paket A kanıtı](evidence/RH-019/progress.md) · [Bulut kabulü](evidence/RH-019.md)
+
+RH-020 L1, AC-03/04 için proje kapsamlı DOI tekilliği ve kayıp güncelleme korumasını, AC-06/09 için kısıtlı LOGIN üzerinden iki yerel CALL ve atomik audit davranışını sınadı. AC-07 ve AC-10 için RH-020 ürün kabulü sonraki aşamalardadır. [L1 kanıtı](evidence/RH-020/progress.md)
+
+RH-020 L2, AC-03/04/06/09 için atama ve planlama yarışlarını, dört yerel CALL ile tamamlanmış geri bildirim kapsamını sınadı. AC-07 için kanonik danışman iş yükünün geçişlere tepkisi PostgreSQL üzerinde doğrulandı. HTTP ve arayüz kabulü sonraki aşamadadır. [L2 kanıtı](evidence/RH-020/progress.md)
+
+RH-020 L3, AC-03/06/09 için sürümlü kaynak ve danışman komutlarını, yetkili geri bildirim sorgusunu ve kısıtlı FastAPI başlangıcını HTTP üzerinden sınadı. AC-10 için tarayıcı kabulü sonraki aşamadadır. [L3 kanıtı](evidence/RH-020/progress.md)
+
+RH-020 L4, Araştırma Kütüphanesi’nde yetkili proje seçimini, sürümlü kaynak yazımlarını ve yeniden okumayı taklit HTTP yanıtlarıyla sınadı. AC-10 için gerçek PostgreSQL ve tarayıcı kabulü sonraki aşamadadır. [L4 kanıtı](evidence/RH-020/progress.md)
+
+RH-020 L5, AC-03/06/07/10 için yetkili danışman atamalarını, kanonik iş yükünü, sürümlü görüşme yazımlarını ve tamamlanmış geri bildirimin ayrı proje kapsamını taklit HTTP yanıtlarıyla sınadı. Gerçek PostgreSQL üzerinden tarayıcı kabulü sonraki aşamadadır. [L5 kanıtı](evidence/RH-020/progress.md)
+
+RH-020 L6 bulut kabulü, AC-03/04/06 için sürümlü yerel kaynak ve görüşme komutlarını, AC-07 için `v_mentor_workload` sayaçlarını, AC-09/10 için kısıtlı TCP kapsamını ve Chromium’dan gerçek PostgreSQL yazımlarını belgeliyor. AC-01–08 **VERIFIED**, AC-09 **TESTED** ve AC-10 **PLANNED** olarak korunur. RH-024 bütünleşik kabulü açık. [RH-020 kabulü](evidence/RH-020.md)

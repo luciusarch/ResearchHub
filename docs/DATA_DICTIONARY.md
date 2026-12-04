@@ -223,6 +223,7 @@ E-posta ve DOI tekilliği `lower(btrim(değer))` ifadesini kullanır. Uçlardaki
 | `url` | `text` | Evet | — |
 | `notes` | `text` | Evet | — |
 | `created_by` | `bigint` | Hayır | — |
+| `edit_version` | `bigint` | Hayır | 1 (RH-020 L1) |
 
 - CHECK `ck_research_resources_doi_nonblank`. DOI verildiyse boş veya yalnız U+0020 boşluk içeremez.
 - CHECK `ck_research_resources_locator`. DOI veya kırpılınca boş kalmayan URL gerekir.
@@ -230,6 +231,7 @@ E-posta ve DOI tekilliği `lower(btrim(değer))` ifadesini kullanır. Uçlardaki
 - `fk_research_resources_project_id_projects`. `FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT`.
 - `pk_research_resources`. `PRIMARY KEY (id)`.
 - Tekil ifade indeksi `ux_research_resources_project_doi_normalized`. `(project_id, lower(btrim(doi)))`.
+- RH-020 L1 kaynak kimliğini, proje kimliğini, oluşturucuyu ve özgün DOI değerini korur. Başarılı düzenleme `edit_version` değerini bir artırır. [Komut sözleşmesi](LIBRARY_MENTOR.md)
 
 ## `mentor_sessions`
 
@@ -241,10 +243,13 @@ E-posta ve DOI tekilliği `lower(btrim(değer))` ifadesini kullanır. Uçlardaki
 | `scheduled_at` | `timestamp with time zone` | Hayır | — |
 | `status` | `text` | Hayır | — |
 | `feedback` | `text` | Evet | — |
+| `session_version` | `bigint` | Hayır | 1 (RH-020 L2) |
+| `changed_at` | `timestamp with time zone` | Evet | Tetikleyici (RH-020 L2) |
 
 - CHECK `ck_mentor_sessions_status`. `status` değerleri `scheduled`, `completed`, `cancelled`.
 - `fk_mentor_sessions_project_id_advisor_id_project_advisors`. `FOREIGN KEY (project_id, advisor_id) REFERENCES project_advisors(project_id, advisor_id) ON DELETE RESTRICT`.
 - `pk_mentor_sessions`. `PRIMARY KEY (id)`.
+- L2 komutları planlanmış oturumun mevcut sürümünü doğrular. `changed_at` son yazımın sunucu zamanıdır. [Komut sözleşmesi](LIBRARY_MENTOR.md)
 
 ## `budgets`
 

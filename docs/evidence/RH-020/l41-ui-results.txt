@@ -1,0 +1,17 @@
+
+> researchhub-web@0.1.0 test
+> vitest run src/features/library/library.test.tsx
+
+
+ RUN  v3.2.7 /opt/researchhub/frontend
+
+ ✓ src/features/library/library.test.tsx (5 tests) 543ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:34:27
+   Duration  1.83s (transform 324ms, setup 151ms, collect 503ms, tests 543ms, environment 314ms, prepare 77ms)
+
+
+> researchhub-web@0.1.0 typecheck
+> tsc --noEmit

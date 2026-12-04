@@ -40,8 +40,13 @@ const env = {
   ]),
 }
 
-const includeTeamBuilder = process.env.RH019_ACCEPTANCE === '1'
-const includeBudget = process.env.RH018_ACCEPTANCE === '1'
+const rh020 = process.env.RH020_ACCEPTANCE === '1'
+const rh020Focus = process.env.RH020_FOCUS
+if (rh020Focus && (rh020 || !['library', 'mentor', 'both'].includes(rh020Focus))) {
+  throw new Error('Unknown or conflicting RH-020 acceptance mode')
+}
+const includeTeamBuilder = rh020 || process.env.RH019_ACCEPTANCE === '1'
+const includeBudget = rh020 || process.env.RH018_ACCEPTANCE === '1'
 const includeWorkspace = includeBudget || process.env.RH017_ACCEPTANCE === '1'
 const includeWorkflow = includeWorkspace || process.env.RH016_ACCEPTANCE === '1'
 const includeDashboard = includeWorkflow || process.env.RH015_ACCEPTANCE === '1'
@@ -119,6 +124,14 @@ try {
       'backend', 'python', '-m', 'core_api.team_builder_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
     ])
   }
+  if (rh020 || rh020Focus) {
+    const modules = rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
+    docker('Prepare isolated RH-020 fixtures', [
+      ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
+      'backend', 'python', '-m', 'core_api.rh020_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
+      ...modules.flatMap((module) => ['--module', module]),
+    ])
+  }
   const fixture = docker('Read private browser fixture', [...base, 'exec', '-T', 'backend', 'cat', '/tmp/rh014-fixture.json'],
     { privateResult: true })
   const state = join(scratch, 'identity.json')
@@ -145,6 +158,24 @@ try {
   }
   note('services.txt', health)
 
+  if (rh020 || rh020Focus) {
+    if (fixtureRevision !== '0030_library_runtime_contract') throw new Error('Unexpected RH-020 acceptance revision')
+    const identities = [['rh_app', env.RH_APP_PASSWORD], ['rh_credential_reader', env.RH_CREDENTIALS_PASSWORD]]
+    const observed = identities.map(([role, password]) => {
+      const line = docker('Verify restricted database LOGIN', ['exec', '-e', 'PGPASSWORD', `${project}-db-1`,
+        'psql', '-XqAt', '-h', '127.0.0.1', '-U', role, '-d', env.POSTGRES_DB, '-c', 'SELECT session_user, current_user'],
+      { env: { ...env, PGPASSWORD: password }, privateResult: true }).trim()
+      if (line !== `${role}|${role}`) throw new Error('Unexpected restricted database LOGIN identity')
+      return line
+    }).join('\n')
+    const verified = call('Verify direct TCP API', process.execPath, [
+      join(frontend, 'scripts/rh020-preflight.mjs'), `http://127.0.0.1:${env.BACKEND_PORT}`, state, output,
+    ])
+    const [tcp, contract] = verified.trim().split(/\r?\n/)
+    note('runtime.txt', observed + '\n' + tcp + '\n')
+    note('openapi-verification.txt', contract + '\n')
+  }
+
   const browserEnv = {
     ...process.env, RH014_BASE_URL: `http://127.0.0.1:${env.FRONTEND_PORT}`,
     RH014_FIXTURE_FILE: state, RH014_EVIDENCE_DIR: output, RH014_PROJECT: project,
@@ -163,8 +194,16 @@ try {
   if (includeWorkspace) suites.push(['workspace.spec.ts'])
   if (includeBudget) suites.push(['budgets.spec.ts', '--grep', '@budget-browser'], ['budgets.spec.ts', '--grep', '@budget-integrity'])
   if (includeTeamBuilder) suites.push(['team-builder.spec.ts'])
+  const focused = {
+    library: [['library.spec.ts']],
+    mentor: [['mentor.spec.ts', '--grep', '@mentor-write'], ['mentor.spec.ts', '--grep', '@mentor-read']],
+  }
+  const allRh020 = [...focused.library, ...focused.mentor]
+  const runGroups = rh020
+    ? [...suites, ...allRh020]
+    : rh020Focus === 'both' ? allRh020 : rh020Focus ? focused[rh020Focus] : suites
   const summaries = []
-  for (const specs of suites) {
+  for (const specs of runGroups) {
     if (summaries.length) {
       // Each group gets a fresh per-process login budget with the same restricted database.
       docker('Restart isolated API between browser groups', [...runtime, 'restart', 'backend'])

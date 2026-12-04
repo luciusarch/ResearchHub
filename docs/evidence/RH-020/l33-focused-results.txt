@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /opt/researchhub/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 31 items
+
+tests/core_api/test_library.py::test_versioned_library_reads_and_native_resource_commands RH020_L31 library native_create=201 native_edit=200 duplicate=409 stale=409 scoped_read=404 exact_id=true
+PASSED
+tests/core_api/test_library.py::test_library_inputs_and_body_limits PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[audit-422] RH020_L31 rollback=audit http=422 resource_delta=0 audit_delta=0
+PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[response-500] RH020_L31 rollback=response http=500 resource_delta=0 audit_delta=0
+PASSED
+tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback RH020_L32 schedule=201 reschedule=200 complete=200 cancel=200 stale=409 terminal=409 revoked=true audit=5
+PASSED
+tests/core_api/test_mentor.py::test_mentor_rejects_forged_fields_dates_and_oversized_bodies PASSED
+tests/core_api/test_mentor.py::test_project_feedback_hides_legacy_drafts_and_cancelled_content PASSED
+tests/core_api/test_mentor.py::test_current_project_membership_cannot_replace_revoked_advisor_role PASSED
+tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[audit-422] RH020_L32 rollback=audit http=422 session_version=1 audit_delta=0
+PASSED
+tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[response-500] RH020_L32 rollback=response http=500 session_version=1 audit_delta=0
+PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[resource-write] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[session-write] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[reader-data] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[public-call] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[reader-call] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[observer-call] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[grant-option] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-grant] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-version-read] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[wrong-owner] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[invoker] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[search-path] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[rls-off] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-signature] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[overload] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_preserves_supported_historical_startup_contracts RH020_STARTUP compatible_revisions=8 current=0030_library_runtime_contract
+PASSED
+tests/core_api/test_library_mentor_runtime.py::test_actual_restricted_uvicorn_tcp_library_and_mentor RH020_TCP application_startup=complete bind=loopback transport=tcp access_log=disabled
+RH020_TCP revision=0030_library_runtime_contract roles=rh_app,rh_credential_reader live=200 ready=200 login=200 me=200 library=200 create=201 edit=200 assignments=200 schedule=201 complete=200 feedback=200 denied=401,403,404
+PASSED
+tests/library/test_migration.py::test_forward_migration_preserves_legacy_resources_audit_and_consent AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+No new upgrade operations detected.
+RH020_MIGRATION previous=0026_team_builder_context head=0027_library_resource_commands resources=31 business_audit=5 consent=2 index=unchanged latest_head_drift=0
+PASSED
+tests/mentor/test_migration.py::test_0027_round_trip_preserves_business_library_consent_and_session_history AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+No new upgrade operations detected.
+RH020_L2_MIGRATION previous=0027_library_resource_commands head=0028_mentor_session_commands round_trip=ok sessions=15 business_audit=5 resource_audit=2 consent=2 latest_head_drift=0
+PASSED
+tests/mentor/test_migration.py::test_downgrade_fails_closed_when_mentor_audit_exists RH020_L2_MIGRATION downgrade_with_mentor_history=blocked history=preserved
+PASSED
+tests/schema/test_schema.py::test_schema_catalog_matches_model_contract No new upgrade operations detected.
+PASSED
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 31 passed, 1 warning in 28.02s ========================

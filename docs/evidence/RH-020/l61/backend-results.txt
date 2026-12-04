@@ -1,0 +1,45 @@
+18.6 (Debian 18.6-1.pgdg12+2)
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /opt/researchhub/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+tests/library/test_migration.py::test_forward_migration_preserves_legacy_resources_audit_and_consent AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+No new upgrade operations detected.
+RH020_MIGRATION previous=0026_team_builder_context head=0027_library_resource_commands resources=31 business_audit=5 consent=2 index=unchanged latest_head_drift=0
+PASSED
+tests/library/test_resources.py::test_leader_creates_and_edits_with_minimal_audit PASSED
+tests/library/test_resources.py::test_nonleaders_and_inactive_projects_or_accounts_are_denied PASSED
+tests/library/test_resources.py::test_current_leader_can_edit_without_inheriting_creator_identity PASSED
+tests/library/test_resources.py::test_database_guards_resource_project_creator_and_original_doi PASSED
+tests/library/test_resources.py::test_doi_uniqueness_is_normalized_per_project PASSED
+tests/library/test_resources.py::test_valid_url_only_resources_and_literal_http_authorities PASSED
+tests/library/test_resources.py::test_rejects_invalid_locators_on_create_and_edit PASSED
+tests/library/test_resources.py::test_concurrent_normalized_duplicate_commits_one_resource_and_event RH020_RACE duplicate overlap=pg_blocking_pids committed=1 rejected=23505 resources=1 audit=1
+PASSED
+tests/library/test_resources.py::test_concurrent_stale_edit_cannot_overwrite_first_commit RH020_RACE edit overlap=pg_blocking_pids committed=1 stale=P2001 final_version=2 edit_audit=1
+PASSED
+tests/library/test_resources.py::test_resource_and_audit_rollback_together_on_caller_or_validator_failure RH020_ATOMIC caller_rollback=true audit_validation=23514 resource_delta=0 audit_delta=0
+PASSED
+tests/library/test_resources.py::test_restricted_roles_have_command_only_write_access PASSED
+tests/core_api/test_library.py::test_versioned_library_reads_and_native_resource_commands RH020_L31 library native_create=201 native_edit=200 duplicate=409 stale=409 scoped_read=404 exact_id=true
+PASSED
+tests/core_api/test_library.py::test_library_inputs_and_body_limits PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[audit-422] RH020_L31 rollback=audit http=422 resource_delta=0 audit_delta=0
+PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[response-500] RH020_L31 rollback=response http=500 resource_delta=0 audit_delta=0
+PASSED
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 16 passed, 1 warning in 12.30s ========================

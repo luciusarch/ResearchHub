@@ -24,6 +24,68 @@ function submit() {
 const loginSuccess = { access_token: 'test.token.value', token_type: 'bearer', expires_in: 900 }
 const identity = { id: 2, display_name: 'Sentetik Kullanıcı', is_active: true, roles: ['student', 'evaluator'] }
 
+test('protects Mentor Center feedback and restores its project route after sign-in', async () => {
+  const id = '9007199254740997'
+  const scheduledAt = '2090-12-01T10:30:00Z'
+  const projectPath = '/api/v1/projects/' + id
+  const fetch = vi.fn(async (url: string) => {
+    if (url.endsWith('/auth/login')) return Response.json(loginSuccess)
+    if (url.endsWith('/auth/me')) return Response.json(identity)
+    if (url === projectPath) return Response.json({ id, title: 'Mentor projesi', summary: '', status: 'active',
+      opportunity_id: null, starts_at: scheduledAt, target_end_at: null, created_at: scheduledAt,
+      progress_pct: null, remaining_amount: null, published_avg_score: null })
+    if (url.startsWith(projectPath + '/mentor-feedback?')) return Response.json({
+      items: [{ session_id: id, scheduled_at: scheduledAt, feedback: 'Tamamlanmış görüşme geri bildirimi' }], has_more: false,
+    })
+    return Response.json({ items: [], has_more: false })
+  })
+  vi.stubGlobal('fetch', fetch)
+  view('/mentors/' + id)
+  await screen.findByRole('heading', { name: 'Oturum aç' })
+  expect(fetch.mock.calls.some(([url]) => url.startsWith(projectPath))).toBe(false)
+  submit()
+  await screen.findByText('Tamamlanmış görüşme geri bildirimi')
+  expect(screen.getByTestId('location').textContent).toBe('/mentors/' + id)
+  const link = screen.getAllByRole('link', { name: 'Mentor Merkezi' }).find((link) => link.getAttribute('aria-current') === 'page')
+  expect(link).toBeTruthy()
+  fireEvent.click(link!)
+  await screen.findByRole('heading', { name: 'Mentor Merkezi' })
+  expect(screen.getByTestId('location').textContent).toBe('/mentors')
+})
+
+test('restores the library deep route and opens the selector through mobile navigation', async () => {
+  const id = '9007199254740999'
+  const timestamp = '2026-11-01T10:00:00Z'
+  const path = '/api/v1/projects/' + id
+  const project = { id, title: 'Yetkili kütüphane projesi', summary: 'Sentetik özet', status: 'active',
+    opportunity_id: null, starts_at: timestamp, target_end_at: null, created_at: timestamp }
+  const fetch = vi.fn(async (url: string) => {
+    if (url.endsWith('/auth/login')) return Response.json(loginSuccess)
+    if (url.endsWith('/auth/me')) return Response.json(identity)
+    if (url === path) return Response.json({ ...project, progress_pct: null, remaining_amount: null, published_avg_score: null })
+    if (url.startsWith(path + '/library-resources?')) return Response.json({ items: [], has_more: false, can_write: false })
+    return Response.json({ items: [project], has_more: false })
+  })
+  vi.stubGlobal('fetch', fetch)
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+  if (!HTMLDialogElement.prototype.showModal) {
+    HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', '') }
+    HTMLDialogElement.prototype.close = function () { this.removeAttribute('open') }
+  }
+  view('/library/' + id)
+  await screen.findByRole('heading', { name: 'Oturum aç' })
+  expect(fetch.mock.calls.some(([url]) => url.startsWith(path))).toBe(false)
+  submit()
+  await screen.findByRole('heading', { name: project.title })
+  expect(screen.getByTestId('location').textContent).toBe('/library/' + id)
+  fireEvent.click(screen.getByRole('button', { name: 'Gezinme menüsünü aç' }))
+  const drawer = await screen.findByRole('dialog', { name: 'Ana gezinme' })
+  fireEvent.click(within(drawer).getByRole('link', { name: 'Araştırma Kütüphanesi' }))
+  expect(await screen.findByRole('link', { name: project.title })).toBeTruthy()
+  expect(screen.getByTestId('location').textContent).toBe('/library')
+  expect(screen.queryByRole('dialog', { name: 'Ana gezinme' })).toBeNull()
+})
+
 test('protects deep links and restores an allowed route with verified identity', async () => {
   const projectId = '9007199254740999'
   const timestamp = '2026-11-01T10:00:00Z'

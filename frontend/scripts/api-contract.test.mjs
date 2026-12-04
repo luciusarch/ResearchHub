@@ -7,8 +7,8 @@ import test from 'node:test'
 
 const checker = 'frontend/scripts/api-contract.mjs'
 const artifact = 'frontend/src/api/generated.ts'
-const openapi = 'docs/evidence/RH-019/openapi.json'
-const inventory = 'docs/evidence/RH-019/endpoint-inventory.json'
+const openapi = 'docs/evidence/RH-020/openapi.json'
+const inventory = 'docs/evidence/RH-020/endpoint-inventory.json'
 const source = new URL('../../', import.meta.url)
 const canonical = readFileSync(new URL(artifact, source), 'utf8').replaceAll('\r\n', '\n')
 const drift = /Generated API contract differs/
@@ -48,6 +48,25 @@ function assertCheck(sample, content, expectedStatus, expectedMessage) {
 
 test('the committed LF contract passes without a rewrite', (t) => {
   assertCheck(fixture(t), canonical, 0, /drift=0/)
+})
+
+test('RH-020 adds ten operations and preserves the original operations and schemas', () => {
+  const load = path => JSON.parse(readFileSync(new URL(path, source), 'utf8'))
+  const historical = load('docs/evidence/RH-019/openapi.json')
+  const current = load(openapi)
+  const operations = document => Object.values(document.paths).reduce((total, methods) =>
+    total + Object.keys(methods).length, 0)
+  assert.equal(operations(historical), 41)
+  assert.equal(operations(current), 51)
+  for (const [path, methods] of Object.entries(historical.paths)) {
+    for (const [method, operation] of Object.entries(methods)) {
+      assert.deepEqual(current.paths[path][method], operation, `${method} ${path}`)
+    }
+  }
+  for (const [name, schema] of Object.entries(historical.components.schemas)) {
+    assert.deepEqual(current.components.schemas[name], schema, name)
+  }
+  assert.deepEqual(current.components.securitySchemes, historical.components.securitySchemes)
 })
 
 test('the equivalent CRLF contract passes and preserves CRLF bytes', (t) => {

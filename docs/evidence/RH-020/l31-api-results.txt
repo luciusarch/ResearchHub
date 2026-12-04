@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /opt/researchhub/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/core_api/test_library.py::test_versioned_library_reads_and_native_resource_commands RH020_L31 library native_create=201 native_edit=200 duplicate=409 stale=409 scoped_read=404 exact_id=true
+PASSED
+tests/core_api/test_library.py::test_library_inputs_and_body_limits PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[audit-422] RH020_L31 rollback=audit http=422 resource_delta=0 audit_delta=0
+PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[response-500] RH020_L31 rollback=response http=500 resource_delta=0 audit_delta=0
+PASSED
+tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries RH013_SECURITY product_routes=39 protected=39 malformed=401 expired=401 inactive=401 bootstrap_routes=0
+PASSED
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 5 passed, 1 warning in 5.79s =========================

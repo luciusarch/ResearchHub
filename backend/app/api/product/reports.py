@@ -124,6 +124,15 @@ class AuditFilter(PageQuery):
 
 
 PROGRESS = "SELECT project_id,eligible_count,done_count,progress_pct FROM public.v_project_progress"
+RESOURCE_SEARCH = """
+    WHERE project_id=:id AND (CAST(:q AS text) IS NULL OR position(lower(:q) in lower(title))>0
+         OR position(lower(:q) in lower(coalesce(doi,'')))>0)
+    ORDER BY id
+"""
+MENTOR_WINDOW = """
+    WHERE NOT :upcoming OR (status='scheduled' AND scheduled_at>statement_timestamp())
+    ORDER BY scheduled_at,id
+"""
 
 
 @router.get("/projects/{project_id}/progress", operation_id="get_project_progress")
@@ -180,10 +189,7 @@ def resources(work: AuthenticatedWork, project_id: ResourcePath, query: Search) 
     visible_project(work, project)
     return offset_page(work, ResearchResource, """
         SELECT id,title,doi,url,notes FROM public.research_resources
-        WHERE project_id=:id AND (CAST(:q AS text) IS NULL OR position(lower(:q) in lower(title))>0
-             OR position(lower(:q) in lower(coalesce(doi,'')))>0)
-        ORDER BY id
-    """, query, id=project, q=query.q)
+    """ + RESOURCE_SEARCH, query, id=project, q=query.q)
 
 
 @router.get("/mentor/workload", operation_id="list_mentor_workload")
@@ -198,9 +204,7 @@ def mentor_workload(work: AuthenticatedWork, query: Paging) -> Page[MentorWorklo
 def mentor_sessions(work: AuthenticatedWork, query: Annotated[MentorFilter, Query()]) -> Page[MentorSession]:
     return offset_page(work, MentorSession, """
         SELECT id,project_id,advisor_id,scheduled_at,status,feedback FROM public.mentor_sessions
-        WHERE NOT :upcoming OR (status='scheduled' AND scheduled_at>statement_timestamp())
-        ORDER BY scheduled_at,id
-    """, query, upcoming=query.window == "upcoming")
+    """ + MENTOR_WINDOW, query, upcoming=query.window == "upcoming")
 
 
 @router.get("/skills", operation_id="list_skills")
@@ -237,7 +241,8 @@ def audit_events(work: AuthenticatedWork, query: Annotated[AuditFilter, Query()]
         raise invalid_request()
     return offset_page(work, AuditEvent, """
         SELECT id,actor_id,action,entity_type,entity_id,occurred_at FROM public.v_audit_events
-        WHERE (CAST(:action AS text) IS NULL OR action=:action)
+        WHERE action IN ('project_created','application_submitted','member_added','task_status_changed','expense_approved')
+          AND (CAST(:action AS text) IS NULL OR action=:action)
           AND (CAST(:entity AS text) IS NULL OR entity_type=:entity)
           AND (CAST(:actor AS bigint) IS NULL OR actor_id=:actor)
           AND (CAST(:from_time AS timestamptz) IS NULL OR occurred_at>=:from_time)

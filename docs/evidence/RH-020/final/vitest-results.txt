@@ -1,0 +1,48 @@
+
+> researchhub-web@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile.json=/tmp/researchhub-l6.vm7vK9/full-vitest.json
+
+
+ RUN  v3.2.7 /workspace/ResearchHub/frontend
+
+ ✓ src/features/library/library.test.tsx (21 tests) 3890ms
+   ✓ discovers authorized projects, uses the server offset and supports browser back  568ms
+   ✓ creates with 'both' using exact payload and reads the confirmed resource back  336ms
+   ✓ rejects whitespace titles, missing locators and unsafe or oversized create input without calls  442ms
+   ✓ preserves a stale edit draft and needs explicit review to change the captured version  384ms
+ ✓ src/features/mentor/mentor.test.tsx (25 tests) 3949ms
+   ✓ advisor discovery and own session pagination use only server offsets and supported windows  781ms
+   ✓ sends exact 'complete' payload and reconciles terminal records from all sessions  329ms
+   ✓ sends exact 'complete' payload and reconciles terminal records from all sessions  370ms
+ ✓ src/features/workspace/workspace.test.tsx (25 tests) 4192ms
+   ✓ passes title and status through the API and resets its returned offset on search  610ms
+   ✓ one exact native task write with outcome 409 is followed by canonical read-back  477ms
+   ✓ one exact native task write with outcome lost is followed by canonical read-back  364ms
+   ✓ one exact native task write with outcome 200 is followed by canonical read-back  450ms
+ ✓ src/features/opportunities/workflow.test.tsx (11 tests) 1310ms
+   ✓ searches title and organizer plus an exact category, uses the returned offset and resets on filter submission  481ms
+ ✓ src/features/budgets/budget.test.tsx (19 tests) 2603ms
+   ✓ uses authorized project selection with bounded title filters and exact deep links  431ms
+ ✓ src/api/client.test.ts (19 tests) 185ms
+ ✓ src/auth/session.test.ts (9 tests) 94ms
+ ✓ src/app/App.test.tsx (10 tests) 4343ms
+   ✓ protects Mentor Center feedback and restores its project route after sign-in  1043ms
+   ✓ restores the library deep route and opens the selector through mobile navigation  644ms
+   ✓ protects deep links and restores an allowed route with verified identity  524ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  694ms
+   ✓ saves exact nullable preferences, then reads back explicit grant, withdrawal and regrant  317ms
+   ✓ selects only authorized projects and displays returned scores and project context  948ms
+ ✓ src/features/dashboard/DashboardPage.test.tsx (12 tests) 2381ms
+   ✓ shows authorized exact table values and switches currencies without summing  505ms
+   ✓ refresh updates authoritative metrics and preserves the last successful timestamp on failure  316ms
+ ✓ src/pages/SystemStatus.test.tsx (4 tests) 189ms
+ ✓ src/components/ui/controls.test.tsx (3 tests) 195ms
+ ✓ src/utils/format.test.ts (2 tests) 5ms
+ ✓ src/api/health.test.ts (2 tests) 13ms
+
+ Test Files  13 passed (13)
+      Tests  162 passed (162)
+   Start at  14:13:29
+   Duration  15.95s (transform 2.18s, setup 2.23s, collect 6.08s, tests 23.35s, environment 8.73s, prepare 1.66s)
+
+JSON report written to /tmp/researchhub-l6.vm7vK9/full-vitest.json

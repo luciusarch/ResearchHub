@@ -1,0 +1,30 @@
+
+ARCHIVE RH-015
+RH015_ACCEPTANCE browser_tests=7 observations=16 dashboard_screenshots=8
+ARCHIVE RH-016
+RH016_ACCEPTANCE foundation=7 workflow=3 observations=38 screenshots=10
+ARCHIVE RH-017
+RH017_ACCEPTANCE existing=10 workspace=4 observations=78 screenshots=14
+ARCHIVE RH-018
+RH018_ACCEPTANCE existing=14 budget=4 observations=61 screenshots=11
+
+ARCHIVE RH-015/windows
+RH015_ACCEPTANCE browser_tests=7 observations=16 dashboard_screenshots=8
+ARCHIVE RH-016/windows
+RH016_ACCEPTANCE foundation=7 workflow=3 observations=38 screenshots=10
+ARCHIVE RH-017/windows
+RH017_ACCEPTANCE existing=10 workspace=4 observations=78 screenshots=14
+ARCHIVE RH-018/windows
+RH018_ACCEPTANCE existing=14 budget=4 observations=61 screenshots=11
+ARCHIVE RH-019/final
+RH019_SCREENSHOT rh019-consent-regranted.png 1132x682
+RH019_SCREENSHOT rh019-ranking-desktop.png 1440x1413
+RH019_SCREENSHOT rh019-ranking-mobile.png 360x1643
+RH019_EVIDENCE chromium_tests=2 responsive_checks=12 axe_scans=4 screenshots=3
+ARCHIVE RH-019/windows
+RH019_SCREENSHOT rh019-consent-regranted.png 1132x682
+RH019_SCREENSHOT rh019-ranking-desktop.png 1440x1413
+RH019_SCREENSHOT rh019-ranking-mobile.png 360x1599
+RH019_EVIDENCE chromium_tests=2 responsive_checks=12 axe_scans=4 screenshots=3
+RH014_ARCHIVE docs/evidence/RH-014 chromium=4 catalog=valid
+RH014_ARCHIVE docs/evidence/RH-014/windows chromium=4 catalog=valid

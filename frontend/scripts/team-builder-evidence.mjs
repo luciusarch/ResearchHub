@@ -1,14 +1,16 @@
+import { groupsOf, requireRecords, requireSuccessfulReport, rh020BrowserCounts } from './browser-groups.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
+import { assertTeamBuilderRevision, browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 
-const directory = process.argv[2]
+const [, , directory, mode, extra] = process.argv
+assert.ok([undefined, '--with-rh020'].includes(mode) && !extra, 'Unexpected browser evidence mode')
 assert.ok(directory, 'Usage: node frontend/scripts/team-builder-evidence.mjs <evidence-directory>')
 const read = (name) => readFileSync(join(directory, name), 'utf8')
 
 const revision = browserRevision(read('revision.txt'))
-assert.equal(revision, '0026_team_builder_context')
+assertTeamBuilderRevision(revision)
 checkBrowserCatalog(read('catalog.txt'), revision)
 const services = read('services.txt').trim().split(/\r?\n/).sort()
 assert.deepEqual(services, ['backend healthy', 'db healthy', 'frontend healthy'])
@@ -23,12 +25,20 @@ const expected = [
   'RH019_KEYBOARD handoff=enter confirm=tab,enter',
 ]
 for (const line of expected) assert.equal(lines.filter((item) => item === line).length, 1, line)
-const teamGroup = browser.trimEnd().split(/\r?\n\s*\r?\nRunning /).at(-1)
-assert.match(teamGroup, /^2 tests using 1 worker/)
-assert.match(teamGroup, /(?:^|\n)\s*2 passed \(/)
-// Playwright uses a checkmark and slash on Linux, and ok and backslash on Windows.
-const successfulTeamTests = [...teamGroup.matchAll(/^[ \t]*(?:\u2713|ok)[ \t]+([12])[ \t]+e2e[\\/]team-builder\.spec\.ts:\d+:\d+[^\r\n]*$/gm)]
-assert.deepEqual(successfulTeamTests.map(m => Number(m[1])).sort(), [1, 2], 'Two distinct Team Builder successes required')
+const groups = mode ? requireSuccessfulReport(browser, rh020BrowserCounts) : groupsOf(browser)
+const teamGroups = groups.filter(({ body }) => /e2e[\\/]team-builder\.spec\.ts:/.test(body))
+assert.equal(teamGroups.length, 1, 'Two distinct Team Builder successes required')
+const [team] = teamGroups
+assert.equal(team.count, 2)
+assert.match(team.body, /(?:^|\n)\s*2 passed \(/)
+try {
+  requireRecords(team.body, ['team-builder'], [
+    'explicit consent, withdrawal and regrant agree across isolated sessions and private history',
+    'SQL, HTTP and UI agree on recommendations and membership remains a separate decision',
+  ])
+} catch (error) {
+  throw new Error('Two distinct Team Builder successes required', { cause: error })
+}
 
 for (const view of ['consent', 'ranking']) {
   for (const width of [360, 390, 768, 1024, 1280, 1440]) {

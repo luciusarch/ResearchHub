@@ -19,8 +19,8 @@ export const navigation = {
   opportunities: { path: '/opportunities', label: tr.nav.opportunities, icon: BellRing, group: 'workspace' },
   team: { path: '/team-builder', label: tr.nav.team, icon: UsersRound, group: 'workspace' },
   projects: { path: '/projects', label: tr.nav.projects, icon: FolderKanban, group: 'workspace' },
-  library: { path: '/library', label: tr.nav.library, icon: BookOpen, group: 'workspace', phase: 'RH-020' },
-  mentors: { path: '/mentors', label: tr.nav.mentors, icon: GraduationCap, group: 'workspace', phase: 'RH-020' },
+  library: { path: '/library', label: tr.nav.library, icon: BookOpen, group: 'workspace' },
+  mentors: { path: '/mentors', label: tr.nav.mentors, icon: GraduationCap, group: 'workspace' },
   budgets: { path: '/budgets', label: tr.nav.budgets, icon: Wallet, group: 'workspace' },
   applications: { path: '/applications', label: tr.nav.applications, icon: BriefcaseBusiness, group: 'workspace' },
   analytics: { path: '/analytics', label: tr.nav.analytics, icon: BarChart3, group: 'workspace', phase: 'RH-021' },
@@ -37,6 +37,8 @@ export const paths = {
   teamDetail: '/team-builder/:projectId',
   projectDetail: '/projects/:projectId',
   budgetDetail: '/budgets/:projectId',
+  libraryDetail: '/library/:projectId',
+  mentorDetail: '/mentors/:projectId',
   opportunityDetail: '/opportunities/:opportunityId',
   applicationDetail: '/applications/:applicationId',
 }
@@ -46,8 +48,8 @@ export function canVisit(route: RouteItem, roles: readonly Role[]) {
 }
 
 export function matchNavigation(pathname: string) {
-  const detail = /^\/(projects|opportunities|applications|budgets|team-builder)\/([^/]+)$/.exec(pathname)
+  const detail = /^\/(projects|opportunities|applications|budgets|library|mentors|team-builder)\/([^/]+)$/.exec(pathname)
   if (detail?.[1] === 'team-builder' && parseId(detail[2])) return navigation.team
-  if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications' | 'budgets']
+  if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications' | 'budgets' | 'library' | 'mentors']
   return routeList.find(({ path }) => path === pathname)
 }

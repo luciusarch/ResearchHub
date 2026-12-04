@@ -27,7 +27,9 @@ const ApplicationCenter = lazy(() => import('../features/applications/Applicatio
 const ProjectCenter = lazy(() => import('../features/workspace/ProjectCenter'))
 const BudgetCenter = lazy(() => import('../features/budgets/BudgetCenter'))
 const TeamBuilder = lazy(() => import('../features/teamBuilder/TeamBuilder'))
-const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter, budgets: BudgetCenter, team: TeamBuilder }
+const LibraryCenter = lazy(() => import('../features/library/LibraryCenter'))
+const MentorCenter = lazy(() => import('../features/mentor/MentorCenter'))
+const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter, budgets: BudgetCenter, team: TeamBuilder, library: LibraryCenter, mentors: MentorCenter }
 
 function Workflow({ kind }: { kind: keyof typeof workflowViews }) {
   const { session, state } = useAuthentication()
@@ -86,6 +88,10 @@ export function App() {
       <Route path={paths.projectDetail} element={<Workflow kind="projects" />} />
       <Route path={navigation.budgets.path} element={<Workflow kind="budgets" />} />
       <Route path={paths.budgetDetail} element={<Workflow kind="budgets" />} />
+      <Route path={navigation.library.path} element={<Workflow kind="library" />} />
+      <Route path={paths.libraryDetail} element={<Workflow kind="library" />} />
+      <Route path={navigation.mentors.path} element={<Workflow kind="mentors" />} />
+      <Route path={paths.mentorDetail} element={<Workflow kind="mentors" />} />
       {routeList.filter(({ phase }) => phase).map((route) => <Route key={route.path} path={route.path} element={<Module route={route} />} />)}
     </Route>
     <Route path="*" element={<Unknown />} />
