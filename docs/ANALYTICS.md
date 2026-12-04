@@ -27,3 +27,7 @@ Görev, başvuru, gider ve danışman yazımı sonrasında mevcut sorgu yenileme
 ## A3.1 · Gerçek rapor kabulü
 
 Sentetik senaryoda 17 yetkili projede 13 uygun görevin üçü tamamlandı. Genel oran %23,08, proje oranlarının aritmetik ortalaması %6,37 oldu. Kanonik proje %25,00 ilerleme, 85,00 yayımlanmış puan, 42,25 TRY kalan ve 2.000.000.000.079,98 TRY bekleyen gider gösterdi. Ayrı sıfır senaryosu, başvurusu olan projenin %0,00 kabul oranını ve 0,00 yayımlanmış puanını doğruladı. [Kanıt](evidence/RH-021/a31/browser-results.txt)
+
+## A3.2 · Yazım sonrası doğrulama
+
+Mevcut Kanban işlemi, kanonik görev ilerlemesini %25,00’dan %50,00’a ve genel ağırlıklı oranı %30,77’ye çıkardı. Ayrı gider senaryosunda onaylanan tutar 57,75’ten 77,75 TRY’ye, kalan tutar 42,25’ten 22,25 TRY’ye geçti. Bekleyen tutar 20,00’dan 0,00 TRY’ye indi. Her yazım bir audit olayı oluşturdu. İki senaryoda ekran, uygulama içi gezinmeyle güncel raporu gösterdi. [Özgün Chromium çıktısı](evidence/RH-021/a32/browser-results.txt)

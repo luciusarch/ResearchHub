@@ -1,7 +1,8 @@
+import { checkLayout } from './rh020-layout'
 import { expect, test, type APIRequestContext } from '@playwright/test'
-import { database, login, readFixture } from './rh020-support'
+import { database, login, readFixture, requestWrite, screenshot } from './rh020-support'
 
-type Fixture = Record<'zero' | 'fan' | 'second' | 'leader' | 'member' | 'advisor' | 'coordinator' | 'admin' | 'observer' | 'task' | 'expense', string>
+type Fixture = Record<'finance' | 'zero' | 'fan' | 'second' | 'leader' | 'member' | 'advisor' | 'coordinator' | 'admin' | 'observer' | 'task' | 'expense', string>
 const fixture = readFixture<{ analytics: Fixture }>()
 const f = fixture.analytics
 const api = '/api/v1'
@@ -146,4 +147,105 @@ test('zero acceptance and published zero differ from missing rates @canonical', 
   await expect(page.getByText('%0,00 · 0 / 1 başvuru')).toBeVisible()
   await expect(page.getByText('Yayımlanmış değerlendirme puanı 0.00')).toBeVisible()
   console.log('RH021_ZERO eligible=0 weighted=null applications=1 accepted=0 acceptance=0.00 published=0.00 project_progress=0.00')
+})
+
+function report(id: string) {
+  return database<{ progress: string; approved: string | null; pending: string | null; remaining: string | null; utilization: string | null }>(`
+    SELECT json_build_object('progress',p.progress_pct::text,'approved',b.approved_amount::text,
+      'pending',b.pending_amount::text,'remaining',b.remaining_amount::text,'utilization',b.utilization_pct::text)
+    FROM v_project_progress p LEFT JOIN v_project_budget_summary b USING (project_id) WHERE project_id=:'id';
+  `, { id })
+}
+
+function auditDelta(action: 'task_status_changed' | 'expense_approved', id: string) {
+  return database<number>(`SELECT to_json(count(*)) FROM audit_logs WHERE action='${action}' AND entity_id=:'id';`, { id })
+}
+
+test('native task completion updates analytics without reload @changes', async ({ page }) => {
+  const auth = await login(page, fixture, 'analytics-leader', path(f.fan))
+  const before = report(f.fan)
+  expect(before.progress).toBe('25.00')
+  await expect(page.getByText('Görev ilerlemesi %25,00 · 1 / 4 görev')).toBeVisible()
+  const title = database<string>(`SELECT to_json(title) FROM tasks WHERE id=:'id';`, { id: f.task })
+  const count = auditDelta('task_status_changed', f.task)
+  const workload = async () => (await get<{ items: { done_count: number }[] }>(page.request, resource(f.fan) + '/workload', auth))
+    .items.reduce((sum, row) => sum + row.done_count, 0)
+  const doneBefore = await workload()
+  await page.getByRole('link', { name: 'Proje çalışma alanı' }).click()
+  await page.getByRole('button', { name: 'Kanban', exact: true }).click()
+  await page.getByRole('button', { name: title, exact: true }).click()
+  await page.getByLabel('Yeni görev durumu').selectOption('done')
+  await page.getByRole('button', { name: 'Değişikliğe hazırlan' }).click()
+  await expect(page.getByRole('heading', { name: 'Görev durumunu onayla' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  const result = await requestWrite(page, api + '/tasks/' + f.task + '/status',
+    () => page.keyboard.press('Enter'), 200)
+  expect(result.request().postDataJSON()).toEqual({ expected_status: 'review', new_status: 'done' })
+  expect(auditDelta('task_status_changed', f.task)).toBe(count + 1)
+  expect(report(f.fan).progress).toBe('50.00')
+  expect(await workload()).toBe(doneBefore + 1)
+  await page.goBack()
+  await expect(page.getByText('Görev ilerlemesi %50,00 · 2 / 4 görev')).toBeVisible()
+  await page.getByRole('link', { name: 'Analitik özetine dön' }).click()
+  const aggregate = await get<Summary>(page.request, summaryPath, auth)
+  expect(aggregate).toMatchObject({ done_count: 4, eligible_count: 13, progress_pct: '30.77' })
+  await expect(page.getByText('%30,77 · 4 / 13 görev')).toBeVisible()
+  console.log('RH021_TASK status=200 before=25.00 after=50.00 audit_delta=1 workload_delta=1 weighted=30.77 done=4 eligible=13 spa=true')
+})
+
+test('native expense approval updates exact analytics balances @changes', async ({ page }) => {
+  const auth = await login(page, fixture, 'analytics-coordinator', path(f.finance))
+  const before = report(f.finance)
+  const usd = report(f.second)
+  expect(before).toMatchObject({ approved: '57.75', pending: '20.00', remaining: '42.25', utilization: '57.75' })
+  await expect(page.getByText(/42,25/)).toBeVisible()
+  const count = auditDelta('expense_approved', f.expense)
+  await page.getByRole('link', { name: 'Proje bütçesi' }).click()
+  await page.getByRole('button', { name: 'fixture giderini onaya hazırla', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Gider onayını doğrula' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await requestWrite(page, api + '/expenses/' + f.expense + '/approve', () => page.keyboard.press('Enter'), 200)
+  await expect(page.getByText(/Güncel gider durumu Onaylandı/)).toBeVisible()
+  expect(auditDelta('expense_approved', f.expense)).toBe(count + 1)
+  expect(report(f.finance)).toMatchObject({ approved: '77.75', pending: '0.00', remaining: '22.25', utilization: '77.75' })
+  expect(report(f.second)).toEqual(usd)
+  const result = await get<Project>(page.request, resource(f.finance) + '/budget', auth)
+  expect(result).toMatchObject({ approved_amount: '77.75', pending_amount: '0.00', remaining_amount: '22.25', utilization_pct: '77.75' })
+  await page.goBack()
+  await expect(page.getByText(/22,25/)).toBeVisible()
+  await expect(page.getByText('Bütçe kullanımı %77,75')).toBeVisible()
+  console.log('RH021_EXPENSE status=200 approved=57.75,77.75 pending=20.00,0.00 remaining=42.25,22.25 utilization=57.75,77.75 audit_delta=1 usd_unchanged=true spa=true')
+})
+
+test('responsive analytics, accessibility and transient reread recovery @changes', async ({ page }) => {
+  test.setTimeout(65_000)
+  await login(page, fixture, 'analytics-advisor', '/analytics')
+  await expect(page.getByRole('table', { name: 'Bu sayfadaki danışmanlar' })).toBeVisible()
+  const percent = '%0,00 · 0 / 1 görev'
+  await expect(page.getByText(percent, { exact: true })).toBeVisible()
+  await page.route('**/api/v1/analytics/summary', (route) => route.fulfill({ status: 503, json: { code: 'database_unavailable' } }), { times: 1 })
+  // Exhaust the single configured retry with a second injected response.
+  await page.route('**/api/v1/analytics/summary', (route) => route.fulfill({ status: 503, json: { code: 'database_unavailable' } }), { times: 1 })
+  await page.getByRole('button', { name: 'Özeti yenile' }).press('Enter')
+  await expect(page.getByText(/Son doğrulanan değerler/)).toBeVisible()
+  await expect(page.getByText(percent, { exact: true })).toBeVisible()
+  const reread = page.waitForResponse((res) => new URL(res.url()).pathname === summaryPath)
+  await page.getByRole('button', { name: 'Özeti yenile' }).press('Enter')
+  expect((await reread).status()).toBe(200)
+  await expect(page.getByText(/Son doğrulanan değerler/)).toHaveCount(0)
+  for (const [view, selector] of [
+    ['overview', '.analytics-overview'], ['collection', '.analytics-collection'], ['mentors', '.analytics-mentors'],
+  ]) {
+    await checkLayout(page, view, selector, 'analytics-' + view + '-mobile', 'RH021')
+    await screenshot(page, 'analytics-' + view + '-desktop', 'rh021')
+  }
+  const link = page.getByRole('link', { name: 'Kurgu Analitik Döviz' })
+  await link.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Kurgu Analitik Döviz' })).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Aktif proje üyelerinin görevleri' })).toBeVisible()
+  for (const [view, selector] of [['detail', '.analytics-detail'], ['team', '.analytics-team']]) {
+    await checkLayout(page, view, selector, 'analytics-' + view + '-mobile', 'RH021')
+    await screenshot(page, 'analytics-' + view + '-desktop', 'rh021')
+  }
+  console.log('RH021_RECOVERY injected=503 stale=true reread=200 keyboard=refresh,project responsive=30 axe=10')
 })

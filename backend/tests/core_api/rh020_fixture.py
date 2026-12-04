@@ -1,5 +1,6 @@
 """Prepare RH-020 browser fixtures in the disposable acceptance cluster."""
 import argparse
+from decimal import Decimal
 import json
 from pathlib import Path
 from re import fullmatch
@@ -9,7 +10,7 @@ from app.auth.passwords import hash_password
 from app.core.config import Settings
 from app.db.session import build_engine
 from core_api.runtime_smoke import require
-from integrity.fixtures import add_task, add_expense, add_advisor, add_member, add_opportunity, add_project, execute
+from integrity.fixtures import add_task, add_expense, add_budget, approve, add_advisor, add_member, add_opportunity, add_project, execute
 from recommendations.conftest import account
 
 REVISION = "0030_library_runtime_contract"
@@ -145,22 +146,20 @@ def analytics(db, data):
         project(db, owner, f"Kurgu Analitik Sayfa {n:02}")
     for value in ("999999999999.99", "999999999999.99"):
         add_expense(db, budget, member, value)
-    expense = execute(db, """
-        SELECT id FROM expenses WHERE budget_id=:id AND amount=20 AND status='pending' ORDER BY id LIMIT 1
-    """, id=budget).scalar_one_or_none()
-    if expense is None:
-        # Preserve the original pending total by splitting one pending row.
-        original = execute(db, """
-            SELECT id FROM expenses WHERE budget_id=:id AND amount>20 AND status='pending' ORDER BY id LIMIT 1
-        """, id=budget).scalar_one()
-        execute(db, "UPDATE expenses SET amount=amount-20 WHERE id=:id", id=original)
-        expense = add_expense(db, budget, member, "20.00")
+    finance_owner = person(db, data, "analytics-finance-owner")
+    finance = project(db, finance_owner, "Kurgu Analitik Gider Onayı",
+                      opportunity=add_opportunity(db, coordinator), state="active")
+    finance_budget = add_budget(db, finance, Decimal("100.00"))
+    prior = add_expense(db, finance_budget, finance_owner, Decimal("57.75"))
+    approve(db, prior, coordinator)
+    expense = add_expense(db, finance_budget, finance_owner, Decimal("20.00"))
     task = execute(db, "SELECT id FROM tasks WHERE project_id=:id AND status='review' ORDER BY id LIMIT 1", id=fan).scalar_one_or_none()
     if task is None:
         task = execute(db, """
             SELECT id FROM tasks WHERE project_id=:id AND status IN ('todo','in_progress') ORDER BY id LIMIT 1
         """, id=fan).scalar_one()
         execute(db, "UPDATE tasks SET status='review' WHERE id=:id", id=task)
+    execute(db, "UPDATE tasks SET title='Kurgu Analitik İnceleme Görevi', assignee_id=:owner WHERE id=:id", id=task, owner=owner)
     zero_owner = person(db, data, "analytics-zero")
     evaluator = person(db, data, "analytics-evaluator", "evaluator")
     opportunity = add_opportunity(db, coordinator)
@@ -173,7 +172,7 @@ def analytics(db, data):
         INSERT INTO application_evaluations (application_id,evaluator_id,score,published_at)
         VALUES (:app,:evaluator,0,clock_timestamp())
     """, app=application, evaluator=evaluator)
-    return dict(zero=zero, fan=fan, second=second, leader=owner, member=member, coordinator=coordinator,
+    return dict(finance=finance, zero=zero, fan=fan, second=second, leader=owner, member=member, coordinator=coordinator,
                 observer=observer, admin=admin, advisor=advisor, expense=expense, task=task)
 
 

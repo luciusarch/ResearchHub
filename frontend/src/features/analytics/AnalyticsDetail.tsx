@@ -59,7 +59,7 @@ function ProjectReports({ auth, project }: { auth: WorkflowSession; project: Pic
     ...(applications?.project_id === project.id ? applications : {}),
     ...(finance?.project_id === project.id ? finance : {}),
   }
-  return <Card className="workflow-card">
+  return <Card className="workflow-card analytics-detail">
     <h3>Proje raporları</h3>
     <Button variant="outline" disabled={progress.isFetching || success.isFetching || budget.isFetching}
       onClick={() => void Promise.all([progress.refetch(), success.refetch(), budget.refetch()])}>Raporları yenile</Button>
@@ -84,7 +84,7 @@ function TeamWorkload({ auth, id }: { auth: WorkflowSession; id: string }) {
   const members = useQuery(workflowRead(auth, 'list_project_members', input))
   const page = available(report)
   const names = new Map(available(members)?.items.map((member) => [member.user_id, member.display_name]))
-  return <Card className="workflow-card">
+  return <Card className="workflow-card analytics-team">
     <h3>Ekip iş yükü</h3>
     <Button variant="outline" disabled={report.isFetching} onClick={() => void Promise.all([report.refetch(), members.refetch()])}>Ekip iş yükünü yenile</Button>
     {page ? <>
@@ -108,7 +108,7 @@ export function MentorWorkload({ auth }: { auth: WorkflowSession }) {
   const paging = useOffsets()
   const query = useQuery(workflowRead(auth, 'list_mentor_workload', { query: { limit: PAGE_SIZE, offset: paging.offset } }))
   const page = available(query)
-  return <Card className="workflow-card">
+  return <Card className="workflow-card analytics-mentors">
     <h2>Yetkili danışman iş yükü</h2>
     <Button variant="outline" disabled={query.isFetching} onClick={() => void query.refetch()}>Danışman iş yükünü yenile</Button>
     {page ? <>

@@ -23,7 +23,7 @@ function Overview({ auth }: { auth: WorkflowSession }) {
   const status = (Object.keys(projectLabels) as Array<keyof typeof projectLabels>)
     .map((key) => ({ label: projectLabels[key], count: summary.projects_by_status[key] ?? 0 }))
   return <>
-    <Card className="workflow-card">
+    <Card className="workflow-card analytics-overview">
       <div className="workflow-actions"><h2>Tüm yetkili projeler</h2>
         <Button variant="outline" disabled={query.isFetching} onClick={() => void query.refetch()}>Özeti yenile</Button></div>
       <Stale query={query} />
@@ -65,7 +65,7 @@ function Projects({ auth }: { auth: WorkflowSession }) {
   const [invalid, setInvalid] = useState(false)
   const query = useQuery(workflowRead(auth, 'list_analytics_projects', { query: { q, status, limit: PAGE_SIZE, offset: paging.offset } }))
   const page = available(query)
-  return <Card className="workflow-card">
+  return <Card className="workflow-card analytics-collection">
     <h2>Proje raporları</h2>
     <form aria-label="Proje filtreleri" className="workflow-actions" onSubmit={(event) => {
       event.preventDefault()
