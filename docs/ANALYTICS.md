@@ -13,3 +13,7 @@ Proje kapsamı `projects` satır güvenliğinden gelir. İlerleme, başarı ve b
 - `GET /api/v1/analytics/projects` için `q` en çok 120 karakter, `limit` 1–100 ve `offset` 0–10000 aralığındadır. `status` proje durumlarıyla sınırlıdır. Proje kimlikleri ondalık metin, tutarlar iki ondalık haneli metindir.
 
 Bütçe ve başarı satırları etkin lider ya da yetkili koordinatör ilişkisine göre kanonik görünümlerden gelir. Birden fazla rolün etkisi mevcut politikalarla hesaplanır. Yetkili ekip ve danışman iş yükü için mevcut uçlar kullanılabilir. Kapsam, mevcut durumun anlık görüntüsüdür. [Yetki sözleşmesi](AUTHORIZATION.md) · [Aşama kanıtları](evidence/RH-021/progress.md)
+
+## A2.1 · Analitik özeti
+
+`/analytics` oturum açıldıktan sonra sunucunun genel oranlarını, pay ve paydaları, rapor kapsamını ve para birimlerine ayrılmış finansı gösterir. Proje listesi kendi arama, durum ve sayfalama durumuna sahiptir. Durum grafiğinin değerleri metin olarak da sunulur.

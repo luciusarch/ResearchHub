@@ -1,0 +1,7 @@
+.analytics { min-width: 0; }
+.analytics-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; }
+.analytics-values > div, .analytics-projects > li { min-width: 0; padding: 12px; border-radius: 8px; background: #f4f7fb; }
+.analytics-values dd { margin: 4px 0 0; color: #102745; font-weight: 700; overflow-wrap: anywhere; }
+.analytics-projects { list-style: none; padding: 0; display: grid; gap: 12px; overflow-wrap: anywhere; }
+.analytics-projects a, .analytics a { color: #19459d; text-decoration: underline; }
+.analytics-chart { width: 100%; min-width: 0; height: 200px; }
