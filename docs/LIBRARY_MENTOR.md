@@ -1,6 +1,6 @@
 # RH-020 · Araştırma Kütüphanesi ve Danışman Merkezi
 
-RH-020 **IN_PROGRESS**. L1 ve L2 PostgreSQL komutlarını, L3 kimlik doğrulamalı HTTP sözleşmesini, L4 Araştırma Kütüphanesi arayüzünü kapsar. L5 Mentor Merkezi’nin yetkili okumalarını ve dört görüşme yazımını kapsar. Tam tarayıcı kabulü sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
+RH-020 **TESTED**. Bulut kabulü iki sürümlü PostgreSQL akışını, kimlik doğrulamalı HTTP sözleşmesini ve Araştırma Kütüphanesi ile Mentor Merkezi’ni gerçek Chromium üzerinde doğruladı. RH-024 bütünleşik kabulü ve bağımsız Windows incelemesi açık. [Yol haritası](../ROADMAP.md) · [Bulut kabulü](evidence/RH-020.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
 
 ## L1 komutları
 
@@ -120,3 +120,7 @@ Tarih alanı `Europe/Istanbul` yerel saatini RFC 3339 UTC biçimine çevirir. Ge
 Görüşme kimliği ve form açılırken görülen sürüm ondalık metin olarak korunur. Çakışmada taslak kalır. Yeni sürüm ancak kullanıcı güncel planlanmış kaydı incelediğini onayladığında kullanılır. Tamamlanmış veya iptal edilmiş görüşmeler terminaldir. Kapsam kaybı formu kapatır, ilgili görüşmeleri gizler ve yetkili sorguları yeniler.
 
 Başarı yanıtından sonra yönetilen görüşmeler, kanonik iş yükü ve ilgili proje geri bildirimi sunucudan yeniden okunur. Görüşme kimliği ile dönen sürüm birlikte karşılaştırılır. Yaklaşan aralığının dışında kalan görüşme için tüm görüşmelere geçilebilir. Sunucu onayı, liste yenileme hatası ve kayıp yazım yanıtı ayrı gösterilir. Kayıp yazım yanıtında kontrol yalnız okuma yapar. Aynı tarih veya daha yüksek sürüm yazımın bu istemciden geldiğini kanıtlamaz. Taslaklar açık formun belleğinde kalır. [L5.2 arayüz kanıtı](evidence/RH-020/progress.md)
+
+## Kapsam sınırları
+
+Kaynak silme ve DOI değiştirme için ürün komutu bulunmaz. Takvim rezervasyonu ve danışman atama yönetimi ayrı iş akışlarıdır. Yönetici audit API’si özgün beş iş olayını sunar. Sayfalama sınırında güncel yetki doğrulanamazsa yazım engellenir. Yanıtı kaybolan yazımın hangi istemciye ait olduğu belirsiz kalabilir. Odaklı axe ve klavye kontrolleri tam erişilebilirlik sertifikasyonu kapsamına girmez.

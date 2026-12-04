@@ -27,6 +27,8 @@ Oturum açıldıktan sonra yetkili projenin ekibi, Kanban görevleri ve araştı
 
 Yetkili aktörler proje bütçesini, gider kayıtlarını ve yerel gider onayını Bütçe Yönetimi ekranından kullanır. [Finans sözleşmesi](docs/BUDGET_MANAGEMENT.md)
 
+Araştırma Kütüphanesi proje kaynaklarını, Mentor Merkezi danışman görüşmelerini ve tamamlanmış geri bildirimi sunar. İki modülün PostgreSQL, API ve Chromium kabulü bulutta tamamlandı. [Kullanım ve sözleşme](docs/LIBRARY_MENTOR.md) · [Bulut kanıtı](docs/evidence/RH-020.md) · [Windows kılavuzu](docs/evidence/RH-020-windows.md)
+
 Lisans için [LICENSE](LICENSE) dosyasına bakın.
 
 [RH-017 özgün Windows çalışma alanı ve Kanban doğrulaması](docs/evidence/RH-017/windows/README.md).

@@ -1,0 +1,7 @@
+ResearchHub RH-020
+Origin: Codex Cloud Linux
+Application acceptance commit: 4c677ff5acc31cd5f5efcbade6dd2a999360d44c
+Host Node: v24.22.3
+Browser: Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Disposable PostgreSQL: 18.6
+This archive contains original Cloud results for Windows review. An independent Windows run is pending.

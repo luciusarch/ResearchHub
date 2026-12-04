@@ -142,8 +142,12 @@ Her başarılı komut tam bir audit olayı oluşturdu. Geri bildirim audit gövd
 
 ## L6.3 · Tarayıcı araçları ve çapraz platform kanıtı
 
-L6.2 tabanı `222b7fe798dfe60d36482ef5caaff9ab78da2ea3`. Team Builder grubu artık raporun son konumuna göre değil, gerçek spec ve iki benzersiz test kaydına göre bulunuyor. `RH020_ACCEPTANCE=1` eski 20 senaryoya üç kütüphane ve iki ayrı grupta dört danışman senaryosu ekliyor. Giriş oran sınırı aynı. RH-017 ve RH-018 doğrulayıcıları açık `--with-rh020` moduyla dokuz grubu denetler. Eski modlar ve RH-011 benchmark smoke CI adımı korunur.
+L6.2 tabanı `222b7fe798dfe60d36482ef5caaff9ab78da2ea3`. Team Builder grubu gerçek spec ve iki benzersiz test kaydıyla bulunuyor. `RH020_ACCEPTANCE=1` eski 20 senaryoya üç kütüphane ve iki ayrı grupta dört danışman senaryosu ekliyor. Giriş oran sınırı aynı. RH-017 ve RH-018 doğrulayıcıları açık `--with-rh020` moduyla dokuz grubu denetler. Eski modlar ve RH-011 benchmark smoke CI adımı korunur.
 
 Yedi odaklı Chromium senaryosu ve 26 Node testi geçti. RH-014–019 arşivleri özgün Linux ve Windows dosyalarıyla doğrulandı. LF/CRLF, iki başarı işareti ve iki yol ayırıcısı ile başarı kayıtları sınandı. Eksik, başarısız, atlanan, kararsız, tekrarlanan ve yanlış spec kayıtları reddedildi. [Node](l63/node-results.txt) · [Arşiv doğrulamaları](l63/archived-validation.txt)
 
 Beş görünüm için 360, 390, 768, 1024, 1280 ve 1440 pikselde 30 yatay taşma denetimi geçti. 360 ve 1440 pikseldeki 10 odaklı axe taramasında sıfır ihlal ve sıfır eksik inceleme kaydedildi. Tarama başına 11–22 kural geçti. İki form Enter ile açıldı, Escape ile kapandı ve odak açan düğmeye döndü. Bu taramalar tam erişilebilirlik sertifikasyonu kapsamına girmez. Sekiz özgün PNG’nin envanteri ve boyutları doğrulandı. [Tarayıcı](l63/browser-results.txt) · [Doğrulayıcı](l63/browser-validation.txt) · [Canlı OpenAPI](l63/openapi-verification.txt)
+
+## L6.4 · Tam bulut regresyonu
+
+Uygulama kabulü `4c677ff5acc31cd5f5efcbade6dd2a999360d44c` commit’inden yürütüldü. 348 backend, 162 Vitest, 26 Node ve 27 Chromium olmak üzere 563 benzersiz test geçti. İzole katalog, kısıtlı LOGIN, canlı OpenAPI, Alembic head ve şema denetimi, Compose sağlığı, TypeScript ve üretim derlemesi doğrulandı. RH-020 **TESTED** durumuna alındı. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED** ve RH-024 bağımlılığı korunur. [Bulut kabulü](../RH-020.md) · [Windows kılavuzu](../RH-020-windows.md)
