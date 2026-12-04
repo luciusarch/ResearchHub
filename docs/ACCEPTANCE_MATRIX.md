@@ -46,3 +46,5 @@ RH-020 L2, AC-03/04/06/09 için atama ve planlama yarışlarını, dört yerel C
 RH-020 L3, AC-03/06/09 için sürümlü kaynak ve danışman komutlarını, yetkili geri bildirim sorgusunu ve kısıtlı FastAPI başlangıcını HTTP üzerinden sınadı. AC-10 için tarayıcı kabulü sonraki aşamadadır. [L3 kanıtı](evidence/RH-020/progress.md)
 
 RH-020 L4, Araştırma Kütüphanesi’nde yetkili proje seçimini, sürümlü kaynak yazımlarını ve yeniden okumayı taklit HTTP yanıtlarıyla sınadı. AC-10 için gerçek PostgreSQL ve tarayıcı kabulü sonraki aşamadadır. [L4 kanıtı](evidence/RH-020/progress.md)
+
+RH-020 L5, AC-03/06/07/10 için yetkili danışman atamalarını, kanonik iş yükünü, sürümlü görüşme yazımlarını ve tamamlanmış geri bildirimin ayrı proje kapsamını taklit HTTP yanıtlarıyla sınadı. Gerçek PostgreSQL üzerinden tarayıcı kabulü sonraki aşamadadır. [L5 kanıtı](evidence/RH-020/progress.md)

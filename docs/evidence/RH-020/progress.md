@@ -95,3 +95,19 @@ TypeScript ve Vite 7.3.8 üretim derlemesi mevcut sabit frontend imajında geçt
 ## L5.1 · Mentor Merkezi okumaları
 
 L4 tabanı `59262a1307a3bd62202a8a7eb879bfdb44a9e7c9`. Altı Mentor Merkezi ve on uygulama/rota testi geçti. Testler oturum açma sonrası derin bağlantıyı, sayfalanan atama seçimini, `all` ve `upcoming` sorgularını, kanonik iş yükünü, tamamlanmış geri bildirim yetkisini ve oturum/proje yalıtımını taklit HTTP yanıtlarıyla sınadı. TypeScript ve Vite üretim derlemesi, 20 Node sözleşme testi, OpenAPI fark denetimi, belge doğrulaması ve `git diff --check` geçti. [L5.1 test ve derleme çıktısı](l51-ui-results.txt)
+
+## L5.2 · Mentor Merkezi yazımları
+
+L5.1 tabanı `4111049a4c43df2b1165787a3bdc3317edcf3e08` GitHub dal başı olarak doğrulandı. Mevcut frontend imajında 25 Mentor Merkezi, 21 Araştırma Kütüphanesi ve 10 uygulama/rota testi geçti. Mentor testlerinden altısı L5.1 kapsamındaki okumaları da içerir.
+
+| Kontrol | Gözlenen sonuç |
+|---|---|
+| Zaman ve sözleşme | İstanbul saati geçerli UTC zamanına çevrildi. Geçersiz gün, atlanan saat ve çift anlamlı saat reddedildi. Geçmiş bir tarih ve `planning` durumundaki proje için planlama sınandı. Dört yazım tam oluşturulan API gövdelerini ve 53 bit üzeri kimlik/sürümleri kullandı. |
+| Yetki ve terminal durum | Yetki yalnız güncel atama ve oturum kapsamıyla sağlandı. Dört sayfa sınırında yazım gönderilmedi. Atama kaybı ve 403/404 sonrası form kapandı, ilgili görüşme gizlendi ve atamalar yeniden okundu. Tamamlama ve iptal açık onay gerektirdi. Terminal görüşmelerde işlem düğmeleri gösterilmedi. |
+| Sürüm ve taslak | 409 sonrasında geri bildirim taslağı korundu. Yeni sürüm açık inceleme ve yeni tamamlama onayıyla kullanıldı. Terminal duruma geçen görüşmenin tarih taslağı korunurken yeni yazım engellendi. Yinelenen gönderim tek istek üretti. |
+| Geri bildirim ve oturum | Boş metin `null` gönderildi. 4000 Unicode karakter kabul edildi, 4001 reddedildi. Önceki projenin ve önceki hesabın verileri ile oturum değişiminden sonra gelen yazım yanıtı gizli kaldı. |
+| Sunucudan yeniden okuma | Yönetilen görüşmeler, kanonik iş yükü ve proje geri bildirimi yeniden okundu. Aynı kimlik ve sürüm doğrulandı. Farklı sürüm ayrı gösterildi. Tamamlanan ve iptal edilen görüşmeler tüm görüşmelere geçilerek gösterildi. Yenileme hatası sunucu onayından ayrıldı. Kayıp cevapta okuma yapıldı ve yazım sonucu belirsiz kaldı. |
+
+TypeScript ve Vite 7.3.8 üretim derlemesi, 20 Node sözleşme testi, OpenAPI fark denetimi, belge doğrulaması ve `git diff --check` geçti. Envanter 46 ürün, 48 istemci ve 51 OpenAPI işlemi olarak korundu. Geliştirme hizmetleri sağlıklıydı, liveness ve readiness HTTP 200 verdi. Çalışan geliştirme veritabanı `0026_team_builder_context` revizyonunda kaldı. Dalın Alembic head’i `0030_library_runtime_contract`. Geliştirme volume’u korundu.
+
+Vitest taklit HTTP yanıtları kullanır. Gerçek PostgreSQL ve Chromium uçtan uca ürün kabulü sonraki aşamadadır. RH-020 **IN_PROGRESS** ve RH-024 bağımlılığı korunur. [L5.2 test ve derleme çıktısı](l52-ui-results.txt)

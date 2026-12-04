@@ -1,6 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { privateScope } from '../../app/queryClient'
 import { Button, buttonClass } from '../../components/ui/controls'
 import { Badge, Card, DataState, PageHeader } from '../../components/ui/surfaces'
 import { NotFound } from '../../pages/Foundation'
@@ -21,26 +23,32 @@ function MentorWorkload({ auth }: { auth: WorkflowSession }) {
   const coordinator = auth.identity.roles.includes('coordinator')
   const rows = page?.items.filter((row) => coordinator || row.advisor_id === String(auth.identity.id)) ?? []
   const refresh = () => { void query.refetch() }
-  return <Card className="workflow-card">
-    <div className="mentor-heading">
-      <h2>Danışman iş yükü</h2>
-      <Button variant="outline" onClick={refresh} disabled={query.isFetching}>İş yükünü yenile</Button>
-    </div>
-    {page ? <>
-      {rows.length ? <ul className="mentor-rows">
-        {rows.map((row) => <li key={row.advisor_id}>
-          <h3>{row.advisor_id === String(auth.identity.id) ? 'Kendi iş yüküm' : 'Danışman #' + row.advisor_id}</h3>
-          <dl className="mentor-counts">
-            <div><dt>Aktif proje</dt><dd>{formatCount(row.active_project_count)}</dd></div>
-            <div><dt>Yaklaşan görüşme</dt><dd>{formatCount(row.upcoming_session_count)}</dd></div>
-          </dl>
-        </li>)}
-      </ul> : <DataState state="empty" message="Bu sayfada görüntülenebilen iş yükü bulunmuyor." />}
-      <Pagination count={rows.length} noun="danışman" hasMore={page.has_more} next={pageNext(page, paging.offset)}
-        paging={paging} disabled={query.isFetching} />
-    </> : <ReadState kind={query.isError ? 'error' : query.data?.kind}
-      missing="İş yükü bu kapsamda görüntülenemiyor." retry={refresh} />}
-  </Card>
+  return <>
+    <Card className="workflow-card">
+      <div className="mentor-heading">
+        <h2>Danışman iş yükü</h2>
+        <Button variant="outline" onClick={refresh} disabled={query.isFetching}>İş yükünü yenile</Button>
+      </div>
+      {page ? <>
+        {rows.length ? <ul className="mentor-rows">
+          {rows.map((row) => <li key={row.advisor_id}>
+            <h3>{row.advisor_id === String(auth.identity.id) ? 'Kendi iş yüküm' : 'Danışman #' + row.advisor_id}</h3>
+            <dl className="mentor-counts">
+              <div><dt>Aktif proje</dt><dd>{formatCount(row.active_project_count)}</dd></div>
+              <div><dt>Yaklaşan görüşme</dt><dd>{formatCount(row.upcoming_session_count)}</dd></div>
+            </dl>
+          </li>)}
+        </ul> : <DataState state="empty" message="Bu sayfada görüntülenebilen iş yükü bulunmuyor." />}
+        <Pagination count={rows.length} noun="danışman" hasMore={page.has_more} next={pageNext(page, paging.offset)}
+          paging={paging} disabled={query.isFetching} />
+      </> : <ReadState kind={query.isError ? 'error' : query.data?.kind}
+        missing="İş yükü bu kapsamda görüntülenemiyor." retry={refresh} />}
+    </Card>
+    {auth.identity.roles.includes('advisor') && <AdvisorActivity auth={auth} reloadWorkload={async () => {
+      const fresh = await query.refetch()
+      return !fresh.isError && fresh.data?.kind === 'ready'
+    }} />}
+  </>
 }
 
 function FeedbackProjects({ auth }: { auth: WorkflowSession }) {
@@ -67,6 +75,7 @@ function FeedbackProjects({ auth }: { auth: WorkflowSession }) {
 }
 
 function ProjectFeedback({ auth, id }: { auth: WorkflowSession; id: string }) {
+  const client = useQueryClient()
   const paging = useOffsets()
   const path = { project_id: id }
   const projectQuery = useQuery(workflowRead(auth, 'get_project', { path }))
@@ -75,7 +84,16 @@ function ProjectFeedback({ auth, id }: { auth: WorkflowSession; id: string }) {
   const feedback = useQuery({
     ...workflowRead(auth, 'list_completed_mentor_feedback', { path, query: { limit: PAGE_SIZE, offset: paging.offset } }),
     enabled: !!project,
+    refetchInterval: 15_000,
   })
+  const denied = feedback.data?.kind === 'denied' || feedback.data?.kind === 'missing'
+    || projectQuery.data?.kind === 'denied' || projectQuery.data?.kind === 'missing'
+  useEffect(() => {
+    if (denied) client.removeQueries({
+      queryKey: [...privateScope, auth.generation, 'list_completed_mentor_feedback', { path: { project_id: id } }],
+      type: 'inactive',
+    })
+  }, [auth.generation, client, denied, id])
   const page = project && !feedback.isError && !feedback.isFetching && feedback.data?.kind === 'ready' ? feedback.data.value : undefined
   const refresh = () => { void (project ? feedback.refetch() : projectQuery.refetch()) }
   const state = project ? feedback.isFetching ? undefined : feedback.isError ? 'error' : feedback.data?.kind
@@ -112,7 +130,6 @@ export default function MentorCenter(auth: WorkflowSession) {
     {id ? <ProjectFeedback key={id} id={id} auth={auth} /> : <>
       <PageHeader title="Mentor Merkezi" />
       {(advisor || auth.identity.roles.includes('coordinator')) && <MentorWorkload auth={auth} />}
-      {advisor && <AdvisorActivity auth={auth} />}
       <FeedbackProjects auth={auth} />
     </>}
   </div>

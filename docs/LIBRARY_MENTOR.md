@@ -1,6 +1,6 @@
 # RH-020 · Araştırma Kütüphanesi ve Danışman Merkezi
 
-RH-020 **IN_PROGRESS**. L1 ve L2 PostgreSQL komutlarını, L3 kimlik doğrulamalı HTTP sözleşmesini, L4 Araştırma Kütüphanesi arayüzünü kapsar. L5.1 Mentor Merkezi’nin okuma akışlarını kapsar. Danışman yazımları ve tam tarayıcı kabulü sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
+RH-020 **IN_PROGRESS**. L1 ve L2 PostgreSQL komutlarını, L3 kimlik doğrulamalı HTTP sözleşmesini, L4 Araştırma Kütüphanesi arayüzünü kapsar. L5 Mentor Merkezi’nin yetkili okumalarını ve dört görüşme yazımını kapsar. Tam tarayıcı kabulü sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
 
 ## L1 komutları
 
@@ -105,9 +105,18 @@ Bir düzenleme çakıştığında taslak korunur. Kayıt geçerli aramada buluna
 
 Notlar ve başlıklar düz metindir. Geçerli DOI bağlantıları `doi.org` alanına gider. Yalnız doğrulanmış HTTP(S) kaynak bağlantıları açılabilir. Özel notlar oturum kapsamındaki sorgu önbelleğinde ve açık formun belleğinde kalır. [Arayüz test kanıtı](evidence/RH-020/progress.md)
 
-
 ## L5.1 Mentor Merkezi okumaları
 
 `/mentors`, danışmanın güncel proje atamalarını ve kendi görüşmelerini ayrı koleksiyonlardan okur. Atama seçicisi yetkili sayfanın projelerini sunar. Görüşme filtresi `upcoming` veya `all` değerini sunucuya gönderir. İş yükü kartları kanonik API sayaçlarını kullanır. Danışman kendi satırını, koordinatör yetkili kapsamındaki danışman satırlarını görür.
 
 `/mentors/:projectId`, yetkili proje bağlamında yalnız tamamlanmış görüşmelerin geri bildirimini düz metin olarak sunar. İki rota oturum gerektirir. Atama, görüşme, proje ve geri bildirim sayfaları sunucu ofsetlerini kullanır. Kimlikler ve sürümler ondalık metin olarak korunur. [L5.1 arayüz kanıtı](evidence/RH-020/progress.md)
+
+## L5.2 Mentor Merkezi yazımları
+
+Planlama güncel danışman atamasından seçilen projeyi kullanır. Yeniden planlama, tamamlama ve iptal yalnız danışmanın kendi planlanmış görüşmelerinde açılır. Her gönderimden önce atama ve görüşme kapsamı sunucudan tekrar denetlenir. Arama atamalar ve tüm görüşmeler için en fazla dörder sayfa okur. Yaklaşan filtresindeki bir görüşme için önce gösterilen sayfa kontrol edilir. Sayfa sınırında kimlik ve yetki doğrulanamazsa yazım gönderilmez. PostgreSQL yordamları nihai yetki ve eşzamanlılık denetimini yapar.
+
+Tarih alanı `Europe/Istanbul` yerel saatini RFC 3339 UTC biçimine çevirir. Geçersiz ve birden fazla ana karşılık gelen tarihler reddedilir. Tamamlama ve iptal açık onay gerektirir. Tamamlama, boş veya en çok 4000 karakter geri bildirim kabul eder. Formda yetkili proje katılımcılarının tamamlanmış geri bildirimi görebileceği belirtilir.
+
+Görüşme kimliği ve form açılırken görülen sürüm ondalık metin olarak korunur. Çakışmada taslak kalır. Yeni sürüm ancak kullanıcı güncel planlanmış kaydı incelediğini onayladığında kullanılır. Tamamlanmış veya iptal edilmiş görüşmeler terminaldir. Kapsam kaybı formu kapatır, ilgili görüşmeleri gizler ve yetkili sorguları yeniler.
+
+Başarı yanıtından sonra yönetilen görüşmeler, kanonik iş yükü ve ilgili proje geri bildirimi sunucudan yeniden okunur. Görüşme kimliği ile dönen sürüm birlikte karşılaştırılır. Yaklaşan aralığının dışında kalan görüşme için tüm görüşmelere geçilebilir. Sunucu onayı, liste yenileme hatası ve kayıp yazım yanıtı ayrı gösterilir. Kayıp yazım yanıtında kontrol yalnız okuma yapar. Aynı tarih veya daha yüksek sürüm yazımın bu istemciden geldiğini kanıtlamaz. Taslaklar açık formun belleğinde kalır. [L5.2 arayüz kanıtı](evidence/RH-020/progress.md)

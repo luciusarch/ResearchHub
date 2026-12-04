@@ -12,3 +12,7 @@
 .mentor-counts dd { color: var(--teal-ink); margin: 2px 0 0; font-size: 1.15rem; font-weight: 730; }
 .mentor-feedback { white-space: pre-wrap; overflow-wrap: anywhere; }
 .mentor-center .input { max-width: 100%; min-width: 0; }
+.mentor-editor { width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; }
+.mentor-editor form { padding: 18px; }
+.mentor-editor .input { width: 100%; }
+.mentor-confirmation { display: flex; align-items: baseline; gap: 8px; }
