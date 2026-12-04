@@ -98,3 +98,7 @@ try {
 ```
 
 Beklenen tarayıcı envanteri 20 önceki senaryo ve yedi RH-020 senaryosudur. Bulutta kullanılan doğrulayıcılar LF/CRLF, `✓`/`ok` ve iki yol ayırıcısıyla sınandı. Arşiv adları ve SHA-256 değerleri komut geri döndüğünde üretilir. Doğrulayıcı veya ZIP işlemi başarısız olursa özgün dosyalar kanıt dizininde kalır. Bağımsız Windows sonucu sonraki incelemede kayda alınır. [Bulut kabulü](RH-020.md)
+
+## Gerçekleşen Windows 5.1 kabulü
+
+PowerShell 5.1 uyumlu betik, göreli yol ve SHA-256 için .NET Framework karşılıklarını kullandı. Özgün kanıtlar başarıyla paketlendi; 27 Chromium ve 26 Node testi geçti. [Windows arşiv incelemesi](RH-020/windows/README.md)

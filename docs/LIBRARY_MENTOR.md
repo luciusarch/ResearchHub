@@ -1,6 +1,6 @@
 # RH-020 · Araştırma Kütüphanesi ve Danışman Merkezi
 
-RH-020 **TESTED**. Bulut kabulü iki sürümlü PostgreSQL akışını, kimlik doğrulamalı HTTP sözleşmesini ve Araştırma Kütüphanesi ile Mentor Merkezi’ni gerçek Chromium üzerinde doğruladı. RH-024 bütünleşik kabulü ve bağımsız Windows incelemesi açık. [Yol haritası](../ROADMAP.md) · [Bulut kabulü](evidence/RH-020.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
+RH-020 **VERIFIED**. Bulut kabulü iki sürümlü PostgreSQL akışını, kimlik doğrulamalı HTTP sözleşmesini ve Araştırma Kütüphanesi ile Mentor Merkezi’ni gerçek Chromium üzerinde doğruladı. Bağımsız Windows kabulü doğrulandı; kapanış CI yayın kapısıdır ve RH-024 bütünleşik kabulü açık. [Windows kanıtı](evidence/RH-020/windows/README.md) [Yol haritası](../ROADMAP.md) · [Bulut kabulü](evidence/RH-020.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
 
 ## L1 komutları
 

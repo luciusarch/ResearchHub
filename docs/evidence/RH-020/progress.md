@@ -151,3 +151,7 @@ Beş görünüm için 360, 390, 768, 1024, 1280 ve 1440 pikselde 30 yatay taşma
 ## L6.4 · Tam bulut regresyonu
 
 Uygulama kabulü `4c677ff5acc31cd5f5efcbade6dd2a999360d44c` commit’inden yürütüldü. 348 backend, 162 Vitest, 26 Node ve 27 Chromium olmak üzere 563 benzersiz test geçti. İzole katalog, kısıtlı LOGIN, canlı OpenAPI, Alembic head ve şema denetimi, Compose sağlığı, TypeScript ve üretim derlemesi doğrulandı. RH-020 **TESTED** durumuna alındı. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED** ve RH-024 bağımlılığı korunur. [Bulut kabulü](../RH-020.md) · [Windows kılavuzu](../RH-020-windows.md)
+
+## Bağımsız Windows kapanışı
+
+27 Chromium, 26 Node, 30 taşma, 10 axe ve iki klavye kontrolü geçti. 288/288 gözlem karşılaştırması ve altı metadata dosyası doğrulandı. RH-020 VERIFIED kapanış dalında kaydedildi; kapanış CI ve merge yayın kapısıdır. RH-024 bağımlılığı korunur. [Windows kanıtı](windows/README.md)
