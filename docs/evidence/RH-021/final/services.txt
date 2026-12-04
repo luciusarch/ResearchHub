@@ -1,0 +1,3 @@
+backend healthy
+db healthy
+frontend healthy

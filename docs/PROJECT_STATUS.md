@@ -41,3 +41,5 @@ RH-019 **VERIFIED**. PostgreSQL 18.6, iki kısıtlı LOGIN, FastAPI ve Chromium 
 RH-020 **VERIFIED**. PostgreSQL 18.6, iki kısıtlı LOGIN, gerçek FastAPI TCP ve Chromium ile Araştırma Kütüphanesi ve Mentor Merkezi bulut kabulü tamamlandı. 563 benzersiz test geçti. Bağımsız Windows kabulü 27 Chromium, 26 Node ve 288 gözlem karşılaştırmasıyla doğrulandı. Kapanış CI yayın kapısıdır; RH-024 bütünleşik kabulü açık. [Windows kanıtı](evidence/RH-020/windows/README.md) [Bulut kabulü](evidence/RH-020.md) · [Windows kılavuzu](evidence/RH-020-windows.md) · [Kütüphane ve danışman sözleşmesi](LIBRARY_MENTOR.md)
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.
+
+RH-021 **TESTED**. 587 benzersiz testle tamamlanan A4 bulut kabulünde yetkili analitik, gerçek görev ve gider yazımlarından sonra güncellendi. Bağımsız Windows kabulü ile RH-024 bütünleşik kabulü açık. [Bulut kanıtı](evidence/RH-021.md)

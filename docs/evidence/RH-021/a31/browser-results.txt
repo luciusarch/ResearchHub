@@ -1,0 +1,11 @@
+
+Running 3 tests using 1 worker
+
+RH021_CANONICAL projects=17 done=3 eligible=13 weighted=23.08 unweighted=6.37 accepted=1 applications=1 fan_progress=25.00 score=85.00 pending=2000000000079.98 remaining=42.25
+  ✓  1 e2e/analytics.spec.ts:60:1 › canonical weighted overview, exact money and direct workload @canonical (2.3s)
+RH021_SCOPE member_progress=true hidden_finance=true coordinator=true advisor=true admin=404 outsider=404 revoked=404 direct_collection_reads=0
+  ✓  2 e2e/analytics.spec.ts:98:1 › restricted roles and existing-token scope loss @canonical (2.5s)
+RH021_ZERO eligible=0 weighted=null applications=1 accepted=0 acceptance=0.00 published=0.00 project_progress=0.00
+  ✓  3 e2e/analytics.spec.ts:133:1 › zero acceptance and published zero differ from missing rates @canonical (1.2s)
+
+  3 passed (7.2s)

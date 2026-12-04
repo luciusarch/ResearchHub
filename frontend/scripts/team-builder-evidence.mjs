@@ -1,11 +1,11 @@
-import { groupsOf, requireRecords, requireSuccessfulReport, rh020BrowserCounts } from './browser-groups.mjs'
+import { groupsOf, requireRecords, requireSuccessfulReport, rh020BrowserCounts, rh021BrowserCounts } from './browser-groups.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { assertTeamBuilderRevision, browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 
 const [, , directory, mode, extra] = process.argv
-assert.ok([undefined, '--with-rh020'].includes(mode) && !extra, 'Unexpected browser evidence mode')
+assert.ok([undefined, '--with-rh020', '--with-rh021'].includes(mode) && !extra, 'Unexpected browser evidence mode')
 assert.ok(directory, 'Usage: node frontend/scripts/team-builder-evidence.mjs <evidence-directory>')
 const read = (name) => readFileSync(join(directory, name), 'utf8')
 
@@ -25,7 +25,7 @@ const expected = [
   'RH019_KEYBOARD handoff=enter confirm=tab,enter',
 ]
 for (const line of expected) assert.equal(lines.filter((item) => item === line).length, 1, line)
-const groups = mode ? requireSuccessfulReport(browser, rh020BrowserCounts) : groupsOf(browser)
+const groups = mode ? requireSuccessfulReport(browser, mode === '--with-rh021' ? rh021BrowserCounts : rh020BrowserCounts) : groupsOf(browser)
 const teamGroups = groups.filter(({ body }) => /e2e[\\/]team-builder\.spec\.ts:/.test(body))
 assert.equal(teamGroups.length, 1, 'Two distinct Team Builder successes required')
 const [team] = teamGroups

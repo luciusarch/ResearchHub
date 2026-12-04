@@ -53,8 +53,8 @@ export function database<T>(sql: string, parameters: Record<string, string> = {}
   return (result.stdout.trim() ? JSON.parse(result.stdout) : undefined) as T
 }
 
-export async function screenshot(page: Page, name: string) {
+export async function screenshot(page: Page, name: string, prefix = 'rh020') {
   const directory = join(setting('RH014_EVIDENCE_DIR'), 'screenshots')
   mkdirSync(directory, { recursive: true })
-  await page.screenshot({ path: join(directory, `rh020-${name}.png`), animations: 'disabled' })
+  await page.screenshot({ path: join(directory, `${prefix}-${name}.png`), animations: 'disabled' })
 }

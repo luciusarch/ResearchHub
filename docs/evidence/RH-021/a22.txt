@@ -1,0 +1,65 @@
+
+> researchhub-web@0.1.0 test
+> vitest run src/features/analytics/analytics.test.tsx src/app/App.test.tsx src/api/client.test.ts src/features/mentor/mentor.test.tsx
+
+
+ RUN  v3.2.7 /opt/researchhub/frontend
+
+ ✓ src/features/analytics/analytics.test.tsx (9 tests) 2660ms
+   ✓ protected overview displays server rates, report coverage, exact currencies and hidden reports  624ms
+   ✓ collection uses the server offset and resets it when filters change  601ms
+   ✓ loading a second project keeps the first project reports out of the new view  333ms
+ ✓ src/features/mentor/mentor.test.tsx (25 tests) 2929ms
+   ✓ advisor discovery and own session pagination use only server offsets and supported windows  405ms
+ ✓ src/api/client.test.ts (19 tests) 142ms
+ ✓ src/app/App.test.tsx (10 tests) 3743ms
+   ✓ protects Mentor Center feedback and restores its project route after sign-in  829ms
+   ✓ restores the library deep route and opens the selector through mobile navigation  678ms
+   ✓ protects deep links and restores an allowed route with verified identity  597ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  504ms
+   ✓ selects only authorized projects and displays returned scores and project context  715ms
+
+ Test Files  4 passed (4)
+      Tests  63 passed (63)
+   Start at  17:41:17
+   Duration  5.54s (transform 1.15s, setup 634ms, collect 1.90s, tests 9.47s, environment 2.20s, prepare 555ms)
+
+
+> researchhub-web@0.1.0 build
+> npm run typecheck && vite build
+
+
+> researchhub-web@0.1.0 typecheck
+> tsc --noEmit
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2486 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.40 kB │ gzip:   0.27 kB
+dist/assets/AnalyticsCenter-CGlOsUVY.css     0.88 kB │ gzip:   0.41 kB
+dist/assets/MentorCenter-CCKVjIBu.css        1.20 kB │ gzip:   0.56 kB
+dist/assets/workflow-BHP90XPt.css            1.46 kB │ gzip:   0.59 kB
+dist/assets/LibraryCenter-Bq76XrEr.css       1.57 kB │ gzip:   0.67 kB
+dist/assets/BudgetCenter-DANqNNqh.css        1.74 kB │ gzip:   0.72 kB
+dist/assets/ProjectCenter-CwqT0F0R.css       2.09 kB │ gzip:   0.75 kB
+dist/assets/DashboardPage-Cvo5ErF6.css       6.12 kB │ gzip:   1.53 kB
+dist/assets/index-7T5Y7tHW.css              25.11 kB │ gzip:   6.50 kB
+dist/assets/arrow-left-CmiBytbb.js           0.17 kB │ gzip:   0.16 kB
+dist/assets/format-BlZFfxvE.js               1.22 kB │ gzip:   0.63 kB
+dist/assets/data-BkKPdBvz.js                 1.74 kB │ gzip:   0.94 kB
+dist/assets/data-CdqkFENI.js                 2.41 kB │ gzip:   1.20 kB
+dist/assets/useQueries-BMDfU4ST.js           3.69 kB │ gzip:   1.58 kB
+dist/assets/ApplicationCenter-CBRdgkPi.js    4.88 kB │ gzip:   1.97 kB
+dist/assets/TeamBuilder-E2K2E9Rm.js          5.55 kB │ gzip:   2.15 kB
+dist/assets/AnalyticsCenter-0bqpjZKQ.js     12.73 kB │ gzip:   3.96 kB
+dist/assets/OpportunityCenter-DVTK6t-t.js   14.75 kB │ gzip:   5.05 kB
+dist/assets/BudgetCenter-CKtu03OS.js        14.92 kB │ gzip:   5.18 kB
+dist/assets/LibraryCenter-CVfM_8Rb.js       15.96 kB │ gzip:   5.79 kB
+dist/assets/DashboardPage-M3EL1Cc1.js       22.99 kB │ gzip:   7.85 kB
+dist/assets/MentorCenter-DfNoip80.js        24.84 kB │ gzip:   7.78 kB
+dist/assets/ProjectCenter-4lSwHb0r.js       34.65 kB │ gzip:  10.12 kB
+dist/assets/index-eAicJRYS.js              367.83 kB │ gzip: 113.67 kB
+dist/assets/BarChart-C1SDPNUI.js           373.55 kB │ gzip: 110.40 kB
+✓ built in 4.12s

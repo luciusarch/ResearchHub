@@ -1,0 +1,6 @@
+Restricted runtime export OpenAPI and endpoint inventory: byte-for-byte match with versioned contract
+Live OpenAPI payload: byte-for-byte match with A3.3 live payload
+57cf572029cffe694d6c5b259a6453f3159aa73dc4cc304a9992d63a1e618c33  [LOCAL_EVIDENCE]/export-openapi.json
+968d9cacee988243dcae5cef93476063262e1ed2b096d4045b2bc168e0884a6a  [LOCAL_EVIDENCE]/export-inventory.json
+381c01a34b60365e73d498182b9179b1dfecac137b73ffc74a802cb4a3b4c557  [LOCAL_EVIDENCE]/browser/openapi-live.json
+RH-020 preserved paths: 48 shared schemas: 80

@@ -1,0 +1,31 @@
+diff --git a/frontend/e2e/rh020-layout.ts b/frontend/e2e/rh020-layout.ts
+index 59b8d52..4d7b0dd 100644
+--- a/frontend/e2e/rh020-layout.ts
++++ b/frontend/e2e/rh020-layout.ts
+@@ -25,6 +25,26 @@ export async function checkLayout(page: Page, view: string, selector: string, mo
+       const result = await new AxeBuilder({ page }).include(selector).withTags(tags).analyze()
+       expect(result.violations.map((violation) => violation.id)).toEqual([])
+       expect(result.passes.length).toBeGreaterThan(0)
++      if (prefix === 'RH021' && view === 'overview') {
++        for (const rule of result.incomplete.filter(({ id }) => id === 'color-contrast')) {
++          await region.locator('.analytics-chart').scrollIntoViewIfNeeded()
++          await screenshot(page, 'chart-contrast-' + width, 'rh021')
++          for (const node of rule.nodes) {
++            const measurement = await page.locator(node.target.join(' ')).first().evaluate(element => {
++              const styles = (e: Element) => {
++                const c = getComputedStyle(e)
++                return { tag: e.tagName, class: e.getAttribute('class'), color: c.color, fill: c.fill, fillOpacity: c.fillOpacity, bg: c.backgroundColor, image: c.backgroundImage, opacity: c.opacity, size: c.fontSize, weight: c.fontWeight }
++              }
++              const ancestry = []
++              for (let e: Element | null = element; e; e = e.parentElement) ancestry.push(styles(e))
++              const box = element.getBoundingClientRect()
++              const layers = document.elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2).map(styles)
++              return { text: element.textContent, ancestry, layers }
++            })
++            console.log('RH021_CONTRAST_DETAIL ' + JSON.stringify({ width, target: node.target, html: node.html, any: node.any, measurement }))
++          }
++        }
++      }
+       const review = result.incomplete.map(({ id }) => id).sort().join(',') || '-'
+       console.log(`${prefix}_A11Y view=${view} width=${width} violations=${result.violations.length} passes=${result.passes.length} incomplete=${result.incomplete.length} review=${review}`)
+     }

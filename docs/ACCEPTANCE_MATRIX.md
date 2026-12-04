@@ -52,3 +52,5 @@ RH-020 L5, AC-03/06/07/10 için yetkili danışman atamalarını, kanonik iş y�
 RH-020 L6 bulut kabulü, AC-03/04/06 için sürümlü yerel kaynak ve görüşme komutlarını, AC-07 için `v_mentor_workload` sayaçlarını, AC-09/10 için kısıtlı TCP kapsamını ve Chromium’dan gerçek PostgreSQL yazımlarını belgeliyor. AC-01–08 **VERIFIED**, AC-09 **TESTED** ve AC-10 **PLANNED** olarak korunur. RH-024 bütünleşik kabulü açık. [RH-020 kabulü](evidence/RH-020.md)
 
 RH-020 bağımsız Windows kabulü AC-03/04/06/07/09/10 için bulut ile aynı iş gözlemlerini doğruladı. AC-01–08 VERIFIED, AC-09 TESTED, AC-10 PLANNED; RH-024 ve RH-025 bütünleşik kabul kapıları korunur. [Windows kanıtı](evidence/RH-020/windows/README.md)
+
+RH-021 A4, AC-07 kapsamında kanonik rapor görünümlerini ve AC-10 kapsamında görev ile gider yazımlarının gerçek tarayıcıdan geri okunmasını belgeledi. AC-01–08 **VERIFIED**, AC-09 **TESTED** ve AC-10 **PLANNED**. RH-024 bütünleşik kabulü açık. [Analitik kabulü](evidence/RH-021.md)

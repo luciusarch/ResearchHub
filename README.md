@@ -38,3 +38,5 @@ Lisans için [LICENSE](LICENSE) dosyasına bakın.
 [RH-019 özgün Windows ekip önerisi kabulü](docs/evidence/RH-019/windows/README.md).
 
 RH-020 bağımsız Windows kabulü doğrulandı. [Windows kanıtı](docs/evidence/RH-020/windows/README.md)
+
+RH-021 yetkili analitik ve başarı raporlarının bulut kabulünde 587 benzersiz test geçti. [Rapor sözleşmesi](docs/ANALYTICS.md) · [Bulut kanıtı](docs/evidence/RH-021.md) · [Windows PowerShell 5.1 kılavuzu](docs/evidence/RH-021-windows.md)

@@ -23,7 +23,7 @@ export const navigation = {
   mentors: { path: '/mentors', label: tr.nav.mentors, icon: GraduationCap, group: 'workspace' },
   budgets: { path: '/budgets', label: tr.nav.budgets, icon: Wallet, group: 'workspace' },
   applications: { path: '/applications', label: tr.nav.applications, icon: BriefcaseBusiness, group: 'workspace' },
-  analytics: { path: '/analytics', label: tr.nav.analytics, icon: BarChart3, group: 'workspace', phase: 'RH-021' },
+  analytics: { path: '/analytics', label: tr.nav.analytics, icon: BarChart3, group: 'workspace' },
   observatory: { path: '/observatory', label: tr.nav.observatory, icon: Database, group: 'system', phase: 'RH-022' },
   admin: { path: '/admin', label: tr.nav.admin, icon: ShieldCheck, group: 'system', phase: 'RH-023', required: ['admin'] },
   settings: { path: '/settings', label: tr.nav.settings, icon: Settings, group: 'system' },
@@ -39,6 +39,7 @@ export const paths = {
   budgetDetail: '/budgets/:projectId',
   libraryDetail: '/library/:projectId',
   mentorDetail: '/mentors/:projectId',
+  analyticsDetail: '/analytics/:projectId',
   opportunityDetail: '/opportunities/:opportunityId',
   applicationDetail: '/applications/:applicationId',
 }
@@ -48,8 +49,8 @@ export function canVisit(route: RouteItem, roles: readonly Role[]) {
 }
 
 export function matchNavigation(pathname: string) {
-  const detail = /^\/(projects|opportunities|applications|budgets|library|mentors|team-builder)\/([^/]+)$/.exec(pathname)
+  const detail = /^\/(projects|opportunities|applications|budgets|library|mentors|analytics|team-builder)\/([^/]+)$/.exec(pathname)
   if (detail?.[1] === 'team-builder' && parseId(detail[2])) return navigation.team
-  if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications' | 'budgets' | 'library' | 'mentors']
+  if (detail && parseId(detail[2])) return navigation[detail[1] as 'projects' | 'opportunities' | 'applications' | 'budgets' | 'library' | 'mentors' | 'analytics']
   return routeList.find(({ path }) => path === pathname)
 }

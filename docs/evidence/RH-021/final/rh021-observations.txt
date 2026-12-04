@@ -1,0 +1,46 @@
+RH021_CANONICAL projects=17 done=3 eligible=13 weighted=23.08 unweighted=6.37 accepted=1 applications=1 fan_progress=25.00 score=85.00 pending=2000000000079.98 remaining=42.25
+RH021_SCOPE member_progress=true hidden_finance=true coordinator=true advisor=true admin=404 outsider=404 revoked=404 direct_collection_reads=0
+RH021_ZERO eligible=0 weighted=null applications=1 accepted=0 acceptance=0.00 published=0.00 project_progress=0.00
+RH021_TASK status=200 before=25.00 after=50.00 audit_delta=1 workload_delta=1 weighted=30.77 done=4 eligible=13 spa=true
+RH021_EXPENSE status=200 approved=57.75,77.75 pending=20.00,0.00 remaining=42.25,22.25 utilization=57.75,77.75 audit_delta=1 usd_unchanged=true spa=true
+RH021_RESPONSIVE view=overview width=360 doc=360 region=326 client=326
+RH021_A11Y view=overview width=360 violations=0 passes=6 incomplete=1 review=color-contrast
+RH021_RESPONSIVE view=overview width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=overview width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=overview width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=overview width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=overview width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=overview width=1440 violations=0 passes=6 incomplete=1 review=color-contrast
+RH021_RESPONSIVE view=collection width=360 doc=360 region=326 client=326
+RH021_A11Y view=collection width=360 violations=0 passes=18 incomplete=0 review=-
+RH021_RESPONSIVE view=collection width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=collection width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=collection width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=collection width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=collection width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=collection width=1440 violations=0 passes=18 incomplete=0 review=-
+RH021_RESPONSIVE view=mentors width=360 doc=360 region=326 client=326
+RH021_A11Y view=mentors width=360 violations=0 passes=13 incomplete=0 review=-
+RH021_RESPONSIVE view=mentors width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=mentors width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=mentors width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=mentors width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=mentors width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=mentors width=1440 violations=0 passes=13 incomplete=0 review=-
+RH021_RESPONSIVE view=detail width=360 doc=360 region=326 client=326
+RH021_A11Y view=detail width=360 violations=0 passes=3 incomplete=0 review=-
+RH021_RESPONSIVE view=detail width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=detail width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=detail width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=detail width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=detail width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=detail width=1440 violations=0 passes=3 incomplete=0 review=-
+RH021_RESPONSIVE view=team width=360 doc=360 region=326 client=326
+RH021_A11Y view=team width=360 violations=0 passes=13 incomplete=0 review=-
+RH021_RESPONSIVE view=team width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=team width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=team width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=team width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=team width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=team width=1440 violations=0 passes=13 incomplete=0 review=-
+RH021_RECOVERY injected=503 stale=true reread=200 keyboard=refresh,project responsive=30 axe=10

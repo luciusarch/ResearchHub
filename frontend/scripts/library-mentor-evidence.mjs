@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
-import { requireRecords, requireSuccessfulReport, rh020BrowserCounts, rh020FocusedCounts } from './browser-groups.mjs'
+import { requireRecords, requireSuccessfulReport, rh020BrowserCounts, rh020FocusedCounts, rh021BrowserCounts } from './browser-groups.mjs'
 
 const library = [
   'library discovery, server paging, locators and committed creation agree',
@@ -27,9 +27,11 @@ const screenshots = {
   'mentor-feedback-desktop': 1440, 'mentor-feedback-mobile': 360,
 }
 
-export function browserObservations(report, focused = false) {
-  const groups = requireSuccessfulReport(report, focused ? rh020FocusedCounts : rh020BrowserCounts)
-  const [resources, commands, reads] = groups.slice(-3)
+export function browserObservations(report, focused = false, extended = false) {
+  const groups = requireSuccessfulReport(report, focused ? rh020FocusedCounts : extended ? rh021BrowserCounts : rh020BrowserCounts)
+  const relevant = groups.filter(({ body }) => /e2e[\\/](?:library|mentor)\.spec\.ts:/.test(body))
+  assert.deepEqual(relevant.map(({ count }) => count), rh020FocusedCounts, 'Unexpected RH-020 groups')
+  const [resources, commands, reads] = relevant
   requireRecords(resources.body, ['library'], library)
   requireRecords(commands.body, ['mentor'], mentorWrite)
   requireRecords(reads.body, ['mentor'], mentorRead)
@@ -70,7 +72,7 @@ export function browserObservations(report, focused = false) {
   ]) assert.equal(lines.filter((line) => proof.test(line)).length, 1, proof.source)
 }
 
-export function validate(folder, focused = false) {
+export function validate(folder, focused = false, analyticsContract = false, extended = false) {
   const read = (name) => readFileSync(join(folder, name), 'utf8')
   assert.match(read('commit.txt').trim(), /^[0-9a-f]{40}$/)
   const revision = browserRevision(read('revision.txt'))
@@ -84,11 +86,11 @@ export function validate(folder, focused = false) {
   const body = read('openapi-live.json')
   const hash = createHash('sha256').update(body).digest('hex')
   assert.equal(read('openapi-verification.txt').trim(),
-    `RH020_OPENAPI live=200 products=46 generated=48 operations=51 semantic_drift=0 sha256=${hash}`)
+    `RH020_OPENAPI live=200 products=${analyticsContract ? 48 : 46} generated=${analyticsContract ? 50 : 48} operations=${analyticsContract ? 53 : 51} semantic_drift=0 sha256=${hash}`)
   const actualSchema = JSON.parse(body)
-  const expectedSchema = JSON.parse(readFileSync(new URL('../../docs/evidence/RH-020/openapi.json', import.meta.url), 'utf8'))
+  const expectedSchema = JSON.parse(readFileSync(new URL(`../../docs/evidence/${analyticsContract ? 'RH-021' : 'RH-020'}/openapi.json`, import.meta.url), 'utf8'))
   assert.deepEqual(actualSchema, expectedSchema)
-  browserObservations(read('browser-results.txt'), focused)
+  browserObservations(read('browser-results.txt'), focused, extended)
   const files = readdirSync(join(folder, 'screenshots')).filter((name) => name.startsWith('rh020-')).sort()
   assert.deepEqual(files, Object.keys(screenshots).map((name) => `rh020-${name}.png`).sort())
   for (const [name, width] of Object.entries(screenshots)) {
@@ -103,6 +105,6 @@ export function validate(folder, focused = false) {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const [, , folder, mode, extra] = process.argv
-  assert.ok(folder && [undefined, '--focused'].includes(mode) && !extra, 'Usage: library-mentor-evidence.mjs <evidence-dir> [--focused]')
-  validate(folder, mode === '--focused')
+  assert.ok(folder && [undefined, '--focused', '--analytics-contract', '--with-rh021'].includes(mode) && !extra, 'Usage: library-mentor-evidence.mjs <evidence-dir> [--focused]')
+  validate(folder, mode === '--focused', mode === '--analytics-contract' || mode === '--with-rh021', mode === '--with-rh021')
 }

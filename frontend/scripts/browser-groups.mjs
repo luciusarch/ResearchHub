@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 export const rh020BrowserCounts = [7, 3, 4, 2, 2, 2, 3, 2, 2]
 export const rh020FocusedCounts = [3, 2, 2]
 
+export const rh021FocusedCounts = [3, 3]
+export const rh021BrowserCounts = [...rh020BrowserCounts, ...rh021FocusedCounts]
+
 export function groupsOf(report) {
   const text = report.replaceAll('\r\n', '\n')
   return [...text.matchAll(/^Running (\d+) tests? using 1 worker\b[\s\S]*?(?=^Running \d+ tests? using 1 worker\b|(?![\s\S]))/gm)]

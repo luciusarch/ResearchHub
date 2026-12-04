@@ -2,6 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useRef, useState } from 'react'
 import { ApiError } from '../../api/http'
 import { privateOperation } from '../../api/operations'
+import { invalidateAnalytics } from '../../api/queries'
 import { privateScope } from '../../app/queryClient'
 import { PAGE_SIZE, type WorkflowSession } from '../opportunities/data'
 import { useWriteGuard, writeFailure } from '../workspace/data'
@@ -172,7 +173,7 @@ export function useMentorWrites(auth: WorkflowSession, scope: ReadScope) {
       if (!canContinue()) return
       setIntent(undefined)
       setSaved({ ...receipt, state: 'checking' })
-      await readSaved(receipt, current)
+      await Promise.all([readSaved(receipt, current), invalidateAnalytics(client, auth.generation)])
     })
   }
 

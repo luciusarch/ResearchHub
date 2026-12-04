@@ -1,0 +1,54 @@
+
+> researchhub-web@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile.json=[LOCAL_EVIDENCE]/vitest.json
+
+
+ RUN  v3.2.7 frontend
+
+ ✓ src/features/library/library.test.tsx (21 tests) 3479ms
+   ✓ discovers authorized projects, uses the server offset and supports browser back  391ms
+   ✓ uses server title and DOI search, pages by next_offset and summarizes the current page  338ms
+   ✓ rejects whitespace titles, missing locators and unsafe or oversized create input without calls  364ms
+ ✓ src/features/workspace/workspace.test.tsx (25 tests) 3875ms
+   ✓ passes title and status through the API and resets its returned offset on search  417ms
+   ✓ keeps the cursor opaque, deduplicates cards, resets filters and displays canonical progress separately  314ms
+   ✓ one exact native task write with outcome 409 is followed by canonical read-back  502ms
+   ✓ one exact native task write with outcome lost is followed by canonical read-back  335ms
+   ✓ one exact native task write with outcome 200 is followed by canonical read-back  415ms
+ ✓ src/features/mentor/mentor.test.tsx (25 tests) 3835ms
+   ✓ advisor discovery and own session pagination use only server offsets and supported windows  618ms
+   ✓ sends exact 'complete' payload and reconciles terminal records from all sessions  357ms
+   ✓ sends exact 'complete' payload and reconciles terminal records from all sessions  431ms
+ ✓ src/features/opportunities/workflow.test.tsx (11 tests) 1191ms
+   ✓ searches title and organizer plus an exact category, uses the returned offset and resets on filter submission  315ms
+ ✓ src/features/budgets/budget.test.tsx (19 tests) 2173ms
+ ✓ src/app/App.test.tsx (10 tests) 4012ms
+   ✓ protects Mentor Center feedback and restores its project route after sign-in  791ms
+   ✓ restores the library deep route and opens the selector through mobile navigation  808ms
+   ✓ protects deep links and restores an allowed route with verified identity  608ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  541ms
+   ✓ selects only authorized projects and displays returned scores and project context  865ms
+ ✓ src/api/client.test.ts (19 tests) 203ms
+ ✓ src/features/dashboard/DashboardPage.test.tsx (12 tests) 3018ms
+   ✓ shows authorized exact table values and switches currencies without summing  542ms
+   ✓ renders canonical progress, strict bigint links, visible task labels and chart table  364ms
+   ✓ refresh updates authoritative metrics and preserves the last successful timestamp on failure  388ms
+   ✓ drops private summary and labels after denial and does not restore them on a failed retry  363ms
+   ✓ replaces a denied project title with its safe non-link label  304ms
+ ✓ src/features/analytics/analytics.test.tsx (9 tests) 3521ms
+   ✓ protected overview displays server rates, report coverage, exact currencies and hidden reports  758ms
+   ✓ collection uses the server offset and resets it when filters change  862ms
+   ✓ direct protected project loads scoped reports and paginates canonical members  386ms
+   ✓ loading a second project keeps the first project reports out of the new view  387ms
+ ✓ src/auth/session.test.ts (9 tests) 100ms
+ ✓ src/pages/SystemStatus.test.tsx (4 tests) 319ms
+ ✓ src/components/ui/controls.test.tsx (3 tests) 178ms
+ ✓ src/utils/format.test.ts (2 tests) 4ms
+ ✓ src/api/health.test.ts (2 tests) 10ms
+
+ Test Files  14 passed (14)
+      Tests  171 passed (171)
+   Start at  18:39:22
+   Duration  16.32s (transform 1.77s, setup 2.14s, collect 6.64s, tests 25.92s, environment 7.99s, prepare 1.44s)
+
+JSON report written to [LOCAL_EVIDENCE]/vitest.json
