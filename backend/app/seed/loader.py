@@ -15,7 +15,7 @@ from app.db.session import Base
 from app.seed.dataset import GENERATOR_VERSION, TABLES as SEED_TABLE_ORDER, Dataset
 from app.seed.validation import distributions, validate_invariants
 
-HEAD = "0030_library_runtime_contract"
+HEAD = "0031_observatory_revision_read"
 REGRESSION_REVISION = "0014_business_functions"
 LOCAL_HOSTS = {"db", "localhost", "127.0.0.1", "::1"}
 TARGET_NAME = re.compile(r"researchhub_seed_[a-z0-9_]+")

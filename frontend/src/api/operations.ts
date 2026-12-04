@@ -45,6 +45,11 @@ function options<K extends Operation>(operation: K, input: OperationInput<K>) {
   const [method, template, expectedStatus] = operations[operation]
   const pathParams: Record<string, unknown> = 'path' in input && isRecord(input.path) ? input.path : {}
   let path = template.replace(/\{([a-z_]+)\}/g, (_, key: string) => {
+    if (operation === 'get_observatory_plan' && key === 'scenario_id') {
+      const scenario = pathParams[key]
+      if (typeof scenario !== 'string' || !/^[a-z0-9_-]{16,64}$/.test(scenario)) throw new ApiError('validation')
+      return scenario
+    }
     const id = parseId(pathParams[key])
     if (!id) throw new ApiError('validation')
     return id

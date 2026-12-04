@@ -15,7 +15,7 @@ from core_api.runtime_smoke import require
 from integrity.fixtures import add_task, add_expense, add_budget, approve, add_advisor, add_member, add_opportunity, add_project, execute
 from recommendations.conftest import account
 
-REVISION = "0030_library_runtime_contract"
+REVISION = "0031_observatory_revision_read"
 BIG_ID = 9_007_199_254_741_011
 
 

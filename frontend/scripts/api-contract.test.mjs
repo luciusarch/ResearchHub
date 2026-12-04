@@ -7,8 +7,8 @@ import test from 'node:test'
 
 const checker = 'frontend/scripts/api-contract.mjs'
 const artifact = 'frontend/src/api/generated.ts'
-const openapi = 'docs/evidence/RH-021/openapi.json'
-const inventory = 'docs/evidence/RH-021/endpoint-inventory.json'
+const openapi = 'docs/evidence/RH-022/openapi.json'
+const inventory = 'docs/evidence/RH-022/endpoint-inventory.json'
 const source = new URL('../../', import.meta.url)
 const canonical = readFileSync(new URL(artifact, source), 'utf8').replaceAll('\r\n', '\n')
 const drift = /Generated API contract differs/
@@ -53,7 +53,7 @@ test('the committed LF contract passes without a rewrite', (t) => {
 test('RH-021 adds two operations and preserves the original operations and schemas', () => {
   const load = path => JSON.parse(readFileSync(new URL(path, source), 'utf8'))
   const historical = load('docs/evidence/RH-020/openapi.json')
-  const current = load(openapi)
+  const current = load('docs/evidence/RH-021/openapi.json')
   const operations = document => Object.values(document.paths).reduce((total, methods) =>
     total + Object.keys(methods).length, 0)
   assert.equal(operations(historical), 51)
@@ -67,6 +67,19 @@ test('RH-021 adds two operations and preserves the original operations and schem
     assert.deepEqual(current.components.schemas[name], schema, name)
   }
   assert.deepEqual(current.components.securitySchemes, historical.components.securitySchemes)
+})
+
+test('RH-022 adds three read operations and preserves the RH-021 contract', () => {
+  const before = JSON.parse(readFileSync(new URL('docs/evidence/RH-021/openapi.json', source)))
+  const after = JSON.parse(readFileSync(new URL(openapi, source)))
+  for (const [path, operations] of Object.entries(before.paths)) assert.deepEqual(after.paths[path], operations)
+  for (const [name, schema] of Object.entries(before.components.schemas)) assert.deepEqual(after.components.schemas[name], schema)
+  const additions = Object.keys(after.paths).filter((path) => !Object.hasOwn(before.paths, path))
+  assert.deepEqual(additions, ['/api/v1/observatory/benchmarks', '/api/v1/observatory/catalog', '/api/v1/observatory/plans/{scenario_id}'])
+  for (const path of additions) {
+    assert.deepEqual(Object.keys(after.paths[path]), ['get'])
+    assert.deepEqual(after.paths[path].get.security, [{ BearerAuth: [] }])
+  }
 })
 
 test('the equivalent CRLF contract passes and preserves CRLF bytes', (t) => {

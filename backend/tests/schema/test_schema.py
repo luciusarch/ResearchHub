@@ -11,7 +11,7 @@ from app.db import models
 from app.db.session import Base
 from .conftest import migration_config
 
-HEAD = "0030_library_runtime_contract"
+HEAD = "0031_observatory_revision_read"
 RH003_HEAD = "0008_currency_codes"
 BOOTSTRAP = "0001_bootstrap"
 DOMAIN_TABLES = set("""

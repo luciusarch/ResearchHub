@@ -54,7 +54,7 @@ def test_rh020_preserves_supported_historical_startup_contracts(auth_api):
     revisions = (
         "0022_authentication_access", "0024_recommendation_scoring", "0025_team_builder_reads",
         "0026_team_builder_context", "0027_library_resource_commands", "0028_mentor_session_commands",
-        "0029_library_version_read", HEAD,
+        "0029_library_version_read", "0030_library_runtime_contract", HEAD,
     )
     for revision in revisions:
         with auth_api.db.connect() as db:

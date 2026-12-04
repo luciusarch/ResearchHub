@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
-from app.api.product import analytics, applications, finance, library, mentor, opportunities, projects, recommendations, reports, tasks
+from app.api.product import analytics, applications, finance, library, mentor, observatory, opportunities, projects, recommendations, reports, tasks
 from app.api.routes import auth, health
 from app.auth.errors import AuthError, invalid_request
 from app.auth.runtime import BUSINESS_ROLE, CREDENTIAL_ROLE, RuntimeIdentityError, initialize
@@ -91,6 +91,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.include_router(finance.router)
         app.include_router(reports.router)
         app.include_router(analytics.router)
+        app.include_router(observatory.router)
         app.include_router(library.router)
         app.include_router(mentor.router)
         app.include_router(recommendations.router)
