@@ -1,0 +1,18 @@
+Preparing worktree (detached HEAD 038c673)
+Updating files:  86% (1308/1509)
+Updating files:  87% (1313/1509)
+Updating files:  88% (1328/1509)
+Updating files:  89% (1344/1509)
+Updating files:  90% (1359/1509)
+Updating files:  91% (1374/1509)
+Updating files:  92% (1389/1509)
+Updating files:  93% (1404/1509)
+Updating files:  94% (1419/1509)
+Updating files:  95% (1434/1509)
+Updating files:  96% (1449/1509)
+Updating files:  97% (1464/1509)
+Updating files:  98% (1479/1509)
+Updating files:  99% (1494/1509)
+Updating files: 100% (1509/1509)
+Updating files: 100% (1509/1509), done.
+HEAD is now at 038c673 test(RH-021): validate extended browser evidence across platforms

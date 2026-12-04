@@ -42,4 +42,4 @@ RH-020 **VERIFIED**. PostgreSQL 18.6, iki kısıtlı LOGIN, gerçek FastAPI TCP 
 
 Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay yetkisini, çoklu çağrı desteğini ve tavsiye eşiği kalibrasyonunu kapsar.
 
-RH-021 **TESTED**. 587 benzersiz testle tamamlanan A4 bulut kabulünde yetkili analitik, gerçek görev ve gider yazımlarından sonra güncellendi. Bağımsız Windows kabulü ile RH-024 bütünleşik kabulü açık. [Bulut kanıtı](evidence/RH-021.md)
+RH-021 **VERIFIED**. 587 benzersiz testle tamamlanan A4 bulut kabulünde yetkili analitik, gerçek görev ve gider yazımlarından sonra güncellendi. Bağımsız Windows kabulü 33 Chromium, 31 Node ve 334 gözlem karşılaştırmasıyla doğrulandı. Kapanış CI yayın kapısıdır; RH-024 bütünleşik kabulü açık. [Windows kanıtı](evidence/RH-021/windows/README.md) [Bulut kanıtı](evidence/RH-021.md)

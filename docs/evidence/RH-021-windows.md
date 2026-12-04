@@ -140,3 +140,7 @@ try {
 ```
 
 Beklenen sonuç 11 grupta 33 Chromium senaryosu ve 31 Node testidir. Arşivi paylaşmadan önce kişisel yol ve kimlik bilgileri için yerel kayıtları inceleyin. Hata halinde özgün kayıtlar ve worktree inceleme için kalır. Teslim paketinin kaynağı Cloud Linux’tur. Bağımsız Windows koşusu ve incelemesi bekleniyor. [Bulut kabulü](RH-021.md)
+
+## Gerçekleşen Windows PowerShell 5.1 kabulü
+
+33 Chromium ve 31 Node testi, yedi doğrulayıcı ve arşiv bütünlüğü doğrulandı. [Windows arşiv incelemesi](RH-021/windows/README.md)
