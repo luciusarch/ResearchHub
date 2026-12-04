@@ -1,0 +1,17 @@
+ResearchHub RH-021 A4
+Origin: Cloud Linux
+Acceptance commit: 038c673821612cfe17b0c586c207871a36526fa8
+Node: v24.22.3
+Browser: Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Browser and backend use separate disposable PostgreSQL databases.
+Contrast diagnostic is separately identified and used a temporary logging patch.
+Independent Windows execution is pending.
+Unmodified raw evidence retained locally. Private paths redacted in these archive derivatives:
+backend-results.txt
+browser-command.txt
+contrast-diagnostic.txt
+contrast-render.txt
+openapi-exact.txt
+vitest-results.json
+vitest-results.txt
+Repository text additionally has line-ending and trailing-whitespace normalization where needed.

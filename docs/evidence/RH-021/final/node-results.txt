@@ -1,0 +1,49 @@
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs scripts/library-mentor-evidence.test.mjs scripts/analytics-evidence.test.mjs
+
+RH021_EVIDENCE chromium_tests=6 analytics_tests=6 responsive_checks=30 axe_scans=10 screenshots=10
+✔ RH-021 validates the actual focused Linux output and PNGs (27.015878ms)
+✔ RH-021 accepts extended Linux and CRLF Windows-style groups (26.633662ms)
+✔ RH-021 rejects nonpassing, duplicate and wrong-spec records (4.201737ms)
+✔ RH-021 rejects wrong arithmetic and missing or changed accessibility observations (2.607098ms)
+✔ RH-021 rejects a wrong PNG width in otherwise valid evidence (29.84154ms)
+✔ the committed LF contract passes without a rewrite (81.3286ms)
+✔ RH-021 adds two operations and preserves the original operations and schemas (13.984333ms)
+✔ the equivalent CRLF contract passes and preserves CRLF bytes (116.949642ms)
+✔ rejects field drift in a CRLF checkout without rewriting it (108.568965ms)
+✔ rejects type drift in a CRLF checkout without rewriting it (204.802261ms)
+✔ rejects enum drift in a CRLF checkout without rewriting it (247.133232ms)
+✔ rejects missing operation drift in a CRLF checkout without rewriting it (202.197877ms)
+✔ rejects operation metadata drift in a CRLF checkout without rewriting it (92.210668ms)
+✔ rejects trailing content drift in a CRLF checkout without rewriting it (91.921024ms)
+✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion (610.717427ms)
+✔ rejects a source inventory mismatch even with an exact generated contract (107.481303ms)
+✔ explicit generation still emits the committed canonical LF bytes (112.383406ms)
+✔ emits the finite sparse status dictionary type and runtime metadata (79.069976ms)
+✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object (128.464676ms)
+✔ accepts current and historical browser revisions (16.912166ms)
+✔ rejects wrong revision, schema drift and changed catalog values (17.432597ms)
+✔ RH-020 accepts the archived browser records and the extended Linux inventory (12.965471ms)
+✔ RH-020 accepts equivalent CRLF, Windows separators and ok records (3.862806ms)
+✔ RH-020 rejects failed, skipped, flaky and missing groups (3.749859ms)
+✔ RH-020 rejects duplicates, wrong specs and unrecognized successful titles (1.209961ms)
+✔ RH-020 rejects overflow, axe violations and missing keyboard observations (2.369487ms)
+✔ RH-019 accepts the original Windows browser archive without changing its bytes (60.35933ms)
+✔ RH-019 accepts original Linux browser evidence (71.243576ms)
+✔ RH-019 rejects missing, duplicate and wrong-spec success records (225.96923ms)
+✔ RH-019 rejects failed or skipped runs and changed canonical score (240.6007ms)
+✔ RH-019 selects the Team Builder spec even when three RH-020 groups follow it (121.018293ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2494.994406
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -35,3 +35,11 @@ Mevcut Kanban işlemi, kanonik görev ilerlemesini %25,00’dan %50,00’a ve ge
 ## A3.3 · Birleşik kanıt doğrulaması
 
 `RH021_ACCEPTANCE=1` önceki 27 ve yeni altı Chromium senaryosunu 11 grupta çalıştırır. `RH021_FOCUS` için `canonical`, `changes` ve `both` desteklenir. RH-020 bağımsız ve odaklı modları korunur. Birleşik doğrulayıcılar `--with-rh021` ile eski grupları ve güncel envanteri doğrular. Yeni analitik doğrulayıcısı sayısal gözlemleri, ekran genişliklerini, axe sonuçlarını, PNG envanterini, katalog ve canlı OpenAPI’yi denetler. [Birleşik çıktı](evidence/RH-021/a33/browser-results.txt) · [Doğrulama](evidence/RH-021/a33/browser-validation.txt)
+
+## A4 · Son bulut kabulü
+
+Ağırlıklı oran, rapor kapsamındaki tüm tamamlanan görevlerin tüm uygun görevlere oranıdır. Aritmetik proje ortalaması, hesaplanabilir proje yüzdelerine eşit ağırlık verir. A4’te 3 / 13 görev %23,08 ağırlıklı ilerleme, proje yüzdeleri %6,37 aritmetik ortalama verdi. Kabul oranı yetkili projelerdeki kabul sayısını tüm başvurulara böler. Pozitif paydada sıfır kabul %0,00 olarak gösterilir. Sıfır payda null kalır. Yayımlanmış 0,00 puan ayrı bir değerdir.
+
+Görünür proje ve ilerleme, başarı, finans rapor kapsamları mevcut güvenlik bariyerli görünümler ve RLS ilişkileriyle belirlenir. Tutarlar ayrı para birimlerinde toplanır ve iki ondalıklı metin olarak taşınır. A4, 2000000000079.98 TRY bekleyen tutarın tam değerini doğruladı. Raporlar anlık görüntüdür. Projeler arası değerlendirme ortalaması, tarihsel seri ve tahmin rapor kapsamının dışındadır.
+
+Gerçek görev ve gider komutları HTTP 200 döndürdü. Proje ilerlemesi %25,00’dan %50,00’a, onaylanan gider 57,75’ten 77,75 TRY’ye ve kalan tutar 42,25’ten 22,25 TRY’ye geçti. Her komut bir audit kaydı oluşturdu. İki güncelleme tam sayfa yenilemeden görüldü. On odaklı axe taramasında sıfır ihlal vardı. İki SVG kontrast işareti korundu ve etiketler elle 5,74:1 ölçüldü. Sonuç incelenen öğelerle sınırlıdır. [Bulut kabulü](evidence/RH-021.md) · [Kontrast kanıtı](evidence/RH-021/final/contrast-review.md)

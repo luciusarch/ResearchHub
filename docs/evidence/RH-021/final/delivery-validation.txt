@@ -1,0 +1,7 @@
+1526 local Markdown links resolve
+27 roadmap tasks, no dependency cycles
+20 tables, 30 ER relationships, 10 diagram sources
+5 procedures, 8 views, 7 functions
+10 academic criteria, 11 ADRs
+Staged Git whitespace check passed
+RH021_EVIDENCE chromium_tests=33 analytics_tests=6 responsive_checks=30 axe_scans=10 screenshots=10

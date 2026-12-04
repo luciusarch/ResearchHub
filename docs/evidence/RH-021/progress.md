@@ -43,3 +43,7 @@ A3.2 tabanı `832b325c9689ff0160711a3c5441a43a45cb492d`. Birleşik Linux Chromiu
 31 Node testi ve belge, TypeScript, sözleşme farkı ve Git kontrolleri geçti. Kayıtlı Linux ve Windows RH-020 arşivleri özgün dosyalarla doğrulandı. Yeni doğrulayıcı LF/CRLF, iki başarı işareti ve yol ayırıcısını kabul eder. Hatalı grup, test adı, yinelenen kayıt, sayısal değer ve PNG boyutu reddedilir. RH-020 grupları gerçek spec ve test kayıtlarıyla seçilir. CI, `RH021_ACCEPTANCE=1` ve tüm uygulanabilir doğrulayıcılara bağlandı. RH-011 smoke adımı, akademik durumlar ve RH-024 bağımlılığı korundu. [Birleşik Chromium](a33/browser-results.txt) · [Doğrulayıcılar](a33/browser-validation.txt) · [Node](a33/node-results.txt) · [Arşiv denetimi](a33/archived-validation.txt)
 
 Bu aşama **IN_PROGRESS** durumunu korur. A4 tam regresyonu, teslim PR’ı ve bağımsız Windows koşusu açık.
+
+## A4 · Son bulut regresyonu
+
+**TESTED** · Uygulama commit’i `038c673821612cfe17b0c586c207871a36526fa8`. Toplam 587 benzersiz test geçti. İki axe kontrast işareti korundu ve SVG etiketleri elle değerlendirildi. Bağımsız Windows kabulü ile RH-024 bütünleşik kabulü açık. [Bulut kabulü](../RH-021.md) · [Windows kılavuzu](../RH-021-windows.md)

@@ -1,0 +1,33 @@
+038c673821612cfe17b0c586c207871a36526fa8
+038c673821612cfe17b0c586c207871a36526fa8	refs/heads/feat/rh-021-analytics
+872b997038d88dfcd2f4727dd7cb8f2b7921d24a	refs/heads/main
+1487 local Markdown links resolve
+27 roadmap tasks, no dependency cycles
+20 tables, 30 ER relationships, 10 diagram sources
+5 procedures, 8 views, 7 functions
+10 academic criteria, 11 ADRs
+Python AST syntax: 183 files passed
+backend healthy
+db healthy
+frontend healthy
+0026_team_builder_context (head)
+Development volume mount before regression:
+researchhub_pgdata /var/lib/postgresql
+
+Development preservation after backend regression:
+researchhub_pgdata /var/lib/postgresql
+Existing volume created at 2026-12-04T06:47:59Z
+Development .env checksum matched from verification snapshot; checksum omitted
+Application working tree clean; git diff --check passed
+PASSED tests/performance/test_benchmark.py::test_real_postgres_smoke_equivalence_artifacts_and_authorization
+PASSED tests/seed/test_demo.py::test_demo_dataset_full_inventory_on_postgresql
+All tracked Python files: 185 parsed
+
+Development preservation after browser regression:
+researchhub_pgdata /var/lib/postgresql
+Development .env checksum still matches; checksum omitted
+backend healthy
+db healthy
+frontend healthy
+
+Evidence packaging retry: the first marker extraction excluded digits in marker names, omitting A11Y. The extraction regex was corrected and the unchanged browser results repackaged.
