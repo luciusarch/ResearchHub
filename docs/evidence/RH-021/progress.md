@@ -47,3 +47,7 @@ Bu aşama **IN_PROGRESS** durumunu korur. A4 tam regresyonu, teslim PR’ı ve b
 ## A4 · Son bulut regresyonu
 
 **TESTED** · Uygulama commit’i `038c673821612cfe17b0c586c207871a36526fa8`. Toplam 587 benzersiz test geçti. İki axe kontrast işareti korundu ve SVG etiketleri elle değerlendirildi. Bağımsız Windows kabulü ile RH-024 bütünleşik kabulü açık. [Bulut kabulü](../RH-021.md) · [Windows kılavuzu](../RH-021-windows.md)
+
+## Bağımsız Windows kapanışı
+
+33 Chromium, 31 Node, 30 taşma kontrolü ve 10 axe taraması kaydedildi. 334/334 gözlem ve yedi metadata dosyası doğrulandı. RH-021 VERIFIED kapanış dalında kaydedildi; kapanış CI ve merge yayın kapılarıdır. RH-024 bağımlılığı korunur. [Windows kanıtı](windows/README.md)

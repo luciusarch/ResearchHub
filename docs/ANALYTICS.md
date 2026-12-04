@@ -43,3 +43,7 @@ Ağırlıklı oran, rapor kapsamındaki tüm tamamlanan görevlerin tüm uygun g
 Görünür proje ve ilerleme, başarı, finans rapor kapsamları mevcut güvenlik bariyerli görünümler ve RLS ilişkileriyle belirlenir. Tutarlar ayrı para birimlerinde toplanır ve iki ondalıklı metin olarak taşınır. A4, 2000000000079.98 TRY bekleyen tutarın tam değerini doğruladı. Raporlar anlık görüntüdür. Projeler arası değerlendirme ortalaması, tarihsel seri ve tahmin rapor kapsamının dışındadır.
 
 Gerçek görev ve gider komutları HTTP 200 döndürdü. Proje ilerlemesi %25,00’dan %50,00’a, onaylanan gider 57,75’ten 77,75 TRY’ye ve kalan tutar 42,25’ten 22,25 TRY’ye geçti. Her komut bir audit kaydı oluşturdu. İki güncelleme tam sayfa yenilemeden görüldü. On odaklı axe taramasında sıfır ihlal vardı. İki SVG kontrast işareti korundu ve etiketler elle 5,74:1 ölçüldü. Sonuç incelenen öğelerle sınırlıdır. [Bulut kabulü](evidence/RH-021.md) · [Kontrast kanıtı](evidence/RH-021/final/contrast-review.md)
+
+## Bağımsız Windows kabulü
+
+33 Chromium ve 31 Node testi, 46/46 RH-021 gözlemi ve gerçek görev/gider sonrası raporlar bulutla eşleşti. Kapanış CI ve merge yayın kapılarıdır. RH-024 bütünleşik kabulü açık. [Windows kanıtı](evidence/RH-021/windows/README.md)
