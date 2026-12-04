@@ -1,0 +1,14 @@
+.mentor-center { min-width: 0; }
+.mentor-heading { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.mentor-rows { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.mentor-rows > li { display: grid; min-width: 0; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.mentor-rows > li.mentor-heading { display: flex; }
+.mentor-rows h3 { margin: 0; font-size: .98rem; font-weight: 690; }
+.mentor-rows a { color: #19459d; text-decoration: underline; text-underline-offset: 2px; }
+.mentor-rows svg { display: inline; vertical-align: middle; }
+.mentor-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 10px; }
+.mentor-counts > div { background: #f4f7fb; border-radius: 8px; padding: 10px; }
+.mentor-counts dt { color: var(--muted); font-size: .8rem; }
+.mentor-counts dd { color: var(--teal-ink); margin: 2px 0 0; font-size: 1.15rem; font-weight: 730; }
+.mentor-feedback { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mentor-center .input { max-width: 100%; min-width: 0; }

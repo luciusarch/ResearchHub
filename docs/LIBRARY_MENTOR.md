@@ -1,6 +1,6 @@
 # RH-020 · Araştırma Kütüphanesi ve Danışman Merkezi
 
-RH-020 **IN_PROGRESS**. L1 ve L2 PostgreSQL komutlarını, L3 kimlik doğrulamalı HTTP sözleşmesini, L4 Araştırma Kütüphanesi arayüzünü kapsar. Danışman Merkezi arayüzü ve tam tarayıcı kabulü sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
+RH-020 **IN_PROGRESS**. L1 ve L2 PostgreSQL komutlarını, L3 kimlik doğrulamalı HTTP sözleşmesini, L4 Araştırma Kütüphanesi arayüzünü kapsar. L5.1 Mentor Merkezi’nin okuma akışlarını kapsar. Danışman yazımları ve tam tarayıcı kabulü sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
 
 ## L1 komutları
 
@@ -104,3 +104,10 @@ Ekleme ve düzenleme, mevcut koleksiyon yanıtındaki `can_write` değerine bağ
 Bir düzenleme çakıştığında taslak korunur. Kayıt geçerli aramada bulunamazsa en fazla üç ek sayfada kimliğiyle aranır. Yeni sürüm ancak kullanıcı güncel kaydı incelediğini onaylarsa kullanılır. Onaylanmış yazım sonucu, listenin yenilenme sonucu ve belirsiz yazım sonucu ayrı gösterilir. Yeniden okuma kaynak kimliği ve sürümünü karşılaştırır. Filtre dışında kalan kayda erişmek için arama ve sayfa sıfırlanabilir. Bağlantı kesintisi yazımın tekrar gönderilmesine yol açmaz.
 
 Notlar ve başlıklar düz metindir. Geçerli DOI bağlantıları `doi.org` alanına gider. Yalnız doğrulanmış HTTP(S) kaynak bağlantıları açılabilir. Özel notlar oturum kapsamındaki sorgu önbelleğinde ve açık formun belleğinde kalır. [Arayüz test kanıtı](evidence/RH-020/progress.md)
+
+
+## L5.1 Mentor Merkezi okumaları
+
+`/mentors`, danışmanın güncel proje atamalarını ve kendi görüşmelerini ayrı koleksiyonlardan okur. Atama seçicisi yetkili sayfanın projelerini sunar. Görüşme filtresi `upcoming` veya `all` değerini sunucuya gönderir. İş yükü kartları kanonik API sayaçlarını kullanır. Danışman kendi satırını, koordinatör yetkili kapsamındaki danışman satırlarını görür.
+
+`/mentors/:projectId`, yetkili proje bağlamında yalnız tamamlanmış görüşmelerin geri bildirimini düz metin olarak sunar. İki rota oturum gerektirir. Atama, görüşme, proje ve geri bildirim sayfaları sunucu ofsetlerini kullanır. Kimlikler ve sürümler ondalık metin olarak korunur. [L5.1 arayüz kanıtı](evidence/RH-020/progress.md)

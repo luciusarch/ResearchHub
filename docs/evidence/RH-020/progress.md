@@ -91,3 +91,7 @@ L3 tabanı `7351b73f1e82e6cbcc40139d27fab0ba9475d8aa`. Mevcut sabit frontend ima
 21 kütüphane testi ve dokuz uygulama/rota testi geçti. Bu koşu L4.1 okuma testlerini de içerir. Testler DOI ve URL girişlerini, birebir POST/PATCH gövdelerini, 53 bit üstü kimlikleri ve sürümleri, iki farklı çakışma akışını, açık formda yetki kaybını, yinelenen gönderim engelini ve bekleyen yanıtın oturum kapsamını sınadı. Başarılı yazım sonrası okuma, filtre dışında kalan kaynak, yenileme hatası ve kayıp yazım yanıtı ayrı senaryolarda doğrulandı.
 
 TypeScript ve Vite 7.3.8 üretim derlemesi mevcut sabit frontend imajında geçti. 20 Node sözleşme testi ve OpenAPI istemci farkı kontrolü başarılı oldu. Testler taklit HTTP yanıtları kullanır. Gerçek PostgreSQL üzerinden Chromium kabulü sonraki aşamadadır. RH-020 **IN_PROGRESS** ve RH-024 bağımlılığı korunur. [L4.2 test ve derleme çıktısı](l42-ui-results.txt)
+
+## L5.1 · Mentor Merkezi okumaları
+
+L4 tabanı `59262a1307a3bd62202a8a7eb879bfdb44a9e7c9`. Altı Mentor Merkezi ve on uygulama/rota testi geçti. Testler oturum açma sonrası derin bağlantıyı, sayfalanan atama seçimini, `all` ve `upcoming` sorgularını, kanonik iş yükünü, tamamlanmış geri bildirim yetkisini ve oturum/proje yalıtımını taklit HTTP yanıtlarıyla sınadı. TypeScript ve Vite üretim derlemesi, 20 Node sözleşme testi, OpenAPI fark denetimi, belge doğrulaması ve `git diff --check` geçti. [L5.1 test ve derleme çıktısı](l51-ui-results.txt)
