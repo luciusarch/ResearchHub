@@ -22,6 +22,7 @@ export function libraryRead(auth: WorkflowSession, id: string, offset: number, q
   })
   return {
     ...read,
+    staleTime: 30_000,
     select: (result: { kind: 'ready'; value: LibraryPage } | { kind: 'denied' | 'missing' | 'unavailable' }) => result.kind === 'ready'
       ? { kind: 'ready' as const, value: checkedLibraryPage(result.value, offset) } : result,
   }

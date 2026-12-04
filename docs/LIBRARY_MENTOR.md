@@ -1,6 +1,6 @@
 # RH-020 · Araştırma Kütüphanesi ve Danışman Merkezi
 
-RH-020 **IN_PROGRESS**. L1 araştırma kaynağı yazımlarını, L2 danışman görüşmesi yazımlarını ve tamamlanmış geri bildirim sorgusunu, L3 bu işlevlerin kimlik doğrulamalı HTTP sözleşmesini kapsar. Arayüz bütünleşmesi sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
+RH-020 **IN_PROGRESS**. L1 ve L2 PostgreSQL komutlarını, L3 kimlik doğrulamalı HTTP sözleşmesini, L4 Araştırma Kütüphanesi arayüzünü kapsar. Danışman Merkezi arayüzü ve tam tarayıcı kabulü sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [Aşama kanıtları](evidence/RH-020/progress.md)
 
 ## L1 komutları
 
@@ -96,3 +96,11 @@ Altı yeni yazım 64 KiB istek sınırını ve mevcut işlem yerel aktör bağı
 ## L4.1 kütüphane okumaları
 
 `/library`, oturumun erişebildiği projeleri listeler. `/library/:projectId` yetkili proje bağlamını ve kaynaklarını açar. Başlık veya DOI araması sunucuda çalışır. Her iki liste sunucunun `next_offset` değerini kullanır. Kaynak özeti yalnız ekranda gösterilen sayfayı sayar. Kimlikler ve sürümler metin olarak korunur.
+
+## L4.2 kütüphane yazımları
+
+Ekleme ve düzenleme, mevcut koleksiyon yanıtındaki `can_write` değerine bağlıdır. Yetki bilgisi eskidiğinde veya yenilenirken yazma düğmeleri kapanır. Gönderim hemen öncesinde izin sunucudan tekrar okunur. Başlık, DOI, bağlantı ve not sınırları HTTP sözleşmesiyle aynıdır. Düzenlemede DOI salt okunur. Kaynak kimliği ve beklenen sürüm ondalık metin olarak aktarılır.
+
+Bir düzenleme çakıştığında taslak korunur. Kayıt geçerli aramada bulunamazsa en fazla üç ek sayfada kimliğiyle aranır. Yeni sürüm ancak kullanıcı güncel kaydı incelediğini onaylarsa kullanılır. Onaylanmış yazım sonucu, listenin yenilenme sonucu ve belirsiz yazım sonucu ayrı gösterilir. Yeniden okuma kaynak kimliği ve sürümünü karşılaştırır. Filtre dışında kalan kayda erişmek için arama ve sayfa sıfırlanabilir. Bağlantı kesintisi yazımın tekrar gönderilmesine yol açmaz.
+
+Notlar ve başlıklar düz metindir. Geçerli DOI bağlantıları `doi.org` alanına gider. Yalnız doğrulanmış HTTP(S) kaynak bağlantıları açılabilir. Özel notlar oturum kapsamındaki sorgu önbelleğinde ve açık formun belleğinde kalır. [Arayüz test kanıtı](evidence/RH-020/progress.md)
