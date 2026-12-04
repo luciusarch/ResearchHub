@@ -60,3 +60,15 @@ Yazım yordamlarının sahibi `rh_command`, geri bildirim işlevinin sahibi `rh_
 Her olay kaynak türü `mentor_session`, oturum kimliği, aktör ve sunucu yazım zamanını içerir. `new_data` yalnız `project_id`, `status` ve `session_version` içerir. Denetleyici aktörü, oturumu, eyleme uygun son durumu, sürümü ve kaydın yazım zamanını doğrular. Geri bildirim ve özel notlar audit’e yazılmaz. Eski iş olayları ve L1 olayları kendi doğrulayıcılarından geçer. Bilinmeyen eylemler reddedilir.
 
 `0028_mentor_session_commands`, `0027_library_resource_commands` üzerine eklenir. Mevcut oturumlar `session_version = 1` ve `changed_at = NULL` ile açılır. Her yazımda veritabanı sürümü ve audit zamanını yönetir. Bu teknik alanlar seed parmak izine katılmaz. Danışman audit geçmişi oluşmuşsa geriye geçiş reddedilir.
+
+## L3.1 kimlik doğrulamalı kütüphane API’si
+
+Tüm yollar `/api/v1` altındadır ve Bearer oturumu gerektirir.
+
+| Yöntem ve yol | Sözleşme |
+|---|---|
+| GET `/projects/{project_id}/library-resources` | Başlık ve DOI araması, artan kaynak kimliği, sınırlı sayfalama, kaynak başına `edit_version` ve proje için `can_write` |
+| POST `/projects/{project_id}/resources` | Başlık, DOI, URL ve not alır. `201` ile kaynak kimliği ve sürümü döndürür. |
+| PATCH `/projects/{project_id}/resources/{resource_id}` | Beklenen sürüm, başlık, URL ve not alır. `200` ile yeni sürümü döndürür. DOI korunur. |
+
+Kimlik ve sürüm değerleri pozitif ondalık metindir. Başlık, DOI, URL ve not sınırları sırasıyla 300, 512, 2048 ve 4000 karakterdir. Düzenlemede eksik veya `null` URL ve not ilgili alanı temizler. Yazımlar L1 yordamlarını çağırır. DOI çakışması ve eski sürüm `409` döndürür. `0029_library_version_read` yalnız `edit_version` okuma iznini mevcut RLS kapsamına ekler. Eski `GET /projects/{project_id}/resources` ve ortak yanıt şemaları korunur.

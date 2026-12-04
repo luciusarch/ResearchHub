@@ -7,7 +7,7 @@ from .fixtures import (
     execute, expect_error,
 )
 
-HEAD = "0028_mentor_session_commands"
+HEAD = "0029_library_version_read"
 
 
 def native_objects(connection):

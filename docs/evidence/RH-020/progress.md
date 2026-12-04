@@ -59,3 +59,7 @@ APP_ENV=testing python -m pytest -p no:cacheprovider -v -s --tb=short tests/ment
 L1, şema, bütünlük, yetkilendirme, audit, öneri, seed, çekirdek API ve kimlik doğrulama regresyonlarında 211 test geçti. Node sözleşme denetimi OpenAPI farkı bulmadı ve 19 test geçti. Belge doğrulaması ve `git diff --check` başarılı oldu.
 
 Atama yönetimi, otomatik takvim, HTTP yazımları ve arayüz bu aşamanın dışındadır. [L2 sözleşmesi](../../LIBRARY_MENTOR.md)
+
+## L3.1 · Kütüphane API’si
+
+L2 tabanı `c29bc5480f09e834bb1fb3ca44ce03560ba91747`. PostgreSQL 18.6 atılabilir veritabanında `0029_library_version_read` head ve Alembic şema denetimi geçti. Beş odaklı kontrol, gerçek kısıtlı PostgreSQL LOGIN’leriyle HTTP okuma ve iki CALL yazımı, 53 bit üzeri kaynak kimliği, DOI çakışması ve eski sürüm için `409`, kapsam dışı okuma için `404`, sınır kontrolleri ve iki rollback durumunu doğruladı. OpenAPI envanteri 39 ürün işlemi ve 44 toplam işlem gösterdi. İstemci üretimi L3.3 kontrolüne dahildir. [L3.1 test çıktısı](l31-api-results.txt)
