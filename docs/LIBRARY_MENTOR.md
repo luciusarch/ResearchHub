@@ -72,3 +72,17 @@ Tüm yollar `/api/v1` altındadır ve Bearer oturumu gerektirir.
 | PATCH `/projects/{project_id}/resources/{resource_id}` | Beklenen sürüm, başlık, URL ve not alır. `200` ile yeni sürümü döndürür. DOI korunur. |
 
 Kimlik ve sürüm değerleri pozitif ondalık metindir. Başlık, DOI, URL ve not sınırları sırasıyla 300, 512, 2048 ve 4000 karakterdir. Düzenlemede eksik veya `null` URL ve not ilgili alanı temizler. Yazımlar L1 yordamlarını çağırır. DOI çakışması ve eski sürüm `409` döndürür. `0029_library_version_read` yalnız `edit_version` okuma iznini mevcut RLS kapsamına ekler. Eski `GET /projects/{project_id}/resources` ve ortak yanıt şemaları korunur.
+
+## L3.2 kimlik doğrulamalı danışman API’si
+
+| Yöntem ve yol (`/api/v1` altında) | Sözleşme |
+|---|---|
+| GET `/mentor/assigned-projects` | Aktif danışmanın güncel atamalarındaki proje kimliği, başlık ve durum |
+| GET `/mentor/managed-sessions` | Kendi oturumları, `session_version` ve `all` / `upcoming` filtresi |
+| POST `/projects/{project_id}/mentor-sessions` | Planlanan zaman, `201`, oturum kimliği ve sürümü |
+| PATCH `/projects/{project_id}/mentor-sessions/{session_id}/reschedule` | Beklenen sürüm, yeni zaman, `200` ve yeni sürüm |
+| POST `/projects/{project_id}/mentor-sessions/{session_id}/complete` | Beklenen sürüm, isteğe bağlı 4000 karakterlik geri bildirim, `200` ve yeni sürüm |
+| POST `/projects/{project_id}/mentor-sessions/{session_id}/cancel` | Beklenen sürüm, `200` ve yeni sürüm |
+| GET `/projects/{project_id}/mentor-feedback` | Sayfalı tamamlanmış geri bildirim. Satırda yalnız `session_id`, `scheduled_at`, `feedback`. |
+
+Zaman girdileri açık saat dilimi içeren RFC 3339 biçimindedir. L2’nin atama ve proje kuralları geçerlidir. Sayfalama varsayılan 25, en çok 100 satırdır. Yetkisiz geri bildirim okuması `404`, kapsam dışı yazım `403`, eski sürüm ve terminal yazımı `409` döndürür. Mevcut danışman listesi ve kanonik iş yükü sözleşmeleri korunur.

@@ -22,9 +22,9 @@ def test_actual_product_inventory_and_header_boundaries(auth_api):
     for url, methods in schema["paths"].items():
         if url.startswith("/api/v1/") and url not in ("/api/v1/auth/login","/api/v1/auth/me","/api/v1/info"):
             products[url]=methods
-    expected_product_count = 39
+    expected_product_count = 46
     assert sum(len(methods) for methods in products.values()) == expected_product_count
-    assert sum(len(methods) for methods in schema["paths"].values()) == 44
+    assert sum(len(methods) for methods in schema["paths"].values()) == 51
     assert all("/test/" not in url for url in schema["paths"])
     assert schema["components"]["securitySchemes"]["BearerAuth"]=={"type":"http","scheme":"bearer","bearerFormat":"JWT"}
     assert "security" not in schema["paths"]["/api/v1/auth/login"]["post"]

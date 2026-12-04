@@ -129,6 +129,10 @@ RESOURCE_SEARCH = """
          OR position(lower(:q) in lower(coalesce(doi,'')))>0)
     ORDER BY id
 """
+MENTOR_WINDOW = """
+    WHERE NOT :upcoming OR (status='scheduled' AND scheduled_at>statement_timestamp())
+    ORDER BY scheduled_at,id
+"""
 
 
 @router.get("/projects/{project_id}/progress", operation_id="get_project_progress")
@@ -200,9 +204,7 @@ def mentor_workload(work: AuthenticatedWork, query: Paging) -> Page[MentorWorklo
 def mentor_sessions(work: AuthenticatedWork, query: Annotated[MentorFilter, Query()]) -> Page[MentorSession]:
     return offset_page(work, MentorSession, """
         SELECT id,project_id,advisor_id,scheduled_at,status,feedback FROM public.mentor_sessions
-        WHERE NOT :upcoming OR (status='scheduled' AND scheduled_at>statement_timestamp())
-        ORDER BY scheduled_at,id
-    """, query, upcoming=query.window == "upcoming")
+    """ + MENTOR_WINDOW, query, upcoming=query.window == "upcoming")
 
 
 @router.get("/skills", operation_id="list_skills")

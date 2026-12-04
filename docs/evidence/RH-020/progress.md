@@ -63,3 +63,7 @@ Atama yönetimi, otomatik takvim, HTTP yazımları ve arayüz bu aşamanın dı�
 ## L3.1 · Kütüphane API’si
 
 L2 tabanı `c29bc5480f09e834bb1fb3ca44ce03560ba91747`. PostgreSQL 18.6 atılabilir veritabanında `0029_library_version_read` head ve Alembic şema denetimi geçti. Beş odaklı kontrol, gerçek kısıtlı PostgreSQL LOGIN’leriyle HTTP okuma ve iki CALL yazımı, 53 bit üzeri kaynak kimliği, DOI çakışması ve eski sürüm için `409`, kapsam dışı okuma için `404`, sınır kontrolleri ve iki rollback durumunu doğruladı. OpenAPI envanteri 39 ürün işlemi ve 44 toplam işlem gösterdi. İstemci üretimi L3.3 kontrolüne dahildir. [L3.1 test çıktısı](l31-api-results.txt)
+
+## L3.2 · Danışman API’si
+
+Altı odaklı kontrol, PostgreSQL 18.6 ve gerçek kısıtlı LOGIN’lerle dört yerel CALL, eski sürüm ve terminal durum reddi, güncel atama keşfi, eski token ile atama kaybı, tamamlanmış geri bildirim ve iki rollback durumunu doğruladı. Eski planlanmış ve iptal edilmiş geri bildirim proje sorgusunda gizli kaldı. L3.2 veritabanı değişikliği getirmedi. Canlı OpenAPI envanteri 46 ürün işlemi ve 51 toplam işlem gösterdi. [L3.2 test çıktısı](l32-api-results.txt)
