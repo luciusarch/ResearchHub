@@ -111,3 +111,16 @@ L5.1 tabanı `4111049a4c43df2b1165787a3bdc3317edcf3e08` GitHub dal başı olarak
 TypeScript ve Vite 7.3.8 üretim derlemesi, 20 Node sözleşme testi, OpenAPI fark denetimi, belge doğrulaması ve `git diff --check` geçti. Envanter 46 ürün, 48 istemci ve 51 OpenAPI işlemi olarak korundu. Geliştirme hizmetleri sağlıklıydı, liveness ve readiness HTTP 200 verdi. Çalışan geliştirme veritabanı `0026_team_builder_context` revizyonunda kaldı. Dalın Alembic head’i `0030_library_runtime_contract`. Geliştirme volume’u korundu.
 
 Vitest taklit HTTP yanıtları kullanır. Gerçek PostgreSQL ve Chromium uçtan uca ürün kabulü sonraki aşamadadır. RH-020 **IN_PROGRESS** ve RH-024 bağımlılığı korunur. [L5.2 test ve derleme çıktısı](l52-ui-results.txt)
+
+## L6.1 · Gerçek Araştırma Kütüphanesi kabulü
+
+L5.2 tabanı `e3e5513b1b6a49c0f3539bf793277b573d001a82`. PostgreSQL 18.6 ve Chromium 156.0.8078.79 ile yeni bir Compose projesi kullanıldı. Alembic `0030_library_runtime_contract` head ve şema denetimi geçti. Katalog 20 FORCE RLS tablosu, 91 politika, 33 indeks, 11 yordam, dokuz görünüm, sekiz kanonik UDF, 10 yönetilen rol ve bir özel rıza tablosu doğruladı. Kısıtlı iki PostgreSQL LOGIN’i ile TCP üzerinden liveness, readiness, login ve auth/me doğrulandı. Geliştirme veritabanı `0026_team_builder_context` revizyonunda korundu. [Katalog](l61/catalog.txt) · [TCP ve LOGIN](l61/runtime.txt)
+
+| Katman | Gerçek sonuç |
+|---|---|
+| Chromium, üç senaryo | Yetkili proje seçimi, sunucuda DOI araması ve 12 → 1 sayfa sayımı. Dört ilk proje kaynağı ve bir diğer proje kaynağı `201` döndürdü. Aynı projede normalize DOI çakışması `409`, diğer projede aynı DOI `201`. Eksik konum `400`, güvensiz bağlantı formda engellendi. Not düz metin ve bağlantılar güvenli hedef öznitelikleriyle gösterildi. |
+| TCP API, Chromium ve PostgreSQL | Eski sürüm `409` döndürdü. Açık inceleme, korunmuş taslakla sürümü 1 → 2 → 3 ilerletti. Yordam doğrulanmış lideri kullanırken DOI ve oluşturucu korundu. Normal üyenin ve kapsam dışı aktörün yazımları `403`, gizli proje okuması `404`. Liderlik aktarılınca açık form yeni yazım göndermedi. |
+| PostgreSQL ve API, 16 test | Normalizasyon ve eski sürüm yarışları `pg_blocking_pids` ile gözlendi. Her yarışta tek yazım ve tek audit kaldı. Reddedilen girdiler, rol izinleri, geriye uyumluluk ve atomik rollback bu katmanda tekrar sınandı. Tarayıcı her ayrıntılı SQL negatif vakasını tekrar etmedi. |
+| Kayıp yanıt | Sunucu gerçek `201` üretti. Tarayıcıya yanıt verilmedi. Tek istek, tek DB satırı ve tek audit doğrulandı. Sonraki okuma satırı buldu ve arayüz yazımı belirsiz göstermeyi sürdürdü. |
+
+Audit verisi ilgili proje, sürüm ve olay kimliğiyle eşleşti. Başlık, DOI, URL ve notlar audit alanlarında bulunmadı. İlk denemelerde arama testinin seçicileri birden çok öğeyle eşleşti ve eksik konum için beklenen HTTP kodu yanlış yazıldı. Seçiciler daraltıldı ve sonraki koşuda gerçek `400 invalid_operation` sözleşmesi doğrulandı. [İlk hatalar](l61/initial-failures.txt) · [Chromium çıktısı](l61/browser-results.txt) · [PostgreSQL ve API çıktısı](l61/backend-results.txt) · [Özgün masaüstü PNG](l61/rh020-library-desktop.png)

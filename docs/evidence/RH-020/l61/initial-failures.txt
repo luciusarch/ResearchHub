@@ -1,0 +1,10 @@
+    Error: locator.fill: Error: strict mode violation: getByLabel('Başlık veya DOI ara') resolved to 2 elements:
+        1) <form class="library-search" aria-label="Başlık veya DOI ara">…</form> aka getByRole('form', { name: 'Başlık veya DOI ara' })
+        2) <input name="q" class="input" type="search" maxlength="120" id="library-resource-search"/> aka getByRole('searchbox', { name: 'Başlık veya DOI ara' })
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Ara' }) resolved to 2 elements:
+        1) <button type="button" title="Kenar menüsünü daralt" aria-label="Kenar menüsünü daralt" class="button button--ghost icon-button ">…</button> aka getByRole('button', { name: 'Kenar menüsünü daralt' })
+        2) <button type="submit" class="button button--primary">Ara</button> aka getByRole('button', { name: 'Ara', exact: true })
+
+    Expected: 422
+    Received: 400

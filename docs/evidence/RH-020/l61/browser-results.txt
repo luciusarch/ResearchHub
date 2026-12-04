@@ -1,0 +1,16 @@
+
+Running 3 tests using 1 worker
+
+RH020_RESOURCE action=create status=201 id=9007199254741012 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741013 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741014 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741015 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741017 version=1 audit=1 read_db=true
+RH020_LIBRARY discovery=true paging=12,1 search=server duplicate=409 cross_project=201 missing=400 unsafe=blocked notes=plain
+  ✓  1 e2e/library.spec.ts:60:1 › library discovery, server paging, locators and committed creation agree (4.6s)
+RH020_RESOURCE action=edit status=200,409,200 id=9007199254741011 version=1,2,3 audit=2 review=true member=403 hidden=404 lost_leadership_no_write=true
+  ✓  2 e2e/library.spec.ts:129:1 › library stale edit, explicit review and leadership loss preserve database identity (3.7s)
+RH020_RESOURCE_LOST upstream=201 id=9007199254741018 version=1 requests=1 audit=1 attribution=uncertain
+  ✓  3 e2e/library.spec.ts:196:1 › library committed upstream write with a lost browser response remains uncertain (1.8s)
+
+  3 passed (11.2s)
