@@ -1,0 +1,5 @@
+
+> researchhub-web@0.1.0 contract:check
+> node scripts/api-contract.mjs --check
+
+RH020_API operations=48 products=46 auth=2 protected=47 drift=0

@@ -63,3 +63,5 @@ RH-019 Paket A, PostgreSQL 18.6 üzerinde ayrı tek kullanımlık veritabanları
 RH-019 Windows kabulünde 15 Node ve 20 Chromium testi geçti. 222/228 gözlem birebir, altı ortam farkı dışında tüm sonuçlar eşleşti. Dört ek çapraz platform doğrulayıcı regresyonu ile benzersiz envanter 439 (benchmark smoke hariç). [Windows kanıtı](evidence/RH-019/windows/README.md)
 
 RH-020 L6 bulut koşusunda 348 backend, 162 Vitest, 26 Node ve 27 Chromium olmak üzere 563 benzersiz test geçti. `RH020_ACCEPTANCE=1`, yalıtılmış PostgreSQL ve kısıtlı FastAPI üzerinde önceki 20 tarayıcı senaryosuna yedi kütüphane ve danışman senaryosu ekler. PostgreSQL yarışları ve atomik rollback arka uçta, izin kapsamı ve yazım geri okuması canlı HTTP ve Chromium’da sınanır. Girdi, durum ve taslak sınırları Vitest’te de kapsanır. [Test envanteri](evidence/RH-020/final/test-inventory.json) · [Windows komutları](evidence/RH-020-windows.md)
+
+RH-020 bağımsız Windows koşusu 27 Chromium ve 26 Node testi ile doğrulandı. Bu tekrarlar 563 benzersiz test envanterini artırmaz. [Windows sonuçları](evidence/RH-020/windows/README.md)

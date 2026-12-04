@@ -36,3 +36,5 @@ Lisans için [LICENSE](LICENSE) dosyasına bakın.
 [RH-018 özgün Windows bütçe doğrulaması](docs/evidence/RH-018/windows/README.md).
 
 [RH-019 özgün Windows ekip önerisi kabulü](docs/evidence/RH-019/windows/README.md).
+
+RH-020 bağımsız Windows kabulü doğrulandı. [Windows kanıtı](docs/evidence/RH-020/windows/README.md)
