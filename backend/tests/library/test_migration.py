@@ -54,8 +54,10 @@ def test_forward_migration_preserves_legacy_resources_audit_and_consent(privacy_
         assert db.exec_driver_sql(AUDIT).all() == old_audit
         assert db.exec_driver_sql(CONSENT).all() == old_consent
         assert db.exec_driver_sql(INDEX).scalar_one() == index_definition
+        db.rollback()
+        migrate(db, "head")
         config = Config(str(ALEMBIC))
         config.attributes["connection"] = db
         command.check(config)
     print(f"RH020_MIGRATION previous={PREVIOUS} head={HEAD} resources={len(old_resources)} "
-          "business_audit=5 consent=2 index=unchanged drift=0")
+          "business_audit=5 consent=2 index=unchanged latest_head_drift=0")

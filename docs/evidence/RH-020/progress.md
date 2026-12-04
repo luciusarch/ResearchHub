@@ -1,4 +1,6 @@
-# RH-020 · L1 bulut doğrulaması
+# RH-020 · L1 ve L2 bulut doğrulaması
+
+## L1 · Araştırma Kütüphanesi
 
 **IN_PROGRESS** · Dal `feat/rh-020-library-mentor` · Taban `124add3e1975ca6183b8cec967304a7a30ea2e68`.
 
@@ -29,4 +31,31 @@ Smoke profili, seed `42` ve `2026-12-03T00:00:00Z` referans anıyla taban imajı
 
 Şema, bütünlük, yetkilendirme, audit, öneri, seed, çekirdek API ve kimlik doğrulama paketlerinde toplam 199 test geçti. `npm --prefix frontend run contract:check` OpenAPI farkı bulmadı. `npm --prefix frontend run contract:test` 19 testte geçti. Belge doğrulaması ve `git diff --check` başarılı oldu.
 
-Danışman komutları, HTTP yazım API’leri ve tarayıcı iş akışı sonraki aşamalardadır. [L1 sözleşmesi](../../LIBRARY_MENTOR.md)
+L1’de danışman komutları, HTTP yazım API’leri ve tarayıcı iş akışı sonraki aşamalardaydı. [L1 sözleşmesi](../../LIBRARY_MENTOR.md)
+
+## L2 · Danışman Merkezi
+
+**IN_PROGRESS** · L1 tabanı `d1643af145671dc4c347326ce1c9f4b72441263b` · Yeni revizyon `0028_mentor_session_commands`. RH-024 bağımlılığı korunur.
+
+4 Aralık 2026’da testler mevcut sabit imajlar, salt okunur kaynak bağlamaları ve yalıtılmış PostgreSQL 18.6 kümesindeki atılabilir veritabanlarıyla çalıştı. `rh_app` ve `rh_credential_reader` oturumları gerçek PostgreSQL LOGIN kullandı. Geliştirme veritabanındaki `0026_team_builder_context` revizyonu ve mevcut volume korundu.
+
+```text
+APP_ENV=testing python -m pytest -p no:cacheprovider -v -s --tb=short tests/mentor
+22 passed, 1 warning
+```
+
+22 odaklı test kimliği bir kez sayıldı. Uyarı mevcut Starlette TestClient/httpx kullanım dışı bırakma bildirimiydi. [Odaklı test çıktısı](l2-focused-results.txt)
+
+| Kontrol | Gözlenen sonuç |
+|---|---|
+| Yordamlar ve yetki | Atanmış danışman ekledi, yeniden planladı, tamamladı ve iptal etti. Sürüm, özgün kimlikler, sonlu zaman damgaları ve 4000 karakter sınırı sınandı. Terminal yazımlar, atamasız aktör ve yalnız öğrenci/yönetici/koordinatör rolü reddedildi. |
+| Kilit yarışları | `pg_blocking_pids` ile bir yeniden planlama yarışı, iki atama sonlandırma sırası ve bekleme sırasında hesap/rol iptali gözlendi. Eski sürüm `P2001`, kapsam kaybı `42501` döndürdü. |
+| Sorgular | `v_mentor_workload` için yaklaşan görüşme sayısı 1 → 2 → 1 → 0 oldu. Proje sorgusu bir tamamlanmış kayıt döndürdü ve planlanmış/iptal edilmiş eski geri bildirimi gizledi. Danışmanın kendi kayıt kapsamı korundu. |
+| Audit ve izinler | Çağıran rollback’i ve altı geçersiz audit zarfı oturum ve audit değişikliğini geri aldı. Ham DML, rol yükseltme ve kimlik bilgisi okuyucusunun çağrısı reddedildi. |
+| Geçiş ve geçmiş | `0027 → 0028 → 0027 → 0028` çevriminde 15 oturum, beş iş audit olayı, iki L1 kaynak audit olayı ve iki RH-019 rıza olayı korundu. Mentor audit’i bulunan veritabanında geriye geçiş reddedildi. |
+
+`alembic current --check-heads` ve `alembic check` geçti. Yordam sayısı 7’den 11’e, public politika sayısı 87’den 91’e, kanonik fonksiyon sayısı 7’den 8’e çıktı. 20 FORCE RLS alan tablosu, 33 indeks, dokuz rapor görünümü, 10 yönetilen rol ve bir özel FORCE RLS rıza tablosu korundu. Smoke seed parmak izi L1 ile eşleşti. [Katalog ve Alembic çıktısı](l2-catalog.txt)
+
+L1, şema, bütünlük, yetkilendirme, audit, öneri, seed, çekirdek API ve kimlik doğrulama regresyonlarında 211 test geçti. Node sözleşme denetimi OpenAPI farkı bulmadı ve 19 test geçti. Belge doğrulaması ve `git diff --check` başarılı oldu.
+
+Atama yönetimi, otomatik takvim, HTTP yazımları ve arayüz bu aşamanın dışındadır. [L2 sözleşmesi](../../LIBRARY_MENTOR.md)

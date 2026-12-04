@@ -1,6 +1,6 @@
 # RH-020 · Araştırma Kütüphanesi ve Danışman Merkezi
 
-RH-020 **IN_PROGRESS**. L1, Araştırma Kütüphanesi için PostgreSQL yazım komutlarını kapsar. Danışman komutları, HTTP yazım API’leri ve arayüz sonraki aşamalardadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [L1 kanıtı](evidence/RH-020/progress.md)
+RH-020 **IN_PROGRESS**. L1 araştırma kaynağı yazımlarını, L2 danışman görüşmesi yazımlarını ve tamamlanmış geri bildirim sorgusunu kapsar. HTTP ve arayüz bütünleşmesi sonraki aşamadadır. Yol haritasındaki RH-024 bağımlılığı korunur. [Yol haritası](../ROADMAP.md) · [L1 ve L2 kanıtı](evidence/RH-020/progress.md)
 
 ## L1 komutları
 
@@ -15,7 +15,7 @@ Oluşturucu işlem aktöründen gelir. Kaynak kimliği, proje kimliği, oluştur
 
 DOI, URL veya ikisi birlikte kullanılabilir. URL için açık `http://` veya `https://` şeması ve bir ana makine gerekir. DNS adları ASCII veya Punycode biçiminde, IPv6 adresleri köşeli ayraçla kullanılabilir. Komutlar URL kullanıcı bilgisi, kontrol karakterleri, ters eğik çizgi ve kodlanmış otorite ayraçlarını reddeder. DOI boş olamaz veya kontrol karakteri içeremez. Geçiş mevcut kaynak içeriğini korur. Yeni düzenleme sonucu güncel konum kurallarını karşılamalıdır. Eski bir geçersiz URL, aynı düzenlemede geçerli bir URL ile değiştirilebilir veya DOI varsa kaldırılabilir.
 
-## Yetki ve audit
+## L1 yetki ve audit
 
 `rh_command` LOGIN ve BYPASSRLS yetkisi olmayan yordam sahibidir. FORCE RLS etkin kalır. Kaynakta yalnız komutun kullandığı sütunlara iç izinler verilir. `rh_app` için doğrudan INSERT, UPDATE ve DELETE kapalıdır. Yordamlar aktör, oluşturucu veya DOI değişikliği için düzenleme parametresi kabul etmez.
 
@@ -30,3 +30,33 @@ DOI, URL veya ikisi birlikte kullanılabilir. URL için açık `http://` veya `h
 | `23514` | `rh020_resource_audit` geçersiz audit olayı |
 
 İleri geçiş `0026_team_builder_context` üzerine `0027_library_resource_commands` revizyonunu ekler. Mevcut kaynaklar sürüm `1` ile açılır. Düzenleme sayacı iş verisi parmak izinin dışında kalır. L1 audit geçmişi oluşmuş veritabanında geriye geçiş reddedilir.
+
+## L2 danışman komutları
+
+| PostgreSQL imzası (IN parametreleri) | Çıktı | Olay |
+|---|---|---|
+| `sp_schedule_mentor_session(bigint, timestamptz)` | `session_id bigint`, `session_version bigint` | `mentor_session_scheduled` |
+| `sp_reschedule_mentor_session(bigint, bigint, bigint, timestamptz)` | `session_version bigint` | `mentor_session_rescheduled` |
+| `sp_complete_mentor_session(bigint, bigint, bigint, text)` | `session_version bigint` | `mentor_session_completed` |
+| `sp_cancel_mentor_session(bigint, bigint, bigint)` | `session_version bigint` | `mentor_session_cancelled` |
+
+İlk girdi proje kimliğidir. Mevcut oturumu değiştiren yordamlar sırasıyla oturum kimliğini ve pozitif beklenen sürümü alır. Zaman girdisi sonlu `timestamptz` olmalıdır. Tamamlama sırasında geri bildirim `NULL` veya en çok 4000 karakter olabilir. Yeni görüşme `scheduled` başlar. Yalnız bu durumdaki görüşmeler yeniden planlanabilir, tamamlanabilir veya iptal edilebilir. Tamamlama ve iptal tarih, proje, oturum ve danışman kimliklerini korur.
+
+`rh_app` içindeki işlem aktörünün hesabı etkin, sistem rolü `advisor` ve hedef projedeki ataması güncel olmalıdır. `advisor_id` aktörden türetilir. RH-004 proje kilidi, atama sonlandırma ile oturum yazımlarını serileştirir. Komut, kilitten sonra hesabı, rolü ve atamayı yeniden doğrular. Beklenen sürüm ve `scheduled` durumu yazım koşuludur. Açık planlanmış görüşme kaldığında atama sonlandırma commit aşamasında reddedilir. `v_mentor_workload` iş yükünün kanonik kaynağıdır.
+
+| SQLSTATE | Durum |
+|---|---|
+| `42501` | Etkin danışman, atama veya oturum kapsamı yok, ya da tamamlanmış geri bildirim projesi yetkisiz |
+| `22023` | Sürüm, zaman veya geri bildirim uzunluğu geçersiz |
+| `P2001` | `rh020_stale_mentor_session` eski sürüm, `ri_mentor_sessions_transition` terminal durum, `ri_mentor_sessions_active_advisor` çözümlenmemiş atama |
+| `23514` | `rh020_mentor_audit` geçersiz danışman audit olayı |
+
+## L2 geri bildirim ve denetim
+
+`fn_completed_mentor_feedback(bigint)`, tek proje için `session_id`, `scheduled_at` ve `feedback` döndürür. Tamamlanmış oturumlarla sınırlıdır. Etkin proje üyesi, atanmış etkin danışman veya projeye bağlı fırsatın koordinatörü mevcut `work` kapsamıyla sorgulayabilir. Yetkisiz proje `42501` döndürür. Danışman, sonraki yazım için `session_version` değerini mevcut `mentor_sessions` RLS kuralı kapsamında kendi oturumlarından okuyabilir. Planlanmış ve iptal edilen eski kayıtların geri bildirimi proje sorgusunda görünmez.
+
+Yazım yordamlarının sahibi `rh_command`, geri bildirim işlevinin sahibi `rh_report` rolüdür. İkisi de sabit arama yolu ve FORCE RLS altında çalışır. `rh_app` çağrıları yapabilir. Ham INSERT, UPDATE ve DELETE, rol yükseltme ve kimlik bilgisi okuyucusunun yordam çalıştırması kapalıdır.
+
+Her olay kaynak türü `mentor_session`, oturum kimliği, aktör ve sunucu yazım zamanını içerir. `new_data` yalnız `project_id`, `status` ve `session_version` içerir. Denetleyici aktörü, oturumu, eyleme uygun son durumu, sürümü ve kaydın yazım zamanını doğrular. Geri bildirim ve özel notlar audit’e yazılmaz. Eski iş olayları ve L1 olayları kendi doğrulayıcılarından geçer. Bilinmeyen eylemler reddedilir.
+
+`0028_mentor_session_commands`, `0027_library_resource_commands` üzerine eklenir. Mevcut oturumlar `session_version = 1` ve `changed_at = NULL` ile açılır. Her yazımda veritabanı sürümü ve audit zamanını yönetir. Bu teknik alanlar seed parmak izine katılmaz. Danışman audit geçmişi oluşmuşsa geriye geçiş reddedilir.

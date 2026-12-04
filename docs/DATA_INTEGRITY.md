@@ -78,3 +78,7 @@ Yazılabilir bir CTE’de bağlı çocuk işlenmeden önce doğrulama için gere
 ## RH-020 L1 kaynak yazımları
 
 Kaynak ekleme ve düzenleme, mevcut ekip kilit sırasını izler. Beklenen düzenleme sürümü kaynak satırı kilitliyken karşılaştırılır. Eski sürüm `P2001` ve `rh020_stale_resource`, değişmez kimlik yazımı `P2001` ve `rh020_resource_identity`, aynı projedeki normalize DOI çakışması `23505` ve `ux_research_resources_project_doi_normalized` döndürür. Kaynak ve audit yazımı aynı işlemde tamamlanır. [Komutlar ve kabul kanıtı](LIBRARY_MENTOR.md)
+
+## RH-020 L2 görüşme yazımları
+
+Yordamlar danışman yetkisini RH-004 proje kilidinden sonra yeniden doğrular ve oturumun `scheduled` durumunu beklenen sürümle sınar. Eski sürüm `P2001` ve `rh020_stale_mentor_session` döndürür. Sonlandırılan atamada planlanmış görüşme bırakmayan ertelenebilir denetim geçerliliğini korur. [Komutlar ve kabul kanıtı](LIBRARY_MENTOR.md)

@@ -82,8 +82,8 @@ jobs:
       - name: Verify RH-019 consent, recommendations and restricted startup
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/recommendations
 
-      - name: Verify RH-020 Research Library commands and forward migration
-        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/library
+      - name: Verify RH-020 Research Library and Mentor Center database commands
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/library tests/mentor
 
       - name: Run frontend type checks, tests and production build
         run: |

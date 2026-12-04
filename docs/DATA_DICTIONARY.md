@@ -243,10 +243,13 @@ E-posta ve DOI tekilliği `lower(btrim(değer))` ifadesini kullanır. Uçlardaki
 | `scheduled_at` | `timestamp with time zone` | Hayır | — |
 | `status` | `text` | Hayır | — |
 | `feedback` | `text` | Evet | — |
+| `session_version` | `bigint` | Hayır | 1 (RH-020 L2) |
+| `changed_at` | `timestamp with time zone` | Evet | Tetikleyici (RH-020 L2) |
 
 - CHECK `ck_mentor_sessions_status`. `status` değerleri `scheduled`, `completed`, `cancelled`.
 - `fk_mentor_sessions_project_id_advisor_id_project_advisors`. `FOREIGN KEY (project_id, advisor_id) REFERENCES project_advisors(project_id, advisor_id) ON DELETE RESTRICT`.
 - `pk_mentor_sessions`. `PRIMARY KEY (id)`.
+- L2 komutları planlanmış oturumun mevcut sürümünü doğrular. `changed_at` son yazımın sunucu zamanıdır. [Komut sözleşmesi](LIBRARY_MENTOR.md)
 
 ## `budgets`
 
