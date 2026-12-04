@@ -124,3 +124,18 @@ L5.2 tabanı `e3e5513b1b6a49c0f3539bf793277b573d001a82`. PostgreSQL 18.6 ve Chro
 | Kayıp yanıt | Sunucu gerçek `201` üretti. Tarayıcıya yanıt verilmedi. Tek istek, tek DB satırı ve tek audit doğrulandı. Sonraki okuma satırı buldu ve arayüz yazımı belirsiz göstermeyi sürdürdü. |
 
 Audit verisi ilgili proje, sürüm ve olay kimliğiyle eşleşti. Başlık, DOI, URL ve notlar audit alanlarında bulunmadı. İlk denemelerde arama testinin seçicileri birden çok öğeyle eşleşti ve eksik konum için beklenen HTTP kodu yanlış yazıldı. Seçiciler daraltıldı ve sonraki koşuda gerçek `400 invalid_operation` sözleşmesi doğrulandı. [İlk hatalar](l61/initial-failures.txt) · [Chromium çıktısı](l61/browser-results.txt) · [PostgreSQL ve API çıktısı](l61/backend-results.txt) · [Özgün masaüstü PNG](l61/rh020-library-desktop.png)
+
+## L6.2 · Gerçek Mentor Merkezi kabulü
+
+L6.1 tabanı `e27230a635e87d70e1929bf89f4be9a6059e260f`. Aynı yalıtılmış PostgreSQL 18.6, `0030_library_runtime_contract` ve kısıtlı TCP FastAPI düzeninde iki yazım ve iki okuma olmak üzere dört Chromium senaryosu geçti. Danışman atamaları ve yaklaşan görüşmeler 12 → 1 satıra sayfalandı. `all` filtresi ofseti sıfırladı. Tamamlanmış geri bildirim yetkili katılımcıya düz metin ulaştı. Hesap ve proje değişiminde önceki özel geri bildirim görünmedi. Planlanmış ve iptal edilmiş eski geri bildirim, katılımcı sorgusuna dönmedi. [Chromium çıktısı](l62/browser-results.txt) · [Kısıtlı TCP](l62/runtime.txt)
+
+| PostgreSQL yordamı | HTTP ve kayıt |
+|---|---|
+| `sp_schedule_mentor_session` | İki `201`, büyük ondalık oturum kimlikleri ve sürüm `1`. İstanbul 13.30 → 10.30 UTC gerçek veritabanıyla eşleşti. |
+| `sp_reschedule_mentor_session` | Rakip yazım `200`, eski sürüm `409`, açık inceleme sonrası yeni yazım `200`. Aynı oturumun sürümü 1 → 2 → 3 oldu. |
+| `sp_complete_mentor_session` | `200`, aynı oturumun sürümü `4` ve durum `completed`. Katılımcı geri bildirimi ile veritabanı eşleşti. |
+| `sp_cancel_mentor_session` | `200`, ikinci oturumun sürümü `2` ve durum `cancelled`. Oturum geçmişte korundu. Terminal düzenleme `409` döndürdü. |
+
+Her başarılı komut tam bir audit olayı oluşturdu. Geri bildirim audit gövdesinde yer almadı. Kanonik sayaç PostgreSQL, HTTP ve ekranda **0 → 1 → 2 → 2 → 1 → 0** oldu. Atama sonlandıktan sonra açık form sıfır yazım gönderdi. Eski, atamasız ve ilgisiz danışman ile öğrenci, koordinatör ve yönetici komutları `403`, kapsam dışı geri bildirim okuması `404` döndürdü. Tek gerçek onaylı yazımda geri bildirim yeniden okuması `503` ile kesildi ve okuma tekrarında doğrulandı. İkinci `201` yanıtı tarayıcıya ulaşmadı. Aynı yazım tekrarlanmadı ve sonuç belirsiz gösterildi.
+
+28 PostgreSQL ve API testi geçti. Atama sonlandırma yarışları, terminal durum, rol ve audit rollback kapsamı bu katmanda tekrar sınandı. Mevcut Starlette TestClient uyarısı görüldü. [PostgreSQL ve API çıktısı](l62/backend-results.txt) · [Danışman oturumları PNG](l62/rh020-mentor-desktop.png) · [Katılımcı geri bildirimi PNG](l62/rh020-mentor-feedback-desktop.png)

@@ -41,7 +41,7 @@ const env = {
 }
 
 const rh020Focus = process.env.RH020_FOCUS
-if (rh020Focus && rh020Focus !== 'library') throw new Error('Unknown RH-020 focused acceptance group')
+if (rh020Focus && !['library', 'mentor'].includes(rh020Focus)) throw new Error('Unknown RH-020 focused acceptance group')
 const includeTeamBuilder = process.env.RH019_ACCEPTANCE === '1'
 const includeBudget = process.env.RH018_ACCEPTANCE === '1'
 const includeWorkspace = includeBudget || process.env.RH017_ACCEPTANCE === '1'
@@ -124,7 +124,7 @@ try {
   if (rh020Focus) {
     docker('Prepare isolated RH-020 fixtures', [
       ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
-      'backend', 'python', '-m', 'core_api.rh020_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
+      'backend', 'python', '-m', 'core_api.rh020_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json', '--module', rh020Focus,
     ])
   }
   const fixture = docker('Read private browser fixture', [...base, 'exec', '-T', 'backend', 'cat', '/tmp/rh014-fixture.json'],
@@ -187,8 +187,12 @@ try {
   if (includeWorkspace) suites.push(['workspace.spec.ts'])
   if (includeBudget) suites.push(['budgets.spec.ts', '--grep', '@budget-browser'], ['budgets.spec.ts', '--grep', '@budget-integrity'])
   if (includeTeamBuilder) suites.push(['team-builder.spec.ts'])
+  const focused = {
+    library: [['library.spec.ts']],
+    mentor: [['mentor.spec.ts', '--grep', '@mentor-write'], ['mentor.spec.ts', '--grep', '@mentor-read']],
+  }
   const summaries = []
-  for (const specs of rh020Focus ? [['library.spec.ts']] : suites) {
+  for (const specs of rh020Focus ? focused[rh020Focus] : suites) {
     if (summaries.length) {
       // Each group gets a fresh per-process login budget with the same restricted database.
       docker('Restart isolated API between browser groups', [...runtime, 'restart', 'backend'])

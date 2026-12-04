@@ -1,0 +1,63 @@
+18.6 (Debian 18.6-1.pgdg12+2)
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /opt/researchhub/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/mentor/test_commands.py::test_schedule_uses_actor_and_writes_exact_audit PASSED
+tests/mentor/test_commands.py::test_reschedule_preserves_identity_and_normalizes_timestamp PASSED
+tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[null] PASSED
+tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[text] PASSED
+tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[at-bound] PASSED
+tests/mentor/test_commands.py::test_cancellation_preserves_schedule_and_assignment_history PASSED
+tests/mentor/test_commands.py::test_terminal_sessions_do_not_reopen_or_accept_product_edits PASSED
+tests/mentor/test_commands.py::test_actor_scope_denies_unassigned_inactive_wrong_project_or_other_advisor PASSED
+tests/mentor/test_commands.py::test_assignment_alone_does_not_authorize_student_admin_or_coordinator PASSED
+tests/mentor/test_commands.py::test_nonfinite_timestamps_invalid_versions_and_oversize_feedback_are_rejected PASSED
+tests/mentor/test_commands.py::test_concurrent_reschedule_accepts_one_expected_version RH020_L2_RACE reschedule overlap=pg_blocking_pids committed=1 stale=P2001 version=2 audit_delta=1
+PASSED
+tests/mentor/test_commands.py::test_assignment_end_and_schedule_serialize_without_unresolved_session[end] RH020_L2_RACE assignment first=end overlap=pg_blocking_pids unresolved=0
+PASSED
+tests/mentor/test_commands.py::test_assignment_end_and_schedule_serialize_without_unresolved_session[schedule] RH020_L2_RACE assignment first=schedule overlap=pg_blocking_pids unresolved=0
+PASSED
+tests/mentor/test_commands.py::test_command_rechecks_account_and_role_after_project_lock_wait[account] RH020_L2_RACE revoked=account overlap=pg_blocking_pids rejected=42501
+PASSED
+tests/mentor/test_commands.py::test_command_rechecks_account_and_role_after_project_lock_wait[role] RH020_L2_RACE revoked=role overlap=pg_blocking_pids rejected=42501
+PASSED
+tests/mentor/test_commands.py::test_canonical_workload_tracks_only_future_scheduled_sessions RH020_L2_WORKLOAD upcoming=1,2,1,0 source=v_mentor_workload
+PASSED
+tests/mentor/test_commands.py::test_completed_projection_keeps_drafts_and_cancelled_feedback_private RH020_L2_PROJECTION completed=1 scheduled=0 cancelled=0 own_read=unchanged
+PASSED
+tests/mentor/test_commands.py::test_project_projection_rejects_cross_project_and_unauthorized_actors PASSED
+tests/mentor/test_commands.py::test_mentor_audit_rolls_back_with_command_and_rejects_invalid_envelopes RH020_L2_ATOMIC caller_rollback=true malformed_audit=6 session_delta=0 audit_delta=0
+PASSED
+tests/mentor/test_commands.py::test_restricted_logins_cannot_use_raw_dml_or_elevate PASSED
+tests/mentor/test_migration.py::test_0027_round_trip_preserves_business_library_consent_and_session_history AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+No new upgrade operations detected.
+RH020_L2_MIGRATION previous=0027_library_resource_commands head=0028_mentor_session_commands round_trip=ok sessions=15 business_audit=5 resource_audit=2 consent=2 latest_head_drift=0
+PASSED
+tests/mentor/test_migration.py::test_downgrade_fails_closed_when_mentor_audit_exists RH020_L2_MIGRATION downgrade_with_mentor_history=blocked history=preserved
+PASSED
+tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback RH020_L32 schedule=201 reschedule=200 complete=200 cancel=200 stale=409 terminal=409 revoked=true audit=5
+PASSED
+tests/core_api/test_mentor.py::test_mentor_rejects_forged_fields_dates_and_oversized_bodies PASSED
+tests/core_api/test_mentor.py::test_project_feedback_hides_legacy_drafts_and_cancelled_content PASSED
+tests/core_api/test_mentor.py::test_current_project_membership_cannot_replace_revoked_advisor_role PASSED
+tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[audit-422] RH020_L32 rollback=audit http=422 session_version=1 audit_delta=0
+PASSED
+tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[response-500] RH020_L32 rollback=response http=500 session_version=1 audit_delta=0
+PASSED
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 28 passed, 1 warning in 18.14s ========================
