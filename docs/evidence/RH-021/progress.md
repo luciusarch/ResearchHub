@@ -19,3 +19,9 @@ Korumalı proje bağlantısı, ekip ve danışman sayfaları, büyük ondalık k
 A1 API ve PostgreSQL sözleşmesi korunur. Gerçek PostgreSQL üzerinden Chromium kabulü A3 kapsamındadır. RH-021 **IN_PROGRESS**, RH-024 bağımlılığı korunur.
 
 Son koşuda dokuzu analitik olmak üzere 63 Vitest testi geçti. TypeScript, Vite 7.3.8 üretim derlemesi, 26 Node testi ve OpenAPI fark denetimi geçti. Bir ara koşuda ekip üyesi sorgusuna yanlış bölümden başvurulması iki testi durdurdu. Başvuru kendi bileşenine alındı ve odaklı koşu tekrar geçti. [Ara koşu hatası](a22-initial.txt)
+
+## A3.1 · Kanonik rapor ve kapsam
+
+A2.2 tabanı `dbb7d089c3066ac86c7673687d233e1b3f977ff4`. İzole PostgreSQL 18.6, kısıtlı TCP FastAPI ve gerçek Chromium ile üç odaklı senaryo geçti. PostgreSQL ve HTTP ağırlıklı ilerlemeyi 3 / 13 (%23,08), aritmetik proje ortalamasını %6,37 olarak verdi. Arayüz ağırlıklı sonucu gösterdi. USD ve TRY ayrı kaldı. Sıfır veya boş değerler ayrı sınandı. Üye ilerlemeyi gördü ve gizli bütçe ile başarı alanları boş kaldı. İlgili koordinatör ve danışman raporları doğrulandı. Yönetici, ilgisiz aktör ve ataması kaldırılmış üye proje okumasında `404` aldı. Doğrudan proje girişi koleksiyonu çağırmadı.
+
+Dokuz Vitest testi geçti. Proje yetkisi kaybında farklı ofsetli iş yükü anahtarlarının temizliği doğrulandı. Katalog, iki kısıtlı LOGIN, TCP sağlık ve kimlik doğrulaması, iki analitik ucu, Alembic head ve canlı OpenAPI eşitliği geçti. [Chromium](a31/browser-results.txt) · [Katalog](a31/catalog.txt) · [TCP](a31/runtime.txt) · [OpenAPI](a31/openapi-verification.txt) · [Vitest](a31/vitest.txt)

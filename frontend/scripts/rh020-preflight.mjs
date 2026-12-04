@@ -15,7 +15,7 @@ try {
   assert.deepEqual(await request('/health/live'), { status: 'alive' })
   assert.deepEqual(await request('/health/ready'), { status: 'ready' })
   const fixture = JSON.parse(readFileSync(state, 'utf8'))
-  const actor = fixture.library ? 'library-leader' : 'mentor-leader'
+  const actor = fixture.analytics ? 'analytics-leader' : fixture.library ? 'library-leader' : 'mentor-leader'
   const login = await request('/api/v1/auth/login', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fixture.actors[actor]),
   })
@@ -24,6 +24,12 @@ try {
   if (fixture.library) assert.equal(String(me.id), fixture.library.leader)
   assert.ok(Number.isSafeInteger(me.id) && me.id > 0)
   assert.ok(me.is_active && me.roles.includes('student'))
+  if (fixture.analytics) {
+    const headers = { Authorization: 'Bearer ' + login.access_token }
+    assert.equal(String(me.id), fixture.analytics.leader)
+    assert.ok((await request('/api/v1/analytics/summary', { headers })).project_count > 0)
+    assert.ok((await request('/api/v1/analytics/projects?limit=1', { headers })).items.length > 0)
+  }
   const contract = await fetch(new URL('/openapi.json', base), { signal: AbortSignal.timeout(7000) })
   assert.equal(contract.status, 200)
   const raw = await contract.text()

@@ -23,3 +23,7 @@ Bütçe ve başarı satırları etkin lider ya da yetkili koordinatör ilişkisi
 `/analytics/:projectId` önce yetkili proje bağlamını doğrular. Ardından ilerleme, başarı, bütçe ve ekip iş yükünü mevcut kapsamlı uçlardan okur. Doğrudan bağlantı proje koleksiyonunu taramaz. Ekip yükündeki kullanıcılar, yetkili üye sayfasında ad bulunduğunda adla, diğer durumlarda tam kimlikle gösterilir. Koordinatör ve danışmanlara sunucu kapsamındaki sayfalı danışman yükü sunulur.
 
 Görev, başvuru, gider ve danışman yazımı sonrasında mevcut sorgu yenileme mekanizması analitik özetini ve koleksiyonunu da günceller. Oturum, proje ve sayfa değişiklikleri veriyi ayrı anahtarlarda tutar. `503` yanıtında son doğrulanmış değer ekranda açık uyarıyla kalabilir. Yetki veya yanıt doğrulaması kaybında ilgili veri gösterimden kaldırılır. Bu görünümdeki ilerleme karşılaştırması yalnız açık sayfanın anlık değerlerini içerir ve her çubuğun metin karşılığı vardır.
+
+## A3.1 · Gerçek rapor kabulü
+
+Sentetik senaryoda 17 yetkili projede 13 uygun görevin üçü tamamlandı. Genel oran %23,08, proje oranlarının aritmetik ortalaması %6,37 oldu. Kanonik proje %25,00 ilerleme, 85,00 yayımlanmış puan, 42,25 TRY kalan ve 2.000.000.000.079,98 TRY bekleyen gider gösterdi. Ayrı sıfır senaryosu, başvurusu olan projenin %0,00 kabul oranını ve 0,00 yayımlanmış puanını doğruladı. [Kanıt](evidence/RH-021/a31/browser-results.txt)

@@ -101,8 +101,9 @@ const detail = { id, title: 'Kurgu proje ayrıntısı', status: 'active', summar
   starts_at: at, target_end_at: null, created_at: at, progress_pct: '25.00', published_avg_score: '0.00', remaining_amount: null }
 
 test('direct protected project loads scoped reports and paginates canonical members', async () => {
-  const { fetch } = await start((url) => {
-    if (url.pathname === projectPath) return reply(detail)
+  let revoked = false
+  const { fetch, client } = await start((url) => {
+    if (url.pathname === projectPath) return revoked ? reply({ code: 'not_found' }, 404) : reply(detail)
     if (url.pathname.endsWith('/progress')) return reply({ project_id: id, eligible_count: 4, done_count: 1, progress_pct: '25.00' })
     if (url.pathname.endsWith('/success')) return reply({ project_id: id, application_count: 1, accepted_count: 0, published_avg_score: '0.00' })
     if (url.pathname.endsWith('/budget')) return reply({ code: 'not_found' }, 404)
@@ -122,6 +123,13 @@ test('direct protected project loads scoped reports and paginates canonical memb
   fireEvent.click(screen.getByRole('button', { name: 'Sonraki' }))
   expect(await screen.findByRole('rowheader', { name: 'Üye #' + id })).toBeTruthy()
   expect(fetch.mock.calls.some(([url]) => url.includes('/analytics/projects'))).toBe(false)
+  const workloadKeys = () => client.getQueryCache().findAll()
+    .filter((query) => query.queryKey[2] === 'list_project_workload')
+  expect(workloadKeys()).toHaveLength(2)
+  revoked = true
+  fireEvent.click(screen.getByRole('button', { name: 'Proje kapsamını yenile' }))
+  await screen.findByText('Proje raporu görüntülenemiyor.')
+  await waitFor(() => expect(workloadKeys()).toHaveLength(0))
 })
 
 test('scoped mentor rows and accessible current-page progress use exact identifiers', async () => {

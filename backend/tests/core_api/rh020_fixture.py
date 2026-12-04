@@ -9,7 +9,7 @@ from app.auth.passwords import hash_password
 from app.core.config import Settings
 from app.db.session import build_engine
 from core_api.runtime_smoke import require
-from integrity.fixtures import add_advisor, add_member, add_opportunity, add_project, execute
+from integrity.fixtures import add_task, add_expense, add_advisor, add_member, add_opportunity, add_project, execute
 from recommendations.conftest import account
 
 REVISION = "0030_library_runtime_contract"
@@ -102,12 +102,87 @@ def mentor(db, data):
                 pager=pager, recovery=recovery)
 
 
+def analytics(db, data):
+    from procedures.fixtures import leader
+
+    def login(slug, user):
+        email = execute(db, "SELECT email FROM users WHERE id=:id", id=user).scalar_one()
+        login_data = next((actor for actor in data["actors"].values() if actor["email"] == email), None)
+        if login_data is None:
+            password = token_urlsafe(32)
+            execute(db, "UPDATE users SET password_hash=:password WHERE id=:id", password=hash_password(password), id=user)
+            login_data = {"email": email, "password": password}
+        data["actors"][slug] = login_data
+
+    fan, budget = execute(db, """
+        SELECT p.project_id, b.id
+        FROM v_project_progress p JOIN budgets b ON b.project_id=p.project_id
+        JOIN v_project_budget_summary f ON f.project_id=p.project_id
+        JOIN v_project_success_stats s ON s.project_id=p.project_id
+        WHERE p.eligible_count=4 AND p.done_count=1 AND f.remaining_amount=42.25
+          AND s.published_avg_score=85.00
+    """).one()
+    owner = leader(db, fan)
+    coordinator = execute(db, """
+        SELECT o.coordinator_id FROM projects p JOIN opportunities o ON o.id=p.opportunity_id WHERE p.id=:id
+    """, id=fan).scalar_one()
+    member = execute(db, """
+        SELECT user_id FROM project_members WHERE project_id=:id AND member_role='member' AND ended_at IS NULL
+        ORDER BY user_id LIMIT 1
+    """, id=fan).scalar_one()
+    for slug, user in (("analytics-leader", owner), ("analytics-member", member), ("analytics-coordinator", coordinator)):
+        login(slug, user)
+    observer = person(db, data, "analytics-outsider")
+    admin = person(db, data, "analytics-admin", "admin")
+    advisor = person(db, data, "analytics-advisor", "advisor")
+    execute(db, "ALTER TABLE projects ALTER COLUMN id RESTART WITH 9007199254741500")
+    second = project(db, owner, "Kurgu Analitik Döviz", state="active")
+    add_member(db, second, member)
+    add_advisor(db, second, advisor)
+    add_task(db, second)
+    execute(db, "INSERT INTO budgets (project_id,currency,allocated_amount) VALUES (:id,'USD',0)", id=second)
+    for n in range(12):
+        project(db, owner, f"Kurgu Analitik Sayfa {n:02}")
+    for value in ("999999999999.99", "999999999999.99"):
+        add_expense(db, budget, member, value)
+    expense = execute(db, """
+        SELECT id FROM expenses WHERE budget_id=:id AND amount=20 AND status='pending' ORDER BY id LIMIT 1
+    """, id=budget).scalar_one_or_none()
+    if expense is None:
+        # Preserve the original pending total by splitting one pending row.
+        original = execute(db, """
+            SELECT id FROM expenses WHERE budget_id=:id AND amount>20 AND status='pending' ORDER BY id LIMIT 1
+        """, id=budget).scalar_one()
+        execute(db, "UPDATE expenses SET amount=amount-20 WHERE id=:id", id=original)
+        expense = add_expense(db, budget, member, "20.00")
+    task = execute(db, "SELECT id FROM tasks WHERE project_id=:id AND status='review' ORDER BY id LIMIT 1", id=fan).scalar_one_or_none()
+    if task is None:
+        task = execute(db, """
+            SELECT id FROM tasks WHERE project_id=:id AND status IN ('todo','in_progress') ORDER BY id LIMIT 1
+        """, id=fan).scalar_one()
+        execute(db, "UPDATE tasks SET status='review' WHERE id=:id", id=task)
+    zero_owner = person(db, data, "analytics-zero")
+    evaluator = person(db, data, "analytics-evaluator", "evaluator")
+    opportunity = add_opportunity(db, coordinator)
+    zero = project(db, zero_owner, "Kurgu Analitik Sıfır Puan", opportunity=opportunity, state="active")
+    application = execute(db, """
+        INSERT INTO applications (project_id,opportunity_id,submitted_by,submitted_at,status)
+        VALUES (:id,:opp,:owner,clock_timestamp(),'submitted') RETURNING id
+    """, id=zero, opp=opportunity, owner=zero_owner).scalar_one()
+    execute(db, """
+        INSERT INTO application_evaluations (application_id,evaluator_id,score,published_at)
+        VALUES (:app,:evaluator,0,clock_timestamp())
+    """, app=application, evaluator=evaluator)
+    return dict(zero=zero, fan=fan, second=second, leader=owner, member=member, coordinator=coordinator,
+                observer=observer, admin=admin, advisor=advisor, expense=expense, task=task)
+
+
 def prepare(state, database, modules):
     settings = Settings()
     require(settings.app_env == "testing" and settings.postgres_host == "db" and settings.postgres_db == database
             and fullmatch(r"researchhub_seed_rh013_[0-9a-f]{12}", database), "Expected isolated RH-020 database.")
     data = json.loads(state.read_text(encoding="utf-8"))
-    require("library" not in data, "Expected a fresh fixture.")
+    require(not any(module in data for module in modules), "Expected a fresh fixture.")
     engine = build_engine(settings)
     try:
         with engine.begin() as db:
@@ -115,7 +190,7 @@ def prepare(state, database, modules):
             require(db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalar_one() == REVISION,
                     "Unexpected RH-020 migration.")
             for module in modules:
-                prepare_module = {"library": library, "mentor": mentor}[module]
+                prepare_module = {"library": library, "mentor": mentor, "analytics": analytics}[module]
                 data[module] = {name: str(value) for name, value in prepare_module(db, data).items()}
         state.write_text(json.dumps(data), encoding="utf-8")
     finally:
@@ -126,7 +201,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--database", required=True)
-    parser.add_argument("--module", choices=("library", "mentor"), action="append", required=True)
+    parser.add_argument("--module", choices=("library", "mentor", "analytics"), action="append", required=True)
     try:
         args = parser.parse_args()
         prepare(args.state, args.database, args.module)

@@ -40,6 +40,8 @@ const env = {
   ]),
 }
 
+const rh021Focus = process.env.RH021_FOCUS
+if (rh021Focus && !['canonical', 'changes', 'both'].includes(rh021Focus)) throw new Error('Unknown RH-021 focus')
 const rh020 = process.env.RH020_ACCEPTANCE === '1'
 const rh020Focus = process.env.RH020_FOCUS
 if (rh020Focus && (rh020 || !['library', 'mentor', 'both'].includes(rh020Focus))) {
@@ -124,8 +126,8 @@ try {
       'backend', 'python', '-m', 'core_api.team_builder_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
     ])
   }
-  if (rh020 || rh020Focus) {
-    const modules = rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
+  if (rh020 || rh020Focus || rh021Focus) {
+    const modules = rh021Focus ? ['analytics'] : rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
     docker('Prepare isolated RH-020 fixtures', [
       ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
       'backend', 'python', '-m', 'core_api.rh020_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
@@ -158,7 +160,7 @@ try {
   }
   note('services.txt', health)
 
-  if (rh020 || rh020Focus) {
+  if (rh020 || rh020Focus || rh021Focus) {
     if (fixtureRevision !== '0030_library_runtime_contract') throw new Error('Unexpected RH-020 acceptance revision')
     const identities = [['rh_app', env.RH_APP_PASSWORD], ['rh_credential_reader', env.RH_CREDENTIALS_PASSWORD]]
     const observed = identities.map(([role, password]) => {
@@ -199,7 +201,9 @@ try {
     mentor: [['mentor.spec.ts', '--grep', '@mentor-write'], ['mentor.spec.ts', '--grep', '@mentor-read']],
   }
   const allRh020 = [...focused.library, ...focused.mentor]
-  const runGroups = rh020
+  const analyticsGroups = ['canonical', 'changes'].filter((group) => rh021Focus === 'both' || rh021Focus === group)
+    .map((group) => ['analytics.spec.ts', '--grep', '@' + group])
+  const runGroups = rh021Focus ? analyticsGroups : rh020
     ? [...suites, ...allRh020]
     : rh020Focus === 'both' ? allRh020 : rh020Focus ? focused[rh020Focus] : suites
   const summaries = []
