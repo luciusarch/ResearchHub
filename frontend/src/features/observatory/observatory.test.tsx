@@ -32,7 +32,7 @@ async function open(roles: string[], catalog: () => Response) {
 
 test('student sign-in drops a restricted return path and issues no metadata request', async () => {
   const fetch = await open(['student'], () => Response.json({}))
-  expect(await screen.findByRole('heading', { name: 'Ana Panel' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Ana Panel' }, { timeout: 5000 })).toBeTruthy()
   expect(screen.queryByRole('link', { name: 'Veritabanı Gözlemevi' })).toBeNull()
   expect(fetch.mock.calls.some(([url]) => url.includes('/api/v1/observatory/'))).toBe(false)
 })

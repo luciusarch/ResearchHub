@@ -116,7 +116,12 @@ test('isolated sessions deny direct catalog and archive access to ordinary membe
   await page.getByRole('button', { name: /Hesap menüsü/ }).click()
   await page.getByRole('button', { name: 'Oturumu kapat' }).click()
   const auth = await login(page, fixture, 'analytics-member', '/dashboard')
-  await page.goto('/observatory')
+  // Resolve the restricted route inside the signed-in SPA; a document reload clears its in-memory token.
+  await page.evaluate(() => {
+    window.history.pushState(window.history.state, '', '/observatory')
+    window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }))
+  })
+  await expect(page).toHaveURL(/\/observatory$/)
   await expect(page.getByRole('heading', { name: 'Erişim kısıtlı' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Veritabanı Gözlemevi' })).toHaveCount(0)
   await expect(page.getByRole('heading', { name: 'Canlı PostgreSQL kataloğu' })).toHaveCount(0)
