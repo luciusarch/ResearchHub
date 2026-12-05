@@ -1,0 +1,217 @@
+{
+  "package_status": "CANDIDATE",
+  "task": "RH-027",
+  "baseline_main_commit": "ce28f1f45103d447fb64075281a70138ad3452bd",
+  "baseline_main_ci": 47571314468,
+  "generated_utc": "2026-12-05T21:59:41.490297+00:00",
+  "pdf_status": "NOT_GENERATED",
+  "pptx_status": "NOT_GENERATED",
+  "excluded_patterns": [
+    ".env",
+    "*.zip",
+    "node_modules/",
+    "venv/",
+    ".venv/",
+    "dist/",
+    "__pycache__/",
+    "pgdata/"
+  ],
+  "file_count": 39,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1094,
+      "sha256": "206cacff19718a0093da956a733c17b02cddbdc4fcfe3279e42a7029b0402685"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3094,
+      "sha256": "b8abad6911034bd26112e76afb11e8de0a7cf3d07b9e7fca7cc4d14363315670"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 9324,
+      "sha256": "5096e08f505570fa016bc0cf5bb8e7e4f0c6f2d431d79a39af0e795417632a28"
+    },
+    {
+      "path": "docs/ACADEMIC_AUDIT.md",
+      "bytes": 12200,
+      "sha256": "53a6a49ad807e88058135678aafb29d3bf76b5fc916b2affcd9015841ec26f4c"
+    },
+    {
+      "path": "docs/ACCEPTANCE_MATRIX.md",
+      "bytes": 17352,
+      "sha256": "cd148000da062d8bedb9eba9f1ceb249bd56aaf26f25832b57c0114006c9f0df"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "bytes": 14673,
+      "sha256": "67b18bfcd6697167005391ab692c85278e5e1f23efed578af9f223011ff23bb1"
+    },
+    {
+      "path": "docs/delivery/DEFENSE_GUIDE.md",
+      "bytes": 10080,
+      "sha256": "0dfe26d8d222829b4018dd5b3b5ba26ba6e14ad8d4e20a25cea3d03b44a219c6"
+    },
+    {
+      "path": "docs/delivery/DELIVERY_CHECKLIST.md",
+      "bytes": 1883,
+      "sha256": "3cb91dad91a4e8755e91faf6573ad0e6aec95ea059aee7e1e337ca2b21749223"
+    },
+    {
+      "path": "docs/delivery/DELIVERY_MANIFEST.md",
+      "bytes": 1372,
+      "sha256": "f9ea86374078ed0d4a7063345cebf375d4e914c35f96b9c876b95e4397d60ced"
+    },
+    {
+      "path": "docs/delivery/DEMO_SCRIPT.md",
+      "bytes": 4361,
+      "sha256": "50869b89d2a2f5ff5e30fa87b3e502a9fb92aa738866777712ba2e95d26b8040"
+    },
+    {
+      "path": "docs/delivery/FINAL_REPORT.md",
+      "bytes": 18095,
+      "sha256": "57ae6254b8d4ef723b9b4c7ade69d04f87472224710049f9923e78dbcd158cd8"
+    },
+    {
+      "path": "docs/delivery/INSTALLATION_GUIDE.md",
+      "bytes": 4974,
+      "sha256": "346bbad27e5c61ff88b1fc10927884f8499da920bbb140ef036c5312977f2834"
+    },
+    {
+      "path": "docs/delivery/PERFORMANCE_SUMMARY.md",
+      "bytes": 4101,
+      "sha256": "f16b55c106092fe7d9632ea173c4113f838ea2f5ce11b2a8e3dbdba6d66b25ed"
+    },
+    {
+      "path": "docs/delivery/PRESENTATION.md",
+      "bytes": 9867,
+      "sha256": "a6fb09d6e76ec4c8b5e5700564da491f819f254945eccf919ab3bc5a743b7dc8"
+    },
+    {
+      "path": "docs/delivery/SCREENSHOT_CATALOG.md",
+      "bytes": 3331,
+      "sha256": "e7a8a9a44bbc540063a54a9d332c35a305270fedcbd47a1b4e6eef22ae365fe4"
+    },
+    {
+      "path": "docs/delivery/USER_GUIDE.md",
+      "bytes": 4203,
+      "sha256": "ea21491442ef17b3878a86fac73843abf5b2bc3176b98b5f4c5a0a17640789ab"
+    },
+    {
+      "path": "docs/delivery/diagrams/01-system-context.mmd",
+      "bytes": 430,
+      "sha256": "ee0c5460f4e61b1c5784b2cefa825de3616077690615786179a45816bc4b56ba"
+    },
+    {
+      "path": "docs/delivery/diagrams/02-architecture.mmd",
+      "bytes": 970,
+      "sha256": "3e52a5d364939a37d520fb7961e094dc2e981057a88ca6841f3ed46b233c9205"
+    },
+    {
+      "path": "docs/delivery/diagrams/03-er-full-20-tables.mmd",
+      "bytes": 1786,
+      "sha256": "8e38a8f18c1b8c04e82d55ea9684fdc26ffa01361fcda5f99a22a82ffbfb61d0"
+    },
+    {
+      "path": "docs/delivery/diagrams/04-er-submodules.mmd",
+      "bytes": 713,
+      "sha256": "cd5dd71d37eb251a3a542c56e0db88a9dc22cd02c990cb1dbbc591d0909657cb"
+    },
+    {
+      "path": "docs/delivery/diagrams/05-auth-jwt-flow.mmd",
+      "bytes": 547,
+      "sha256": "b099cd53bff5e189480a5ea1d922142bb75ead89eee9ac7bff50c1d02367d5c7"
+    },
+    {
+      "path": "docs/delivery/diagrams/06-rls-actor-context.mmd",
+      "bytes": 555,
+      "sha256": "a4a95eaa6bb36a050254246bcd6f2cfc07dcb349a47f6c302922fa49505e96b7"
+    },
+    {
+      "path": "docs/delivery/diagrams/07-project-creation-tx.mmd",
+      "bytes": 624,
+      "sha256": "e273f18da27751f60bbcba543241f3c3cfa27e3b010ac4706e25a15f9466e995"
+    },
+    {
+      "path": "docs/delivery/diagrams/08-budget-approval-lock.mmd",
+      "bytes": 617,
+      "sha256": "cc86a5665f298b0a9974a5066b01191d77b862bae184b4f03decb65bf177fe67"
+    },
+    {
+      "path": "docs/delivery/diagrams/09-team-recommendation-flow.mmd",
+      "bytes": 614,
+      "sha256": "17776e0935ed189e0685e66acc5ebcde671aa1e318cc41fdc928c268db08173f"
+    },
+    {
+      "path": "docs/delivery/diagrams/10-ci-acceptance-flow.mmd",
+      "bytes": 476,
+      "sha256": "61d7690df8a5fc2c002724229426a4771e37fe744511d3d0f15a2a69dd6037ac"
+    },
+    {
+      "path": "docs/delivery/diagrams/README.md",
+      "bytes": 1400,
+      "sha256": "2472b99337e60bf412343bdb89c5204636f96a111a824f9e3cfefe553a4b13b1"
+    },
+    {
+      "path": "docs/evidence/RH-025/runtime-performance-v2.json",
+      "bytes": 20681,
+      "sha256": "297bb5820d3c8acac6db8d9e31134074096084fb6294198f6a30e7855d3805ce"
+    },
+    {
+      "path": "docs/evidence/RH-026/criterion-traceability.json",
+      "bytes": 19673,
+      "sha256": "469c8d06938e6dc4dcb1cae6b9a6710928a0fe1ed9f858b946ae32dc258d1983"
+    },
+    {
+      "path": "docs/evidence/RH-026/dependency-audit.json",
+      "bytes": 10039,
+      "sha256": "17423b7e128d389070ba32fdc0aae30a2a5e02678c9f86fe474460565f14acda"
+    },
+    {
+      "path": "docs/evidence/RH-026/endpoint-security-matrix.json",
+      "bytes": 80300,
+      "sha256": "7363c92a10b7d0502f9100b843b701c2c8dd5048a4bfa91cb84a011e183fc6e3"
+    },
+    {
+      "path": "docs/evidence/RH-026/open-risks.md",
+      "bytes": 2844,
+      "sha256": "289a14a9970907c4ae9c8ab173a732327d0c0ce7b323851dcd29cdb781b8298e"
+    },
+    {
+      "path": "docs/evidence/RH-026/schema-inventory.json",
+      "bytes": 75583,
+      "sha256": "0e664f11478304d8d7365cd2d010ddc9d2849805cdd95999aaa439ddeb82b34c"
+    },
+    {
+      "path": "docs/evidence/RH-026/sql-object-inventory.json",
+      "bytes": 11725,
+      "sha256": "b8553c096c96759fb3a07fb2eaa63e575876220086d3d1a59faef4a7c16820ff"
+    },
+    {
+      "path": "docs/evidence/RH-026/test-inventory.json",
+      "bytes": 73241,
+      "sha256": "1063c63847e71321b2301193a756f0dd9905edd108f51aabbd73fbfc2dabc4cd"
+    },
+    {
+      "path": "docs/evidence/RH-027-windows.md",
+      "bytes": 1914,
+      "sha256": "3c195a3e84e67947a4d3ce8d3fe33fcdd11d91904f4a72cc30dcaabed60a95fc"
+    },
+    {
+      "path": "docs/evidence/RH-027.md",
+      "bytes": 2122,
+      "sha256": "3269c3b60c552a1ff10c981ead1510bf50c178ef1b07a3081c754787b6915989"
+    },
+    {
+      "path": "docs/evidence/RH-027/progress.md",
+      "bytes": 1708,
+      "sha256": "d52d2d7e5d5a6dabae9b441bb56d1eb5c762f703f5de3d5e07a56df9a46bbaca"
+    },
+    {
+      "path": "docs/evidence/run-rh027-windows.ps1",
+      "bytes": 5800,
+      "sha256": "6e3986f8e69a7f88f16f77d1ea0322c457635e677721ce0702dc4d90344d3466"
+    }
+  ]
+}

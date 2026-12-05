@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant U as Browser (React)
+    participant API as FastAPI /api/v1/auth/login
+    participant DB as PostgreSQL (rh_credential_reader)
+    U->>API: POST email + password
+    API->>DB: Read active credential hash via rh_credential_reader
+    DB-->>API: Argon2id password_hash + is_active
+    API->>API: Verify Argon2id + issue HS256 JWT (iss, aud, sub, exp)
+    API-->>U: 200 access_token (stored in memory only)
+    U->>API: GET /api/v1/auth/me (Bearer token)
+    API-->>U: 200 live user profile + current roles

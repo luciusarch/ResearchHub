@@ -1,0 +1,7 @@
+flowchart LR
+    PR["GitHub PR / Push to main"] --> DOCS["validate_foundation.py (Markdown links & roadmap)"]
+    DOCS --> PG["PostgreSQL 18.6 + Alembic 0032 + 395 pytest"]
+    PG --> FE["173 Vitest + tsc + vite build + 42 Node contract/evidence"]
+    FE --> E2E["50 Chromium E2E (17 groups) + 11 Evidence Validators"]
+    E2E --> PERF["rh025-runtime-perf.mjs (10 SQL + 80 HTTP) + Validator"]
+    PERF --> WIN["Independent Windows PowerShell 5.1 Runner (SHA-256 ZIP)"]

@@ -1,0 +1,23 @@
+flowchart TD
+    subgraph Client["Frontend (React 19, TypeScript, Vite, TanStack Query)"]
+        UI["12 Modular Screens (Dashboard, Projects, Budgets, Observatory, Admin...)"]
+        MEM["In-Memory JWT Session"]
+    end
+    subgraph Backend["Backend (FastAPI, SQLAlchemy 2, Psycopg 3, Pydantic 2)"]
+        AUTH["Auth Service (Argon2id + HS256 JWT)"]
+        ROUTERS["58 Product + 2 Auth + 3 Health Operations"]
+        CTX["Transaction-Local Actor Binding"]
+    end
+    subgraph DB["PostgreSQL 18.6 (Alembic 0032_secure_administration)"]
+        TABLES["20 Domain Tables + 20 FORCE RLS + 98 Policies"]
+        OBJS["14 sp_* Procedures | 9+1 Views | 9 fn_* UDFs"]
+        PRIV["rh_private.recommendation_consent_events"]
+    end
+    UI --> MEM
+    UI --> ROUTERS
+    ROUTERS --> AUTH
+    ROUTERS --> CTX
+    AUTH -->|"rh_credential_reader"| TABLES
+    CTX -->|"rh_app + SET LOCAL researchhub.actor_id"| TABLES
+    CTX --> OBJS
+    OBJS --> PRIV

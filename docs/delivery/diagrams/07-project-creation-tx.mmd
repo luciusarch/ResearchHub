@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant L as Authenticated User
+    participant API as POST /api/v1/projects
+    participant SP as CALL public.sp_create_project(...)
+    participant TRG as Deferred Constraint Trigger
+    L->>API: Submit project payload
+    API->>SP: Execute under rh_app + actor_id
+    SP->>SP: INSERT INTO public.projects
+    SP->>SP: INSERT INTO public.project_members (member_role='leader')
+    SP->>SP: INSERT INTO public.audit_logs (project_created)
+    SP->>TRG: COMMIT verifies >=1 active leader atomically
+    TRG-->>API: Commit succeeds (or full rollback on failure)
+    API-->>L: 201 Created

@@ -1,0 +1,17 @@
+flowchart TD
+    subgraph M1["Identity & Skills (5 tables)"]
+        T1["users, roles, user_roles, skills, user_skills"]
+    end
+    subgraph M2["Projects & Work (7 tables)"]
+        T2["opportunities, projects, project_members, project_skills, project_advisors, milestones, tasks"]
+    end
+    subgraph M3["Applications & Finance (4 tables)"]
+        T3["applications, application_evaluations, budgets, expenses"]
+    end
+    subgraph M4["Library, Mentorship, Consent & Audit (4 public + 1 private)"]
+        T4["research_resources, mentor_sessions, recommendation_profiles, audit_logs + rh_private.recommendation_consent_events"]
+    end
+    M1 --> M2
+    M2 --> M3
+    M2 --> M4
+    M1 --> M4
