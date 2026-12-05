@@ -233,3 +233,48 @@ def test_administration_rejects_work_dependency_loss(administration):
                        json={"role": "student", "assigned": False}).status_code == 409
     assert client.patch(f"{ADMIN}/users/{protected}/status", headers=headers,
                         json={"expected_active": True, "is_active": False}).status_code == 409
+
+
+def test_administration_audit_history_blocks_lossy_downgrade(administration):
+    api, client, _, headers = administration
+    result = client.post(f"{ADMIN}/users/{api.user}/roles", headers=headers,
+                         json={"role": "auditor", "assigned": True})
+    assert result.status_code == 200
+    with api.db.connect() as db, pytest.raises(DBAPIError, match="audit history requires the forward schema"):
+        migrate(db, "0031_observatory_revision_read", downgrade=True)
+    with api.db.connect() as db:
+        assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one() == HEAD
+        assert db.scalar(text("SELECT count(*) FROM audit_logs WHERE action='user_role_assigned'")) == 1
+
+
+def test_own_password_concurrent_compare_and_swap(administration):
+    from secrets import token_urlsafe
+    from app.auth.passwords import hash_password
+    from app.db.session import build_engine
+
+    api, _, _, _ = administration
+    with api.db.connect() as db:
+        expected = db.scalar(text("SELECT password_hash FROM users WHERE id=:id"), {"id": api.user})
+    replacements = [hash_password(token_urlsafe(24)) for _ in range(2)]
+    engine = build_engine(api.settings.model_copy(update={"postgres_pool_size": 2}))
+    barrier = Barrier(2)
+
+    def attempt(replacement):
+        try:
+            with engine.begin() as db:
+                bind_actor(db, api.user)
+                barrier.wait(timeout=5)
+                db.execute(text("CALL public.sp_change_own_password(:previous,:replacement)"),
+                           {"previous": expected, "replacement": replacement})
+            return "committed"
+        except DBAPIError as error:
+            return error.orig.sqlstate
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            statuses = list(executor.map(attempt, replacements))
+        assert sorted(statuses) == ["P2001", "committed"]
+    finally:
+        engine.dispose()
+    with api.db.connect() as db:
+        assert db.scalar(text("SELECT count(*) FROM audit_logs WHERE action='password_changed'")) == 1

@@ -10,8 +10,8 @@ export function redactBrowserOutput(output, secrets) {
 // Failed-process output is untrusted. Publish only a narrow set of controlled diagnostics.
 export function safeTestFailure(output) {
   return (output ?? '').replace(ansi, '').split(/\r?\n/).flatMap((line) => {
-    const pytest = /^FAILED tests\/core_api\/test_observatory\.py::(test_[a-z0-9_]+)/.exec(line)
-    if (pytest) return [`FAILED tests/core_api/test_observatory.py::${pytest[1]}`]
+    const pytest = /^FAILED tests\/core_api\/test_(observatory|administration)\.py::(test_[a-z0-9_]+)/.exec(line)
+    if (pytest) return [`FAILED tests/core_api/test_${pytest[1]}.py::${pytest[2]}`]
     const browser = /e2e[\\/]([a-z-]+\.spec\.ts):(\d+):(\d+)/.exec(line)
     if (browser) return [`Browser test location e2e/${browser[1]}:${browser[2]}:${browser[3]}`]
     const http = /^[.FE]*(RH022_HTTP test=(?:role_revocation|archive_context) status=\d{3} code=(?:evidence_unavailable|unexpected_response))$/.exec(line)

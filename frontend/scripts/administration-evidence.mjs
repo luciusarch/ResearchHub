@@ -28,7 +28,7 @@ requireRecords(groups.at(-2).body, ['administration'], [
 ])
 requireRecords(groups.at(-1).body, ['administration'], [
   'administration direct navigation and command deny the student @admin-security',
-  'administration self guard, recovery, accessibility and password rotation @admin-security',
+  'administration self guard, recovery, accessibility and credential rotation @admin-security',
 ])
 const lines = report.split(/\r?\n/).filter((line) => line.startsWith('RH023_'))
 for (const marker of [

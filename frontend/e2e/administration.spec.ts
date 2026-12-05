@@ -99,7 +99,7 @@ test('administration direct navigation and command deny the student @admin-secur
   console.log('RH023_SCOPE student_get=403 student_write=403 navigation=hidden direct=denied')
 })
 
-test('administration self guard, recovery, accessibility and password rotation @admin-security', async ({ page }) => {
+test('administration self guard, recovery, accessibility and credential rotation @admin-security', async ({ page }) => {
   await page.setViewportSize({width: 1440, height: 900})
   const headers = await entry(page, 'owner')
   expect((await page.request.post(user(f.admin) + '/roles', {
