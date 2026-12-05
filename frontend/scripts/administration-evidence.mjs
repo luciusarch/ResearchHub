@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { requireRecords, requireSuccessfulReport, rh023BrowserCounts } from './browser-groups.mjs'
+import { requireRecords, requireSuccessfulReport, rh023BrowserCounts, rh024BrowserCounts } from './browser-groups.mjs'
 import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 
 const folder = process.argv[2]
-const focused = process.argv[3] === '--focused'
-assert.ok(folder && (!process.argv[3] || focused))
+const mode = process.argv[3]
+const focused = mode === '--focused'
+const coreE2e = mode === '--with-rh024'
+assert.ok(folder && (!mode || focused || coreE2e))
 const read = (name) => readFileSync(join(folder, name), 'utf8')
 const revision = browserRevision(read('revision.txt'))
 assert.equal(revision, '0032_secure_administration')
@@ -20,13 +22,14 @@ assert.equal(read('openapi-verification.txt').trim(),
   `RH020_OPENAPI live=200 products=58 generated=60 operations=63 semantic_drift=0 sha256=${hash}`)
 assert.deepEqual(JSON.parse(live), JSON.parse(readFileSync(new URL('../../docs/evidence/RH-023/openapi.json', import.meta.url))))
 const report = read('browser-results.txt')
-const groups = requireSuccessfulReport(report, focused ? [3, 2] : rh023BrowserCounts)
-requireRecords(groups.at(-2).body, ['administration'], [
+const groups = requireSuccessfulReport(report, focused ? [3, 2] : coreE2e ? rh024BrowserCounts : rh023BrowserCounts)
+const adminOffset = coreE2e ? -4 : -2
+requireRecords(groups.at(adminOffset).body, ['administration'], [
   'administration native role assignment reloads the account and audit @admin-commands',
   'administration existing token loses revoked admin access @admin-commands',
   'administration account state disables login and restores access under the stateless policy @admin-commands',
 ])
-requireRecords(groups.at(-1).body, ['administration'], [
+requireRecords(groups.at(adminOffset + 1).body, ['administration'], [
   'administration direct navigation and command deny the student @admin-security',
   'administration self guard, recovery, accessibility and credential rotation @admin-security',
 ])
@@ -59,4 +62,4 @@ for (const name of files) {
   assert.equal(png.subarray(0,8).toString('hex'), '89504e470d0a1a0a')
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [name.endsWith('-desktop.png') ? 1440 : 360,900])
 }
-console.log(`RH023_EVIDENCE chromium=${focused ? 5 : 42} administration=5 responsive=18 axe=6 png=${files.length}`)
+console.log(`RH023_EVIDENCE chromium=${focused ? 5 : coreE2e ? 47 : 42} administration=5 responsive=18 axe=6 png=${files.length}`)

@@ -13,7 +13,7 @@
     "build": "npm run typecheck && vite build",
     "contract:generate": "node scripts/api-contract.mjs",
     "contract:check": "node scripts/api-contract.mjs --check",
-    "contract:test": "node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs scripts/library-mentor-evidence.test.mjs scripts/analytics-evidence.test.mjs scripts/browser-safe-output.test.mjs",
+    "contract:test": "node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs scripts/library-mentor-evidence.test.mjs scripts/analytics-evidence.test.mjs scripts/browser-safe-output.test.mjs scripts/core-e2e-evidence.test.mjs",
     "test:browser": "node scripts/browser-runtime.mjs"
   },
   "dependencies": {

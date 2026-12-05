@@ -64,3 +64,5 @@ RH-022’nin bağımsız Windows kanıtı, Gözlemevi kapsamındaki önceki akad
 RH-023, AC-09 için güncel rol ve hesap kapsamı ile işlemsel denetim kaydını, AC-10 için gerçek yönetim akışlarını destekler. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. RH-024 ve RH-025 açık. [Yönetim](ADMINISTRATION.md)
 
 RH-023 bağımsız Windows kabulü; 14 saklı yordam, 9 görünüm, 9 kanonik işlev, 20 FORCE RLS tablosu, 98 politika ve 29/29 RH-023 gözlem eşleşmesiyle AC-09 ve AC-10 eşleştirmelerini destekler. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. RH-024 ve RH-025 kabul kapıları açıktır. [Windows kanıtı](evidence/RH-023/windows/README.md)
+
+RH-024 çekirdek uçtan uca paketi, AC-10 için 5 modüller arası Chromium senaryosu (fırsat/proje yaşam döngüsü, görev/panel/bütçe/analitik tutarlılığı, ekip/kütüphane/danışman sınırları, Gözlemevi/yönetim oturum yalıtımı, hata/eşzamanlılık/erişilebilirlik) ile kanıt sağlar. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED** (tam PR CI, bağımsız Windows kabulü ve RH-025/RH-026 kapıları açık). [Çekirdek E2E sözleşmesi](CORE_E2E_ACCEPTANCE.md) · [RH-024 kanıtları](evidence/RH-024.md)

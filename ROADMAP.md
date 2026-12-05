@@ -27,7 +27,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-021 | Gelişmiş analitik | RH-024 | P2/M | feat/rh-021-analytics | VERIFIED · Bulut ve bağımsız Windows kabulü tamamlandı; kapanış CI yayın kapısıdır. [Kanıt](docs/evidence/RH-021.md) · [Windows](docs/evidence/RH-021/windows/README.md) | 07/10 |
 | RH-022 | Güvenli Gözlemevi | RH-011, RH-013, RH-014 | P1/M | feat/rh-022-observatory | VERIFIED · Bulut ve bağımsız Windows kabulü doğrulandı. Akademik kapanış CI kapısı açık. [Kanıt](docs/evidence/RH-022.md) | 01/04/05/09/10 |
 | RH-023 | Yönetim | RH-013, RH-014 | P1/M | web/rh-023-administration | VERIFIED · Bulut, PR #45/Main CI ve bağımsız Windows kabulü doğrulandı. Akademik kapanış PR/Main CI kapısı açık. [Kanıt](docs/evidence/RH-023.md) · [Windows](docs/evidence/RH-023/windows/README.md) | 09/10 |
-| RH-024 | Çekirdek uçtan uca | RH-015, RH-016, RH-017, RH-018, RH-022, RH-023 | P1/L | qa/rh-024-e2e | Playwright gerçek DB ile temel iş akışları | 06/09/10 |
+| RH-024 | Çekirdek uçtan uca | RH-015, RH-016, RH-017, RH-018, RH-022, RH-023 | P1/L | qa/rh-024-e2e | TESTED · 5 modüller arası E2E Chromium ve 2 Node doğrulayıcı testi eklendi; PR CI ve bağımsız Windows kabulü bekleniyor. [Sözleşme](docs/CORE_E2E_ACCEPTANCE.md) · [Kanıt](docs/evidence/RH-024.md) | 06/09/10 |
 | RH-025 | Güvenlik, regresyon ve kabul testleri | RH-024 | P1/L | qa/rh-025-acceptance-tests | Gerçek CI raporu ve AC negatif kontrolleri | 01–10 |
 | RH-026 | Akademik denetim | RH-025 | P1/M | docs/rh-026-academic-audit | On ölçüt kanıtla izlenebilir, puan iddiası kanıta bağlı | 01–10 |
 | RH-027 | Sunum ve nihai teslim | RH-026 | P1/M | docs/rh-027-delivery | Demo provası ve tekrar üretilebilir teslim kılavuzu | 01–10 |
