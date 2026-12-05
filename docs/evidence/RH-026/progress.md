@@ -15,3 +15,5 @@
 - Kesin izlenebilirlik düzeltmesi (T1–T4):
   - `criterion-traceability.json` içindeki tüm `positive_test_ids` ve `negative_test_ids` kayıtları `test-inventory.json` içindeki 660 kanonik kimlikle birebir eşleştirildi (`unresolved_test_ids=0`).
   - `endpoint-security-matrix.json` AST ve satır-bazlı yanıt değişkeni bağlamasıyla yeniden üretildi (`63` OpenAPI: `29/63` doğrudan pozitif, `23/63` doğrudan negatif; `58` ürün: `25/58` doğrudan pozitif, `21/58` doğrudan negatif, `37/58` dolaylı/yardımcı sarıcı; `GET /api/v1/admin/audit-events` üzerindeki hatalı `201` karışımı kaldırıldı).
+
+- Bağımsız kapanış: PR #52, CI #120 `47567641098` ve Main CI #121 `47568872599` SUCCESS, birleşim `00e2aa7634179aaab40c3a3866553d39afa019f9`. 660 kanonik kimlik ve 52/52 kriter referansı eşleşti. Önceki ara kapsam sayıları tarihsel olup son 25/58 pozitif ve 21/58 negatif doğrudan HTTP eşleştirmesi geçerlidir. 8/96 PNG incelenmiş, 88 açık, 8 manuel kontrast açık. AC-01–10 akademik minimum kararı; kapanış PR/Main CI yayın kapısı. RH-027 açık riskleri korunur.
