@@ -30,13 +30,18 @@ export function validate(folder, focused = false) {
   ])
   const lines = report.split(/\r?\n/).filter((line) => line.startsWith('RH024_'))
   for (const pattern of [
-    /^RH024_LIFECYCLE opportunities=[1-9]\d* project_created=201 sql_status=planning audit=[1-9]\d* out_of_scope=404 reload=true closed_reject=(?:403|404|409|422)$/,
-    /^RH024_CONSISTENCY progress=\d+\.\d{2} remaining=\d+\.\d{2} currencies=[1-9]\d* deny_task=(?:403|404) deny_expense=(?:403|404) audit_delta=0$/,
-    /^RH024_RESEARCH rec=200 auto_member=false resource=201 dup_doi=409 out_scope=(?:403|404) mentor=200$/,
-    /^RH024_GOVERNANCE tables=20 procs=14 rls=20 policies=98 bench_items=[1-9]\d* student_obs=403 student_admin=403 logout=login$/,
-    /^RH024_RECOVERY status401=401 status403=403 status404=404 race=201,409 race_rows=1 injected=503 recovered=200$/,
+    /^RH024_LIFECYCLE project=201 project_audit=1 app=201 app_rows=1 app_audit=1 dup=409 no_opp=409 out_of_scope=404 reload=true$/,
+    /^RH024_CONSISTENCY task_write=200 progress_before=(\d+\.\d{2}) progress_after=(\d+\.\d{2}) progress_reopen=\1 sql_http_ui=true remaining=\d+\.\d{2} currencies=TRY,USD deny_task=403 deny_expense=403 audit_delta=0$/,
+    /^RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=409 edit=200 stale_edit=409 out_scope=404 mentor=200 workload=200$/,
+    /^RH024_GOVERNANCE tables=20 procs=14 rls=20 policies=98 bench_items=[1-9]\d* role_grant=200 role_revoke=403 student_obs=403 cache_isolated=true logout=login$/,
+    /^RH024_RECOVERY status401=401 status403=403 status404=404 race=201,409 race_rows=1 lost_commit_rows=1 injected=503 recovered=200$/,
   ]) {
-    assert.equal(lines.filter((line) => pattern.test(line)).length, 1, String(pattern))
+    const matched = lines.filter((line) => pattern.test(line))
+    assert.equal(matched.length, 1, String(pattern))
+    if (pattern.source.startsWith('^RH024_CONSISTENCY')) {
+      const [, before, after] = pattern.exec(matched[0])
+      assert.notEqual(before, after, 'Task mutation must change canonical progress')
+    }
   }
   for (const view of ['dashboard', 'projects']) {
     for (const width of [360, 390, 768, 1024, 1280, 1440]) {
