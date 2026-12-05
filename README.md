@@ -51,4 +51,4 @@ RH-023 Yönetim Merkezi, güncel admin rolüyle sınırlı hesap yönetimi ve au
 
 RH-023 bağımsız Windows kabulü, 111 mevcut test tekrarı, arşiv bütünlüğü ve 391 gözlemlik bulut karşılaştırması doğrulandı. [Windows kanıtı](docs/evidence/RH-023/windows/README.md)
 
-RH-024 çekirdek uçtan uca bütünleşik kabul paketi (`core-e2e.spec.ts`, 5 modüller arası Chromium senaryosu, 2 yeni Node doğrulayıcı testi) eklendi ve CI akışına bağlandı. [Sözleşme](docs/CORE_E2E_ACCEPTANCE.md) · [Kanıt](docs/evidence/RH-024.md) · [Windows PowerShell 5.1](docs/evidence/RH-024-windows.md)
+RH-024 çekirdek uçtan uca bütünleşik kabul paketi (5 yeni Chromium, 3 yeni Node testi) PR #47 ve Main CI üzerinde başarıyla çalıştı; bağımsız Windows’ta 119 test tekrarı ve 412 gözlem karşılaştırması doğrulandı. 644 benzersiz envanterden güncel CI’da 643 test çalıştı; tam demo seed yeniden koşusu ve kapsam sınırlılıkları RH-025/RH-026’ya açıktır. Akademik kapanış PR ve Main CI nihai yayın kapılarıdır. [Sözleşme](docs/CORE_E2E_ACCEPTANCE.md) · [Kanıt](docs/evidence/RH-024.md) · [Windows doğrulaması](docs/evidence/RH-024/windows/README.md)

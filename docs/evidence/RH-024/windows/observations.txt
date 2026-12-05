@@ -1,0 +1,21 @@
+RH024_LIFECYCLE project=201 project_audit=1 app=201 app_rows=1 app_audit=1 dup=409 closed=403 out_of_scope=404 app_ui=true reload=true
+RH024_CONSISTENCY task_write=200 progress_before=50.00 progress_after=25.00 progress_reopen=50.00 expense_approve=200 expense_amount=10.00 remaining_before=22.25 remaining_after=12.25 expense_audit=1 currencies=TRY,USD deny_task=403 deny_expense=403 audit_delta=0
+RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=409 edit=200 stale_edit=409 out_scope=404 mentor_schedule=201 workload_before=0 workload_after=1
+RH024_GOVERNANCE tables=20 procs=14 rls=20 policies=98 bench_items=10 role_grant=200 role_revoke=403 student_obs=403 switched_obs=403 leaked_admin_ui=0 logout=login
+RH024_RESPONSIVE view=dashboard width=360 doc=360 region=360 client=360
+RH024_A11Y view=dashboard width=360 violations=0 passes=19 incomplete=1 review=color-contrast
+RH024_RESPONSIVE view=dashboard width=390 doc=390 region=390 client=390
+RH024_RESPONSIVE view=dashboard width=768 doc=768 region=768 client=768
+RH024_RESPONSIVE view=dashboard width=1024 doc=1024 region=776 client=776
+RH024_RESPONSIVE view=dashboard width=1280 doc=1280 region=1032 client=1032
+RH024_RESPONSIVE view=dashboard width=1440 doc=1440 region=1192 client=1192
+RH024_A11Y view=dashboard width=1440 violations=0 passes=19 incomplete=1 review=color-contrast
+RH024_RESPONSIVE view=projects width=360 doc=360 region=360 client=360
+RH024_A11Y view=projects width=360 violations=0 passes=21 incomplete=0 review=-
+RH024_RESPONSIVE view=projects width=390 doc=390 region=390 client=390
+RH024_RESPONSIVE view=projects width=768 doc=768 region=768 client=768
+RH024_RESPONSIVE view=projects width=1024 doc=1024 region=776 client=776
+RH024_RESPONSIVE view=projects width=1280 doc=1280 region=1032 client=1032
+RH024_RESPONSIVE view=projects width=1440 doc=1440 region=1192 client=1192
+RH024_A11Y view=projects width=1440 violations=0 passes=21 incomplete=0 review=-
+RH024_RECOVERY status401=401 status403=403 status404=404 race=201,409 race_rows=1 lost_commit_rows=1 lost_reread=true injected=503 recovered=200
