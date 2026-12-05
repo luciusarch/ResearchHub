@@ -13,7 +13,7 @@ $origin = & git -C $root remote get-url origin
 if ($LASTEXITCODE -ne 0 -or $origin -notmatch '^(?:https://github[.]com/|git@github[.]com:|ssh://git@github[.]com/)luciusarch/ResearchHub(?:[.]git)?/?$') {
   throw 'origin, GitHub üzerindeki luciusarch/ResearchHub deposunu göstermelidir.'
 }
-$commit = 'APPLICATION_SHA'
+$commit = 'f57b59384c996893496dd455b77e6e206051e941'
 $run = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
 $worktree = Join-Path ([IO.Path]::GetTempPath()) "researchhub-rh023-$run"
 $files = Join-Path ([IO.Path]::GetTempPath()) "ResearchHub-RH-023-Windows-Evidence-$run-$($commit.Substring(0, 12))"
