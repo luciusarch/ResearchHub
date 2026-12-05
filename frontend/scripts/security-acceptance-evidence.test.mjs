@@ -31,9 +31,9 @@ function buildFixtureDir() {
   writeFileSync(join(dir, 'screenshots/rh025-library-security-desktop.png'), makePng(1440, 900))
   writeFileSync(join(dir, 'browser-results.txt'), [
     'Running 2 tests using 1 worker',
-    'RH025_CACHE_ISOLATION created=201 xss_executed=0 leaked_project_ui=0 direct_read=404 switched_loaded=true',
+    'RH025_CACHE_ISOLATION created=201 detail_loaded=true xss_executed=0 leaked_project_ui=0 direct_read=404 user_b_own_loaded=true',
     '  ok 1 e2e/security-acceptance.spec.ts:24:1 › rh025 private project cache isolation across same-context user switch and XSS safe rendering @rh025-security (2.0s)',
-    'RH025_SECURITY_E2E rec_count=2 rec_sql_match=true doi_race=201,409 doi_rows=1 anon=401 bad_limit=422',
+    'RH025_SECURITY_E2E rec_count=2 rec_sql_match=true withdraw_excluded=true doi_race=201,409 doi_rows=1 doi_audit=1 lost_ui_reconciled=true lost_rows=1 lost_audit=1 anon=401 bad_limit=422',
     '  ok 2 e2e/security-acceptance.spec.ts:62:1 › rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security (2.0s)',
     '  2 passed (4.0s)',
   ].join('\n') + '\n')
@@ -58,6 +58,12 @@ test('RH-025 validator rejects empty recommendations, XSS leak or wrong HTTP sta
     writeFileSync(join(dir, 'browser-results.txt'), base.replace('xss_executed=0', 'xss_executed=1'))
     assert.throws(() => validate(dir, true))
     writeFileSync(join(dir, 'browser-results.txt'), base.replace('anon=401', 'anon=200'))
+    assert.throws(() => validate(dir, true))
+    writeFileSync(join(dir, 'browser-results.txt'), base.replace('doi_audit=1', 'doi_audit=2'))
+    assert.throws(() => validate(dir, true))
+    writeFileSync(join(dir, 'browser-results.txt'), base.replace('lost_audit=1', 'lost_audit=0'))
+    assert.throws(() => validate(dir, true))
+    writeFileSync(join(dir, 'browser-results.txt'), base.replace('withdraw_excluded=true', 'withdraw_excluded=false'))
     assert.throws(() => validate(dir, true))
   } finally {
     rmSync(dir, { recursive: true, force: true })

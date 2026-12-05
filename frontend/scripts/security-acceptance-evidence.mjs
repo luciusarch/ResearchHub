@@ -26,8 +26,8 @@ export function validate(folder, focused = false) {
   ])
 
   const lines = report.split(/\r?\n/).filter((line) => line.startsWith('RH025_'))
-  const cachePat = /^RH025_CACHE_ISOLATION created=201 xss_executed=0 leaked_project_ui=0 direct_read=404 switched_loaded=true$/
-  const secPat = /^RH025_SECURITY_E2E rec_count=([1-9]\d*) rec_sql_match=true doi_race=201,409 doi_rows=1 anon=401 bad_limit=422$/
+  const cachePat = /^RH025_CACHE_ISOLATION created=201 detail_loaded=true xss_executed=0 leaked_project_ui=0 direct_read=404 user_b_own_loaded=true$/
+  const secPat = /^RH025_SECURITY_E2E rec_count=([1-9]\d*) rec_sql_match=true withdraw_excluded=true doi_race=201,409 doi_rows=1 doi_audit=1 lost_ui_reconciled=true lost_rows=1 lost_audit=1 anon=401 bad_limit=422$/
   assert.equal(lines.filter((line) => cachePat.test(line)).length, 1, 'Missing or invalid RH025_CACHE_ISOLATION')
   const secMatches = lines.filter((line) => secPat.test(line))
   assert.equal(secMatches.length, 1, 'Missing or invalid RH025_SECURITY_E2E')

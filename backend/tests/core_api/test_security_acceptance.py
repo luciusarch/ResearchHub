@@ -86,9 +86,10 @@ def test_rh025_catalog_security_definer_and_restricted_logins(security_env):
             assert row["rolcreaterole"] is False
             assert row["rolcreatedb"] is False
 
-        # Audit all SECURITY DEFINER routines across managed schemas
+        # Audit all SECURITY DEFINER routines across managed schemas (safe search_path + managed owner + no PUBLIC EXECUTE)
         definers = db.execute(text("""
             SELECT n.nspname || '.' || p.proname AS name,
+                   pg_get_userbyid(p.proowner) AS owner,
                    p.proconfig,
                    has_function_privilege('public', p.oid, 'EXECUTE') AS public_exec
             FROM pg_proc p
@@ -97,31 +98,38 @@ def test_rh025_catalog_security_definer_and_restricted_logins(security_env):
             ORDER BY 1
         """)).mappings().all()
         assert len(definers) > 0
+        allowed_owners = {
+            "researchhub", "rh_owner", "rh_credential_owner", "rh_authz",
+            "rh_command", "rh_mask", "rh_recommend", "rh_report", "rh_observer",
+        }
         for fn in definers:
             cfg = fn["proconfig"] or []
-            assert any(item.startswith("search_path=") for item in cfg), f"Missing search_path on {fn['name']}"
+            sp = [item for item in cfg if item.startswith("search_path=")]
+            assert len(sp) == 1, f"Missing pinned search_path on {fn['name']}"
+            assert sp[0].startswith("search_path=pg_catalog"), f"Unsafe search_path {sp[0]} on {fn['name']}"
+            assert fn["owner"] in allowed_owners, f"Unexpected owner {fn['owner']} on {fn['name']}"
             assert fn["public_exec"] is False, f"PUBLIC EXECUTE granted on {fn['name']}"
 
-    # Verify restricted rh_app cannot escalate, read password_hash, or mutate audit_logs directly
+    # Verify restricted rh_app cannot escalate, read password_hash, or UPDATE/DELETE audit_logs (exact SQLSTATE 42501)
     with api.app.state.engine.connect() as app_db:
-        with pytest.raises(DBAPIError):
-            app_db.execute(text("SET ROLE rh_owner"))
-        app_db.rollback()
-        with pytest.raises(DBAPIError):
-            app_db.execute(text("SELECT password_hash FROM public.users LIMIT 1"))
-        app_db.rollback()
-        with pytest.raises(DBAPIError):
-            app_db.execute(text("DELETE FROM public.audit_logs"))
-        app_db.rollback()
+        for stmt in (
+            "SET ROLE rh_owner",
+            "SELECT password_hash FROM public.users LIMIT 1",
+            "UPDATE public.audit_logs SET action = 'tampered'",
+            "DELETE FROM public.audit_logs",
+        ):
+            with pytest.raises(DBAPIError) as exc:
+                app_db.execute(text(stmt))
+            assert getattr(exc.value.orig, "sqlstate", None) == "42501", f"Expected 42501 for {stmt}"
+            app_db.rollback()
 
-    # Verify restricted rh_credential_reader cannot read domain tables directly
+    # Verify restricted rh_credential_reader cannot read domain tables directly (exact SQLSTATE 42501)
     with api.app.state.credentials_engine.connect() as cred_db:
-        with pytest.raises(DBAPIError):
-            cred_db.execute(text("SELECT id FROM public.projects LIMIT 1"))
-        cred_db.rollback()
-        with pytest.raises(DBAPIError):
-            cred_db.execute(text("SELECT id, email FROM public.users LIMIT 1"))
-        cred_db.rollback()
+        for stmt in ("SELECT id FROM public.projects LIMIT 1", "SELECT id, email FROM public.users LIMIT 1"):
+            with pytest.raises(DBAPIError) as exc:
+                cred_db.execute(text(stmt))
+            assert getattr(exc.value.orig, "sqlstate", None) == "42501", f"Expected 42501 for {stmt}"
+            cred_db.rollback()
 
 
 def test_rh025_jwt_and_authentication_negative_matrix(security_env):
@@ -261,13 +269,17 @@ def test_rh025_connection_pool_pid_reuse_and_append_only_audit(security_env):
             assert pid2 == pid1
             assert actor_cleared in (None, "")
 
-        # After rollback on failed SQL, actor must not leak to next actor on same physical connection
+        # After rollback on failed SQL, actor must not leak and rolled-back business/audit rows must not persist
+        with api.db.connect() as obs:
+            audits_before_rb = obs.execute(text("SELECT count(*) FROM public.audit_logs")).scalar_one()
         try:
             with conn.begin():
                 bind_actor(conn, ids["admin"])
                 conn.execute(text("SELECT 1 / 0"))
         except DBAPIError:
             pass
+        with api.db.connect() as obs:
+            assert obs.execute(text("SELECT count(*) FROM public.audit_logs")).scalar_one() == audits_before_rb
 
         with conn.begin():
             pid3, actor_after_err = conn.execute(text(
