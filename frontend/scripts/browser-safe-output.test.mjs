@@ -5,7 +5,7 @@ import { redactBrowserOutput, safeTestFailure } from './browser-safe-output.mjs'
 test('failed acceptance retains test and HTTP diagnosis without private traceback', () => {
   const input = [
     'FAILED tests/core_api/test_observatory.py::test_observatory_role_revocation[very-private]',
-    'RH022_HTTP test=role_revocation status=503 code=evidence_unavailable',
+    'FRH022_HTTP test=role_revocation status=503 code=evidence_unavailable',
     "E {'Authorization': 'Bearer cut-token-fragment",
     'E eyJhbGciOiJIUzI1NiIsInR5cCI6',
     'E postgresql://user:secret@db/example',

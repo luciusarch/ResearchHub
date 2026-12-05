@@ -14,7 +14,8 @@ export function safeTestFailure(output) {
     if (pytest) return [`FAILED tests/core_api/test_observatory.py::${pytest[1]}`]
     const browser = /e2e[\\/]([a-z-]+\.spec\.ts):(\d+):(\d+)/.exec(line)
     if (browser) return [`Browser test location e2e/${browser[1]}:${browser[2]}:${browser[3]}`]
-    if (/^RH022_HTTP test=(role_revocation|archive_context) status=\d{3} code=(evidence_unavailable|unexpected_response)$/.test(line)) return [line]
+    const http = /^[.FE]*(RH022_HTTP test=(?:role_revocation|archive_context) status=\d{3} code=(?:evidence_unavailable|unexpected_response))$/.exec(line)
+    if (http) return [http[1]]
     if (/^\s*\d+ (failed|passed)(?:, \d+ (failed|passed|warnings?))*(?: in [0-9.]+s)?\s*$/.test(line)) return [line.trim()]
     return []
   }).filter((line, index, lines) => lines.indexOf(line) === index).join('\n')
