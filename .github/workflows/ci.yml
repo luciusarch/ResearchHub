@@ -77,7 +77,7 @@ jobs:
 
       - name: Verify authenticated APIs, native CALL workflows and restricted TCP startup
         timeout-minutes: 5
-        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/core_api
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=no tests/core_api
 
       - name: Verify RH-019 consent, recommendations and restricted startup
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/recommendations
