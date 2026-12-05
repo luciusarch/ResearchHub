@@ -29,6 +29,8 @@ BUSINESS_ERRORS = {
     "22023": (400, "invalid_operation", "Invalid operation parameters."),
     "23514": (422, "invalid_state", "Operation violates a data rule."),
     "40001": (409, "transaction_conflict", "The transaction did not complete."),
+    "55P03": (503, "database_unavailable", "Required database temporarily unavailable."),
+    "57014": (503, "database_unavailable", "Required database temporarily unavailable."),
     "40P01": (409, "transaction_conflict", "The transaction did not complete."),
 }
 

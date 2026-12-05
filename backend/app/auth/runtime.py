@@ -2,6 +2,7 @@
 
 from sqlalchemy import Connection, Engine, text
 
+from app.auth.administration_runtime import administration_boundary_is_safe
 from app.auth.library_runtime import library_boundary_is_safe
 
 BUSINESS_ROLE = "rh_app"
@@ -57,6 +58,8 @@ def check_identity(db: Connection, expected: str, *, check_acl: bool = True) -> 
     check_recommendation_boundary(db, expected)
     if not library_boundary_is_safe(db):
         raise RuntimeIdentityError("Unexpected PostgreSQL Library and Mentor privileges.")
+    if not administration_boundary_is_safe(db, not reader):
+        raise RuntimeIdentityError("Unexpected PostgreSQL Administration privileges.")
 
 
 def check_recommendation_boundary(db: Connection, expected: str) -> None:

@@ -1,0 +1,29 @@
+RH023_ROLE assigned=200 database=true audit=1 reread=true
+RH023_REVOKE before=200 after=403 existing_token=true audit=1
+RH023_STATUS inactive_login=401 inactive_token=401 restored_token=200 audit=2
+RH023_SCOPE student_get=403 student_write=403 navigation=hidden direct=denied
+RH023_RESPONSIVE view=users width=360 doc=360 region=326 client=326
+RH023_A11Y view=users width=360 violations=0 passes=16 incomplete=0 review=-
+RH023_RESPONSIVE view=users width=390 doc=390 region=356 client=356
+RH023_RESPONSIVE view=users width=768 doc=768 region=718 client=718
+RH023_RESPONSIVE view=users width=1024 doc=1024 region=714 client=714
+RH023_RESPONSIVE view=users width=1280 doc=1280 region=970 client=970
+RH023_RESPONSIVE view=users width=1440 doc=1440 region=1130 client=1130
+RH023_A11Y view=users width=1440 violations=0 passes=16 incomplete=0 review=-
+RH023_RESPONSIVE view=roles width=360 doc=360 region=326 client=326
+RH023_A11Y view=roles width=360 violations=0 passes=3 incomplete=0 review=-
+RH023_RESPONSIVE view=roles width=390 doc=390 region=356 client=356
+RH023_RESPONSIVE view=roles width=768 doc=768 region=718 client=718
+RH023_RESPONSIVE view=roles width=1024 doc=1024 region=714 client=714
+RH023_RESPONSIVE view=roles width=1280 doc=1280 region=970 client=970
+RH023_RESPONSIVE view=roles width=1440 doc=1440 region=1130 client=1130
+RH023_A11Y view=roles width=1440 violations=0 passes=3 incomplete=0 review=-
+RH023_RESPONSIVE view=audit width=360 doc=360 region=326 client=326
+RH023_A11Y view=audit width=360 violations=0 passes=16 incomplete=0 review=-
+RH023_RESPONSIVE view=audit width=390 doc=390 region=356 client=356
+RH023_RESPONSIVE view=audit width=768 doc=768 region=718 client=718
+RH023_RESPONSIVE view=audit width=1024 doc=1024 region=714 client=714
+RH023_RESPONSIVE view=audit width=1280 doc=1280 region=970 client=970
+RH023_RESPONSIVE view=audit width=1440 doc=1440 region=1130 client=1130
+RH023_A11Y view=audit width=1440 violations=0 passes=16 incomplete=0 review=-
+RH023_RECOVERY self=409 injected=503 recovered=200 password_old=401 password_new=200 password_audit=1

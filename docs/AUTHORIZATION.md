@@ -72,3 +72,5 @@ Linux ve Windows kurulumunda başlangıçta servis rolleri NOLOGIN. Küme yönet
 RH-010 üretim maskesi, audit olay alanı filtreleri ve salt eklemeyi uygular. Hesap/parola doğrulama kimliği, oturum ve doğrulanmış API aktör bağlamı RH-012’ye aittir. Hesap ve rol yönetim işlemleri RH-023’te dar arayüzle tanımlanır. Bağımsız proje gider onayı kapalıdır. [Test kanıtı](evidence/RH-009.md)
 
 RH-013, proje/alt kaynak kapsamı ve tam rapor ile kısıtlı detay ayrımını gerçek ürün uçlarında kullanır. Kapalı veya bilinmeyen üst kaynakların yanıtı eşdeğer 404. Beş iş yazımı `CALL` ile gerçekleşir. [Ürün API yetki sınırı](CORE_API.md)
+
+RH-023, rol ve hesap değişikliklerini güncel etkin admin rolünü işlem içinde doğrulayan dar komutlarla sınırlar. İki runtime LOGIN, FORCE RLS ve NOLOGIN sahiplik sınırları korunur. [Yetki matrisi ve kilit sırası](ADMINISTRATION.md)

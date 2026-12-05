@@ -1,0 +1,14 @@
+.administration { display: grid; gap: 1rem; min-width: 0; overflow-wrap: anywhere; }
+.admin-surface { min-width: 0; }
+.admin-filters, .admin-metrics { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-block: .75rem; }
+.admin-filters label, .admin-password label { display: grid; gap: .25rem; min-width: 0; max-width: 100%; }
+.admin-filters select { max-width: 100%; padding: .4rem; }
+.admin-filters button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
+.admin-metrics > div { background: #f2f6fa; color: #162841; border-radius: .45rem; padding: .65rem; }
+.admin-metrics dd { margin-inline-start: 0; font-weight: 700; }
+.admin-table { width: 100%; table-layout: fixed; text-align: start; margin-block: 1rem; }
+.admin-table thead { background: #f2f6fa; color: #162841; }
+.admin-table :is(th, td, caption) { padding: .35rem; text-align: start; vertical-align: top; }
+.admin-table button { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+.admin-dialog { max-width: min(28rem, calc(100vw - 2rem)); overflow-wrap: anywhere; }
+.admin-password { display: grid; align-items: start; justify-items: start; gap: .75rem; }

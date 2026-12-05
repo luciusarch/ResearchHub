@@ -7,8 +7,8 @@ import test from 'node:test'
 
 const checker = 'frontend/scripts/api-contract.mjs'
 const artifact = 'frontend/src/api/generated.ts'
-const openapi = 'docs/evidence/RH-022/openapi.json'
-const inventory = 'docs/evidence/RH-022/endpoint-inventory.json'
+const openapi = 'docs/evidence/RH-023/openapi.json'
+const inventory = 'docs/evidence/RH-023/endpoint-inventory.json'
 const source = new URL('../../', import.meta.url)
 const canonical = readFileSync(new URL(artifact, source), 'utf8').replaceAll('\r\n', '\n')
 const drift = /Generated API contract differs/
@@ -71,7 +71,7 @@ test('RH-021 adds two operations and preserves the original operations and schem
 
 test('RH-022 adds three read operations and preserves the RH-021 contract', () => {
   const before = JSON.parse(readFileSync(new URL('docs/evidence/RH-021/openapi.json', source)))
-  const after = JSON.parse(readFileSync(new URL(openapi, source)))
+  const after = JSON.parse(readFileSync(new URL('docs/evidence/RH-022/openapi.json', source)))
   for (const [path, operations] of Object.entries(before.paths)) assert.deepEqual(after.paths[path], operations)
   for (const [name, schema] of Object.entries(before.components.schemas)) assert.deepEqual(after.components.schemas[name], schema)
   const additions = Object.keys(after.paths).filter((path) => !Object.hasOwn(before.paths, path))
@@ -155,5 +155,25 @@ test('rejects an unbounded or mixed dictionary instead of silently emitting an e
     const result = sample.run('--check')
     assert.equal(result.status, 1)
     assert.match(result.stderr, /Unsupported OpenAPI dictionary shape/)
+  }
+})
+
+test('RH-023 adds seven secured operations and extends only audit event metadata', () => {
+  const before = JSON.parse(readFileSync(new URL('docs/evidence/RH-022/openapi.json', source)))
+  const after = JSON.parse(readFileSync(new URL(openapi, source)))
+  const eventPath = '/api/v1/admin/audit-events'
+  const stripEnum = (value, previous) => {
+    if (!value || typeof value !== 'object') return
+    if (value.enum && previous?.enum) value.enum = value.enum.filter((item) => previous.enum.includes(item))
+    for (const [key, child] of Object.entries(value)) stripEnum(child, previous?.[key])
+  }
+  stripEnum(after.paths[eventPath], before.paths[eventPath])
+  stripEnum(after.components.schemas.AuditEvent, before.components.schemas.AuditEvent)
+  for (const [path, operations] of Object.entries(before.paths)) assert.deepEqual(after.paths[path], operations)
+  for (const [name, schema] of Object.entries(before.components.schemas)) assert.deepEqual(after.components.schemas[name], schema)
+  const additions = Object.entries(after.paths).filter(([path]) => !Object.hasOwn(before.paths, path))
+  assert.equal(additions.length, 7)
+  for (const [, methods] of additions) {
+    for (const operation of Object.values(methods)) assert.deepEqual(operation.security, [{ BearerAuth: [] }])
   }
 })

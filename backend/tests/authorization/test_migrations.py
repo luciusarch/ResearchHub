@@ -48,7 +48,7 @@ def test_forward_preserves_dataset_and_exact_historical_rollback(disposable_post
             migrate(db)
             assert revision(db) == HEAD
             after = public_inventory(db)
-            assert [r for r in after[2] if not r[1].startswith(("rh010_", "rh020_"))] == before[2]
+            assert [r for r in after[2] if not r[1].startswith(("rh010_", "rh020_", "rh023_"))] == before[2]
             assert {r[1] for r in after[2] if r[1].startswith("rh010_")} == {
                 "rh010_append_only", "rh010_validate_audit",
             }
@@ -56,6 +56,7 @@ def test_forward_preserves_dataset_and_exact_historical_rollback(disposable_post
                 "rh020_resource_version", "rh020_validate_resource_audit",
                 "rh020_mentor_session_version", "rh020_validate_mentor_audit",
             }
+            assert {r[1] for r in after[2] if r[1].startswith("rh023_")} == {"rh023_validate_audit"}
             assert [r[:2] for r in after[0] if r[0] != "v_audit_events"] == [r[:2] for r in before[0]]
             assert [(r[0], r[1]) for r in after[0] if r[0] == "v_audit_events"] == [("v_audit_events", "v")]
             assert sorted(p[0] for p in after[1]) == sorted([
@@ -64,6 +65,7 @@ def test_forward_preserves_dataset_and_exact_historical_rollback(disposable_post
                 "sp_create_research_resource", "sp_edit_research_resource",
                 "sp_schedule_mentor_session", "sp_reschedule_mentor_session",
                 "sp_complete_mentor_session", "sp_cancel_mentor_session", "fn_completed_mentor_feedback",
+                "fn_admin_accounts", "sp_admin_set_role", "sp_admin_set_account_status", "sp_change_own_password",
             ])
         validated = run_seed(engine, settings, settings.postgres_db, dataset, validate_only=True)
         assert validated["outcome"] == "validated" and validated["alembic_revision"] == HEAD
@@ -111,8 +113,8 @@ def test_fresh_head_catalog_separates_ownership_and_revokes_public(disposable_po
             assert db.exec_driver_sql("""
                 SELECT p.proowner::regrole::text, p.prosecdef, count(*)
                 FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace AND p.prokind = 'p'
-                GROUP BY 1, 2
-            """).all() == [("rh_command", True, 11)]
+                GROUP BY 1, 2 ORDER BY 1
+            """).all() == [("rh_command", True, 13), ("rh_credential_owner", True, 1)]
             assert db.exec_driver_sql("""
                 SELECT c.relowner::regrole::text, c.relrowsecurity, c.relforcerowsecurity, count(*)
                 FROM pg_class c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind = 'r'

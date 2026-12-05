@@ -7,7 +7,7 @@ from .fixtures import (
     execute, expect_error,
 )
 
-HEAD = "0031_observatory_revision_read"
+HEAD = "0032_secure_administration"
 
 
 def native_objects(connection):

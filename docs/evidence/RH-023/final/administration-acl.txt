@@ -1,0 +1,6 @@
+foreign_keys|30
+fn_admin_accounts|f|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+sp_admin_set_account_status|p|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+sp_admin_set_role|p|rh_command|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+sp_change_own_password|p|rh_credential_owner|t|{"search_path=pg_catalog, pg_temp",row_security=on}|t|f|f
+app_users_write|f|app_role_write|f|app_hash_read|f

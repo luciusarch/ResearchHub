@@ -1,3 +1,5 @@
+import { PasswordSettings } from '../features/administration/PasswordSettings'
+import '../features/administration/administration.css'
 import { useState } from 'react'
 import { ApiError } from '../api/http'
 import { useAuthentication } from '../auth/AuthProvider'
@@ -33,6 +35,7 @@ export function Settings() {
       {check === 'denied' && <Alert>{tr.forbidden}</Alert>}
       {check === 'error' && <Alert>{tr.unavailable}</Alert>}
     </Card>
+    <PasswordSettings key={state.generation} session={session} generation={state.generation} />
     {state.identity.roles.includes('student') &&
       <ParticipationSettings key={state.generation} session={session} generation={state.generation} />}
   </>

@@ -7,7 +7,7 @@ from sqlalchemy import text
 from .contracts import Projection
 from .query import model_row
 
-HEAD = "0031_observatory_revision_read"
+HEAD = "0032_secure_administration"
 TABLES = {
     "application_evaluations": "Değerlendirici başına taslak veya yayımlanmış puan.",
     "applications": "Projenin bağlı fırsata başvurusu.",

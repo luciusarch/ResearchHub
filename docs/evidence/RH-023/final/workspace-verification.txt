@@ -1,0 +1,9 @@
+f841d5027d2fa349616634b1c9be25de84e93c1f
+37399fa0c574a7e49a7704609d798300d39aa59b
+1647 local Markdown links resolve
+27 roadmap tasks, no dependency cycles
+20 tables, 30 ER relationships, 10 diagram sources
+5 procedures, 8 views, 7 functions
+10 academic criteria, 11 ADRs
+195 tracked Python files passed syntax checks
+Historical RH-011 and Observatory archive bytes preserved

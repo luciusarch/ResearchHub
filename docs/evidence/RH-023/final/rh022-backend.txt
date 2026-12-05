@@ -1,0 +1,33 @@
+RH022_CATALOG {"at_head": true, "checks": 34, "constraint_triggers": 4, "expected_head": "0032_secure_administration", "force_rls_tables": 20, "foreign_keys": 30, "functions": 9, "indexes": 33, "not_null": 91, "partial_unique_indexes": 1, "postgres": "18.6 (Debian 18.6-1.pgdg12+2)", "primary_keys": 20, "procedures": 14, "revision": "0032_secure_administration", "rls_tables": 20, "source": "live_catalog", "tables": 20, "unique_constraints": 6, "views": 9}
+.....RH022_BENCH cloud=0.183 windows=0.169 negative=true equivalence=true
+.............
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+../../../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /opt/researchhub/backend/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/opt/researchhub/backend/pytest-cache-files-zsohhiai'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+PASSED tests/core_api/test_observatory.py::test_observatory_catalog_matches_live_metadata
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/catalog]
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/benchmarks]
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/plans/cloud-small-balanced-q07-application]
+PASSED tests/core_api/test_observatory.py::test_observatory_role_revocation_applies_to_existing_token
+PASSED tests/core_api/test_observatory.py::test_observatory_archive_context_pagination_and_invalid_filters
+PASSED tests/core_api/test_observatory.py::test_observatory_minimal_revision_privileges
+PASSED tests/core_api/test_observatory.py::test_observatory_plan_recursively_excludes_expressions
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad0]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad1]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad2]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad3]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad4]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad5]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad6]
+PASSED tests/core_api/test_observatory.py::test_observatory_invalid_archive_unavailable
+PASSED tests/core_api/test_observatory.py::test_observatory_modified_valid_archive_rejected
+PASSED tests/core_api/test_observatory.py::test_observatory_revision_acl_roundtrip
+18 passed, 2 warnings in 12.96s
