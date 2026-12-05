@@ -11,7 +11,7 @@ const choose = (page: Page, title: string) => page.getByRole('navigation', { nam
   .getByRole('button', { name: title }).press('Enter')
 const entry = (page: Page, slug: string, route = '/admin') => login(page, fixture, 'admin-' + slug, route)
 
-async function signIn(request: APIRequestContext, slug: string, code = 200, password?: string) {
+async function signIn(request: APIRequestContext, slug: string, code = 200, password?: string): Promise<Record<string, string>> {
   const data = fixture.actors['admin-' + slug]
   const response = await request.post('/api/v1/auth/login', { data: { ...data, password: password ?? data.password } })
   expect(response.status()).toBe(code)
