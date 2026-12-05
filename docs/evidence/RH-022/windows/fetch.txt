@@ -1,0 +1,2 @@
+From https://github.com/luciusarch/ResearchHub
+ * branch            fix/rh-022-windows-integrity -> FETCH_HEAD

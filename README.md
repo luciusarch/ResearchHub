@@ -44,3 +44,5 @@ RH-021 yetkili analitik ve başarı raporlarının bulut kabulünde 587 benzersi
 RH-021 bağımsız Windows kabulü doğrulandı. [Windows kanıtı](docs/evidence/RH-021/windows/README.md)
 
 RH-022 Gözlemevi, yönetici oturumunda canlı katalog ve RH-011 deney arşivini ayrı API okumalarından sunar. [Sözleşme](docs/DATABASE_OBSERVATORY.md) · [Kabul kanıtı](docs/evidence/RH-022.md)
+
+RH-022 bağımsız Windows kabulü, arşiv bütünlüğü ve bulut gözlem karşılaştırması doğrulandı. [Windows kanıtı](docs/evidence/RH-022/windows/README.md)

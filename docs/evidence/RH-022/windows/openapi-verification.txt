@@ -1,0 +1,1 @@
+RH020_OPENAPI live=200 products=51 generated=53 operations=56 semantic_drift=0 sha256=565c83d2d917acb4861f74e3a94cc51b5ba04dcc2cb32cd03689a935590c075e

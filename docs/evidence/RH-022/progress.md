@@ -19,3 +19,7 @@ Yönetici menüsünde erişilen Gözlemevi canlı katalog, odaklı ER, nesne tü
 ## Windows bütünlük düzeltmesi
 
 Bildirilen PowerShell ayrıştırma ve arşiv SHA-256 hataları ayrı Linux checkout’larında yeniden üretildi. Git bayt koruması, çalıştırıcı ön kontrolü ve güvenli test tanılaması eklendi. Bağımsız Windows koşusu yeniden bekleniyor. [Kanıtlar](windows-integrity/README.md)
+
+## Bağımsız Windows doğrulaması
+
+Arşiv, test çıktıları ve 362 tarayıcı gözlemi karşılaştırıldı. Akademik kapanış, PR birleşimi ve başarılı son Main CI sonrasında kesinleşir. [Windows kanıtı](windows/README.md)

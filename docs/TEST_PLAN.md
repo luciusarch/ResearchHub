@@ -71,3 +71,5 @@ RH-021 A4 bulut regresyonunda 352 backend, 171 Vitest, 31 Node, 33 Chromium olma
 RH-021 bağımsız Windows koşusu 33 Chromium ve 31 Node testi ile doğrulandı. Bu tekrarlar 587 benzersiz test envanterini artırmaz. [Windows sonuçları](evidence/RH-021/windows/README.md)
 
 RH-022 bulut regresyonu 369 backend, 173 Vitest, 32 Node ve 37 Chromium testini kapsadı. Demo seed ve RH-011 smoke çalıştı. [Test envanteri](evidence/RH-022/final/test-inventory.json) · [Windows kılavuzu](evidence/RH-022-windows.md)
+
+RH-022 son bulut envanteri 614 benzersiz testtir. Bağımsız Windows koşusunda 18 backend, 34 Node ve 37 Chromium testi geçti. Windows tekrarları envanteri artırmaz. [Bulut envanteri](evidence/RH-022/windows-integrity/test-inventory.json) · [Windows](evidence/RH-022/windows/README.md)

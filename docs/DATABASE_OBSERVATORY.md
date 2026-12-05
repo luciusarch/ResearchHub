@@ -35,3 +35,5 @@ Plan izdüşümü bilinen düğüm türleri, izinli ilişki ve indeks adları, s
 AC-02–05 şema ve bütünlük, AC-06 gerçek prosedür kataloğu, AC-07 görünümler, AC-08 UDF, AC-09 güvenlik ve performans, AC-10 ürün akışı için izlenebilirlik sağlar. Akademik kabul durumları mevcut matriste korunur. [Akademik kabul matrisi](ACCEPTANCE_MATRIX.md)
 
 Kilitli backend ortamında paketleme denetimi `PYTHONPATH=backend python backend/tools/package_observatory.py --check` ile yapılır. İzole koşucuda `RH022_FOCUS=1` dört Gözlemevi senaryosunu, `RH022_ACCEPTANCE=1` tam tarayıcı grubunu çalıştırır. `RH022_VERIFY_BACKEND=1` izole PostgreSQL üzerinde odaklı backend testini de çalıştırır. [Kabul kanıtı](evidence/RH-022.md) · [Windows PowerShell 5.1](evidence/RH-022-windows.md)
+
+Bağımsız Windows koşusunda katalog, kısıt, FK, indeks, SQL nesnesi ve rol metadata’sı bulutla eşleşti. Gösterilen RH-011 değerleri kaynak deney arşivine aittir. [Karşılaştırma](evidence/RH-022/windows/comparison.md)

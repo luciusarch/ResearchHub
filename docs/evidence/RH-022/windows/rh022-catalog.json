@@ -1,0 +1,5529 @@
+{
+  "overview": {
+    "source": "live_catalog",
+    "postgres": "18.6 (Debian 18.6-1.pgdg12+2)",
+    "revision": "0031_observatory_revision_read",
+    "expected_head": "0031_observatory_revision_read",
+    "at_head": true,
+    "tables": 20,
+    "views": 9,
+    "procedures": 11,
+    "functions": 8,
+    "indexes": 33,
+    "primary_keys": 20,
+    "foreign_keys": 30,
+    "unique_constraints": 6,
+    "not_null": 91,
+    "checks": 34,
+    "constraint_triggers": 4,
+    "partial_unique_indexes": 1,
+    "rls_tables": 20,
+    "force_rls_tables": 20
+  },
+  "tables": [
+    {
+      "schema_name": "public",
+      "name": "application_evaluations",
+      "description": "Değerlendirici başına taslak veya yayımlanmış puan.",
+      "columns": [
+        {
+          "name": "application_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "evaluator_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "score",
+          "data_type": "numeric(5,2)",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "feedback",
+          "data_type": "text",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "published_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "applications",
+      "description": "Projenin bağlı fırsata başvurusu.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "opportunity_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "submitted_by",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "submitted_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "audit_logs",
+      "description": "Eklemeli iş olayı ve denetim kaydı.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "actor_id",
+          "data_type": "bigint",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "action",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "entity_type",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "entity_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "occurred_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "old_data",
+          "data_type": "jsonb",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "new_data",
+          "data_type": "jsonb",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "budgets",
+      "description": "Proje bütçe tahsisi ve para birimi.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": true
+        },
+        {
+          "name": "allocated_amount",
+          "data_type": "numeric(14,2)",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "currency",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "expenses",
+      "description": "Bütçeye bağlı gider ve karar.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "budget_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "requester_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "decided_by",
+          "data_type": "bigint",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "category",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "amount",
+          "data_type": "numeric(14,2)",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "submitted_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "decided_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "mentor_sessions",
+      "description": "Danışman görüşmesi ve geri bildirim.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "advisor_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "scheduled_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "feedback",
+          "data_type": "text",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "session_version",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "changed_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "milestones",
+      "description": "Proje kilometre taşı.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "due_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "opportunities",
+      "description": "Araştırma fırsatı ve başvuru penceresi.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "coordinator_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "organizer",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "category",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "eligibility_text",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "opens_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "closes_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "max_team_size",
+          "data_type": "integer",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "project_advisors",
+      "description": "Danışmanın proje ataması.",
+      "columns": [
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "advisor_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "assigned_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "ended_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "project_members",
+      "description": "Proje üyeliği, rolü ve etkinlik dönemi.",
+      "columns": [
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "user_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "member_role",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "joined_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "ended_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "project_skills",
+      "description": "Projenin beceri ve kişi sayısı gereksinimi.",
+      "columns": [
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "skill_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "required_level",
+          "data_type": "integer",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "required_count",
+          "data_type": "integer",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "projects",
+      "description": "Bağımsız veya bir fırsata bağlı proje.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "opportunity_id",
+          "data_type": "bigint",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "created_by",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "summary",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "starts_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "target_end_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "independent_team_limit",
+          "data_type": "integer",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "recommendation_profiles",
+      "description": "Açık rızaya dayalı öneri profili.",
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": true
+        },
+        {
+          "name": "availability_hours",
+          "data_type": "numeric",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "interest_category",
+          "data_type": "text",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "experience_count",
+          "data_type": "integer",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "consent_granted_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "consent_withdrawn_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "consent_version",
+          "data_type": "integer",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "research_resources",
+      "description": "Projeye bağlı DOI veya URL kaynağı.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "doi",
+          "data_type": "text",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "url",
+          "data_type": "text",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "notes",
+          "data_type": "text",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "created_by",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "edit_version",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "roles",
+      "description": "Uygulama rolü kataloğu.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "code",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": true
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "skills",
+      "description": "Kontrollü beceri kataloğu.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "code",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "label",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "tasks",
+      "description": "Proje görevi, atanan üye ve isteğe bağlı kilometre taşı.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "project_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "milestone_id",
+          "data_type": "bigint",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "assignee_id",
+          "data_type": "bigint",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "title",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "priority",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "status",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "due_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "completed_at",
+          "data_type": "timestamp with time zone",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "user_roles",
+      "description": "Kullanıcı ile uygulama rolü bağlantısı.",
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "role_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "user_skills",
+      "description": "Kullanıcının beceri düzeyi.",
+      "columns": [
+        {
+          "name": "user_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "skill_id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": true,
+          "unique_single": false
+        },
+        {
+          "name": "proficiency",
+          "data_type": "integer",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    },
+    {
+      "schema_name": "public",
+      "name": "users",
+      "description": "Kullanıcı hesabı sütun yapısı.",
+      "columns": [
+        {
+          "name": "id",
+          "data_type": "bigint",
+          "nullable": false,
+          "primary_key": true,
+          "foreign_key": false,
+          "unique_single": true
+        },
+        {
+          "name": "email",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "phone",
+          "data_type": "text",
+          "nullable": true,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "display_name",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "password_hash",
+          "data_type": "text",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "is_active",
+          "data_type": "boolean",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp with time zone",
+          "nullable": false,
+          "primary_key": false,
+          "foreign_key": false,
+          "unique_single": false
+        }
+      ],
+      "rls": true,
+      "force_rls": true
+    }
+  ],
+  "constraints": [
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "ck_application_evaluations_publication",
+      "kind": "CHECK",
+      "columns": [
+        "published_at",
+        "score"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "ck_application_evaluations_score",
+      "kind": "CHECK",
+      "columns": [
+        "score"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "fk_application_evaluations_application_id_applications",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "application_id"
+      ],
+      "target_schema": "public",
+      "target_table": "applications",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "fk_application_evaluations_evaluator_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "evaluator_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "application_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "application_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "evaluator_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "evaluator_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "pk_application_evaluations",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "application_id",
+        "evaluator_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "ck_applications_status",
+      "kind": "CHECK",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "fk_applications_project_id_opportunity_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id",
+        "opportunity_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id",
+        "opportunity_id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "fk_applications_submitted_by_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "submitted_by"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "opportunity_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "opportunity_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "status",
+      "kind": "NOT NULL",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "submitted_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "submitted_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "submitted_by",
+      "kind": "NOT NULL",
+      "columns": [
+        "submitted_by"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "pk_applications",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "uq_applications_project_id_opportunity_id",
+      "kind": "UNIQUE",
+      "columns": [
+        "project_id",
+        "opportunity_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "fk_audit_logs_actor_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "actor_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "action",
+      "kind": "NOT NULL",
+      "columns": [
+        "action"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "entity_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "entity_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "entity_type",
+      "kind": "NOT NULL",
+      "columns": [
+        "entity_type"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "occurred_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "occurred_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "pk_audit_logs",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "ck_budgets_allocated_amount",
+      "kind": "CHECK",
+      "columns": [
+        "allocated_amount"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "ck_budgets_currency_iso4217",
+      "kind": "CHECK",
+      "columns": [
+        "currency"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "fk_budgets_project_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "allocated_amount",
+      "kind": "NOT NULL",
+      "columns": [
+        "allocated_amount"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "currency",
+      "kind": "NOT NULL",
+      "columns": [
+        "currency"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "pk_budgets",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "uq_budgets_project_id",
+      "kind": "UNIQUE",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "ck_expenses_amount",
+      "kind": "CHECK",
+      "columns": [
+        "amount"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "ck_expenses_decision_pair",
+      "kind": "CHECK",
+      "columns": [
+        "decided_by",
+        "decided_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "ck_expenses_decision_status",
+      "kind": "CHECK",
+      "columns": [
+        "status",
+        "decided_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "ck_expenses_decision_time",
+      "kind": "CHECK",
+      "columns": [
+        "decided_at",
+        "submitted_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "ck_expenses_no_self_approval",
+      "kind": "CHECK",
+      "columns": [
+        "status",
+        "decided_by",
+        "requester_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "ck_expenses_status",
+      "kind": "CHECK",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "fk_expenses_budget_id_budgets",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "budget_id"
+      ],
+      "target_schema": "public",
+      "target_table": "budgets",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "fk_expenses_decided_by_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "decided_by"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "fk_expenses_requester_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "requester_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "amount",
+      "kind": "NOT NULL",
+      "columns": [
+        "amount"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "budget_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "budget_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "category",
+      "kind": "NOT NULL",
+      "columns": [
+        "category"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "requester_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "requester_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "status",
+      "kind": "NOT NULL",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "submitted_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "submitted_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "pk_expenses",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "ck_mentor_sessions_status",
+      "kind": "CHECK",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "fk_mentor_sessions_project_id_advisor_id_project_advisors",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id",
+        "advisor_id"
+      ],
+      "target_schema": "public",
+      "target_table": "project_advisors",
+      "target_columns": [
+        "project_id",
+        "advisor_id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "advisor_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "advisor_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "scheduled_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "scheduled_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "session_version",
+      "kind": "NOT NULL",
+      "columns": [
+        "session_version"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "status",
+      "kind": "NOT NULL",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "pk_mentor_sessions",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "ck_milestones_status",
+      "kind": "CHECK",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "fk_milestones_project_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "due_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "due_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "status",
+      "kind": "NOT NULL",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "title",
+      "kind": "NOT NULL",
+      "columns": [
+        "title"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "pk_milestones",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "uq_milestones_project_id_id",
+      "kind": "UNIQUE",
+      "columns": [
+        "project_id",
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "ck_opportunities_max_team_size",
+      "kind": "CHECK",
+      "columns": [
+        "max_team_size"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "ck_opportunities_status",
+      "kind": "CHECK",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "ck_opportunities_window",
+      "kind": "CHECK",
+      "columns": [
+        "closes_at",
+        "opens_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "fk_opportunities_coordinator_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "coordinator_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "category",
+      "kind": "NOT NULL",
+      "columns": [
+        "category"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "closes_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "closes_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "coordinator_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "coordinator_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "eligibility_text",
+      "kind": "NOT NULL",
+      "columns": [
+        "eligibility_text"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "max_team_size",
+      "kind": "NOT NULL",
+      "columns": [
+        "max_team_size"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "opens_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "opens_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "organizer",
+      "kind": "NOT NULL",
+      "columns": [
+        "organizer"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "status",
+      "kind": "NOT NULL",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "title",
+      "kind": "NOT NULL",
+      "columns": [
+        "title"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "pk_opportunities",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "ck_project_advisors_interval",
+      "kind": "CHECK",
+      "columns": [
+        "ended_at",
+        "assigned_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "project_advisors_rh004_active_work",
+      "kind": "CONSTRAINT TRIGGER",
+      "columns": [],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": true,
+      "initially_deferred": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "fk_project_advisors_advisor_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "advisor_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "fk_project_advisors_project_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "advisor_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "advisor_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "assigned_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "assigned_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "pk_project_advisors",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "project_id",
+        "advisor_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "ck_project_members_interval",
+      "kind": "CHECK",
+      "columns": [
+        "ended_at",
+        "joined_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "ck_project_members_member_role",
+      "kind": "CHECK",
+      "columns": [
+        "member_role"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "project_members_rh004_active_work",
+      "kind": "CONSTRAINT TRIGGER",
+      "columns": [],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": true,
+      "initially_deferred": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "rh004_member_required_leader",
+      "kind": "CONSTRAINT TRIGGER",
+      "columns": [],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": true,
+      "initially_deferred": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "fk_project_members_project_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "fk_project_members_user_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "joined_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "joined_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "member_role",
+      "kind": "NOT NULL",
+      "columns": [
+        "member_role"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "user_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "pk_project_members",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "project_id",
+        "user_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "ck_project_skills_required_count",
+      "kind": "CHECK",
+      "columns": [
+        "required_count"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "ck_project_skills_required_level",
+      "kind": "CHECK",
+      "columns": [
+        "required_level"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "fk_project_skills_project_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "fk_project_skills_skill_id_skills",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "skill_id"
+      ],
+      "target_schema": "public",
+      "target_table": "skills",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "required_count",
+      "kind": "NOT NULL",
+      "columns": [
+        "required_count"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "required_level",
+      "kind": "NOT NULL",
+      "columns": [
+        "required_level"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "skill_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "skill_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "pk_project_skills",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "project_id",
+        "skill_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "ck_projects_date_order",
+      "kind": "CHECK",
+      "columns": [
+        "target_end_at",
+        "starts_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "ck_projects_status",
+      "kind": "CHECK",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "ck_projects_team_limit",
+      "kind": "CHECK",
+      "columns": [
+        "opportunity_id",
+        "independent_team_limit"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "rh004_project_required_leader",
+      "kind": "CONSTRAINT TRIGGER",
+      "columns": [],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": true,
+      "initially_deferred": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "fk_projects_created_by_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "created_by"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "fk_projects_opportunity_id_opportunities",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "opportunity_id"
+      ],
+      "target_schema": "public",
+      "target_table": "opportunities",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "created_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "created_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "created_by",
+      "kind": "NOT NULL",
+      "columns": [
+        "created_by"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "starts_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "starts_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "status",
+      "kind": "NOT NULL",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "summary",
+      "kind": "NOT NULL",
+      "columns": [
+        "summary"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "title",
+      "kind": "NOT NULL",
+      "columns": [
+        "title"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "pk_projects",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "uq_projects_id_opportunity_id",
+      "kind": "UNIQUE",
+      "columns": [
+        "id",
+        "opportunity_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "name": "ck_recommendation_profiles_availability_hours",
+      "kind": "CHECK",
+      "columns": [
+        "availability_hours"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "name": "ck_recommendation_profiles_consent_state",
+      "kind": "CHECK",
+      "columns": [
+        "consent_granted_at",
+        "consent_withdrawn_at",
+        "consent_version"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "name": "ck_recommendation_profiles_experience_count",
+      "kind": "CHECK",
+      "columns": [
+        "experience_count"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "name": "fk_recommendation_profiles_user_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "name": "user_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "name": "pk_recommendation_profiles",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "ck_research_resources_doi_nonblank",
+      "kind": "CHECK",
+      "columns": [
+        "doi"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "ck_research_resources_locator",
+      "kind": "CHECK",
+      "columns": [
+        "doi",
+        "url"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "fk_research_resources_created_by_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "created_by"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "fk_research_resources_project_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "created_by",
+      "kind": "NOT NULL",
+      "columns": [
+        "created_by"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "edit_version",
+      "kind": "NOT NULL",
+      "columns": [
+        "edit_version"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "title",
+      "kind": "NOT NULL",
+      "columns": [
+        "title"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "pk_research_resources",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "name": "code",
+      "kind": "NOT NULL",
+      "columns": [
+        "code"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "name": "pk_roles",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "name": "uq_roles_code",
+      "kind": "UNIQUE",
+      "columns": [
+        "code"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "name": "code",
+      "kind": "NOT NULL",
+      "columns": [
+        "code"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "name": "label",
+      "kind": "NOT NULL",
+      "columns": [
+        "label"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "name": "pk_skills",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "name": "uq_skills_code",
+      "kind": "UNIQUE",
+      "columns": [
+        "code"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "ck_tasks_completion",
+      "kind": "CHECK",
+      "columns": [
+        "status",
+        "completed_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "ck_tasks_priority",
+      "kind": "CHECK",
+      "columns": [
+        "priority"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "ck_tasks_status",
+      "kind": "CHECK",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "fk_tasks_project_id_assignee_id_project_members",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id",
+        "assignee_id"
+      ],
+      "target_schema": "public",
+      "target_table": "project_members",
+      "target_columns": [
+        "project_id",
+        "user_id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "fk_tasks_project_id_milestone_id_milestones",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id",
+        "milestone_id"
+      ],
+      "target_schema": "public",
+      "target_table": "milestones",
+      "target_columns": [
+        "project_id",
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "fk_tasks_project_id_projects",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": "public",
+      "target_table": "projects",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "priority",
+      "kind": "NOT NULL",
+      "columns": [
+        "priority"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "project_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "project_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "status",
+      "kind": "NOT NULL",
+      "columns": [
+        "status"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "title",
+      "kind": "NOT NULL",
+      "columns": [
+        "title"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "updated_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "updated_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "pk_tasks",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "name": "fk_user_roles_role_id_roles",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "role_id"
+      ],
+      "target_schema": "public",
+      "target_table": "roles",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "name": "fk_user_roles_user_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "name": "role_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "role_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "name": "user_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "name": "pk_user_roles",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "user_id",
+        "role_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "ck_user_skills_proficiency",
+      "kind": "CHECK",
+      "columns": [
+        "proficiency"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "fk_user_skills_skill_id_skills",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "skill_id"
+      ],
+      "target_schema": "public",
+      "target_table": "skills",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "fk_user_skills_user_id_users",
+      "kind": "FOREIGN KEY",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": "public",
+      "target_table": "users",
+      "target_columns": [
+        "id"
+      ],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "proficiency",
+      "kind": "NOT NULL",
+      "columns": [
+        "proficiency"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "skill_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "skill_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "user_id",
+      "kind": "NOT NULL",
+      "columns": [
+        "user_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "pk_user_skills",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "user_id",
+        "skill_id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "ck_users_email_nonblank",
+      "kind": "CHECK",
+      "columns": [
+        "email"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "created_at",
+      "kind": "NOT NULL",
+      "columns": [
+        "created_at"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "display_name",
+      "kind": "NOT NULL",
+      "columns": [
+        "display_name"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "email",
+      "kind": "NOT NULL",
+      "columns": [
+        "email"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "id",
+      "kind": "NOT NULL",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "is_active",
+      "kind": "NOT NULL",
+      "columns": [
+        "is_active"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "password_hash",
+      "kind": "NOT NULL",
+      "columns": [
+        "password_hash"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "pk_users",
+      "kind": "PRIMARY KEY",
+      "columns": [
+        "id"
+      ],
+      "target_schema": null,
+      "target_table": null,
+      "target_columns": [],
+      "deferrable": false,
+      "initially_deferred": false
+    }
+  ],
+  "indexes": [
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "name": "pk_application_evaluations",
+      "method": "btree",
+      "columns": [
+        "application_id",
+        "evaluator_id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "pk_applications",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "name": "uq_applications_project_id_opportunity_id",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "opportunity_id"
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "name": "pk_audit_logs",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "pk_budgets",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "name": "uq_budgets_project_id",
+      "method": "btree",
+      "columns": [
+        "project_id"
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "ix_rh011_expense_budget_state",
+      "method": "btree",
+      "columns": [
+        "budget_id",
+        "status"
+      ],
+      "unique": false,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "name": "pk_expenses",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "name": "pk_mentor_sessions",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "pk_milestones",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "name": "uq_milestones_project_id_id",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "id"
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "name": "pk_opportunities",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "name": "pk_project_advisors",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "advisor_id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "pk_project_members",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "user_id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "name": "ux_project_members_active_leader",
+      "method": "btree",
+      "columns": [
+        "project_id"
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": true,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "name": "pk_project_skills",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "skill_id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "pk_projects",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "name": "uq_projects_id_opportunity_id",
+      "method": "btree",
+      "columns": [
+        "id",
+        "opportunity_id"
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "name": "pk_recommendation_profiles",
+      "method": "btree",
+      "columns": [
+        "user_id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "pk_research_resources",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "name": "ux_research_resources_project_doi_normalized",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        null
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "name": "pk_roles",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "name": "uq_roles_code",
+      "method": "btree",
+      "columns": [
+        "code"
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "name": "pk_skills",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "name": "uq_skills_code",
+      "method": "btree",
+      "columns": [
+        "code"
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "ix_rh011_tasks_kanban",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "status",
+        "due_at",
+        "id"
+      ],
+      "unique": false,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "ix_rh011_tasks_member_state",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "assignee_id",
+        "status"
+      ],
+      "unique": false,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "ix_rh011_tasks_project_updated",
+      "method": "btree",
+      "columns": [
+        "project_id",
+        "updated_at",
+        "id"
+      ],
+      "unique": false,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": true
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "name": "pk_tasks",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "name": "pk_user_roles",
+      "method": "btree",
+      "columns": [
+        "user_id",
+        "role_id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "name": "pk_user_skills",
+      "method": "btree",
+      "columns": [
+        "user_id",
+        "skill_id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "pk_users",
+      "method": "btree",
+      "columns": [
+        "id"
+      ],
+      "unique": true,
+      "primary": true,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "name": "ux_users_email_normalized",
+      "method": "btree",
+      "columns": [
+        null
+      ],
+      "unique": true,
+      "primary": false,
+      "partial": false,
+      "valid": true,
+      "ready": true,
+      "bytes": 16384,
+      "rh011_retained": false
+    }
+  ],
+  "objects": [
+    {
+      "schema_name": "public",
+      "name": "fn_calculate_project_eval_score",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        }
+      ],
+      "return_type": "numeric",
+      "security_definer": false,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "fn_calculate_project_progress",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        }
+      ],
+      "return_type": "numeric",
+      "security_definer": false,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "fn_calculate_team_compatibility",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "jsonb",
+          "mode": "TABLE"
+        }
+      ],
+      "return_type": "record",
+      "security_definer": false,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "fn_completed_mentor_feedback",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "text",
+          "mode": "TABLE"
+        }
+      ],
+      "return_type": "record",
+      "security_definer": true,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "fn_get_remaining_budget",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        }
+      ],
+      "return_type": "numeric",
+      "security_definer": false,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "fn_mask_email",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "text",
+          "mode": "IN"
+        }
+      ],
+      "return_type": "text",
+      "security_definer": false,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "fn_mask_phone",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "text",
+          "mode": "IN"
+        }
+      ],
+      "return_type": "text",
+      "security_definer": false,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "fn_recommend_team_members",
+      "kind": "function",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "integer",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "TABLE"
+        },
+        {
+          "data_type": "jsonb",
+          "mode": "TABLE"
+        }
+      ],
+      "return_type": "record",
+      "security_definer": false,
+      "description": "Kanonik hesaplama",
+      "module": "Raporlar",
+      "criterion": "AC-08"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_add_project_member",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Projeye üye ekler.",
+      "module": "Ekip",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_approve_expense",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "OUT"
+        },
+        {
+          "data_type": "numeric",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Gider başvurusunu onaylar.",
+      "module": "Bütçe",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_cancel_mentor_session",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Yetkili iş komutu",
+      "module": "İş akışları",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_complete_mentor_session",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Yetkili iş komutu",
+      "module": "İş akışları",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_create_project",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "mode": "IN"
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "integer",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Yeni proje oluşturur.",
+      "module": "Projeler",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_create_research_resource",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Yetkili iş komutu",
+      "module": "İş akışları",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_edit_research_resource",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Yetkili iş komutu",
+      "module": "İş akışları",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_reschedule_mentor_session",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Yetkili iş komutu",
+      "module": "İş akışları",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_schedule_mentor_session",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Yetkili iş komutu",
+      "module": "İş akışları",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_submit_application",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "bigint",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Projeyi fırsata başvurur.",
+      "module": "Başvurular",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "sp_update_task_status",
+      "kind": "procedure",
+      "parameters": [
+        {
+          "data_type": "bigint",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "IN"
+        },
+        {
+          "data_type": "text",
+          "mode": "OUT"
+        }
+      ],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Görev durumunu günceller.",
+      "module": "Kanban",
+      "criterion": "AC-06"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_active_opportunities",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Raporlama izdüşümü",
+      "module": "Raporlar",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_audit_events",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Raporlama izdüşümü",
+      "module": "Raporlar",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_masked_student_profiles",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Raporlama izdüşümü",
+      "module": "Raporlar",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_mentor_workload",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Danışmanın görüşme ve atama yükünü gösterir.",
+      "module": "Mentor Merkezi",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_project_budget_summary",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Bütçe tahsisini ve giderleri özetler.",
+      "module": "Bütçe",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_project_progress",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Projenin uygun ve tamamlanan görevlerini özetler.",
+      "module": "Analitik",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_project_success_stats",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Başvuru ve yayımlanmış puan sonuçlarını özetler.",
+      "module": "Analitik",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_student_skills",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Raporlama izdüşümü",
+      "module": "Raporlar",
+      "criterion": "AC-07"
+    },
+    {
+      "schema_name": "public",
+      "name": "v_team_workload",
+      "kind": "view",
+      "parameters": [],
+      "return_type": null,
+      "security_definer": true,
+      "description": "Raporlama izdüşümü",
+      "module": "Raporlar",
+      "criterion": "AC-07"
+    }
+  ],
+  "security": {
+    "policies": [
+      {
+        "table_name": "application_evaluations",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "application_evaluations",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "application_evaluations",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "applications",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "applications",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "applications",
+        "name": "rh_command_insert",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "applications",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "applications",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "audit_logs",
+        "name": "rh020_mentor_audit",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "audit_logs",
+        "name": "rh020_resource_audit",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "audit_logs",
+        "name": "rh_command_insert",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "audit_logs",
+        "name": "rh_report_audit_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "budgets",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "budgets",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "budgets",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "budgets",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "budgets",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "expenses",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "expenses",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "expenses",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "expenses",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "mentor_sessions",
+        "name": "rh020_mentor_completed_feedback",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "mentor_sessions",
+        "name": "rh020_mentor_insert",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "mentor_sessions",
+        "name": "rh020_mentor_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "mentor_sessions",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "mentor_sessions",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "mentor_sessions",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "milestones",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "opportunities",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "opportunities",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "opportunities",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "opportunities",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "opportunities",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "opportunities",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_advisors",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_advisors",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_advisors",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_advisors",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_members",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_members",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_members",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_members",
+        "name": "rh_command_insert",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "project_members",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_members",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "project_members",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_skills",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "project_skills",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "projects",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "projects",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "projects",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "projects",
+        "name": "rh_command_insert",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "projects",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "projects",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "projects",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "recommendation_profiles",
+        "name": "rh019_profile_insert",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "recommendation_profiles",
+        "name": "rh019_profile_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "recommendation_profiles",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "research_resources",
+        "name": "rh020_resource_insert",
+        "command": "INSERT"
+      },
+      {
+        "table_name": "research_resources",
+        "name": "rh020_resource_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "research_resources",
+        "name": "rh020_resource_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "research_resources",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "roles",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "roles",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "roles",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "roles",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "roles",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "roles",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "skills",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "skills",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "skills",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "tasks",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "tasks",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "tasks",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "tasks",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_roles",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_roles",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_roles",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_roles",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_roles",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "user_roles",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_skills",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_skills",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "user_skills",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "users",
+        "name": "rh019_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "users",
+        "name": "rh_app_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "users",
+        "name": "rh_authz_scope",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "users",
+        "name": "rh_command_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "users",
+        "name": "rh_command_update",
+        "command": "UPDATE"
+      },
+      {
+        "table_name": "users",
+        "name": "rh_credential_active",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "users",
+        "name": "rh_mask_read",
+        "command": "SELECT"
+      },
+      {
+        "table_name": "users",
+        "name": "rh_report_read",
+        "command": "SELECT"
+      }
+    ],
+    "roles": [
+      {
+        "name": "rh_app",
+        "login": true,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_authz",
+        "login": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_command",
+        "login": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_credential_owner",
+        "login": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_credential_reader",
+        "login": true,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_mask",
+        "login": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_observer",
+        "login": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_owner",
+        "login": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_recommend",
+        "login": false,
+        "bypass_rls": false
+      },
+      {
+        "name": "rh_report",
+        "login": false,
+        "bypass_rls": false
+      }
+    ]
+  }
+}

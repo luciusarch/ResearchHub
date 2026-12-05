@@ -30,3 +30,7 @@ try {
 [Betiğin](run-rh022-windows.ps1) fetch satırı `Invoke-Logged 'fetch.txt' git @('-C',$root,'fetch','origin','fix/rh-022-windows-integrity')` komutunu kullanır. Betik, sabit kabul commit’inin alınan dalın geçmişinde olduğunu doğrular ve kabul koşusunu o commit’e ait ayrı bir worktree’de çalıştırır. Git blob ve arşiv SHA-256 ön kontrolü npm ve Chromium işlemlerinden önce çalışır. RH-014–RH-021 ortam seçenekleri ve doğrulayıcıları, birleşik regresyon için kullanılır.
 
 Beklenen sonuç 12 grupta 37 Chromium senaryosu, 34 Node testi ve izole PostgreSQL’de 18 odaklı Gözlemevi backend testidir. Arşivi paylaşmadan önce kişisel yol ve kimlik bilgileri için yerel kayıtları inceleyin. Hata halinde özgün kayıtlar ve worktree inceleme için kalır. Teslim paketinin kaynağı Cloud Linux’tur. Bağımsız Windows koşusu ve incelemesi bekleniyor. [Bulut kabulü](RH-022.md)
+
+## Bağımsız koşu kaydı
+
+Sabit kabul commit’i üzerinde bağımsız Windows PowerShell 5.1 koşusu tamamlandı. Özgün ZIP ve test sonuçları bağımsız olarak doğrulandı. [Sonuçlar](RH-022/windows/README.md)

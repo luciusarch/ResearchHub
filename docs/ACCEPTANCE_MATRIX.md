@@ -58,3 +58,5 @@ RH-021 A4, AC-07 kapsamında kanonik rapor görünümlerini ve AC-10 kapsamında
 RH-021 bağımsız Windows kabulü AC-07 ve AC-10 için kanonik rapor değerlerini, AC-06/09 için mevcut komut ve yetki sınırlarını bulutla eşleştirdi. AC-01–08 VERIFIED, AC-09 TESTED, AC-10 PLANNED; RH-024 ve RH-025 bütünleşik kabul kapıları korunur. [Windows kanıtı](evidence/RH-021/windows/README.md)
 
 RH-022 Gözlemevi, AC-02–05 için tablo ve kısıt metadata’sı, AC-06–08 için gerçek SQL nesneleri, AC-09 için RLS ve RH-011 deney izini sağlar. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. RH-024 ve RH-025 kapıları açık. [Gözlemevi sözleşmesi](DATABASE_OBSERVATORY.md)
+
+RH-022’nin bağımsız Windows kanıtı, Gözlemevi kapsamındaki önceki akademik eşleştirmeleri destekler. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. RH-024 ve RH-025 kabul kapıları açıktır. [Windows kanıtı](evidence/RH-022/windows/README.md)

@@ -1,0 +1,2898 @@
+[
+  {
+    "marker": "RH014_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_A11Y view=login-desktop violations=0 rules=- passes=20 incomplete=1 review=color-contrast",
+    "windows": "RH014_A11Y view=login-desktop violations=0 rules=- passes=20 incomplete=1 review=color-contrast"
+  },
+  {
+    "marker": "RH014_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_A11Y view=shell-desktop violations=0 rules=- passes=23 incomplete=1 review=color-contrast",
+    "windows": "RH014_A11Y view=shell-desktop violations=0 rules=- passes=23 incomplete=1 review=color-contrast"
+  },
+  {
+    "marker": "RH014_A11Y",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_A11Y view=login-mobile violations=0 rules=- passes=20 incomplete=1 review=color-contrast",
+    "windows": "RH014_A11Y view=login-mobile violations=0 rules=- passes=20 incomplete=1 review=color-contrast"
+  },
+  {
+    "marker": "RH014_A11Y",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_A11Y view=mobile-drawer violations=0 rules=- passes=12 incomplete=0 review=-",
+    "windows": "RH014_A11Y view=mobile-drawer violations=0 rules=- passes=12 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH014_AUTH",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_AUTH admin_me=200 admin_shell=allowed",
+    "windows": "RH014_AUTH admin_me=200 admin_shell=allowed"
+  },
+  {
+    "marker": "RH014_BROWSER",
+    "occurrence": 1,
+    "category": "EXPECTED_ENVIRONMENT_DIFFERENCE",
+    "reason": "Chromium version",
+    "cloud": "RH014_BROWSER chromium=156.0.8078.79 login=200 me=200 keyboard=true student_admin=denied logout=true reload=login",
+    "windows": "RH014_BROWSER chromium=159.0.8154.6 login=200 me=200 keyboard=true student_admin=denied logout=true reload=login"
+  },
+  {
+    "marker": "RH014_BROWSER",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_BROWSER drawer=modal escape=true restore=true backdrop=true route_close=true health_proxy=200 reduced_motion=true compact_login=true",
+    "windows": "RH014_BROWSER drawer=modal escape=true restore=true backdrop=true route_close=true health_proxy=200 reduced_motion=true compact_login=true"
+  },
+  {
+    "marker": "RH014_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_RESPONSIVE width=360 scroll=360 navigation=drawer",
+    "windows": "RH014_RESPONSIVE width=360 scroll=360 navigation=drawer"
+  },
+  {
+    "marker": "RH014_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_RESPONSIVE width=390 scroll=390 navigation=drawer",
+    "windows": "RH014_RESPONSIVE width=390 scroll=390 navigation=drawer"
+  },
+  {
+    "marker": "RH014_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_RESPONSIVE width=768 scroll=768 navigation=drawer",
+    "windows": "RH014_RESPONSIVE width=768 scroll=768 navigation=drawer"
+  },
+  {
+    "marker": "RH014_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_RESPONSIVE width=1024 scroll=1024 navigation=sidebar",
+    "windows": "RH014_RESPONSIVE width=1024 scroll=1024 navigation=sidebar"
+  },
+  {
+    "marker": "RH014_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_RESPONSIVE width=1280 scroll=1280 navigation=sidebar",
+    "windows": "RH014_RESPONSIVE width=1280 scroll=1280 navigation=sidebar"
+  },
+  {
+    "marker": "RH014_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_RESPONSIVE width=1440 scroll=1440 navigation=sidebar",
+    "windows": "RH014_RESPONSIVE width=1440 scroll=1440 navigation=sidebar"
+  },
+  {
+    "marker": "RH014_SECURITY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_SECURITY cookies=0 local=0 session=0 indexeddb=0 history_bearer=false",
+    "windows": "RH014_SECURITY cookies=0 local=0 session=0 indexeddb=0 history_bearer=false"
+  },
+  {
+    "marker": "RH014_SESSION",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH014_SESSION live_inactive_me=401 safe_login_notice=true private_shell=cleared",
+    "windows": "RH014_SESSION live_inactive_me=401 safe_login_notice=true private_shell=cleared"
+  },
+  {
+    "marker": "RH015_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_A11Y view=dashboard violations=0 passes=16 incomplete=color-contrast",
+    "windows": "RH015_A11Y view=dashboard violations=0 passes=16 incomplete=color-contrast"
+  },
+  {
+    "marker": "RH015_AUTHZ",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_AUTHZ leader_projects=2 member_projects=1 leader_tasks=3 member_tasks=1 member_budgets=0",
+    "windows": "RH015_AUTHZ leader_projects=2 member_projects=1 leader_tasks=3 member_tasks=1 member_budgets=0"
+  },
+  {
+    "marker": "RH015_BROWSER",
+    "occurrence": 1,
+    "category": "EXPECTED_ENVIRONMENT_DIFFERENCE",
+    "reason": "Chromium version",
+    "cloud": "RH015_BROWSER chromium=156.0.8078.79 dashboard=200 real_charts=true keyboard_currency=true mobile_drawer=true",
+    "windows": "RH015_BROWSER chromium=159.0.8154.6 dashboard=200 real_charts=true keyboard_currency=true mobile_drawer=true"
+  },
+  {
+    "marker": "RH015_BROWSER",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_BROWSER injected_503=mocked stale_label=true timestamp_preserved=true recovery=real_http_200",
+    "windows": "RH015_BROWSER injected_503=mocked stale_label=true timestamp_preserved=true recovery=real_http_200"
+  },
+  {
+    "marker": "RH015_CHANGE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_CHANGE actor=project_leader mechanism=sp_update_task_status status=200 committed=true",
+    "windows": "RH015_CHANGE actor=project_leader mechanism=sp_update_task_status status=200 committed=true"
+  },
+  {
+    "marker": "RH015_CHANGE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_CHANGE before_db=25.00 before_http=25.00 before_ui=25.00 after_db=50.00 after_http=50.00 after_ui=50.00 audit=1 refresh=keyboard",
+    "windows": "RH015_CHANGE before_db=25.00 before_http=25.00 before_ui=25.00 after_db=50.00 after_http=50.00 after_ui=50.00 audit=1 refresh=keyboard"
+  },
+  {
+    "marker": "RH015_FINANCE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_FINANCE TRY_allocated=100.00 TRY_approved=57.75 TRY_pending=2000000000079.98 TRY_remaining=42.25 USD_remaining=250.00",
+    "windows": "RH015_FINANCE TRY_allocated=100.00 TRY_approved=57.75 TRY_pending=2000000000079.98 TRY_remaining=42.25 USD_remaining=250.00"
+  },
+  {
+    "marker": "RH015_KPI",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_KPI leader_active=2 leader_open_tasks=3 open_opportunities=23 published_preview=3",
+    "windows": "RH015_KPI leader_active=2 leader_open_tasks=3 open_opportunities=23 published_preview=3"
+  },
+  {
+    "marker": "RH015_PROGRESS",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_PROGRESS leader=25.00 member=25.00 completed=1 eligible=4",
+    "windows": "RH015_PROGRESS leader=25.00 member=25.00 completed=1 eligible=4"
+  },
+  {
+    "marker": "RH015_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_RESPONSIVE width=360 scroll=360 charts_fit=true",
+    "windows": "RH015_RESPONSIVE width=360 scroll=360 charts_fit=true"
+  },
+  {
+    "marker": "RH015_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_RESPONSIVE width=390 scroll=390 charts_fit=true",
+    "windows": "RH015_RESPONSIVE width=390 scroll=390 charts_fit=true"
+  },
+  {
+    "marker": "RH015_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_RESPONSIVE width=768 scroll=768 charts_fit=true",
+    "windows": "RH015_RESPONSIVE width=768 scroll=768 charts_fit=true"
+  },
+  {
+    "marker": "RH015_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_RESPONSIVE width=1024 scroll=1024 charts_fit=true",
+    "windows": "RH015_RESPONSIVE width=1024 scroll=1024 charts_fit=true"
+  },
+  {
+    "marker": "RH015_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_RESPONSIVE width=1280 scroll=1280 charts_fit=true",
+    "windows": "RH015_RESPONSIVE width=1280 scroll=1280 charts_fit=true"
+  },
+  {
+    "marker": "RH015_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_RESPONSIVE width=1440 scroll=1440 charts_fit=true",
+    "windows": "RH015_RESPONSIVE width=1440 scroll=1440 charts_fit=true"
+  },
+  {
+    "marker": "RH015_SECURITY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH015_SECURITY logout_clears_private=true next_actor_no_prior_finance=true",
+    "windows": "RH015_SECURITY logout_clears_private=true next_actor_no_prior_finance=true"
+  },
+  {
+    "marker": "RH016_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_A11Y view=confirmation violations=0 passes=19 incomplete=-",
+    "windows": "RH016_A11Y view=confirmation violations=0 passes=19 incomplete=-"
+  },
+  {
+    "marker": "RH016_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_A11Y view=application-detail violations=0 passes=9 incomplete=-",
+    "windows": "RH016_A11Y view=application-detail violations=0 passes=9 incomplete=-"
+  },
+  {
+    "marker": "RH016_AUTHZ",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_AUTHZ role=ordinary_member ui_blocked=true http=403 code=forbidden rows=0 audit=0",
+    "windows": "RH016_AUTHZ role=ordinary_member ui_blocked=true http=403 code=forbidden rows=0 audit=0"
+  },
+  {
+    "marker": "RH016_BROWSER",
+    "occurrence": 1,
+    "category": "EXPECTED_ENVIRONMENT_DIFFERENCE",
+    "reason": "Chromium version",
+    "cloud": "RH016_BROWSER chromium=156.0.8078.79 application_mobile_no_overflow=true",
+    "windows": "RH016_BROWSER chromium=159.0.8154.6 application_mobile_no_overflow=true"
+  },
+  {
+    "marker": "RH016_CLOSED",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_CLOSED before=open after=closed http=409 code=conflict published=unavailable rows=0 audit=0",
+    "windows": "RH016_CLOSED before=open after=closed http=409 code=conflict published=unavailable rows=0 audit=0"
+  },
+  {
+    "marker": "RH016_DATABASE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_DATABASE before_rows=0 before_audit=0 after_rows=1 after_audit=1 status=submitted pair_match=true",
+    "windows": "RH016_DATABASE before_rows=0 before_audit=0 after_rows=1 after_audit=1 status=submitted pair_match=true"
+  },
+  {
+    "marker": "RH016_DUPLICATE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_DUPLICATE http=409 code=conflict rows=1 audit=1 original_readable=true",
+    "windows": "RH016_DUPLICATE http=409 code=conflict rows=1 audit=1 original_readable=true"
+  },
+  {
+    "marker": "RH016_OPPORTUNITY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_OPPORTUNITY published_detail=200 optional_fields=unavailable",
+    "windows": "RH016_OPPORTUNITY published_detail=200 optional_fields=unavailable"
+  },
+  {
+    "marker": "RH016_PAGINATION",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_PAGINATION first=12 next_offset=12 second=1 previous=12 ordering=closing_then_id",
+    "windows": "RH016_PAGINATION first=12 next_offset=12 second=1 previous=12 ordering=closing_then_id"
+  },
+  {
+    "marker": "RH016_READBACK",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_READBACK detail=200 list=200 status_filter=submitted project_filter=true visible=true",
+    "windows": "RH016_READBACK detail=200 list=200 status_filter=submitted project_filter=true visible=true"
+  },
+  {
+    "marker": "RH016_RECONCILE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RECONCILE injected_lost_response=true upstream=201 attempts=1 readback=true rows=1 audit=1",
+    "windows": "RH016_RECONCILE injected_lost_response=true upstream=201 attempts=1 readback=true rows=1 audit=1"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=opportunities width=360 scroll=360",
+    "windows": "RH016_RESPONSIVE route=opportunities width=360 scroll=360"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=opportunities width=390 scroll=390",
+    "windows": "RH016_RESPONSIVE route=opportunities width=390 scroll=390"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=opportunities width=768 scroll=768",
+    "windows": "RH016_RESPONSIVE route=opportunities width=768 scroll=768"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=opportunities width=1024 scroll=1024",
+    "windows": "RH016_RESPONSIVE route=opportunities width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=opportunities width=1280 scroll=1280",
+    "windows": "RH016_RESPONSIVE route=opportunities width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=opportunities width=1440 scroll=1440",
+    "windows": "RH016_RESPONSIVE route=opportunities width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=confirmation width=360 scroll=360",
+    "windows": "RH016_RESPONSIVE route=confirmation width=360 scroll=360"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=confirmation width=390 scroll=390",
+    "windows": "RH016_RESPONSIVE route=confirmation width=390 scroll=390"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=confirmation width=768 scroll=768",
+    "windows": "RH016_RESPONSIVE route=confirmation width=768 scroll=768"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=confirmation width=1024 scroll=1024",
+    "windows": "RH016_RESPONSIVE route=confirmation width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 11,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=confirmation width=1280 scroll=1280",
+    "windows": "RH016_RESPONSIVE route=confirmation width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 12,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=confirmation width=1440 scroll=1440",
+    "windows": "RH016_RESPONSIVE route=confirmation width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 13,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=application-detail width=360 scroll=360",
+    "windows": "RH016_RESPONSIVE route=application-detail width=360 scroll=360"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 14,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=application-detail width=390 scroll=390",
+    "windows": "RH016_RESPONSIVE route=application-detail width=390 scroll=390"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 15,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=application-detail width=768 scroll=768",
+    "windows": "RH016_RESPONSIVE route=application-detail width=768 scroll=768"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 16,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=application-detail width=1024 scroll=1024",
+    "windows": "RH016_RESPONSIVE route=application-detail width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 17,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=application-detail width=1280 scroll=1280",
+    "windows": "RH016_RESPONSIVE route=application-detail width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 18,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=application-detail width=1440 scroll=1440",
+    "windows": "RH016_RESPONSIVE route=application-detail width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 19,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=applications width=360 scroll=360",
+    "windows": "RH016_RESPONSIVE route=applications width=360 scroll=360"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 20,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=applications width=390 scroll=390",
+    "windows": "RH016_RESPONSIVE route=applications width=390 scroll=390"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 21,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=applications width=768 scroll=768",
+    "windows": "RH016_RESPONSIVE route=applications width=768 scroll=768"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 22,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=applications width=1024 scroll=1024",
+    "windows": "RH016_RESPONSIVE route=applications width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 23,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=applications width=1280 scroll=1280",
+    "windows": "RH016_RESPONSIVE route=applications width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH016_RESPONSIVE",
+    "occurrence": 24,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_RESPONSIVE route=applications width=1440 scroll=1440",
+    "windows": "RH016_RESPONSIVE route=applications width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH016_SEARCH",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_SEARCH http=200 query=organizer category=exact limit=12",
+    "windows": "RH016_SEARCH http=200 query=organizer category=exact limit=12"
+  },
+  {
+    "marker": "RH016_SECURITY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_SECURITY unauthorized_detail=404 reauth_return=true history_back_forward=true",
+    "windows": "RH016_SECURITY unauthorized_detail=404 reauth_return=true history_back_forward=true"
+  },
+  {
+    "marker": "RH016_SUBMIT",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH016_SUBMIT http=201 actor=active_leader procedure=sp_submit_application keyboard=true project=3 opportunity=2 application=7",
+    "windows": "RH016_SUBMIT http=201 actor=active_leader procedure=sp_submit_application keyboard=true project=3 opportunity=2 application=7"
+  },
+  {
+    "marker": "RH017_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_A11Y view=creation violations=0 passes=21 incomplete=-",
+    "windows": "RH017_A11Y view=creation violations=0 passes=21 incomplete=-"
+  },
+  {
+    "marker": "RH017_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_A11Y view=kanban violations=0 passes=22 incomplete=-",
+    "windows": "RH017_A11Y view=kanban violations=0 passes=22 incomplete=-"
+  },
+  {
+    "marker": "RH017_ARCHIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_ARCHIVE http=200 historical_completed_at=preserved eligible=4:3 progress=25.00:0.00 audit_delta=1 history=true",
+    "windows": "RH017_ARCHIVE http=200 historical_completed_at=preserved eligible=4:3 progress=25.00:0.00 audit_delta=1 history=true"
+  },
+  {
+    "marker": "RH017_AUTHZ",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_AUTHZ member_own=200 member_cancel=403 member_archive=403 other_task=403 outsider_read=404 advisor_read=200 advisor_write=403 extra_audits=0",
+    "windows": "RH017_AUTHZ member_own=200 member_cancel=403 member_archive=403 other_task=403 outsider_read=404 advisor_read=200 advisor_write=403 extra_audits=0"
+  },
+  {
+    "marker": "RH017_BROWSER",
+    "occurrence": 1,
+    "category": "EXPECTED_ENVIRONMENT_DIFFERENCE",
+    "reason": "Chromium version",
+    "cloud": "RH017_BROWSER chromium=156.0.8078.79 real_tcp=true restricted_roles=true",
+    "windows": "RH017_BROWSER chromium=159.0.8154.6 real_tcp=true restricted_roles=true"
+  },
+  {
+    "marker": "RH017_CREATE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_CREATE independent_http=201 linked_http=201 planning=2 leaders=2 audits=2 projects=53,54 linked_opportunity=2 keyboard=true",
+    "windows": "RH017_CREATE independent_http=201 linked_http=201 planning=2 leaders=2 audits=2 projects=53,54 linked_opportunity=2 keyboard=true"
+  },
+  {
+    "marker": "RH017_CREATE_REJECT",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_CREATE_REJECT closed=403:forbidden capacity=422:invalid_request extra_projects=0 extra_leaders=0 extra_audits=0",
+    "windows": "RH017_CREATE_REJECT closed=403:forbidden capacity=422:invalid_request extra_projects=0 extra_leaders=0 extra_audits=0"
+  },
+  {
+    "marker": "RH017_CURSOR",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_CURSOR first=12 second=2 unique=14 ordered=true cross_filter=422 cross_project=422 filter_reset=true write_reset=true",
+    "windows": "RH017_CURSOR first=12 second=2 unique=14 ordered=true cross_filter=422 cross_project=422 filter_reset=true write_reset=true"
+  },
+  {
+    "marker": "RH017_LOST_RESPONSE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_LOST_RESPONSE injected=true upstream=200 attempts=1 observed=review audit_delta=1 attribution=uncertain",
+    "windows": "RH017_LOST_RESPONSE injected=true upstream=200 attempts=1 observed=review audit_delta=1 attribution=uncertain"
+  },
+  {
+    "marker": "RH017_MEMBER",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_MEMBER http=200 active_before=2 active_after=3 candidate=1 audit=1 role=member readback=200 keyboard=true",
+    "windows": "RH017_MEMBER http=200 active_before=2 active_after=3 candidate=1 audit=1 role=member readback=200 keyboard=true"
+  },
+  {
+    "marker": "RH017_MEMBER_REJECT",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_MEMBER_REJECT duplicate=409:conflict full=409:conflict planning=409:conflict member=403:forbidden candidate=404:not_found new_writes=0",
+    "windows": "RH017_MEMBER_REJECT duplicate=409:conflict full=409:conflict planning=409:conflict member=403:forbidden candidate=404:not_found new_writes=0"
+  },
+  {
+    "marker": "RH017_REOPEN",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_REOPEN http=200 expected=done new=review completed_at=null progress=25.00 audit_delta=1",
+    "windows": "RH017_REOPEN http=200 expected=done new=review completed_at=null progress=25.00 audit_delta=1"
+  },
+  {
+    "marker": "RH017_REPORTS",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_REPORTS milestones=true skills=true workload=true",
+    "windows": "RH017_REPORTS milestones=true skills=true workload=true"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=list width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=list width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=list width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=list width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=list width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=list width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=list width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=list width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=list width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=list width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=list width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=list width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=creation width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=creation width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=creation width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=creation width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=creation width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=creation width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=creation width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=creation width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 11,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=creation width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=creation width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 12,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=creation width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=creation width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 13,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workspace width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=workspace width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 14,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workspace width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=workspace width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 15,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workspace width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=workspace width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 16,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workspace width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=workspace width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 17,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workspace width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=workspace width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 18,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workspace width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=workspace width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 19,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=team width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=team width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 20,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=team width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=team width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 21,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=team width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=team width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 22,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=team width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=team width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 23,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=team width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=team width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 24,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=team width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=team width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 25,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=milestones width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=milestones width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 26,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=milestones width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=milestones width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 27,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=milestones width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=milestones width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 28,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=milestones width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=milestones width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 29,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=milestones width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=milestones width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 30,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=milestones width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=milestones width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 31,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=skills width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=skills width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 32,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=skills width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=skills width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 33,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=skills width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=skills width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 34,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=skills width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=skills width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 35,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=skills width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=skills width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 36,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=skills width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=skills width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 37,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workload width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=workload width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 38,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workload width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=workload width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 39,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workload width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=workload width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 40,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workload width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=workload width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 41,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workload width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=workload width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 42,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=workload width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=workload width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 43,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=kanban width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=kanban width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 44,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=kanban width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=kanban width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 45,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=kanban width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=kanban width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 46,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=kanban width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=kanban width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 47,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=kanban width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=kanban width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 48,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=kanban width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=kanban width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 49,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=task-detail width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=task-detail width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 50,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=task-detail width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=task-detail width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 51,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=task-detail width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=task-detail width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 52,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=task-detail width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=task-detail width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 53,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=task-detail width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=task-detail width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 54,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=task-detail width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=task-detail width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 55,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=conflict width=360 scroll=360",
+    "windows": "RH017_RESPONSIVE view=conflict width=360 scroll=360"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 56,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=conflict width=390 scroll=390",
+    "windows": "RH017_RESPONSIVE view=conflict width=390 scroll=390"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 57,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=conflict width=768 scroll=768",
+    "windows": "RH017_RESPONSIVE view=conflict width=768 scroll=768"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 58,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=conflict width=1024 scroll=1024",
+    "windows": "RH017_RESPONSIVE view=conflict width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 59,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=conflict width=1280 scroll=1280",
+    "windows": "RH017_RESPONSIVE view=conflict width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH017_RESPONSIVE",
+    "occurrence": 60,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_RESPONSIVE view=conflict width=1440 scroll=1440",
+    "windows": "RH017_RESPONSIVE view=conflict width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH017_SCOPE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_SCOPE leader_rows=4 member_rows=1 canonical_eligible=4 canonical_done=1 progress=25.00",
+    "windows": "RH017_SCOPE leader_rows=4 member_rows=1 canonical_eligible=4 canonical_done=1 progress=25.00"
+  },
+  {
+    "marker": "RH017_SEARCH",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_SEARCH q=title status=active http=200 matched=1 reauth=true history=true linked_application_candidate=true",
+    "windows": "RH017_SEARCH q=title status=active http=200 matched=1 reauth=true history=true linked_application_candidate=true"
+  },
+  {
+    "marker": "RH017_STALE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_STALE expected=review competing=in_progress http=409 code=conflict final=in_progress extra_audit=0 refreshed=true",
+    "windows": "RH017_STALE expected=review competing=in_progress http=409 code=conflict final=in_progress extra_audit=0 refreshed=true"
+  },
+  {
+    "marker": "RH017_TASK",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_TASK http=200 expected=review new=done progress=25.00:50.00 eligible=4 done=1:2 timestamp=server audit_delta=1 workload=true dashboard=true keyboard=true",
+    "windows": "RH017_TASK http=200 expected=review new=done progress=25.00:50.00 eligible=4 done=1:2 timestamp=server audit_delta=1 workload=true dashboard=true keyboard=true"
+  },
+  {
+    "marker": "RH017_TIMESTAMPS",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH017_TIMESTAMPS browser=Europe/Istanbul starts=2026-12-06T07:30:00.000Z target=2027-03-08T14:45:00.000Z database_equal=true",
+    "windows": "RH017_TIMESTAMPS browser=Europe/Istanbul starts=2026-12-06T07:30:00.000Z target=2027-03-08T14:45:00.000Z database_equal=true"
+  },
+  {
+    "marker": "RH018_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_A11Y view=summary violations=0 passes=20 incomplete=-",
+    "windows": "RH018_A11Y view=summary violations=0 passes=20 incomplete=-"
+  },
+  {
+    "marker": "RH018_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_A11Y view=confirmation violations=0 passes=20 incomplete=-",
+    "windows": "RH018_A11Y view=confirmation violations=0 passes=20 incomplete=-"
+  },
+  {
+    "marker": "RH018_APPROVAL",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_APPROVAL http=200 procedure=sp_approve_expense amount=20.00 currency=TRY keyboard=true",
+    "windows": "RH018_APPROVAL http=200 procedure=sp_approve_expense amount=20.00 currency=TRY keyboard=true"
+  },
+  {
+    "marker": "RH018_AUTHZ",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_AUTHZ leader=403 member=403 advisor=403 unrelated_coordinator=403 admin=403 missing=403 unauthorized_reads=404 audit_delta=0",
+    "windows": "RH018_AUTHZ leader=403 member=403 advisor=403 unrelated_coordinator=403 admin=403 missing=403 unauthorized_reads=404 audit_delta=0"
+  },
+  {
+    "marker": "RH018_BALANCE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_BALANCE allocated=100.00 before_approved=57.75 after_approved=77.75 before_remaining=42.25 after_remaining=22.25 before_pending=26.00 after_pending=6.00",
+    "windows": "RH018_BALANCE allocated=100.00 before_approved=57.75 after_approved=77.75 before_remaining=42.25 after_remaining=22.25 before_pending=26.00 after_pending=6.00"
+  },
+  {
+    "marker": "RH018_BROWSER",
+    "occurrence": 1,
+    "category": "EXPECTED_ENVIRONMENT_DIFFERENCE",
+    "reason": "Chromium version",
+    "cloud": "RH018_BROWSER chromium=156.0.8078.79 tcp=true restricted_roles=true",
+    "windows": "RH018_BROWSER chromium=159.0.8154.6 tcp=true restricted_roles=true"
+  },
+  {
+    "marker": "RH018_BUDGET",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_BUDGET project_filter=200 title_match=true authorized_report=200 missing_distinct=true",
+    "windows": "RH018_BUDGET project_filter=200 title_match=true authorized_report=200 missing_distinct=true"
+  },
+  {
+    "marker": "RH018_CONCURRENCY",
+    "occurrence": 1,
+    "category": "EXPECTED_ENVIRONMENT_DIFFERENCE",
+    "reason": "PostgreSQL process IDs",
+    "cloud": "RH018_CONCURRENCY requests=2 pids=1072,1232 blocking=budget_lock_chain http=200,409 approved=1 pending=1 total=87.75 remaining=12.25 audit=1",
+    "windows": "RH018_CONCURRENCY requests=2 pids=990,1145 blocking=budget_lock_chain http=200,409 approved=1 pending=1 total=87.75 remaining=12.25 audit=1"
+  },
+  {
+    "marker": "RH018_CURRENCY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_CURRENCY primary=TRY separate=USD fx=false",
+    "windows": "RH018_CURRENCY primary=TRY separate=USD fx=false"
+  },
+  {
+    "marker": "RH018_DASHBOARD",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_DASHBOARD try_remaining_delta=-20.00 usd_unchanged=true workspace_remaining=22.25",
+    "windows": "RH018_DASHBOARD try_remaining_delta=-20.00 usd_unchanged=true workspace_remaining=22.25"
+  },
+  {
+    "marker": "RH018_DATABASE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_DATABASE status=approved decided_by_match=true decided_at_present=true audit_delta=1 audit_timestamp_match=true",
+    "windows": "RH018_DATABASE status=approved decided_by_match=true decided_at_present=true audit_delta=1 audit_timestamp_match=true"
+  },
+  {
+    "marker": "RH018_DUPLICATE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_DUPLICATE http=409 audit_delta=0 metadata_unchanged=true",
+    "windows": "RH018_DUPLICATE http=409 audit_delta=0 metadata_unchanged=true"
+  },
+  {
+    "marker": "RH018_EMPTY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_EMPTY currency=USD allocated=250.00 pending=0.00 rows=0",
+    "windows": "RH018_EMPTY currency=USD allocated=250.00 pending=0.00 rows=0"
+  },
+  {
+    "marker": "RH018_EXACT_BALANCE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_EXACT_BALANCE http=200 amount=42.25 remaining=0.00 utilization=100.00 pending=0.00 audit_delta=1",
+    "windows": "RH018_EXACT_BALANCE http=200 amount=42.25 remaining=0.00 utilization=100.00 pending=0.00 audit_delta=1"
+  },
+  {
+    "marker": "RH018_EXPENSE_PAGE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_EXPENSE_PAGE first=12 next_offset=12 second=5 unique=17 ordered=true status=rejected reset=true",
+    "windows": "RH018_EXPENSE_PAGE first=12 next_offset=12 second=5 unique=17 ordered=true status=rejected reset=true"
+  },
+  {
+    "marker": "RH018_INDEPENDENT",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_INDEPENDENT http=403 status=pending audit_delta=0 balance_unchanged=true",
+    "windows": "RH018_INDEPENDENT http=403 status=pending audit_delta=0 balance_unchanged=true"
+  },
+  {
+    "marker": "RH018_INSUFFICIENT",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_INSUFFICIENT http=409 amount=60.00 remaining=42.25 status=pending audit_delta=0",
+    "windows": "RH018_INSUFFICIENT http=409 amount=60.00 remaining=42.25 status=pending audit_delta=0"
+  },
+  {
+    "marker": "RH018_NONPENDING",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_NONPENDING rejected=409 audit_delta=0",
+    "windows": "RH018_NONPENDING rejected=409 audit_delta=0"
+  },
+  {
+    "marker": "RH018_PRECISION",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_PRECISION pending=2000000000079.98 remaining=42.25 ratio=57.75",
+    "windows": "RH018_PRECISION pending=2000000000079.98 remaining=42.25 ratio=57.75"
+  },
+  {
+    "marker": "RH018_READBACK",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_READBACK response=22.25 database=22.25 http=22.25 ui=22.25 approved_filter=true",
+    "windows": "RH018_READBACK response=22.25 database=22.25 http=22.25 ui=22.25 approved_filter=true"
+  },
+  {
+    "marker": "RH018_RECONCILE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RECONCILE injected=true upstream=200 attempts=1 authorized_status=approved remaining=22.25 audit=1 attribution=uncertain",
+    "windows": "RH018_RECONCILE injected=true upstream=200 attempts=1 authorized_status=approved remaining=22.25 audit=1 attribution=uncertain"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=center width=360 scroll=360",
+    "windows": "RH018_RESPONSIVE view=center width=360 scroll=360"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=center width=390 scroll=390",
+    "windows": "RH018_RESPONSIVE view=center width=390 scroll=390"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=center width=768 scroll=768",
+    "windows": "RH018_RESPONSIVE view=center width=768 scroll=768"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=center width=1024 scroll=1024",
+    "windows": "RH018_RESPONSIVE view=center width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=center width=1280 scroll=1280",
+    "windows": "RH018_RESPONSIVE view=center width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=center width=1440 scroll=1440",
+    "windows": "RH018_RESPONSIVE view=center width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=summary width=360 scroll=360",
+    "windows": "RH018_RESPONSIVE view=summary width=360 scroll=360"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=summary width=390 scroll=390",
+    "windows": "RH018_RESPONSIVE view=summary width=390 scroll=390"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=summary width=768 scroll=768",
+    "windows": "RH018_RESPONSIVE view=summary width=768 scroll=768"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=summary width=1024 scroll=1024",
+    "windows": "RH018_RESPONSIVE view=summary width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 11,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=summary width=1280 scroll=1280",
+    "windows": "RH018_RESPONSIVE view=summary width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 12,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=summary width=1440 scroll=1440",
+    "windows": "RH018_RESPONSIVE view=summary width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 13,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=unavailable width=360 scroll=360",
+    "windows": "RH018_RESPONSIVE view=unavailable width=360 scroll=360"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 14,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=unavailable width=390 scroll=390",
+    "windows": "RH018_RESPONSIVE view=unavailable width=390 scroll=390"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 15,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=unavailable width=768 scroll=768",
+    "windows": "RH018_RESPONSIVE view=unavailable width=768 scroll=768"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 16,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=unavailable width=1024 scroll=1024",
+    "windows": "RH018_RESPONSIVE view=unavailable width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 17,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=unavailable width=1280 scroll=1280",
+    "windows": "RH018_RESPONSIVE view=unavailable width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 18,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=unavailable width=1440 scroll=1440",
+    "windows": "RH018_RESPONSIVE view=unavailable width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 19,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=expenses width=360 scroll=360",
+    "windows": "RH018_RESPONSIVE view=expenses width=360 scroll=360"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 20,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=expenses width=390 scroll=390",
+    "windows": "RH018_RESPONSIVE view=expenses width=390 scroll=390"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 21,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=expenses width=768 scroll=768",
+    "windows": "RH018_RESPONSIVE view=expenses width=768 scroll=768"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 22,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=expenses width=1024 scroll=1024",
+    "windows": "RH018_RESPONSIVE view=expenses width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 23,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=expenses width=1280 scroll=1280",
+    "windows": "RH018_RESPONSIVE view=expenses width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 24,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=expenses width=1440 scroll=1440",
+    "windows": "RH018_RESPONSIVE view=expenses width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 25,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=confirmation width=360 scroll=360",
+    "windows": "RH018_RESPONSIVE view=confirmation width=360 scroll=360"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 26,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=confirmation width=390 scroll=390",
+    "windows": "RH018_RESPONSIVE view=confirmation width=390 scroll=390"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 27,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=confirmation width=768 scroll=768",
+    "windows": "RH018_RESPONSIVE view=confirmation width=768 scroll=768"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 28,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=confirmation width=1024 scroll=1024",
+    "windows": "RH018_RESPONSIVE view=confirmation width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 29,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=confirmation width=1280 scroll=1280",
+    "windows": "RH018_RESPONSIVE view=confirmation width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 30,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=confirmation width=1440 scroll=1440",
+    "windows": "RH018_RESPONSIVE view=confirmation width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 31,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=conflict width=360 scroll=360",
+    "windows": "RH018_RESPONSIVE view=conflict width=360 scroll=360"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 32,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=conflict width=390 scroll=390",
+    "windows": "RH018_RESPONSIVE view=conflict width=390 scroll=390"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 33,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=conflict width=768 scroll=768",
+    "windows": "RH018_RESPONSIVE view=conflict width=768 scroll=768"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 34,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=conflict width=1024 scroll=1024",
+    "windows": "RH018_RESPONSIVE view=conflict width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 35,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=conflict width=1280 scroll=1280",
+    "windows": "RH018_RESPONSIVE view=conflict width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH018_RESPONSIVE",
+    "occurrence": 36,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_RESPONSIVE view=conflict width=1440 scroll=1440",
+    "windows": "RH018_RESPONSIVE view=conflict width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH018_SCOPE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_SCOPE coordinator_rows=17 leader_rows=1 canonical_equal=true member_budget=404 member_expenses=404",
+    "windows": "RH018_SCOPE coordinator_rows=17 leader_rows=1 canonical_equal=true member_budget=404 member_expenses=404"
+  },
+  {
+    "marker": "RH018_SECURITY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_SECURITY logout_clears_finance=true next_actor_budget=404 approval_hidden=true requester_projection=false",
+    "windows": "RH018_SECURITY logout_clears_finance=true next_actor_budget=404 approval_hidden=true requester_projection=false"
+  },
+  {
+    "marker": "RH018_SELF_APPROVAL",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_SELF_APPROVAL http=403 status=pending audit_delta=0",
+    "windows": "RH018_SELF_APPROVAL http=403 status=pending audit_delta=0"
+  },
+  {
+    "marker": "RH018_ZERO",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH018_ZERO currency=USD allocated=0.00 utilization=0.00 chart=absent",
+    "windows": "RH018_ZERO currency=USD allocated=0.00 utilization=0.00 chart=absent"
+  },
+  {
+    "marker": "RH019_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_A11Y view=consent width=360 violations=0 passes=9 incomplete=0 review=-",
+    "windows": "RH019_A11Y view=consent width=360 violations=0 passes=9 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH019_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_A11Y view=consent width=1440 violations=0 passes=9 incomplete=0 review=-",
+    "windows": "RH019_A11Y view=consent width=1440 violations=0 passes=9 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH019_A11Y",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_A11Y view=ranking width=360 violations=0 passes=6 incomplete=0 review=-",
+    "windows": "RH019_A11Y view=ranking width=360 violations=0 passes=6 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH019_A11Y",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_A11Y view=ranking width=1440 violations=0 passes=6 incomplete=0 review=-",
+    "windows": "RH019_A11Y view=ranking width=1440 violations=0 passes=6 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH019_CONSENT",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_CONSENT preferences_only=false version=1 duplicate=noop withdrawn=excluded post_withdrawal_edit=excluded regrant=eligible events=granted,withdrawn,granted atomic=true sessions=isolated",
+    "windows": "RH019_CONSENT preferences_only=false version=1 duplicate=noop withdrawn=excluded post_withdrawal_edit=excluded regrant=eligible events=granted,withdrawn,granted atomic=true sessions=isolated"
+  },
+  {
+    "marker": "RH019_KEYBOARD",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_KEYBOARD consent=tab,space,tab,enter",
+    "windows": "RH019_KEYBOARD consent=tab,space,tab,enter"
+  },
+  {
+    "marker": "RH019_KEYBOARD",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_KEYBOARD handoff=enter confirm=tab,enter",
+    "windows": "RH019_KEYBOARD handoff=enter confirm=tab,enter"
+  },
+  {
+    "marker": "RH019_RECOMMENDATION",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RECOMMENDATION sql_http_ui=78.25 parts=41.25,16.00,15.00,6.00 scope=404 limits=1,50 invalid=422 withdrawn=excluded manual_membership=200 audit=1 member=excluded cache=isolated",
+    "windows": "RH019_RECOMMENDATION sql_http_ui=78.25 parts=41.25,16.00,15.00,6.00 scope=404 limits=1,50 invalid=422 withdrawn=excluded manual_membership=200 audit=1 member=excluded cache=isolated"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=consent width=360 scroll=360",
+    "windows": "RH019_RESPONSIVE view=consent width=360 scroll=360"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=consent width=390 scroll=390",
+    "windows": "RH019_RESPONSIVE view=consent width=390 scroll=390"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=consent width=768 scroll=768",
+    "windows": "RH019_RESPONSIVE view=consent width=768 scroll=768"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=consent width=1024 scroll=1024",
+    "windows": "RH019_RESPONSIVE view=consent width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=consent width=1280 scroll=1280",
+    "windows": "RH019_RESPONSIVE view=consent width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=consent width=1440 scroll=1440",
+    "windows": "RH019_RESPONSIVE view=consent width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=ranking width=360 scroll=360",
+    "windows": "RH019_RESPONSIVE view=ranking width=360 scroll=360"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=ranking width=390 scroll=390",
+    "windows": "RH019_RESPONSIVE view=ranking width=390 scroll=390"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=ranking width=768 scroll=768",
+    "windows": "RH019_RESPONSIVE view=ranking width=768 scroll=768"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=ranking width=1024 scroll=1024",
+    "windows": "RH019_RESPONSIVE view=ranking width=1024 scroll=1024"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 11,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=ranking width=1280 scroll=1280",
+    "windows": "RH019_RESPONSIVE view=ranking width=1280 scroll=1280"
+  },
+  {
+    "marker": "RH019_RESPONSIVE",
+    "occurrence": 12,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH019_RESPONSIVE view=ranking width=1440 scroll=1440",
+    "windows": "RH019_RESPONSIVE view=ranking width=1440 scroll=1440"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=library width=360 violations=0 passes=22 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=library width=360 violations=0 passes=22 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=library width=1440 violations=0 passes=22 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=library width=1440 violations=0 passes=22 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=library-form width=360 violations=0 passes=11 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=library-form width=360 violations=0 passes=11 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=library-form width=1440 violations=0 passes=11 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=library-form width=1440 violations=0 passes=11 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=mentor width=360 violations=0 passes=20 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=mentor width=360 violations=0 passes=20 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=mentor width=1440 violations=0 passes=20 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=mentor width=1440 violations=0 passes=20 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=mentor-form width=360 violations=0 passes=11 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=mentor-form width=360 violations=0 passes=11 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=mentor-form width=1440 violations=0 passes=11 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=mentor-form width=1440 violations=0 passes=11 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=mentor-feedback width=360 violations=0 passes=15 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=mentor-feedback width=360 violations=0 passes=15 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_A11Y",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_A11Y view=mentor-feedback width=1440 violations=0 passes=15 incomplete=0 review=-",
+    "windows": "RH020_A11Y view=mentor-feedback width=1440 violations=0 passes=15 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH020_KEYBOARD",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_KEYBOARD view=library-form open=enter close=escape focus_restored=true",
+    "windows": "RH020_KEYBOARD view=library-form open=enter close=escape focus_restored=true"
+  },
+  {
+    "marker": "RH020_KEYBOARD",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_KEYBOARD view=mentor-form open=enter close=escape focus_restored=true",
+    "windows": "RH020_KEYBOARD view=mentor-form open=enter close=escape focus_restored=true"
+  },
+  {
+    "marker": "RH020_LIBRARY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_LIBRARY discovery=true paging=12,1 search=server duplicate=409 cross_project=201 missing=400 unsafe=blocked notes=plain",
+    "windows": "RH020_LIBRARY discovery=true paging=12,1 search=server duplicate=409 cross_project=201 missing=400 unsafe=blocked notes=plain"
+  },
+  {
+    "marker": "RH020_MENTOR",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR action=schedule status=201 id=9007199254741011 version=1 audit=1 utc=2090-11-01T10:30:00.000Z",
+    "windows": "RH020_MENTOR action=schedule status=201 id=9007199254741011 version=1 audit=1 utc=2090-11-01T10:30:00.000Z"
+  },
+  {
+    "marker": "RH020_MENTOR",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR action=schedule status=201 id=9007199254741012 version=1 audit=1 utc=2090-11-02T11:30:00.000Z",
+    "windows": "RH020_MENTOR action=schedule status=201 id=9007199254741012 version=1 audit=1 utc=2090-11-02T11:30:00.000Z"
+  },
+  {
+    "marker": "RH020_MENTOR",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR action=reschedule status=200,409,200 id=9007199254741011 version=1,2,3 audit_delta=2",
+    "windows": "RH020_MENTOR action=reschedule status=200,409,200 id=9007199254741011 version=1,2,3 audit_delta=2"
+  },
+  {
+    "marker": "RH020_MENTOR",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR action=complete status=200 id=9007199254741011 version=4 audit_delta=1",
+    "windows": "RH020_MENTOR action=complete status=200 id=9007199254741011 version=4 audit_delta=1"
+  },
+  {
+    "marker": "RH020_MENTOR",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR action=cancel status=200 id=9007199254741012 version=2 audit_delta=1",
+    "windows": "RH020_MENTOR action=cancel status=200 id=9007199254741012 version=2 audit_delta=1"
+  },
+  {
+    "marker": "RH020_MENTOR_PAGING",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR_PAGING assigned=12,1 upcoming=12,1 all_reset=0 own_only=true",
+    "windows": "RH020_MENTOR_PAGING assigned=12,1 upcoming=12,1 all_reset=0 own_only=true"
+  },
+  {
+    "marker": "RH020_MENTOR_PRIVACY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR_PRIVACY student=403 coordinator=403 admin=403 unassigned=403 unrelated=403 feedback_unauthorized=404 completed_only=true account_isolated=true plain_text=true",
+    "windows": "RH020_MENTOR_PRIVACY student=403 coordinator=403 admin=403 unassigned=403 unrelated=403 feedback_unauthorized=404 completed_only=true account_isolated=true plain_text=true"
+  },
+  {
+    "marker": "RH020_MENTOR_RECOVERY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR_RECOVERY confirmed=201 id=9007199254741013 refresh=503 reread=verified lost_upstream=201 lost_id=9007199254741014 writes=2 audit_each=1 uncertain=true",
+    "windows": "RH020_MENTOR_RECOVERY confirmed=201 id=9007199254741013 refresh=503 reread=verified lost_upstream=201 lost_id=9007199254741014 writes=2 audit_each=1 uncertain=true"
+  },
+  {
+    "marker": "RH020_MENTOR_SCOPE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR_SCOPE assignment_ended=true ui_write_requests=0 former_advisor_http=403",
+    "windows": "RH020_MENTOR_SCOPE assignment_ended=true ui_write_requests=0 former_advisor_http=403"
+  },
+  {
+    "marker": "RH020_MENTOR_WORKLOAD",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_MENTOR_WORKLOAD sequence=0,1,2,2,1,0 db_api_ui=true terminal=409",
+    "windows": "RH020_MENTOR_WORKLOAD sequence=0,1,2,2,1,0 db_api_ui=true terminal=409"
+  },
+  {
+    "marker": "RH020_RESOURCE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESOURCE action=create status=201 id=9007199254741012 version=1 audit=1 read_db=true",
+    "windows": "RH020_RESOURCE action=create status=201 id=9007199254741012 version=1 audit=1 read_db=true"
+  },
+  {
+    "marker": "RH020_RESOURCE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESOURCE action=create status=201 id=9007199254741013 version=1 audit=1 read_db=true",
+    "windows": "RH020_RESOURCE action=create status=201 id=9007199254741013 version=1 audit=1 read_db=true"
+  },
+  {
+    "marker": "RH020_RESOURCE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESOURCE action=create status=201 id=9007199254741014 version=1 audit=1 read_db=true",
+    "windows": "RH020_RESOURCE action=create status=201 id=9007199254741014 version=1 audit=1 read_db=true"
+  },
+  {
+    "marker": "RH020_RESOURCE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESOURCE action=create status=201 id=9007199254741015 version=1 audit=1 read_db=true",
+    "windows": "RH020_RESOURCE action=create status=201 id=9007199254741015 version=1 audit=1 read_db=true"
+  },
+  {
+    "marker": "RH020_RESOURCE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESOURCE action=create status=201 id=9007199254741017 version=1 audit=1 read_db=true",
+    "windows": "RH020_RESOURCE action=create status=201 id=9007199254741017 version=1 audit=1 read_db=true"
+  },
+  {
+    "marker": "RH020_RESOURCE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESOURCE action=edit status=200,409,200 id=9007199254741011 version=1,2,3 audit=2 review=true member=403 hidden=404 lost_leadership_no_write=true",
+    "windows": "RH020_RESOURCE action=edit status=200,409,200 id=9007199254741011 version=1,2,3 audit=2 review=true member=403 hidden=404 lost_leadership_no_write=true"
+  },
+  {
+    "marker": "RH020_RESOURCE_LOST",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESOURCE_LOST upstream=201 id=9007199254741018 version=1 requests=1 audit=1 attribution=uncertain",
+    "windows": "RH020_RESOURCE_LOST upstream=201 id=9007199254741018 version=1 requests=1 audit=1 attribution=uncertain"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library width=360 doc=360 region=328 client=328",
+    "windows": "RH020_RESPONSIVE view=library width=360 doc=360 region=328 client=328"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library width=390 doc=390 region=358 client=358",
+    "windows": "RH020_RESPONSIVE view=library width=390 doc=390 region=358 client=358"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library width=768 doc=768 region=720 client=720",
+    "windows": "RH020_RESPONSIVE view=library width=768 doc=768 region=720 client=720"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library width=1024 doc=1024 region=716 client=716",
+    "windows": "RH020_RESPONSIVE view=library width=1024 doc=1024 region=716 client=716"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library width=1280 doc=1280 region=972 client=972",
+    "windows": "RH020_RESPONSIVE view=library width=1280 doc=1280 region=972 client=972"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library width=1440 doc=1440 region=1132 client=1132",
+    "windows": "RH020_RESPONSIVE view=library width=1440 doc=1440 region=1132 client=1132"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library-form width=360 doc=360 region=320 client=320",
+    "windows": "RH020_RESPONSIVE view=library-form width=360 doc=360 region=320 client=320"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library-form width=390 doc=390 region=350 client=350",
+    "windows": "RH020_RESPONSIVE view=library-form width=390 doc=390 region=350 client=350"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library-form width=768 doc=768 region=618 client=618",
+    "windows": "RH020_RESPONSIVE view=library-form width=768 doc=768 region=618 client=618"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library-form width=1024 doc=1024 region=618 client=618",
+    "windows": "RH020_RESPONSIVE view=library-form width=1024 doc=1024 region=618 client=618"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 11,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library-form width=1280 doc=1280 region=618 client=618",
+    "windows": "RH020_RESPONSIVE view=library-form width=1280 doc=1280 region=618 client=618"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 12,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=library-form width=1440 doc=1440 region=618 client=618",
+    "windows": "RH020_RESPONSIVE view=library-form width=1440 doc=1440 region=618 client=618"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 13,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor width=360 doc=360 region=328 client=328",
+    "windows": "RH020_RESPONSIVE view=mentor width=360 doc=360 region=328 client=328"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 14,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor width=390 doc=390 region=358 client=358",
+    "windows": "RH020_RESPONSIVE view=mentor width=390 doc=390 region=358 client=358"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 15,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor width=768 doc=768 region=720 client=720",
+    "windows": "RH020_RESPONSIVE view=mentor width=768 doc=768 region=720 client=720"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 16,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor width=1024 doc=1024 region=716 client=716",
+    "windows": "RH020_RESPONSIVE view=mentor width=1024 doc=1024 region=716 client=716"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 17,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor width=1280 doc=1280 region=972 client=972",
+    "windows": "RH020_RESPONSIVE view=mentor width=1280 doc=1280 region=972 client=972"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 18,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor width=1440 doc=1440 region=1132 client=1132",
+    "windows": "RH020_RESPONSIVE view=mentor width=1440 doc=1440 region=1132 client=1132"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 19,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-form width=360 doc=360 region=322 client=322",
+    "windows": "RH020_RESPONSIVE view=mentor-form width=360 doc=360 region=322 client=322"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 20,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-form width=390 doc=390 region=352 client=352",
+    "windows": "RH020_RESPONSIVE view=mentor-form width=390 doc=390 region=352 client=352"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 21,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-form width=768 doc=768 region=540 client=540",
+    "windows": "RH020_RESPONSIVE view=mentor-form width=768 doc=768 region=540 client=540"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 22,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-form width=1024 doc=1024 region=540 client=540",
+    "windows": "RH020_RESPONSIVE view=mentor-form width=1024 doc=1024 region=540 client=540"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 23,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-form width=1280 doc=1280 region=540 client=540",
+    "windows": "RH020_RESPONSIVE view=mentor-form width=1280 doc=1280 region=540 client=540"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 24,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-form width=1440 doc=1440 region=540 client=540",
+    "windows": "RH020_RESPONSIVE view=mentor-form width=1440 doc=1440 region=540 client=540"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 25,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-feedback width=360 doc=360 region=328 client=328",
+    "windows": "RH020_RESPONSIVE view=mentor-feedback width=360 doc=360 region=328 client=328"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 26,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-feedback width=390 doc=390 region=358 client=358",
+    "windows": "RH020_RESPONSIVE view=mentor-feedback width=390 doc=390 region=358 client=358"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 27,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-feedback width=768 doc=768 region=720 client=720",
+    "windows": "RH020_RESPONSIVE view=mentor-feedback width=768 doc=768 region=720 client=720"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 28,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-feedback width=1024 doc=1024 region=716 client=716",
+    "windows": "RH020_RESPONSIVE view=mentor-feedback width=1024 doc=1024 region=716 client=716"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 29,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-feedback width=1280 doc=1280 region=972 client=972",
+    "windows": "RH020_RESPONSIVE view=mentor-feedback width=1280 doc=1280 region=972 client=972"
+  },
+  {
+    "marker": "RH020_RESPONSIVE",
+    "occurrence": 30,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH020_RESPONSIVE view=mentor-feedback width=1440 doc=1440 region=1132 client=1132",
+    "windows": "RH020_RESPONSIVE view=mentor-feedback width=1440 doc=1440 region=1132 client=1132"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=overview width=360 violations=0 passes=6 incomplete=1 review=color-contrast",
+    "windows": "RH021_A11Y view=overview width=360 violations=0 passes=6 incomplete=1 review=color-contrast"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=overview width=1440 violations=0 passes=6 incomplete=1 review=color-contrast",
+    "windows": "RH021_A11Y view=overview width=1440 violations=0 passes=6 incomplete=1 review=color-contrast"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=collection width=360 violations=0 passes=18 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=collection width=360 violations=0 passes=18 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=collection width=1440 violations=0 passes=18 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=collection width=1440 violations=0 passes=18 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=mentors width=360 violations=0 passes=13 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=mentors width=360 violations=0 passes=13 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=mentors width=1440 violations=0 passes=13 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=mentors width=1440 violations=0 passes=13 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=detail width=360 violations=0 passes=3 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=detail width=360 violations=0 passes=3 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=detail width=1440 violations=0 passes=3 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=detail width=1440 violations=0 passes=3 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=team width=360 violations=0 passes=13 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=team width=360 violations=0 passes=13 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_A11Y",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_A11Y view=team width=1440 violations=0 passes=13 incomplete=0 review=-",
+    "windows": "RH021_A11Y view=team width=1440 violations=0 passes=13 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH021_CANONICAL",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_CANONICAL projects=17 done=3 eligible=13 weighted=23.08 unweighted=6.37 accepted=1 applications=1 fan_progress=25.00 score=85.00 pending=2000000000079.98 remaining=42.25",
+    "windows": "RH021_CANONICAL projects=17 done=3 eligible=13 weighted=23.08 unweighted=6.37 accepted=1 applications=1 fan_progress=25.00 score=85.00 pending=2000000000079.98 remaining=42.25"
+  },
+  {
+    "marker": "RH021_EXPENSE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_EXPENSE status=200 approved=57.75,77.75 pending=20.00,0.00 remaining=42.25,22.25 utilization=57.75,77.75 audit_delta=1 usd_unchanged=true spa=true",
+    "windows": "RH021_EXPENSE status=200 approved=57.75,77.75 pending=20.00,0.00 remaining=42.25,22.25 utilization=57.75,77.75 audit_delta=1 usd_unchanged=true spa=true"
+  },
+  {
+    "marker": "RH021_RECOVERY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RECOVERY injected=503 stale=true reread=200 keyboard=refresh,project responsive=30 axe=10",
+    "windows": "RH021_RECOVERY injected=503 stale=true reread=200 keyboard=refresh,project responsive=30 axe=10"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=overview width=360 doc=360 region=326 client=326",
+    "windows": "RH021_RESPONSIVE view=overview width=360 doc=360 region=326 client=326"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=overview width=390 doc=390 region=356 client=356",
+    "windows": "RH021_RESPONSIVE view=overview width=390 doc=390 region=356 client=356"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=overview width=768 doc=768 region=718 client=718",
+    "windows": "RH021_RESPONSIVE view=overview width=768 doc=768 region=718 client=718"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=overview width=1024 doc=1024 region=714 client=714",
+    "windows": "RH021_RESPONSIVE view=overview width=1024 doc=1024 region=714 client=714"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=overview width=1280 doc=1280 region=970 client=970",
+    "windows": "RH021_RESPONSIVE view=overview width=1280 doc=1280 region=970 client=970"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=overview width=1440 doc=1440 region=1130 client=1130",
+    "windows": "RH021_RESPONSIVE view=overview width=1440 doc=1440 region=1130 client=1130"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=collection width=360 doc=360 region=326 client=326",
+    "windows": "RH021_RESPONSIVE view=collection width=360 doc=360 region=326 client=326"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=collection width=390 doc=390 region=356 client=356",
+    "windows": "RH021_RESPONSIVE view=collection width=390 doc=390 region=356 client=356"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=collection width=768 doc=768 region=718 client=718",
+    "windows": "RH021_RESPONSIVE view=collection width=768 doc=768 region=718 client=718"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=collection width=1024 doc=1024 region=714 client=714",
+    "windows": "RH021_RESPONSIVE view=collection width=1024 doc=1024 region=714 client=714"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 11,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=collection width=1280 doc=1280 region=970 client=970",
+    "windows": "RH021_RESPONSIVE view=collection width=1280 doc=1280 region=970 client=970"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 12,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=collection width=1440 doc=1440 region=1130 client=1130",
+    "windows": "RH021_RESPONSIVE view=collection width=1440 doc=1440 region=1130 client=1130"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 13,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=mentors width=360 doc=360 region=326 client=326",
+    "windows": "RH021_RESPONSIVE view=mentors width=360 doc=360 region=326 client=326"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 14,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=mentors width=390 doc=390 region=356 client=356",
+    "windows": "RH021_RESPONSIVE view=mentors width=390 doc=390 region=356 client=356"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 15,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=mentors width=768 doc=768 region=718 client=718",
+    "windows": "RH021_RESPONSIVE view=mentors width=768 doc=768 region=718 client=718"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 16,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=mentors width=1024 doc=1024 region=714 client=714",
+    "windows": "RH021_RESPONSIVE view=mentors width=1024 doc=1024 region=714 client=714"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 17,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=mentors width=1280 doc=1280 region=970 client=970",
+    "windows": "RH021_RESPONSIVE view=mentors width=1280 doc=1280 region=970 client=970"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 18,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=mentors width=1440 doc=1440 region=1130 client=1130",
+    "windows": "RH021_RESPONSIVE view=mentors width=1440 doc=1440 region=1130 client=1130"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 19,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=detail width=360 doc=360 region=326 client=326",
+    "windows": "RH021_RESPONSIVE view=detail width=360 doc=360 region=326 client=326"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 20,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=detail width=390 doc=390 region=356 client=356",
+    "windows": "RH021_RESPONSIVE view=detail width=390 doc=390 region=356 client=356"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 21,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=detail width=768 doc=768 region=718 client=718",
+    "windows": "RH021_RESPONSIVE view=detail width=768 doc=768 region=718 client=718"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 22,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=detail width=1024 doc=1024 region=714 client=714",
+    "windows": "RH021_RESPONSIVE view=detail width=1024 doc=1024 region=714 client=714"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 23,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=detail width=1280 doc=1280 region=970 client=970",
+    "windows": "RH021_RESPONSIVE view=detail width=1280 doc=1280 region=970 client=970"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 24,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=detail width=1440 doc=1440 region=1130 client=1130",
+    "windows": "RH021_RESPONSIVE view=detail width=1440 doc=1440 region=1130 client=1130"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 25,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=team width=360 doc=360 region=326 client=326",
+    "windows": "RH021_RESPONSIVE view=team width=360 doc=360 region=326 client=326"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 26,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=team width=390 doc=390 region=356 client=356",
+    "windows": "RH021_RESPONSIVE view=team width=390 doc=390 region=356 client=356"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 27,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=team width=768 doc=768 region=718 client=718",
+    "windows": "RH021_RESPONSIVE view=team width=768 doc=768 region=718 client=718"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 28,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=team width=1024 doc=1024 region=714 client=714",
+    "windows": "RH021_RESPONSIVE view=team width=1024 doc=1024 region=714 client=714"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 29,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=team width=1280 doc=1280 region=970 client=970",
+    "windows": "RH021_RESPONSIVE view=team width=1280 doc=1280 region=970 client=970"
+  },
+  {
+    "marker": "RH021_RESPONSIVE",
+    "occurrence": 30,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_RESPONSIVE view=team width=1440 doc=1440 region=1130 client=1130",
+    "windows": "RH021_RESPONSIVE view=team width=1440 doc=1440 region=1130 client=1130"
+  },
+  {
+    "marker": "RH021_SCOPE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_SCOPE member_progress=true hidden_finance=true coordinator=true advisor=true admin=404 outsider=404 revoked=404 direct_collection_reads=0",
+    "windows": "RH021_SCOPE member_progress=true hidden_finance=true coordinator=true advisor=true admin=404 outsider=404 revoked=404 direct_collection_reads=0"
+  },
+  {
+    "marker": "RH021_TASK",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_TASK status=200 before=25.00 after=50.00 audit_delta=1 workload_delta=1 weighted=30.77 done=4 eligible=13 spa=true",
+    "windows": "RH021_TASK status=200 before=25.00 after=50.00 audit_delta=1 workload_delta=1 weighted=30.77 done=4 eligible=13 spa=true"
+  },
+  {
+    "marker": "RH021_ZERO",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH021_ZERO eligible=0 weighted=null applications=1 accepted=0 acceptance=0.00 published=0.00 project_progress=0.00",
+    "windows": "RH021_ZERO eligible=0 weighted=null applications=1 accepted=0 acceptance=0.00 published=0.00 project_progress=0.00"
+  },
+  {
+    "marker": "RH022_A11Y",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_A11Y view=overview width=360 violations=0 passes=10 incomplete=0 review=-",
+    "windows": "RH022_A11Y view=overview width=360 violations=0 passes=10 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH022_A11Y",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_A11Y view=overview width=1440 violations=0 passes=10 incomplete=0 review=-",
+    "windows": "RH022_A11Y view=overview width=1440 violations=0 passes=10 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH022_A11Y",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_A11Y view=schema width=360 violations=0 passes=18 incomplete=0 review=-",
+    "windows": "RH022_A11Y view=schema width=360 violations=0 passes=18 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH022_A11Y",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_A11Y view=schema width=1440 violations=0 passes=18 incomplete=0 review=-",
+    "windows": "RH022_A11Y view=schema width=1440 violations=0 passes=18 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH022_A11Y",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_A11Y view=performance width=360 violations=0 passes=15 incomplete=0 review=-",
+    "windows": "RH022_A11Y view=performance width=360 violations=0 passes=15 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH022_A11Y",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_A11Y view=performance width=1440 violations=0 passes=15 incomplete=0 review=-",
+    "windows": "RH022_A11Y view=performance width=1440 violations=0 passes=15 incomplete=0 review=-"
+  },
+  {
+    "marker": "RH022_BENCH",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_BENCH cloud_baseline=0.177 cloud_case=0.183 windows_baseline=0.117 negative=true equivalent=true clean=true unknown=404",
+    "windows": "RH022_BENCH cloud_baseline=0.177 cloud_case=0.183 windows_baseline=0.117 negative=true equivalent=true clean=true unknown=404"
+  },
+  {
+    "marker": "RH022_CATALOG",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_CATALOG tables=20 fk=30 indexes=33 force_rls=20 sql_http_ui=true",
+    "windows": "RH022_CATALOG tables=20 fk=30 indexes=33 force_rls=20 sql_http_ui=true"
+  },
+  {
+    "marker": "RH022_RECOVERY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RECOVERY injected=503 reread=200 keyboard=true",
+    "windows": "RH022_RECOVERY injected=503 reread=200 keyboard=true"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=overview width=360 doc=360 region=328 client=328",
+    "windows": "RH022_RESPONSIVE view=overview width=360 doc=360 region=328 client=328"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 2,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=overview width=390 doc=390 region=358 client=358",
+    "windows": "RH022_RESPONSIVE view=overview width=390 doc=390 region=358 client=358"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 3,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=overview width=768 doc=768 region=720 client=720",
+    "windows": "RH022_RESPONSIVE view=overview width=768 doc=768 region=720 client=720"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 4,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=overview width=1024 doc=1024 region=716 client=716",
+    "windows": "RH022_RESPONSIVE view=overview width=1024 doc=1024 region=716 client=716"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 5,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=overview width=1280 doc=1280 region=972 client=972",
+    "windows": "RH022_RESPONSIVE view=overview width=1280 doc=1280 region=972 client=972"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 6,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=overview width=1440 doc=1440 region=1132 client=1132",
+    "windows": "RH022_RESPONSIVE view=overview width=1440 doc=1440 region=1132 client=1132"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 7,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=schema width=360 doc=360 region=328 client=328",
+    "windows": "RH022_RESPONSIVE view=schema width=360 doc=360 region=328 client=328"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 8,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=schema width=390 doc=390 region=358 client=358",
+    "windows": "RH022_RESPONSIVE view=schema width=390 doc=390 region=358 client=358"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 9,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=schema width=768 doc=768 region=720 client=720",
+    "windows": "RH022_RESPONSIVE view=schema width=768 doc=768 region=720 client=720"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 10,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=schema width=1024 doc=1024 region=716 client=716",
+    "windows": "RH022_RESPONSIVE view=schema width=1024 doc=1024 region=716 client=716"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 11,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=schema width=1280 doc=1280 region=972 client=972",
+    "windows": "RH022_RESPONSIVE view=schema width=1280 doc=1280 region=972 client=972"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 12,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=schema width=1440 doc=1440 region=1132 client=1132",
+    "windows": "RH022_RESPONSIVE view=schema width=1440 doc=1440 region=1132 client=1132"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 13,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=performance width=360 doc=360 region=328 client=328",
+    "windows": "RH022_RESPONSIVE view=performance width=360 doc=360 region=328 client=328"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 14,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=performance width=390 doc=390 region=358 client=358",
+    "windows": "RH022_RESPONSIVE view=performance width=390 doc=390 region=358 client=358"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 15,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=performance width=768 doc=768 region=720 client=720",
+    "windows": "RH022_RESPONSIVE view=performance width=768 doc=768 region=720 client=720"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 16,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=performance width=1024 doc=1024 region=716 client=716",
+    "windows": "RH022_RESPONSIVE view=performance width=1024 doc=1024 region=716 client=716"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 17,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=performance width=1280 doc=1280 region=972 client=972",
+    "windows": "RH022_RESPONSIVE view=performance width=1280 doc=1280 region=972 client=972"
+  },
+  {
+    "marker": "RH022_RESPONSIVE",
+    "occurrence": 18,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_RESPONSIVE view=performance width=1440 doc=1440 region=1132 client=1132",
+    "windows": "RH022_RESPONSIVE view=performance width=1440 doc=1440 region=1132 client=1132"
+  },
+  {
+    "marker": "RH022_SECURITY",
+    "occurrence": 1,
+    "category": "IDENTICAL",
+    "reason": null,
+    "cloud": "RH022_SECURITY member=403 anonymous=401 direct_url=denied cache_isolated=true",
+    "windows": "RH022_SECURITY member=403 anonymous=401 direct_url=denied cache_isolated=true"
+  }
+]
