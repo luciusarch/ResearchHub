@@ -1,0 +1,490 @@
+[
+  {
+    "schema_name": "public",
+    "table_name": "application_evaluations",
+    "name": "fk_application_evaluations_application_id_applications",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "application_id"
+    ],
+    "target_schema": "public",
+    "target_table": "applications",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "application_evaluations",
+    "name": "fk_application_evaluations_evaluator_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "evaluator_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "applications",
+    "name": "fk_applications_project_id_opportunity_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id",
+      "opportunity_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id",
+      "opportunity_id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "applications",
+    "name": "fk_applications_submitted_by_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "submitted_by"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "audit_logs",
+    "name": "fk_audit_logs_actor_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "actor_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "budgets",
+    "name": "fk_budgets_project_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "expenses",
+    "name": "fk_expenses_budget_id_budgets",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "budget_id"
+    ],
+    "target_schema": "public",
+    "target_table": "budgets",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "expenses",
+    "name": "fk_expenses_decided_by_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "decided_by"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "expenses",
+    "name": "fk_expenses_requester_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "requester_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "mentor_sessions",
+    "name": "fk_mentor_sessions_project_id_advisor_id_project_advisors",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id",
+      "advisor_id"
+    ],
+    "target_schema": "public",
+    "target_table": "project_advisors",
+    "target_columns": [
+      "project_id",
+      "advisor_id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "milestones",
+    "name": "fk_milestones_project_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "opportunities",
+    "name": "fk_opportunities_coordinator_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "coordinator_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "project_advisors",
+    "name": "fk_project_advisors_advisor_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "advisor_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "project_advisors",
+    "name": "fk_project_advisors_project_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "project_members",
+    "name": "fk_project_members_project_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "project_members",
+    "name": "fk_project_members_user_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "user_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "project_skills",
+    "name": "fk_project_skills_project_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "project_skills",
+    "name": "fk_project_skills_skill_id_skills",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "skill_id"
+    ],
+    "target_schema": "public",
+    "target_table": "skills",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "projects",
+    "name": "fk_projects_created_by_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "created_by"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "projects",
+    "name": "fk_projects_opportunity_id_opportunities",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "opportunity_id"
+    ],
+    "target_schema": "public",
+    "target_table": "opportunities",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "recommendation_profiles",
+    "name": "fk_recommendation_profiles_user_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "user_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "research_resources",
+    "name": "fk_research_resources_created_by_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "created_by"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "research_resources",
+    "name": "fk_research_resources_project_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "tasks",
+    "name": "fk_tasks_project_id_assignee_id_project_members",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id",
+      "assignee_id"
+    ],
+    "target_schema": "public",
+    "target_table": "project_members",
+    "target_columns": [
+      "project_id",
+      "user_id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "tasks",
+    "name": "fk_tasks_project_id_milestone_id_milestones",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id",
+      "milestone_id"
+    ],
+    "target_schema": "public",
+    "target_table": "milestones",
+    "target_columns": [
+      "project_id",
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "tasks",
+    "name": "fk_tasks_project_id_projects",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "project_id"
+    ],
+    "target_schema": "public",
+    "target_table": "projects",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "user_roles",
+    "name": "fk_user_roles_role_id_roles",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "role_id"
+    ],
+    "target_schema": "public",
+    "target_table": "roles",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "user_roles",
+    "name": "fk_user_roles_user_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "user_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "user_skills",
+    "name": "fk_user_skills_skill_id_skills",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "skill_id"
+    ],
+    "target_schema": "public",
+    "target_table": "skills",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  },
+  {
+    "schema_name": "public",
+    "table_name": "user_skills",
+    "name": "fk_user_skills_user_id_users",
+    "kind": "FOREIGN KEY",
+    "columns": [
+      "user_id"
+    ],
+    "target_schema": "public",
+    "target_table": "users",
+    "target_columns": [
+      "id"
+    ],
+    "deferrable": false,
+    "initially_deferred": false
+  }
+]

@@ -1,0 +1,70 @@
+
+> researchhub-web@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile.json=[LOCAL_EVIDENCE]/vitest-accepted.json
+
+
+ RUN  v3.2.7 frontend
+
+ ✓ src/features/workspace/workspace.test.tsx (25 tests) 4422ms
+   ✓ passes title and status through the API and resets its returned offset on search  320ms
+   ✓ validates exact member IDs and reconciles the returned member through project-scoped pages  391ms
+   ✓ one exact native task write with outcome 409 is followed by canonical read-back  515ms
+   ✓ one exact native task write with outcome lost is followed by canonical read-back  378ms
+   ✓ one exact native task write with outcome 200 is followed by canonical read-back  368ms
+   ✓ logout discards a delayed task write result and removes private query data  517ms
+ ✓ src/features/mentor/mentor.test.tsx (25 tests) 5290ms
+   ✓ advisor discovery and own session pagination use only server offsets and supported windows  810ms
+   ✓ plan saves through the assigned planning project and rereads all three collections  540ms
+   ✓ reschedule sends the observed bigint version once even with duplicate submissions  334ms
+   ✓ sends exact 'complete' payload and reconciles terminal records from all sessions  330ms
+   ✓ sends exact 'complete' payload and reconciles terminal records from all sessions  432ms
+   ✓ finds assignments on later pages before enabling session controls  327ms
+   ✓ drops a pending mutation result after logout and account change  358ms
+ ✓ src/app/App.test.tsx (10 tests) 6329ms
+   ✓ protects Mentor Center feedback and restores its project route after sign-in  1004ms
+   ✓ restores the library deep route and opens the selector through mobile navigation  1251ms
+   ✓ protects deep links and restores an allowed route with verified identity  949ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  1579ms
+   ✓ saves exact nullable preferences, then reads back explicit grant, withdrawal and regrant  447ms
+   ✓ selects only authorized projects and displays returned scores and project context  828ms
+ ✓ src/features/library/library.test.tsx (21 tests) 4082ms
+   ✓ discovers authorized projects, uses the server offset and supports browser back  407ms
+   ✓ uses server title and DOI search, pages by next_offset and summarizes the current page  316ms
+   ✓ invalidating a cached permission disables an open form until it refreshes  346ms
+   ✓ keeps a successful acknowledgement when refresh fails, and retries only the read  417ms
+   ✓ reports a resource outside the filter and provides a way to clear the search  396ms
+ ✓ src/features/analytics/analytics.test.tsx (9 tests) 5027ms
+   ✓ protected overview displays server rates, report coverage, exact currencies and hidden reports  1343ms
+   ✓ collection uses the server offset and resets it when filters change  895ms
+   ✓ direct protected project loads scoped reports and paginates canonical members  423ms
+   ✓ scoped mentor rows and accessible current-page progress use exact identifiers  468ms
+   ✓ existing mutation invalidations refresh both analytics collections  516ms
+   ✓ logout drops cached reports and a late summary cannot populate the next session  393ms
+   ✓ loading a second project keeps the first project reports out of the new view  507ms
+ ✓ src/features/budgets/budget.test.tsx (19 tests) 3306ms
+   ✓ uses authorized project selection with bounded title filters and exact deep links  513ms
+   ✓ requires explicit confirmation, restores keyboard focus and dispatches one empty-body POST with committed read-back  554ms
+ ✓ src/features/observatory/observatory.test.tsx (2 tests) 2067ms
+   ✓ student sign-in drops a restricted return path and issues no metadata request  1396ms
+   ✓ a successful metadata reread replaces the error state for an admin  670ms
+ ✓ src/pages/SystemStatus.test.tsx (4 tests) 399ms
+ ✓ src/features/dashboard/DashboardPage.test.tsx (12 tests) 2993ms
+   ✓ shows authorized exact table values and switches currencies without summing  635ms
+   ✓ drops private summary and labels after denial and does not restore them on a failed retry  374ms
+   ✓ replaces a denied project title with its safe non-link label  326ms
+   ✓ current-session HTTP 401 removes dashboard content  374ms
+   ✓ StrictMode consumes one request per visible summary, preview and authorized title  334ms
+ ✓ src/features/opportunities/workflow.test.tsx (11 tests) 1903ms
+   ✓ searches title and organizer plus an exact category, uses the returned offset and resets on filter submission  460ms
+ ✓ src/auth/session.test.ts (9 tests) 151ms
+ ✓ src/components/ui/controls.test.tsx (3 tests) 505ms
+ ✓ src/api/client.test.ts (19 tests) 281ms
+ ✓ src/api/health.test.ts (2 tests) 18ms
+ ✓ src/utils/format.test.ts (2 tests) 6ms
+
+ Test Files  15 passed (15)
+      Tests  173 passed (173)
+   Start at  20:27:46
+   Duration  22.62s (transform 2.97s, setup 2.60s, collect 8.37s, tests 36.78s, environment 10.48s, prepare 2.19s)
+
+JSON report written to [LOCAL_EVIDENCE]/vitest-accepted.json

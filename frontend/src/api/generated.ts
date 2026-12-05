@@ -1,4 +1,4 @@
-// Generated from docs/evidence/RH-021/openapi.json. Run npm run contract:generate.
+// Generated from docs/evidence/RH-022/openapi.json. Run npm run contract:generate.
 
 export type ApiSchemas = {
   AccessTokenResponse: { access_token: string; expires_in: number; token_type?: "bearer" }
@@ -11,8 +11,24 @@ export type ApiSchemas = {
   AppliedStatus: { applied_status: "todo" | "in_progress" | "review" | "done" | "cancelled" | "archived" }
   AssignedMentorProject: { project_id: string; status: "planning" | "active" | "completed" | "archived"; title: string }
   AuditEvent: { action: "project_created" | "application_submitted" | "member_added" | "task_status_changed" | "expense_approved"; actor_id: string; entity_id: string; entity_type: "project" | "application" | "task" | "expense"; id: string; occurred_at: string }
+  BenchCase: { baseline_ms: number; configuration: "baseline" | "optimized" | "application" | "audit_brin" | "audit_btree" | "expense" | "kanban" | "member" | "membership" | "mentor" | "opportunity" | "page" | "skill"; description: string; distribution: "balanced" | "skewed"; environment: "cloud" | "windows"; equivalent: boolean; indexes: Array<ApiSchemas["BenchIndex"]>; iqr_ms: number; max_ms: number; median_ms: number; min_ms: number; planning_ms: number; reduction_percent: number | null; scale: "small" | "medium" | "large"; scenario_key: string; shared_hit: number | null; shared_read: number | null; speedup: number | null; workload: "Q01" | "Q01K" | "Q01R" | "Q02" | "Q03" | "Q04" | "Q04R" | "Q05" | "Q06" | "Q07" | "Q08" | "Q09" | "Q10" | "Q11" }
+  BenchEnvironment: { candidates: number; datasets: number; environment: "cloud" | "windows"; postgres: string; read_blocks: number; repetitions: number; retained: number; source_sha256: string; warmups: number; workloads: number; write_blocks: number }
+  BenchIndex: { build_ms: number; bytes: number; name: string; relation: string }
+  BenchPage: { experiment: ApiSchemas["BenchEnvironment"]; items: Array<ApiSchemas["BenchCase"]>; next_offset: number | null; source?: "archived_benchmark" }
+  BenchPlan: { case: ApiSchemas["BenchCase"]; root: ApiSchemas["PlanNode"]; source?: "archived_benchmark" }
   Budget: { allocated_amount: string; approved_amount: string; currency: string; pending_amount: string; project_id: string; remaining_amount: string; utilization_pct: string }
   Candidate: { display_name: string; explanation: ApiSchemas["Explanation"]; total_score: string; user_id: string }
+  CatalogColumn: { data_type: string; foreign_key: boolean; name: string; nullable: boolean; primary_key: boolean; unique_single: boolean }
+  CatalogConstraint: { columns: Array<string>; deferrable: boolean; initially_deferred: boolean; kind: "PRIMARY KEY" | "FOREIGN KEY" | "UNIQUE" | "NOT NULL" | "CHECK" | "CONSTRAINT TRIGGER"; name: string; schema_name?: "public"; table_name: string; target_columns: Array<string>; target_schema: "public" | null; target_table: string | null }
+  CatalogIndex: { bytes: number | null; columns: Array<string | null>; method: string; name: string; partial: boolean; primary: boolean; ready: boolean; rh011_retained: boolean; schema_name?: "public"; table_name: string; unique: boolean; valid: boolean }
+  CatalogObject: { criterion: string; description: string; kind: "procedure" | "view" | "function"; module: string; name: string; parameters: Array<ApiSchemas["CatalogParameter"]>; return_type: string | null; schema_name?: "public"; security_definer: boolean | null }
+  CatalogOverview: { at_head: boolean; checks: number; constraint_triggers: number; expected_head: string; force_rls_tables: number; foreign_keys: number; functions: number; indexes: number; not_null: number; partial_unique_indexes: number; postgres: string; primary_keys: number; procedures: number; revision: string; rls_tables: number; source?: "live_catalog"; tables: number; unique_constraints: number; views: number }
+  CatalogParameter: { data_type: string; mode: string }
+  CatalogPolicy: { command: "SELECT" | "INSERT" | "UPDATE" | "DELETE" | "ALL"; name: string; table_name: string }
+  CatalogRole: { bypass_rls: boolean; login: boolean; name: string }
+  CatalogSecurity: { policies: Array<ApiSchemas["CatalogPolicy"]>; roles: Array<ApiSchemas["CatalogRole"]> }
+  CatalogSnapshot: { constraints: Array<ApiSchemas["CatalogConstraint"]>; indexes: Array<ApiSchemas["CatalogIndex"]>; objects: Array<ApiSchemas["CatalogObject"]>; overview: ApiSchemas["CatalogOverview"]; security: ApiSchemas["CatalogSecurity"]; tables: Array<ApiSchemas["CatalogTable"]> }
+  CatalogTable: { columns: Array<ApiSchemas["CatalogColumn"]>; description: string; force_rls: boolean; name: string; rls: boolean; schema_name?: "public" }
   CompletedMentorFeedback: { feedback: string | null; scheduled_at: string; session_id: string }
   Consent: { version: number }
   ConsentResult: { changed: boolean; profile: ApiSchemas["Profile"] }
@@ -62,6 +78,7 @@ export type ApiSchemas = {
   Page_StudentSkill_: { has_more: boolean; items: Array<ApiSchemas["StudentSkill"]>; next_cursor?: string | null; next_offset?: number | null }
   Page_Task_: { has_more: boolean; items: Array<ApiSchemas["Task"]>; next_cursor?: string | null; next_offset?: number | null }
   Page_Workload_: { has_more: boolean; items: Array<ApiSchemas["Workload"]>; next_cursor?: string | null; next_offset?: number | null }
+  PlanNode: { actual_rows?: number | null; children: Array<ApiSchemas["PlanNode"]>; heap_fetches?: number | null; index?: string | null; loops?: number | null; node_type: string; plan_rows?: number | null; relation?: string | null; shared_hit?: number | null; shared_read?: number | null; startup_cost?: number | null; temp_read?: number | null; temp_written?: number | null; total_cost?: number | null }
   Preferences: { availability_hours: string | null; experience_count: number | null; interest_category: string | null }
   Profile: { availability_hours: string | null; consent_granted_at: string | null; consent_version: number | null; consent_withdrawn_at: string | null; current_consent_version: number; experience_count: number | null; interest_category: string | null; participating: boolean }
   Progress: { done_count: number; eligible_count: number; progress_pct: string; project_id: string }
@@ -102,6 +119,9 @@ export type ApiOperations = {
   list_managed_mentor_sessions: { input: { query?: { limit?: number; offset?: number; window?: "all" | "upcoming" } }; result: ApiSchemas["Page_ManagedMentorSession_"] }
   list_mentor_sessions: { input: { query?: { limit?: number; offset?: number; window?: "all" | "upcoming" } }; result: ApiSchemas["Page_MentorSession_"] }
   list_mentor_workload: { input: { query?: { limit?: number; offset?: number } }; result: ApiSchemas["Page_MentorWorkload_"] }
+  list_observatory_benchmarks: { input: { query?: { limit?: number; offset?: number; environment?: "cloud" | "windows"; scale?: "small" | "medium" | "large" | null; distribution?: "balanced" | "skewed" | null; workload?: "Q01" | "Q01K" | "Q01R" | "Q02" | "Q03" | "Q04" | "Q04R" | "Q05" | "Q06" | "Q07" | "Q08" | "Q09" | "Q10" | "Q11" | null; configuration?: "baseline" | "optimized" | "application" | "audit_brin" | "audit_btree" | "expense" | "kanban" | "member" | "membership" | "mentor" | "opportunity" | "page" | "skill" | null } }; result: ApiSchemas["BenchPage"] }
+  get_observatory_catalog: { input: Record<string, never>; result: ApiSchemas["CatalogSnapshot"] }
+  get_observatory_plan: { input: { path: { scenario_id: string } }; result: ApiSchemas["BenchPlan"] }
   list_opportunities: { input: { query?: { limit?: number; offset?: number; q?: string | null; category?: string | null; scope?: "published" | "owned" } }; result: ApiSchemas["Page_Opportunity_"] }
   get_opportunity: { input: { path: { opportunity_id: string }; query?: { scope?: "published" | "owned" } }; result: ApiSchemas["Opportunity"] }
   list_projects: { input: { query?: { limit?: number; offset?: number; q?: string | null; status?: "planning" | "active" | "completed" | "archived" | null } }; result: ApiSchemas["Page_Project_"] }
@@ -155,6 +175,9 @@ export const operations = {
   list_managed_mentor_sessions: ["GET","/api/v1/mentor/managed-sessions",200,["ref","Page_ManagedMentorSession_"]],
   list_mentor_sessions: ["GET","/api/v1/mentor/sessions",200,["ref","Page_MentorSession_"]],
   list_mentor_workload: ["GET","/api/v1/mentor/workload",200,["ref","Page_MentorWorkload_"]],
+  list_observatory_benchmarks: ["GET","/api/v1/observatory/benchmarks",200,["ref","BenchPage"]],
+  get_observatory_catalog: ["GET","/api/v1/observatory/catalog",200,["ref","CatalogSnapshot"]],
+  get_observatory_plan: ["GET","/api/v1/observatory/plans/{scenario_id}",200,["ref","BenchPlan"]],
   list_opportunities: ["GET","/api/v1/opportunities",200,["ref","Page_Opportunity_"]],
   get_opportunity: ["GET","/api/v1/opportunities/{opportunity_id}",200,["ref","Opportunity"]],
   list_projects: ["GET","/api/v1/projects",200,["ref","Page_Project_"]],
@@ -204,8 +227,24 @@ export const schemas = {
   AppliedStatus: ["object",[["applied_status",true,["enum",["todo","in_progress","review","done","cancelled","archived"]]]]],
   AssignedMentorProject: ["object",[["project_id",true,["string"]],["status",true,["enum",["planning","active","completed","archived"]]],["title",true,["string"]]]],
   AuditEvent: ["object",[["action",true,["enum",["project_created","application_submitted","member_added","task_status_changed","expense_approved"]]],["actor_id",true,["string"]],["entity_id",true,["string"]],["entity_type",true,["enum",["project","application","task","expense"]]],["id",true,["string"]],["occurred_at",true,["string"]]]],
+  BenchCase: ["object",[["baseline_ms",true,["number"]],["configuration",true,["enum",["baseline","optimized","application","audit_brin","audit_btree","expense","kanban","member","membership","mentor","opportunity","page","skill"]]],["description",true,["string"]],["distribution",true,["enum",["balanced","skewed"]]],["environment",true,["enum",["cloud","windows"]]],["equivalent",true,["boolean"]],["indexes",true,["array",["ref","BenchIndex"]]],["iqr_ms",true,["number"]],["max_ms",true,["number"]],["median_ms",true,["number"]],["min_ms",true,["number"]],["planning_ms",true,["number"]],["reduction_percent",true,["union",[["number"],["null"]]]],["scale",true,["enum",["small","medium","large"]]],["scenario_key",true,["string"]],["shared_hit",true,["union",[["number"],["null"]]]],["shared_read",true,["union",[["number"],["null"]]]],["speedup",true,["union",[["number"],["null"]]]],["workload",true,["enum",["Q01","Q01K","Q01R","Q02","Q03","Q04","Q04R","Q05","Q06","Q07","Q08","Q09","Q10","Q11"]]]]],
+  BenchEnvironment: ["object",[["candidates",true,["integer"]],["datasets",true,["integer"]],["environment",true,["enum",["cloud","windows"]]],["postgres",true,["string"]],["read_blocks",true,["integer"]],["repetitions",true,["integer"]],["retained",true,["integer"]],["source_sha256",true,["string"]],["warmups",true,["integer"]],["workloads",true,["integer"]],["write_blocks",true,["integer"]]]],
+  BenchIndex: ["object",[["build_ms",true,["number"]],["bytes",true,["integer"]],["name",true,["string"]],["relation",true,["string"]]]],
+  BenchPage: ["object",[["experiment",true,["ref","BenchEnvironment"]],["items",true,["array",["ref","BenchCase"]]],["next_offset",true,["union",[["integer"],["null"]]]],["source",false,["enum",["archived_benchmark"]]]]],
+  BenchPlan: ["object",[["case",true,["ref","BenchCase"]],["root",true,["ref","PlanNode"]],["source",false,["enum",["archived_benchmark"]]]]],
   Budget: ["object",[["allocated_amount",true,["string"]],["approved_amount",true,["string"]],["currency",true,["string"]],["pending_amount",true,["string"]],["project_id",true,["string"]],["remaining_amount",true,["string"]],["utilization_pct",true,["string"]]]],
   Candidate: ["object",[["display_name",true,["string"]],["explanation",true,["ref","Explanation"]],["total_score",true,["string"]],["user_id",true,["string"]]]],
+  CatalogColumn: ["object",[["data_type",true,["string"]],["foreign_key",true,["boolean"]],["name",true,["string"]],["nullable",true,["boolean"]],["primary_key",true,["boolean"]],["unique_single",true,["boolean"]]]],
+  CatalogConstraint: ["object",[["columns",true,["array",["string"]]],["deferrable",true,["boolean"]],["initially_deferred",true,["boolean"]],["kind",true,["enum",["PRIMARY KEY","FOREIGN KEY","UNIQUE","NOT NULL","CHECK","CONSTRAINT TRIGGER"]]],["name",true,["string"]],["schema_name",false,["enum",["public"]]],["table_name",true,["string"]],["target_columns",true,["array",["string"]]],["target_schema",true,["union",[["enum",["public"]],["null"]]]],["target_table",true,["union",[["string"],["null"]]]]]],
+  CatalogIndex: ["object",[["bytes",true,["union",[["integer"],["null"]]]],["columns",true,["array",["union",[["string"],["null"]]]]],["method",true,["string"]],["name",true,["string"]],["partial",true,["boolean"]],["primary",true,["boolean"]],["ready",true,["boolean"]],["rh011_retained",true,["boolean"]],["schema_name",false,["enum",["public"]]],["table_name",true,["string"]],["unique",true,["boolean"]],["valid",true,["boolean"]]]],
+  CatalogObject: ["object",[["criterion",true,["string"]],["description",true,["string"]],["kind",true,["enum",["procedure","view","function"]]],["module",true,["string"]],["name",true,["string"]],["parameters",true,["array",["ref","CatalogParameter"]]],["return_type",true,["union",[["string"],["null"]]]],["schema_name",false,["enum",["public"]]],["security_definer",true,["union",[["boolean"],["null"]]]]]],
+  CatalogOverview: ["object",[["at_head",true,["boolean"]],["checks",true,["integer"]],["constraint_triggers",true,["integer"]],["expected_head",true,["string"]],["force_rls_tables",true,["integer"]],["foreign_keys",true,["integer"]],["functions",true,["integer"]],["indexes",true,["integer"]],["not_null",true,["integer"]],["partial_unique_indexes",true,["integer"]],["postgres",true,["string"]],["primary_keys",true,["integer"]],["procedures",true,["integer"]],["revision",true,["string"]],["rls_tables",true,["integer"]],["source",false,["enum",["live_catalog"]]],["tables",true,["integer"]],["unique_constraints",true,["integer"]],["views",true,["integer"]]]],
+  CatalogParameter: ["object",[["data_type",true,["string"]],["mode",true,["string"]]]],
+  CatalogPolicy: ["object",[["command",true,["enum",["SELECT","INSERT","UPDATE","DELETE","ALL"]]],["name",true,["string"]],["table_name",true,["string"]]]],
+  CatalogRole: ["object",[["bypass_rls",true,["boolean"]],["login",true,["boolean"]],["name",true,["string"]]]],
+  CatalogSecurity: ["object",[["policies",true,["array",["ref","CatalogPolicy"]]],["roles",true,["array",["ref","CatalogRole"]]]]],
+  CatalogSnapshot: ["object",[["constraints",true,["array",["ref","CatalogConstraint"]]],["indexes",true,["array",["ref","CatalogIndex"]]],["objects",true,["array",["ref","CatalogObject"]]],["overview",true,["ref","CatalogOverview"]],["security",true,["ref","CatalogSecurity"]],["tables",true,["array",["ref","CatalogTable"]]]]],
+  CatalogTable: ["object",[["columns",true,["array",["ref","CatalogColumn"]]],["description",true,["string"]],["force_rls",true,["boolean"]],["name",true,["string"]],["rls",true,["boolean"]],["schema_name",false,["enum",["public"]]]]],
   CompletedMentorFeedback: ["object",[["feedback",true,["union",[["string"],["null"]]]],["scheduled_at",true,["string"]],["session_id",true,["string"]]]],
   Consent: ["object",[["version",true,["integer"]]]],
   ConsentResult: ["object",[["changed",true,["boolean"]],["profile",true,["ref","Profile"]]]],
@@ -255,6 +294,7 @@ export const schemas = {
   Page_StudentSkill_: ["object",[["has_more",true,["boolean"]],["items",true,["array",["ref","StudentSkill"]]],["next_cursor",false,["union",[["string"],["null"]]]],["next_offset",false,["union",[["integer"],["null"]]]]]],
   Page_Task_: ["object",[["has_more",true,["boolean"]],["items",true,["array",["ref","Task"]]],["next_cursor",false,["union",[["string"],["null"]]]],["next_offset",false,["union",[["integer"],["null"]]]]]],
   Page_Workload_: ["object",[["has_more",true,["boolean"]],["items",true,["array",["ref","Workload"]]],["next_cursor",false,["union",[["string"],["null"]]]],["next_offset",false,["union",[["integer"],["null"]]]]]],
+  PlanNode: ["object",[["actual_rows",false,["union",[["number"],["null"]]]],["children",true,["array",["ref","PlanNode"]]],["heap_fetches",false,["union",[["number"],["null"]]]],["index",false,["union",[["string"],["null"]]]],["loops",false,["union",[["number"],["null"]]]],["node_type",true,["string"]],["plan_rows",false,["union",[["number"],["null"]]]],["relation",false,["union",[["string"],["null"]]]],["shared_hit",false,["union",[["number"],["null"]]]],["shared_read",false,["union",[["number"],["null"]]]],["startup_cost",false,["union",[["number"],["null"]]]],["temp_read",false,["union",[["number"],["null"]]]],["temp_written",false,["union",[["number"],["null"]]]],["total_cost",false,["union",[["number"],["null"]]]]]],
   Preferences: ["object",[["availability_hours",true,["union",[["string"],["null"]]]],["experience_count",true,["union",[["integer"],["null"]]]],["interest_category",true,["union",[["string"],["null"]]]]]],
   Profile: ["object",[["availability_hours",true,["union",[["string"],["null"]]]],["consent_granted_at",true,["union",[["string"],["null"]]]],["consent_version",true,["union",[["integer"],["null"]]]],["consent_withdrawn_at",true,["union",[["string"],["null"]]]],["current_consent_version",true,["integer"]],["experience_count",true,["union",[["integer"],["null"]]]],["interest_category",true,["union",[["string"],["null"]]]],["participating",true,["boolean"]]]],
   Progress: ["object",[["done_count",true,["integer"]],["eligible_count",true,["integer"]],["progress_pct",true,["string"]],["project_id",true,["string"]]]],

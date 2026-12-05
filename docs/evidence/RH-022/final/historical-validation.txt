@@ -1,0 +1,10 @@
+RH021_EVIDENCE chromium_tests=33 analytics_tests=6 responsive_checks=30 axe_scans=10 screenshots=10
+RH020_SCREENSHOT rh020-library-desktop.png 1440x900
+RH020_SCREENSHOT rh020-library-mobile.png 360x900
+RH020_SCREENSHOT rh020-library-form-mobile.png 360x900
+RH020_SCREENSHOT rh020-mentor-desktop.png 1440x900
+RH020_SCREENSHOT rh020-mentor-mobile.png 360x900
+RH020_SCREENSHOT rh020-mentor-form-mobile.png 360x900
+RH020_SCREENSHOT rh020-mentor-feedback-desktop.png 1440x900
+RH020_SCREENSHOT rh020-mentor-feedback-mobile.png 360x900
+RH020_EVIDENCE chromium_tests=27 rh020_tests=7 responsive_checks=30 axe_scans=10 keyboard_checks=2 screenshots=8

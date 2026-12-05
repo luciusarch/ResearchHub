@@ -1,0 +1,28 @@
+RH022_CATALOG tables=20 fk=30 indexes=33 force_rls=20 sql_http_ui=true
+RH022_BENCH cloud_baseline=0.177 cloud_case=0.183 windows_baseline=0.117 negative=true equivalent=true clean=true unknown=404
+RH022_SECURITY member=403 anonymous=401 direct_url=denied cache_isolated=true
+RH022_RESPONSIVE view=overview width=360 doc=360 region=328 client=328
+RH022_A11Y view=overview width=360 violations=0 passes=10 incomplete=0 review=-
+RH022_RESPONSIVE view=overview width=390 doc=390 region=358 client=358
+RH022_RESPONSIVE view=overview width=768 doc=768 region=720 client=720
+RH022_RESPONSIVE view=overview width=1024 doc=1024 region=716 client=716
+RH022_RESPONSIVE view=overview width=1280 doc=1280 region=972 client=972
+RH022_RESPONSIVE view=overview width=1440 doc=1440 region=1132 client=1132
+RH022_A11Y view=overview width=1440 violations=0 passes=10 incomplete=0 review=-
+RH022_RESPONSIVE view=schema width=360 doc=360 region=328 client=328
+RH022_A11Y view=schema width=360 violations=0 passes=18 incomplete=0 review=-
+RH022_RESPONSIVE view=schema width=390 doc=390 region=358 client=358
+RH022_RESPONSIVE view=schema width=768 doc=768 region=720 client=720
+RH022_RESPONSIVE view=schema width=1024 doc=1024 region=716 client=716
+RH022_RESPONSIVE view=schema width=1280 doc=1280 region=972 client=972
+RH022_RESPONSIVE view=schema width=1440 doc=1440 region=1132 client=1132
+RH022_A11Y view=schema width=1440 violations=0 passes=18 incomplete=0 review=-
+RH022_RESPONSIVE view=performance width=360 doc=360 region=328 client=328
+RH022_A11Y view=performance width=360 violations=0 passes=15 incomplete=0 review=-
+RH022_RESPONSIVE view=performance width=390 doc=390 region=358 client=358
+RH022_RESPONSIVE view=performance width=768 doc=768 region=720 client=720
+RH022_RESPONSIVE view=performance width=1024 doc=1024 region=716 client=716
+RH022_RESPONSIVE view=performance width=1280 doc=1280 region=972 client=972
+RH022_RESPONSIVE view=performance width=1440 doc=1440 region=1132 client=1132
+RH022_A11Y view=performance width=1440 violations=0 passes=15 incomplete=0 review=-
+RH022_RECOVERY injected=503 reread=200 keyboard=true

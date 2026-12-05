@@ -25,7 +25,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-019 | Açıklanabilir ekip önerisi | RH-024 | P2/L | feat/rh-019-team-builder | VERIFIED · Windows ve bulutta açık rıza, 78,25 puan, kapsam ve ayrı üyelik audit’i doğrulandı. Kapanış CI yayın kapısıdır. [Sözleşme](docs/TEAM_RECOMMENDATION.md) · [Kanıt](docs/evidence/RH-019.md) · [Windows](docs/evidence/RH-019/windows/README.md) | 08/10 |
 | RH-020 | Kaynak ve danışman | RH-024 | P2/M | feat/rh-020-library-mentor | VERIFIED · Bulut ve bağımsız Windows kabulü tamamlandı; kapanış CI yayın kapısıdır. [Sözleşme](docs/LIBRARY_MENTOR.md) · [Aşama kanıtları](docs/evidence/RH-020/progress.md) · [Windows](docs/evidence/RH-020/windows/README.md) | 03/07/10 |
 | RH-021 | Gelişmiş analitik | RH-024 | P2/M | feat/rh-021-analytics | VERIFIED · Bulut ve bağımsız Windows kabulü tamamlandı; kapanış CI yayın kapısıdır. [Kanıt](docs/evidence/RH-021.md) · [Windows](docs/evidence/RH-021/windows/README.md) | 07/10 |
-| RH-022 | Güvenli Gözlemevi | RH-011, RH-013, RH-014 | P1/M | feat/rh-022-observatory | Envanter ve temiz planlar, izin dışı senaryo 4xx | 01/04/05/09/10 |
+| RH-022 | Güvenli Gözlemevi | RH-011, RH-013, RH-014 | P1/M | feat/rh-022-observatory | TESTED · Bulut kabulü tamamlandı. [Kanıt](docs/evidence/RH-022.md) | 01/04/05/09/10 |
 | RH-023 | Yönetim | RH-013, RH-014 | P1/M | web/rh-023-administration | Rol değişikliği denetlenir, öğrenci ekran dışı | 09/10 |
 | RH-024 | Çekirdek uçtan uca | RH-015, RH-016, RH-017, RH-018, RH-022, RH-023 | P1/L | qa/rh-024-e2e | Playwright gerçek DB ile temel iş akışları | 06/09/10 |
 | RH-025 | Güvenlik, regresyon ve kabul testleri | RH-024 | P1/L | qa/rh-025-acceptance-tests | Gerçek CI raporu ve AC negatif kontrolleri | 01–10 |

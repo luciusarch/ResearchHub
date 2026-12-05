@@ -24,7 +24,7 @@ export const navigation = {
   budgets: { path: '/budgets', label: tr.nav.budgets, icon: Wallet, group: 'workspace' },
   applications: { path: '/applications', label: tr.nav.applications, icon: BriefcaseBusiness, group: 'workspace' },
   analytics: { path: '/analytics', label: tr.nav.analytics, icon: BarChart3, group: 'workspace' },
-  observatory: { path: '/observatory', label: tr.nav.observatory, icon: Database, group: 'system', phase: 'RH-022' },
+  observatory: { path: '/observatory', label: tr.nav.observatory, icon: Database, group: 'system', required: ['admin'] },
   admin: { path: '/admin', label: tr.nav.admin, icon: ShieldCheck, group: 'system', phase: 'RH-023', required: ['admin'] },
   settings: { path: '/settings', label: tr.nav.settings, icon: Settings, group: 'system' },
   health: { path: '/system-status', label: tr.nav.health, icon: ClipboardList, group: 'system' },

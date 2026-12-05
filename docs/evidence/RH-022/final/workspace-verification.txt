@@ -1,0 +1,20 @@
+72eca12d977c31c0c4b5ec0dbcd2629ad26ebb15
+72eca12d977c31c0c4b5ec0dbcd2629ad26ebb15	refs/heads/feat/rh-022-observatory
+bf14e0766fa879b77dc29c5bd83bf2469c7c1433	refs/heads/main
+{"conclusion":"success","headSha":"bf14e0766fa879b77dc29c5bd83bf2469c7c1433","url":"https://github.com/luciusarch/ResearchHub/actions/runs/47410793597"}
+{"conclusion":"success","headSha":"72eca12d977c31c0c4b5ec0dbcd2629ad26ebb15","url":"https://github.com/luciusarch/ResearchHub/actions/runs/47419127166"}
+Development volume mount and .env checksum match the verification snapshot.
+191 tracked Python files parsed.
+18.6 (Debian 18.6-1.pgdg12+2)
+0031_observatory_revision_read (head)
+No new upgrade operations detected.
+No new upgrade operations detected.
+No new upgrade operations detected.
+PASSED tests/performance/test_benchmark.py::test_real_postgres_smoke_equivalence_artifacts_and_authorization
+PASSED tests/seed/test_demo.py::test_demo_dataset_full_inventory_on_postgresql
+1575 local Markdown links resolve
+27 roadmap tasks, no dependency cycles
+20 tables, 30 ER relationships, 10 diagram sources
+5 procedures, 8 views, 7 functions
+10 academic criteria, 11 ADRs
+Git whitespace check passed after trimming one guide trailing blank line.

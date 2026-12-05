@@ -1,10 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const source = new URL('../../docs/evidence/RH-021/openapi.json', import.meta.url)
+const source = new URL('../../docs/evidence/RH-022/openapi.json', import.meta.url)
 const target = new URL('../src/api/generated.ts', import.meta.url)
-const inventory = JSON.parse(readFileSync(new URL('../../docs/evidence/RH-021/endpoint-inventory.json', import.meta.url), 'utf8'))
+const inventory = JSON.parse(readFileSync(new URL('../../docs/evidence/RH-022/endpoint-inventory.json', import.meta.url), 'utf8'))
 const { paths, components } = JSON.parse(readFileSync(source, 'utf8'))
-const output = ['// Generated from docs/evidence/RH-021/openapi.json. Run npm run contract:generate.']
+const output = ['// Generated from docs/evidence/RH-022/openapi.json. Run npm run contract:generate.']
 
 const literal = (value) => JSON.stringify(value)
 function dictionaryKeys(schema) {
@@ -82,7 +82,7 @@ const api = selected.map(({ path, method, operation }) => {
     secured: Boolean(operation.security?.some((item) => 'BearerAuth' in item)),
   }
 })
-if (api.length !== 50 || api.filter(({ secured }) => secured).length !== 49 || inventory.product_operations !== 48
+if (api.length !== 53 || api.filter(({ secured }) => secured).length !== 52 || inventory.product_operations !== 51
   || !Array.isArray(inventory.operations) || inventory.operations.length !== api.length
   || api.some(({ id, metadata: [method, path], statuses, secured }) => !inventory.operations.some((entry) =>
     entry.operation_id === id && entry.method === method && entry.path === path && entry.authenticated === secured
@@ -106,5 +106,5 @@ const content = output.join('\n')
 if (process.argv.includes('--check')) {
   const checkedIn = readFileSync(target, 'utf8').replaceAll('\r\n', '\n')
   if (checkedIn !== content) throw new Error('Generated API contract differs. Run npm run contract:generate.')
-  console.log('RH021_API operations=50 products=48 auth=2 protected=49 drift=0')
+  console.log('RH022_API operations=53 products=51 auth=2 protected=52 drift=0')
 } else writeFileSync(target, content)

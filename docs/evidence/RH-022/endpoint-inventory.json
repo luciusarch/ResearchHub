@@ -1,0 +1,779 @@
+{
+  "product_operations": 51,
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit-events",
+      "operation_id": "list_admin_audit_events",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/projects",
+      "operation_id": "list_analytics_projects",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/summary",
+      "operation_id": "get_analytics_summary",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/applications",
+      "operation_id": "list_applications",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/applications/{application_id}",
+      "operation_id": "get_application",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operation_id": "login_api_v1_auth_login_post",
+      "authenticated": false,
+      "statuses": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "operation_id": "me_api_v1_auth_me_get",
+      "authenticated": true,
+      "statuses": [
+        "200"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboard/summary",
+      "operation_id": "get_dashboard_summary",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/expenses/{expense_id}/approve",
+      "operation_id": "approve_expense",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/skills",
+      "operation_id": "list_own_skills",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/assigned-projects",
+      "operation_id": "list_mentor_assigned_projects",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/managed-sessions",
+      "operation_id": "list_managed_mentor_sessions",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/sessions",
+      "operation_id": "list_mentor_sessions",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/workload",
+      "operation_id": "list_mentor_workload",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/benchmarks",
+      "operation_id": "list_observatory_benchmarks",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/catalog",
+      "operation_id": "get_observatory_catalog",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/plans/{scenario_id}",
+      "operation_id": "get_observatory_plan",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/opportunities",
+      "operation_id": "list_opportunities",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/opportunities/{opportunity_id}",
+      "operation_id": "get_opportunity",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "operation_id": "list_projects",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "operation_id": "create_project",
+      "authenticated": true,
+      "statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}",
+      "operation_id": "get_project",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/applications",
+      "operation_id": "submit_application",
+      "authenticated": true,
+      "statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/budget",
+      "operation_id": "get_project_budget",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/expenses",
+      "operation_id": "list_project_expenses",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/library-resources",
+      "operation_id": "list_library_resources",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/members",
+      "operation_id": "list_project_members",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/members",
+      "operation_id": "add_project_member",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/mentor-feedback",
+      "operation_id": "list_completed_mentor_feedback",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions",
+      "operation_id": "schedule_mentor_session",
+      "authenticated": true,
+      "statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/cancel",
+      "operation_id": "cancel_mentor_session",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/complete",
+      "operation_id": "complete_mentor_session",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/reschedule",
+      "operation_id": "reschedule_mentor_session",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/milestones",
+      "operation_id": "list_project_milestones",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/progress",
+      "operation_id": "get_project_progress",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendation-context",
+      "operation_id": "get_recommendation_context",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendations",
+      "operation_id": "list_team_recommendations",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendations/{candidate_id}",
+      "operation_id": "get_team_compatibility",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/resources",
+      "operation_id": "list_project_resources",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/resources",
+      "operation_id": "create_research_resource",
+      "authenticated": true,
+      "statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/projects/{project_id}/resources/{resource_id}",
+      "operation_id": "edit_research_resource",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/skills",
+      "operation_id": "list_project_skills",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/success",
+      "operation_id": "get_project_success",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/tasks",
+      "operation_id": "list_project_tasks",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/workload",
+      "operation_id": "list_project_workload",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/skills",
+      "operation_id": "list_skills",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/students/masked",
+      "operation_id": "list_masked_students",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}",
+      "operation_id": "get_task",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/tasks/{task_id}/status",
+      "operation_id": "update_task_status",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/team-builder/consent",
+      "operation_id": "grant_recommendation_consent",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/team-builder/preferences",
+      "operation_id": "update_recommendation_preferences",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/team-builder/profile",
+      "operation_id": "get_recommendation_profile",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/team-builder/withdrawal",
+      "operation_id": "withdraw_recommendation_consent",
+      "authenticated": true,
+      "statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ]
+    }
+  ]
+}

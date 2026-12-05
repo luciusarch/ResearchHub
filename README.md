@@ -42,3 +42,5 @@ RH-020 bağımsız Windows kabulü doğrulandı. [Windows kanıtı](docs/evidenc
 RH-021 yetkili analitik ve başarı raporlarının bulut kabulünde 587 benzersiz test geçti. [Rapor sözleşmesi](docs/ANALYTICS.md) · [Bulut kanıtı](docs/evidence/RH-021.md) · [Windows PowerShell 5.1 kılavuzu](docs/evidence/RH-021-windows.md)
 
 RH-021 bağımsız Windows kabulü doğrulandı. [Windows kanıtı](docs/evidence/RH-021/windows/README.md)
+
+RH-022 Gözlemevi, yönetici oturumunda canlı katalog ve RH-011 deney arşivini ayrı API okumalarından sunar. [Sözleşme](docs/DATABASE_OBSERVATORY.md) · [Kabul kanıtı](docs/evidence/RH-022.md)
