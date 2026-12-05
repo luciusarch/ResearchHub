@@ -39,18 +39,18 @@ function buildFixtureDir() {
   ).join('\n')
   writeFileSync(join(dir, 'browser-results.txt'), [
     'Running 3 tests using 1 worker',
-    'RH024_LIFECYCLE project=201 project_audit=1 app=201 app_rows=1 app_audit=1 dup=409 no_opp=409 out_of_scope=404 reload=true',
+    'RH024_LIFECYCLE project=201 project_audit=1 app=201 app_rows=1 app_audit=1 dup=409 closed=403 out_of_scope=404 app_ui=true reload=true',
     '  ok 1 e2e/core-e2e.spec.ts:28:1 › core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle (2.0s)',
-    'RH024_CONSISTENCY task_write=200 progress_before=25.00 progress_after=50.00 progress_reopen=25.00 sql_http_ui=true remaining=42.25 currencies=TRY,USD deny_task=403 deny_expense=403 audit_delta=0',
+    'RH024_CONSISTENCY task_write=200 progress_before=25.00 progress_after=50.00 progress_reopen=25.00 expense_approve=200 expense_amount=10.00 remaining_before=42.25 remaining_after=32.25 expense_audit=1 currencies=TRY,USD deny_task=403 deny_expense=403 audit_delta=0',
     '  ok 2 e2e/core-e2e.spec.ts:90:1 › core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle (2.0s)',
-    'RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=409 edit=200 stale_edit=409 out_scope=404 mentor=200 workload=200',
+    'RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=409 edit=200 stale_edit=409 out_scope=404 mentor_schedule=201 workload_before=0 workload_after=1',
     '  ok 3 e2e/core-e2e.spec.ts:133:1 › core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle (2.0s)',
     '  3 passed (6.0s)',
     'Running 2 tests using 1 worker',
-    'RH024_GOVERNANCE tables=20 procs=14 rls=20 policies=98 bench_items=10 role_grant=200 role_revoke=403 student_obs=403 cache_isolated=true logout=login',
+    'RH024_GOVERNANCE tables=20 procs=14 rls=20 policies=98 bench_items=10 role_grant=200 role_revoke=403 student_obs=403 switched_obs=403 leaked_admin_ui=0 logout=login',
     '  ok 1 e2e/core-e2e.spec.ts:181:1 › core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance (2.0s)',
     responsive,
-    'RH024_RECOVERY status401=401 status403=403 status404=404 race=201,409 race_rows=1 lost_commit_rows=1 injected=503 recovered=200',
+    'RH024_RECOVERY status401=401 status403=403 status404=404 race=201,409 race_rows=1 lost_commit_rows=1 lost_reread=true injected=503 recovered=200',
     '  ok 2 e2e/core-e2e.spec.ts:236:1 › core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance (5.0s)',
     '  2 passed (7.0s)',
   ].join('\n') + '\n')
@@ -76,6 +76,10 @@ test('RH-024 validator rejects unexpected audit delta, unchanged progress or wro
     assert.throws(() => validate(dir, true), /change canonical progress/)
     writeFileSync(join(dir, 'browser-results.txt'), base.replace('role_revoke=403', 'role_revoke=200'))
     assert.throws(() => validate(dir, true))
+    writeFileSync(join(dir, 'browser-results.txt'), base.replace('remaining_after=32.25', 'remaining_after=30.00'))
+    assert.throws(() => validate(dir, true), /exact 10\.00/)
+    writeFileSync(join(dir, 'browser-results.txt'), base.replace('workload_after=1', 'workload_after=0'))
+    assert.throws(() => validate(dir, true), /increment workload/)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

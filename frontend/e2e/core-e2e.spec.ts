@@ -18,7 +18,11 @@ const a = fixture.analytics
 const opp = fixture.opportunity_workflow
 const tb = fixture.team_builder
 const api = '/api/v1'
-const displayPct = (value: string) => value.replace('.', ',')
+const displayTr = (value: string) => value.replace('.', ',')
+const toCents = (value: string) => {
+  const [whole, frac = '00'] = value.split('.')
+  return BigInt(whole) * 100n + BigInt(frac.padEnd(2, '0').slice(0, 2))
+}
 
 async function signInApi(request: APIRequestContext, actorKey: string): Promise<Record<string, string>> {
   const actor = fixture.actors[actorKey]
@@ -37,8 +41,7 @@ test('core e2e opportunity discovery, independent project creation and persisten
   await expect(page).toHaveURL(/\/opportunities$/)
   const oppRes = await page.request.get(`${api}/opportunities?limit=20`, { headers: leaderAuth })
   expect(oppRes.status()).toBe(200)
-  const oppBody = await oppRes.json()
-  expect(oppBody.items.length).toBeGreaterThan(0)
+  expect((await oppRes.json()).items.length).toBeGreaterThan(0)
 
   // 2. Independent planning project creation + exact single project_created audit + out-of-scope 404
   const projectTitle = 'RH-024 Entegre Proje Yaşam Döngüsü'
@@ -64,11 +67,12 @@ test('core e2e opportunity discovery, independent project creation and persisten
   expect(storedProject).toEqual({ id: projectId, status: 'planning', audit: 1 })
   expect((await page.request.get(`${api}/projects/${projectId}`, { headers: observerAuth })).status()).toBe(404)
 
-  // 3. Real successful opportunity application on open opportunity + exact 1 row + exact 1 audit + duplicate 409 + closed 403
+  // 3. Real successful opportunity application on open opportunity + exact 1 row + exact 1 audit
+  const linkedTitle = 'RH-024 Fırsat Başvuru Projesi'
   const linkedRes = await page.request.post(`${api}/projects`, {
     headers: leaderAuth,
     data: {
-      title: 'RH-024 Fırsat Başvuru Projesi',
+      title: linkedTitle,
       summary: 'Açık fırsat başvurusu için bağlı proje.',
       starts_at: '2026-12-06T07:30:00.000Z',
       opportunity_id: opp.ready.opportunity,
@@ -81,31 +85,47 @@ test('core e2e opportunity discovery, independent project creation and persisten
   expect(appRes.status()).toBe(201)
   const appId = String((await appRes.json()).application_id)
 
-  const appSql = database<{ rows: number; status: string; audit: number }>(`
+  const appSqlBefore = database<{ rows: number; status: string; audit: number }>(`
     SELECT json_build_object(
       'rows', (SELECT count(*) FROM applications WHERE id = :'aid'::bigint AND project_id = :'pid'::bigint),
       'status', (SELECT status FROM applications WHERE id = :'aid'::bigint),
       'audit', (SELECT count(*) FROM audit_logs WHERE entity_type = 'application' AND action = 'application_submitted' AND entity_id = :'aid'::bigint)
     );
   `, { aid: appId, pid: linkedId })
-  expect(appSql).toEqual({ rows: 1, status: 'submitted', audit: 1 })
+  expect(appSqlBefore).toEqual({ rows: 1, status: 'submitted', audit: 1 })
 
   // Duplicate application -> exact 409 and 0 extra rows/audits
   const dupApp = await page.request.post(`${api}/projects/${linkedId}/applications`, { headers: leaderAuth, data: {} })
   expect(dupApp.status()).toBe(409)
   expect((await dupApp.json()).code).toBe('conflict')
+  const appSqlAfterDup = database<{ rows: number; audit: number }>(`
+    SELECT json_build_object(
+      'rows', (SELECT count(*) FROM applications WHERE project_id = :'pid'::bigint),
+      'audit', (SELECT count(*) FROM audit_logs WHERE entity_type = 'application' AND action = 'application_submitted' AND entity_id = :'aid'::bigint)
+    );
+  `, { aid: appId, pid: linkedId })
+  expect(appSqlAfterDup).toEqual({ rows: 1, audit: 1 })
 
-  // Independent project without opportunity cannot submit an application -> exact 409 and 0 extra audits
-  const beforeRejectAudits = database<number>(`SELECT count(*) FROM audit_logs;`)
-  const noOppApp = await page.request.post(`${api}/projects/${projectId}/applications`, { headers: leaderAuth, data: {} })
-  expect(noOppApp.status()).toBe(409)
-  expect((await noOppApp.json()).code).toBe('conflict')
-  expect(database<number>(`SELECT count(*) FROM audit_logs;`)).toBe(beforeRejectAudits)
+  // Real closed opportunity -> exact 403 and 0 extra audits (ensure closed fixture state for focused runs)
+  database(`UPDATE opportunities SET status = 'closed' WHERE id = :'oid'::bigint;`, { oid: opp.closed.opportunity }, true)
+  const beforeClosedAudits = database<number>(`SELECT count(*) FROM audit_logs;`)
+  const closedProj = await page.request.post(`${api}/projects`, {
+    headers: leaderAuth,
+    data: {
+      title: 'RH-024 Kapalı Fırsat Reddi',
+      summary: 'Kapalı fırsat reddi doğrulaması.',
+      starts_at: '2026-12-06T07:30:00.000Z',
+      opportunity_id: opp.closed.opportunity,
+    },
+  })
+  expect(closedProj.status()).toBe(403)
+  expect((await closedProj.json()).code).toBe('forbidden')
+  expect(database<number>(`SELECT count(*) FROM audit_logs;`)).toBe(beforeClosedAudits)
 
   // Out-of-scope actor cannot read the application (exact 404)
   expect((await page.request.get(`${api}/applications/${appId}`, { headers: observerAuth })).status()).toBe(404)
 
-  // Reload -> /login -> re-login and verify application + project persistence
+  // Reload -> /login -> re-login and verify application persistence in API and /applications UI
   await page.getByRole('link', { name: 'Başvuru Merkezi', exact: true }).click()
   await expect(page).toHaveURL(/\/applications$/)
   await page.reload()
@@ -114,11 +134,9 @@ test('core e2e opportunity discovery, independent project creation and persisten
   const rereadApp = await page.request.get(`${api}/applications/${appId}`, { headers: reAuth })
   expect(rereadApp.status()).toBe(200)
   expect((await rereadApp.json()).status).toBe('submitted')
-  const rereadProj = await page.request.get(`${api}/projects/${projectId}`, { headers: reAuth })
-  expect(rereadProj.status()).toBe(200)
-  expect((await rereadProj.json()).title).toBe(projectTitle)
+  await expect(page.getByText(appId).or(page.getByText(linkedTitle)).first()).toBeVisible()
 
-  console.log(`RH024_LIFECYCLE project=201 project_audit=${storedProject.audit} app=201 app_rows=${appSql.rows} app_audit=${appSql.audit} dup=${dupApp.status()} no_opp=${noOppApp.status()} out_of_scope=404 reload=true`)
+  console.log(`RH024_LIFECYCLE project=201 project_audit=${storedProject.audit} app=201 app_rows=${appSqlAfterDup.rows} app_audit=${appSqlAfterDup.audit} dup=${dupApp.status()} closed=${closedProj.status()} out_of_scope=404 app_ui=true reload=true`)
 })
 
 test('core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle', async ({ page }) => {
@@ -127,7 +145,7 @@ test('core e2e workspace task, dashboard, budget and analytics stay consistent w
   const coordAuth = await signInApi(page.request, 'analytics-coordinator')
   const observerAuth = await signInApi(page.request, 'analytics-outsider')
 
-  // 1. Real task mutation -> canonical SQL progress === Project API === Analytics API === UI, then reopen
+  // 1. Real task mutation -> canonical SQL progress === Project API === Analytics API === Dashboard API === UI, then reopen
   const initial = database<{ status: string; progress: string; audits: number }>(`
     SELECT json_build_object(
       'status', (SELECT status FROM tasks WHERE id = :'tid'::bigint),
@@ -137,6 +155,7 @@ test('core e2e workspace task, dashboard, budget and analytics stay consistent w
   `, { tid: a.task, pid: a.fan })
   const nextStatus = initial.status === 'done' ? 'in_progress' : 'done'
 
+  const dashBefore = await (await page.request.get(`${api}/dashboard/summary`, { headers: leaderAuth })).json()
   const mutateRes = await page.request.patch(`${api}/tasks/${a.task}/status`, {
     headers: leaderAuth,
     data: { expected_status: initial.status, new_status: nextStatus },
@@ -152,12 +171,14 @@ test('core e2e workspace task, dashboard, budget and analytics stay consistent w
   expect(afterMutate.audits).toBe(initial.audits + 1)
   expect(afterMutate.progress).not.toBe(initial.progress)
 
-  // Verify SQL === Project HTTP === Analytics HTTP === Analytics UI
   const projHttp = await (await page.request.get(`${api}/projects/${a.fan}`, { headers: leaderAuth })).json()
   expect(projHttp.progress_pct).toBe(afterMutate.progress)
   const analyticsProj = (await (await page.request.get(`${api}/analytics/projects?limit=50`, { headers: leaderAuth })).json()).items
     .find((item: { id: string }) => item.id === a.fan)
   expect(analyticsProj.progress_pct).toBe(afterMutate.progress)
+  const dashAfter = await (await page.request.get(`${api}/dashboard/summary`, { headers: leaderAuth })).json()
+  const expectedOpenDelta = nextStatus === 'done' ? -1 : 1
+  expect(dashAfter.visible_open_task_count).toBe(dashBefore.visible_open_task_count + expectedOpenDelta)
 
   await page.getByRole('link', { name: 'Analitik', exact: true }).click()
   await expect(page).toHaveURL(/\/analytics$/)
@@ -165,9 +186,9 @@ test('core e2e workspace task, dashboard, budget and analytics stay consistent w
     history.pushState(history.state, '', `/analytics/${id}`)
     dispatchEvent(new PopStateEvent('popstate', { state: history.state }))
   }, a.fan)
-  await expect(page.getByText(`%${displayPct(afterMutate.progress)}`).first()).toBeVisible()
+  await expect(page.getByText(`%${displayTr(afterMutate.progress)}`).first()).toBeVisible()
 
-  // Reopen back to initial status and verify SQL === HTTP === UI updates
+  // Reopen back to initial status and verify SQL === Project API === Analytics API
   const reopenRes = await page.request.patch(`${api}/tasks/${a.task}/status`, {
     headers: leaderAuth,
     data: { expected_status: nextStatus, new_status: initial.status },
@@ -175,13 +196,53 @@ test('core e2e workspace task, dashboard, budget and analytics stay consistent w
   expect(reopenRes.status()).toBe(200)
   const afterReopen = database<string>(`SELECT to_json(to_char(fn_calculate_project_progress(:'pid'::bigint), 'FM999990.00'));`, { pid: a.fan })
   expect(afterReopen).toBe(initial.progress)
-  const projReopen = await (await page.request.get(`${api}/projects/${a.fan}`, { headers: leaderAuth })).json()
-  expect(projReopen.progress_pct).toBe(afterReopen)
+  expect((await (await page.request.get(`${api}/projects/${a.fan}`, { headers: leaderAuth })).json()).progress_pct).toBe(afterReopen)
+  const dashReopen = await (await page.request.get(`${api}/dashboard/summary`, { headers: leaderAuth })).json()
+  expect(dashReopen.visible_open_task_count).toBe(dashBefore.visible_open_task_count)
 
-  // 2. Budget SQL === HTTP equality and strict TRY/USD separation
-  const remainingSql = database<string>(`SELECT to_json(to_char(fn_get_remaining_budget(:'pid'::bigint), 'FM999999990.00'));`, { pid: a.finance })
-  const financeProj = await (await page.request.get(`${api}/projects/${a.finance}`, { headers: coordAuth })).json()
-  expect(financeProj.remaining_amount).toBe(remainingSql)
+  // 2. P0: Real authorized expense approval (10.00 TRY on a.finance) + exact Decimal SQL === Project API === Analytics API === UI
+  const finBefore = database<{ budget_id: string; owner_id: string; remaining: string; approved: string }>(`
+    SELECT json_build_object(
+      'budget_id', b.id::text,
+      'owner_id', pm.user_id::text,
+      'remaining', to_char(fn_get_remaining_budget(b.project_id), 'FM999999990.00'),
+      'approved', to_char(COALESCE((SELECT sum(amount) FROM expenses WHERE budget_id = b.id AND status = 'approved'), 0), 'FM999999990.00')
+    )
+    FROM budgets b
+    JOIN project_members pm ON pm.project_id = b.project_id AND pm.member_role = 'leader' AND pm.ended_at IS NULL
+    WHERE b.project_id = :'pid'::bigint ORDER BY b.id LIMIT 1;
+  `, { pid: a.finance })
+
+  const expenseId = database<string>(`
+    INSERT INTO public.expenses (budget_id, requester_id, category, amount, status, submitted_at)
+    VALUES (:'bid'::bigint, :'uid'::bigint, 'RH-024 Bütünleşik Gider Onayı', 10.00, 'pending', clock_timestamp())
+    RETURNING to_json(id::text);
+  `, { bid: finBefore.budget_id, uid: finBefore.owner_id }, true)
+
+  const approveRes = await page.request.post(`${api}/expenses/${expenseId}/approve`, { headers: coordAuth, data: {} })
+  expect(approveRes.status()).toBe(200)
+
+  const finAfter = database<{ status: string; remaining: string; approved: string; audit: number }>(`
+    SELECT json_build_object(
+      'status', (SELECT status FROM expenses WHERE id = :'eid'::bigint),
+      'remaining', to_char(fn_get_remaining_budget(:'pid'::bigint), 'FM999999990.00'),
+      'approved', to_char(COALESCE((SELECT sum(amount) FROM expenses WHERE budget_id = :'bid'::bigint AND status = 'approved'), 0), 'FM999999990.00'),
+      'audit', (SELECT count(*) FROM audit_logs WHERE entity_type = 'expense' AND action = 'expense_approved' AND entity_id = :'eid'::bigint)
+    );
+  `, { eid: expenseId, pid: a.finance, bid: finBefore.budget_id })
+
+  expect(finAfter.status).toBe('approved')
+  expect(finAfter.audit).toBe(1)
+  expect(toCents(finBefore.remaining) - 1000n).toBe(toCents(finAfter.remaining))
+  expect(toCents(finAfter.approved) - toCents(finBefore.approved)).toBe(1000n)
+
+  // Verify SQL === Project API === Analytics API === Analytics UI for new balance
+  const financeProjHttp = await (await page.request.get(`${api}/projects/${a.finance}`, { headers: coordAuth })).json()
+  expect(financeProjHttp.remaining_amount).toBe(finAfter.remaining)
+  const financeAnalyticsHttp = (await (await page.request.get(`${api}/analytics/projects?limit=50`, { headers: coordAuth })).json()).items
+    .find((item: { id: string }) => item.id === a.finance)
+  expect(financeAnalyticsHttp.remaining_amount).toBe(finAfter.remaining)
+  expect(financeAnalyticsHttp.approved_amount).toBe(finAfter.approved)
 
   const analyticsSummary = await (await page.request.get(`${api}/analytics/summary`, { headers: leaderAuth })).json()
   const currencies = analyticsSummary.finance_by_currency.map((row: { currency: string }) => row.currency).sort()
@@ -202,7 +263,7 @@ test('core e2e workspace task, dashboard, budget and analytics stay consistent w
   const afterAudits = database<number>(`SELECT count(*) FROM audit_logs;`)
   expect(afterAudits).toBe(beforeAudits)
 
-  console.log(`RH024_CONSISTENCY task_write=200 progress_before=${initial.progress} progress_after=${afterMutate.progress} progress_reopen=${afterReopen} sql_http_ui=true remaining=${remainingSql} currencies=${currencies.join(',')} deny_task=${denyTask.status()} deny_expense=${denyExpense.status()} audit_delta=${afterAudits - beforeAudits}`)
+  console.log(`RH024_CONSISTENCY task_write=200 progress_before=${initial.progress} progress_after=${afterMutate.progress} progress_reopen=${afterReopen} expense_approve=200 expense_amount=10.00 remaining_before=${finBefore.remaining} remaining_after=${finAfter.remaining} expense_audit=${finAfter.audit} currencies=${currencies.join(',')} deny_task=${denyTask.status()} deny_expense=${denyExpense.status()} audit_delta=${afterAudits - beforeAudits}`)
 })
 
 test('core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle', async ({ page }) => {
@@ -241,11 +302,15 @@ test('core e2e team recommendation, research library and mentor boundaries on re
   })
   expect(dupRes.status()).toBe(409)
 
+  const editedTitle = 'RH-024 Güncellenen Kaynak'
   const editRes = await page.request.patch(`${api}/projects/${a.second}/resources/${created.resource_id}`, {
     headers: leaderAuth,
-    data: { expected_version: created.edit_version, title: 'RH-024 Güncellenen Kaynak', url: 'https://example.org/rh024-paper', notes: 'güncel' },
+    data: { expected_version: created.edit_version, title: editedTitle, url: 'https://example.org/rh024-paper', notes: 'güncel' },
   })
   expect(editRes.status()).toBe(200)
+  const libRead = await (await page.request.get(`${api}/projects/${a.second}/library-resources`, { headers: leaderAuth })).json()
+  expect(libRead.items.some((item: { id: string; title: string }) => item.id === String(created.resource_id) && item.title === editedTitle)).toBe(true)
+
   const staleRes = await page.request.patch(`${api}/projects/${a.second}/resources/${created.resource_id}`, {
     headers: leaderAuth,
     data: { expected_version: created.edit_version, title: 'RH-024 Bayat Güncelleme', url: 'https://example.org/rh024-paper', notes: 'bayat' },
@@ -253,12 +318,22 @@ test('core e2e team recommendation, research library and mentor boundaries on re
   expect(staleRes.status()).toBe(409)
   expect((await page.request.get(`${api}/projects/${a.second}/resources`, { headers: observerAuth })).status()).toBe(404)
 
-  // 3. Mentor feedback & advisor workload scope
+  // 3. Real mentor session scheduling -> canonical SQL & HTTP workload increment (+1)
+  const workloadBefore = database<number>(`SELECT COALESCE((SELECT upcoming_session_count FROM v_mentor_workload WHERE advisor_id = :'aid'::bigint), 0);`, { aid: a.advisor })
+  const schedRes = await page.request.post(`${api}/projects/${a.second}/mentor-sessions`, {
+    headers: advisorAuth,
+    data: { scheduled_at: '2026-12-28T10:00:00.000Z' },
+  })
+  expect(schedRes.status()).toBe(201)
+  const workloadAfter = database<number>(`SELECT upcoming_session_count FROM v_mentor_workload WHERE advisor_id = :'aid'::bigint;`, { aid: a.advisor })
+  expect(workloadAfter).toBe(workloadBefore + 1)
+  const workloadHttp = (await (await page.request.get(`${api}/mentor/workload`, { headers: advisorAuth })).json()).items
+    .find((row: { advisor_id: string }) => row.advisor_id === a.advisor)
+  expect(workloadHttp.upcoming_session_count).toBe(workloadAfter)
   expect((await page.request.get(`${api}/projects/${a.second}/mentor-feedback`, { headers: leaderAuth })).status()).toBe(200)
   expect((await page.request.get(`${api}/projects/${a.second}/mentor-feedback`, { headers: observerAuth })).status()).toBe(404)
-  expect((await page.request.get(`${api}/mentor/workload`, { headers: advisorAuth })).status()).toBe(200)
 
-  console.log(`RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=${dupRes.status()} edit=${editRes.status()} stale_edit=${staleRes.status()} out_scope=404 mentor=200 workload=200`)
+  console.log(`RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=${dupRes.status()} edit=${editRes.status()} stale_edit=${staleRes.status()} out_scope=404 mentor_schedule=201 workload_before=${workloadBefore} workload_after=${workloadAfter}`)
 })
 
 test('core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance', async ({ browser }) => {
@@ -270,6 +345,9 @@ test('core e2e observatory catalog, archive integrity and cross-role session iso
 
     const adminAuth = await login(adminPage, fixture, 'analytics-admin', '/observatory')
     const studentAuth = await login(studentPage, fixture, 'analytics-outsider', '/dashboard')
+
+    // Verify admin-only Observatory metadata is actually loaded in UI before logout
+    await expect(adminPage.getByText('0032_secure_administration').first()).toBeVisible()
 
     const cat = await (await adminPage.request.get(`${api}/observatory/catalog`, { headers: adminAuth })).json()
     expect(cat.overview.tables).toBe(20)
@@ -311,15 +389,17 @@ test('core e2e observatory catalog, archive integrity and cross-role session iso
     })
     await expect(studentPage.getByRole('heading', { name: 'Erişim kısıtlı' })).toBeVisible()
 
-    // Keyboard logout + re-login as a different user in the SAME BrowserContext proves cache isolation
+    // Keyboard logout + re-login as a different user in the SAME BrowserContext proves private data/cache isolation
     await adminPage.getByRole('button', { name: /Hesap menüsü/ }).press('Enter')
     await adminPage.locator('#user-disclosure').getByRole('button', { name: 'Oturumu kapat' }).press('Enter')
     await expect(adminPage).toHaveURL(/\/login$/)
     const switchedAuth = await login(adminPage, fixture, 'analytics-outsider', '/dashboard')
+    await expect(adminPage.getByText('0032_secure_administration')).toHaveCount(0)
     await expect(adminPage.getByRole('link', { name: 'Yönetim', exact: true })).toHaveCount(0)
+    expect((await adminPage.request.get(`${api}/observatory/catalog`, { headers: switchedAuth })).status()).toBe(403)
     expect((await adminPage.request.get(`${api}/admin/summary`, { headers: switchedAuth })).status()).toBe(403)
 
-    console.log(`RH024_GOVERNANCE tables=${cat.overview.tables} procs=${cat.overview.procedures} rls=${cat.overview.force_rls_tables} policies=${cat.security.policies.length} bench_items=${bench.items.length} role_grant=${afterGrant} role_revoke=${afterRevoke} student_obs=403 cache_isolated=true logout=login`)
+    console.log(`RH024_GOVERNANCE tables=${cat.overview.tables} procs=${cat.overview.procedures} rls=${cat.overview.force_rls_tables} policies=${cat.security.policies.length} bench_items=${bench.items.length} role_grant=${afterGrant} role_revoke=${afterRevoke} student_obs=403 switched_obs=403 leaked_admin_ui=0 logout=login`)
   } finally {
     await adminContext.close()
     await studentContext.close()
@@ -339,7 +419,7 @@ test('core e2e recovery, concurrency conflict, responsive layout and accessibili
   expect(r403).toBe(403)
   expect(r404).toBe(404)
 
-  // 2. Real concurrency conflict: parallel duplicate DOI creation -> 1x201 + 1x409 and exact 1 row
+  // 2. Real concurrency conflict: parallel duplicate DOI creation -> 1x201 + 1x409, exact 1 row and exact 1 resource audit
   const raceDoi = '10.9999/rh024-concurrency-race'
   const payload = { title: 'RH-024 Eşzamanlı DOI Yarışı', doi: raceDoi, url: 'https://example.org/rh024-race', notes: null }
   const [resA, resB] = await Promise.all([
@@ -351,7 +431,8 @@ test('core e2e recovery, concurrency conflict, responsive layout and accessibili
   const raceRows = database<number>(`SELECT count(*) FROM research_resources WHERE project_id = :'pid'::bigint AND doi = '10.9999/rh024-concurrency-race';`, { pid: a.fan })
   expect(raceRows).toBe(1)
 
-  // 3. Real committed write with simulated lost browser HTTP response + reconciliation via re-read
+  // 3. Real committed write with simulated lost browser HTTP response + UI reconciliation on /library
+  const lostTitle = 'RH-024 Kayıp Yanıt Kaynağı'
   const lostDoi = '10.9999/rh024-lost-response'
   await page.route(`**/api/v1/projects/${a.fan}/resources`, async (route) => {
     if (route.request().method() === 'POST') {
@@ -362,22 +443,24 @@ test('core e2e recovery, concurrency conflict, responsive layout and accessibili
       await route.continue()
     }
   })
-  const lostOutcome = await page.evaluate(async ({ url, headers, doi }) => {
+  const lostOutcome = await page.evaluate(async ({ url, headers, title, doi }) => {
     try {
       await fetch(url, {
         method: 'POST',
         headers: { ...headers, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: 'RH-024 Kayıp Yanıt', doi, url: 'https://example.org/rh024-lost', notes: null }),
+        body: JSON.stringify({ title, doi, url: 'https://example.org/rh024-lost', notes: null }),
       })
       return 'resolved'
     } catch {
       return 'aborted'
     }
-  }, { url: `${api}/projects/${a.fan}/resources`, headers: leaderAuth, doi: lostDoi })
+  }, { url: `${api}/projects/${a.fan}/resources`, headers: leaderAuth, title: lostTitle, doi: lostDoi })
   await page.unroute(`**/api/v1/projects/${a.fan}/resources`)
   expect(lostOutcome).toBe('aborted')
   const lostRows = database<number>(`SELECT count(*) FROM research_resources WHERE project_id = :'pid'::bigint AND doi = '10.9999/rh024-lost-response';`, { pid: a.fan })
   expect(lostRows).toBe(1)
+  const libAfterLost = await (await page.request.get(`${api}/projects/${a.fan}/library-resources`, { headers: leaderAuth })).json()
+  expect(libAfterLost.items.some((item: { title: string }) => item.title === lostTitle)).toBe(true)
 
   // 4. Controlled 503 injection on /api/v1/dashboard/summary via client-side nav and recovery to 200
   await page.getByRole('link', { name: 'Projelerim', exact: true }).click()
@@ -407,5 +490,5 @@ test('core e2e recovery, concurrency conflict, responsive layout and accessibili
   await expect(page).toHaveURL(/\/projects$/)
   await checkLayout(page, 'projects', 'main', 'projects-mobile', 'RH024')
 
-  console.log(`RH024_RECOVERY status401=${r401} status403=${r403} status404=${r404} race=${raceStatuses.join(',')} race_rows=${raceRows} lost_commit_rows=${lostRows} injected=503 recovered=200`)
+  console.log(`RH024_RECOVERY status401=${r401} status403=${r403} status404=${r404} race=${raceStatuses.join(',')} race_rows=${raceRows} lost_commit_rows=${lostRows} lost_reread=true injected=503 recovered=200`)
 })

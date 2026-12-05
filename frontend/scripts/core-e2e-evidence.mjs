@@ -30,17 +30,23 @@ export function validate(folder, focused = false) {
   ])
   const lines = report.split(/\r?\n/).filter((line) => line.startsWith('RH024_'))
   for (const pattern of [
-    /^RH024_LIFECYCLE project=201 project_audit=1 app=201 app_rows=1 app_audit=1 dup=409 no_opp=409 out_of_scope=404 reload=true$/,
-    /^RH024_CONSISTENCY task_write=200 progress_before=(\d+\.\d{2}) progress_after=(\d+\.\d{2}) progress_reopen=\1 sql_http_ui=true remaining=\d+\.\d{2} currencies=TRY,USD deny_task=403 deny_expense=403 audit_delta=0$/,
-    /^RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=409 edit=200 stale_edit=409 out_scope=404 mentor=200 workload=200$/,
-    /^RH024_GOVERNANCE tables=20 procs=14 rls=20 policies=98 bench_items=[1-9]\d* role_grant=200 role_revoke=403 student_obs=403 cache_isolated=true logout=login$/,
-    /^RH024_RECOVERY status401=401 status403=403 status404=404 race=201,409 race_rows=1 lost_commit_rows=1 injected=503 recovered=200$/,
+    /^RH024_LIFECYCLE project=201 project_audit=1 app=201 app_rows=1 app_audit=1 dup=409 closed=403 out_of_scope=404 app_ui=true reload=true$/,
+    /^RH024_CONSISTENCY task_write=200 progress_before=(\d+\.\d{2}) progress_after=(\d+\.\d{2}) progress_reopen=\1 expense_approve=200 expense_amount=10\.00 remaining_before=(\d+\.\d{2}) remaining_after=(\d+\.\d{2}) expense_audit=1 currencies=TRY,USD deny_task=403 deny_expense=403 audit_delta=0$/,
+    /^RH024_RESEARCH rec=200 score_match=true auto_member=false resource=201 dup_doi=409 edit=200 stale_edit=409 out_scope=404 mentor_schedule=201 workload_before=(\d+) workload_after=(\d+)$/,
+    /^RH024_GOVERNANCE tables=20 procs=14 rls=20 policies=98 bench_items=[1-9]\d* role_grant=200 role_revoke=403 student_obs=403 switched_obs=403 leaked_admin_ui=0 logout=login$/,
+    /^RH024_RECOVERY status401=401 status403=403 status404=404 race=201,409 race_rows=1 lost_commit_rows=1 lost_reread=true injected=503 recovered=200$/,
   ]) {
     const matched = lines.filter((line) => pattern.test(line))
     assert.equal(matched.length, 1, String(pattern))
     if (pattern.source.startsWith('^RH024_CONSISTENCY')) {
-      const [, before, after] = pattern.exec(matched[0])
+      const [, before, after, remBefore, remAfter] = pattern.exec(matched[0])
       assert.notEqual(before, after, 'Task mutation must change canonical progress')
+      const cents = (v) => { const [w, f] = v.split('.'); return BigInt(w) * 100n + BigInt(f) }
+      assert.equal(cents(remBefore) - 1000n, cents(remAfter), 'Expense approval must decrease balance by exact 10.00')
+    }
+    if (pattern.source.startsWith('^RH024_RESEARCH')) {
+      const [, wBefore, wAfter] = pattern.exec(matched[0])
+      assert.equal(Number(wAfter), Number(wBefore) + 1, 'Mentor session must increment workload by 1')
     }
   }
   for (const view of ['dashboard', 'projects']) {
