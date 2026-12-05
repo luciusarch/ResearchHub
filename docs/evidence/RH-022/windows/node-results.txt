@@ -1,0 +1,47 @@
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs scripts/library-mentor-evidence.test.mjs scripts/analytics-evidence.test.mjs scripts/browser-safe-output.test.mjs
+
+RH021_EVIDENCE chromium_tests=6 analytics_tests=6 responsive_checks=30 axe_scans=10 screenshots=10
+✔ RH-021 validates the actual focused Linux output and PNGs (45.7617ms)
+✔ RH-021 accepts extended Linux and CRLF Windows-style groups (8.6601ms)
+✔ RH-021 rejects nonpassing, duplicate and wrong-spec records (4.2462ms)
+✔ RH-021 rejects wrong arithmetic and missing or changed accessibility observations (0.9518ms)
+✔ RH-021 rejects a wrong PNG width in otherwise valid evidence (41.4942ms)
+✔ the committed LF contract passes without a rewrite (104.2705ms)
+✔ RH-021 adds two operations and preserves the original operations and schemas (7.799ms)
+✔ RH-022 adds three read operations and preserves the RH-021 contract (6.4513ms)
+✔ the equivalent CRLF contract passes and preserves CRLF bytes (72.8367ms)
+✔ rejects field drift in a CRLF checkout without rewriting it (72.1519ms)
+✔ rejects type drift in a CRLF checkout without rewriting it (70.1152ms)
+✔ rejects enum drift in a CRLF checkout without rewriting it (72.1799ms)
+✔ rejects missing operation drift in a CRLF checkout without rewriting it (67.2563ms)
+✔ rejects operation metadata drift in a CRLF checkout without rewriting it (66.3672ms)
+✔ rejects trailing content drift in a CRLF checkout without rewriting it (68.5463ms)
+✔ rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion (237.5326ms)
+✔ rejects a source inventory mismatch even with an exact generated contract (62.6524ms)
+✔ explicit generation still emits the committed canonical LF bytes (57.7438ms)
+✔ emits the finite sparse status dictionary type and runtime metadata (58.7047ms)
+✔ rejects an unbounded or mixed dictionary instead of silently emitting an empty object (120.7796ms)
+✔ failed acceptance retains test and HTTP diagnosis without private traceback (2.0076ms)
+✔ acceptance output redacts credential-bearing lines and retains safe regression markers (0.8135ms)
+✔ accepts current and historical browser revisions (7.3419ms)
+✔ rejects wrong revision, schema drift and changed catalog values (1.9411ms)
+✔ RH-020 accepts the archived browser records and the extended Linux inventory (8.1285ms)
+✔ RH-020 accepts equivalent CRLF, Windows separators and ok records (5.2631ms)
+✔ RH-020 rejects failed, skipped, flaky and missing groups (4.6338ms)
+✔ RH-020 rejects duplicates, wrong specs and unrecognized successful titles (0.81ms)
+✔ RH-020 rejects overflow, axe violations and missing keyboard observations (2.5915ms)
+✔ RH-019 accepts the original Windows browser archive without changing its bytes (86.6549ms)
+✔ RH-019 accepts original Linux browser evidence (71.9136ms)
+✔ RH-019 rejects missing, duplicate and wrong-spec success records (240.2158ms)
+✔ RH-019 rejects failed or skipped runs and changed canonical score (226.7875ms)
+✔ RH-019 selects the Team Builder spec even when three RH-020 groups follow it (79.3165ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1249.036

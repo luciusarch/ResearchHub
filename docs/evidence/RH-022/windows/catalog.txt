@@ -1,0 +1,58 @@
+Output format is unaligned.
+Null display is "[null]".
+version
+PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+(1 row)
+version_num
+0031_observatory_revision_read
+(1 row)
+rolname|rolcanlogin|rolsuper|rolbypassrls|rolinherit|rolcreatedb|rolcreaterole|rolreplication
+rh_app|t|f|f|f|f|f|f
+rh_authz|f|f|f|f|f|f|f
+rh_command|f|f|f|f|f|f|f
+rh_credential_owner|f|f|f|f|f|f|f
+rh_credential_reader|t|f|f|f|f|f|f
+rh_mask|f|f|f|f|f|f|f
+rh_observer|f|f|f|f|f|f|f
+rh_owner|f|f|f|f|f|f|f
+rh_recommend|f|f|f|f|f|f|f
+rh_report|f|f|f|f|f|f|f
+(10 rows)
+member|granted_role|admin_option|inherit_option|set_option
+(0 rows)
+routine|owner|prosecdef|proconfig|proacl|public_execute
+rh_login.lookup_credential(text)|rh_credential_owner|t|{"search_path=pg_catalog, pg_temp",row_security=on}|{rh_credential_owner=X/rh_credential_owner,rh_credential_reader=X/rh_credential_owner}|f
+(1 row)
+grantee|table_schema|table_name|column_name|privilege_type|is_grantable
+rh_credential_owner|public|users|email|SELECT|NO
+rh_credential_owner|public|users|id|SELECT|NO
+rh_credential_owner|public|users|is_active|SELECT|NO
+rh_credential_owner|public|users|password_hash|SELECT|NO
+(4 rows)
+policyname|roles|cmd|qual
+rh_credential_active|{rh_credential_owner}|SELECT|is_active
+(1 row)
+force_rls_tables
+20
+(1 row)
+policies
+91
+(1 row)
+indexes
+33
+(1 row)
+business_procedures
+11
+(1 row)
+reporting_views
+9
+(1 row)
+canonical_business_functions
+8
+(1 row)
+managed_roles
+10
+(1 row)
+protected_consent_tables
+1
+(1 row)
