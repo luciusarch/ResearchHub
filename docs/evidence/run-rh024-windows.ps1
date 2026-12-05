@@ -13,7 +13,7 @@ $origin = & git -C $root remote get-url origin
 if ($LASTEXITCODE -ne 0 -or $origin -notmatch '^(?:https://github[.]com/|git@github[.]com:|ssh://git@github[.]com/)luciusarch/ResearchHub(?:[.]git)?/?$') {
   throw 'origin, GitHub üzerindeki luciusarch/ResearchHub deposunu göstermelidir.'
 }
-$commit = 'e729aeddcf849a41b600f83441b16df70ac9cb25'
+$commit = 'de70eb72dcf264c7936b8a2698db02cb313e1f80'
 $run = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
 $worktree = Join-Path ([IO.Path]::GetTempPath()) "researchhub-rh024-$run"
 $files = Join-Path ([IO.Path]::GetTempPath()) "ResearchHub-RH-024-Windows-Evidence-$run-$($commit.Substring(0, 12))"
@@ -101,13 +101,13 @@ try {
   Invoke-Logged 'build.txt' npm.cmd @('--prefix','frontend','run','build')
   Invoke-Logged 'browser-command.txt' npm.cmd @('--prefix','frontend','run','test:browser','--',$files)
   if ([IO.File]::ReadAllText((Join-Path $files 'commit.txt')).Trim() -ne $commit) { throw 'Tarayıcı commiti eşleşmedi' }
-  foreach ($name in @('dashboard','opportunity','workspace','budget','team-builder','library-mentor','analytics','observatory','administration')) {
+  foreach ($name in @('dashboard','opportunity','workspace','budget','team-builder','library-mentor','analytics','observatory','administration','core-e2e')) {
     $validatorArgs = @("frontend/scripts/$name-evidence.mjs", $files)
-    if ($name -in @('workspace','budget','team-builder','library-mentor','analytics','observatory')) { $validatorArgs += '--with-rh024' }
+    if ($name -in @('workspace','budget','team-builder','library-mentor','analytics','observatory','administration')) { $validatorArgs += '--with-rh024' }
     Invoke-Logged "$name-validation.txt" node $validatorArgs
   }
 
-  foreach ($required in @('rh023-backend.txt','rh022-backend.txt','rh022-catalog.json','rh022-benchmark.json','rh022-plan.json','observatory-validation.txt','administration-validation.txt','runtime.txt','revision.txt')) {
+  foreach ($required in @('rh023-backend.txt','rh022-backend.txt','rh022-catalog.json','rh022-benchmark.json','rh022-plan.json','observatory-validation.txt','administration-validation.txt','core-e2e-validation.txt','runtime.txt','revision.txt')) {
     if (-not (Test-Path -LiteralPath (Join-Path $files $required) -PathType Leaf)) { throw "Kanıt dosyası eksik $required" }
   }
 
