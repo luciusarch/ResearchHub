@@ -1,0 +1,29 @@
+Linux CRLF checkout, original test bodies
+FAILED tests/core_api/test_observatory.py::test_observatory_role_revocation_applies_to_existing_token
+FAILED tests/core_api/test_observatory.py::test_observatory_archive_context_pagination_and_invalid_filters
+2 failed, 15 deselected, 1 warning in 1.94s
+Linux CRLF checkout, same assertions with safe HTTP instrumentation
+RH022_HTTP test=role_revocation status=503 code=evidence_unavailable
+RH022_HTTP test=archive_context status=503 code=evidence_unavailable
+FAILED tests/core_api/test_observatory.py::test_observatory_role_revocation_applies_to_existing_token
+FAILED tests/core_api/test_observatory.py::test_observatory_archive_context_pagination_and_invalid_filters
+Corrected Linux CRLF checkout
+PASSED tests/core_api/test_observatory.py::test_observatory_catalog_matches_live_metadata
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/catalog]
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/benchmarks]
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/plans/cloud-small-balanced-q07-application]
+PASSED tests/core_api/test_observatory.py::test_observatory_role_revocation_applies_to_existing_token
+PASSED tests/core_api/test_observatory.py::test_observatory_archive_context_pagination_and_invalid_filters
+PASSED tests/core_api/test_observatory.py::test_observatory_minimal_revision_privileges
+PASSED tests/core_api/test_observatory.py::test_observatory_plan_recursively_excludes_expressions
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad0]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad1]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad2]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad3]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad4]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad5]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad6]
+PASSED tests/core_api/test_observatory.py::test_observatory_invalid_archive_unavailable
+PASSED tests/core_api/test_observatory.py::test_observatory_modified_valid_archive_rejected
+PASSED tests/core_api/test_observatory.py::test_observatory_revision_acl_roundtrip
+18 passed, 1 warning in 10.56s

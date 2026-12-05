@@ -1,0 +1,97 @@
+core.autocrlf=true
+i/lf    w/crlf  attr/                 	backend/app/api/product/observatory_evidence.json
+i/lf    w/crlf  attr/                 	backend/app/api/product/observatory_evidence.sha256
+i/lf    w/crlf  attr/                 	docs/evidence/RH-011/benchmark-results.json
+i/lf    w/crlf  attr/                 	docs/evidence/RH-011/manifest.json
+i/lf    w/crlf  attr/                 	docs/evidence/RH-011/observatory-summary.json
+i/lf    w/crlf  attr/                 	docs/evidence/RH-011/query-equivalence.json
+backend/app/api/product/observatory_evidence.json HEAD=d063c95be33739c6608b3f1288d6eb228833fd15 worktree=04bf53b43d897ff1c337ef283af8444ff67f5571 a3c531f20a62bc958f9cda37f487c934231257283bfeff2af8a1f1c4e98f9d9e
+backend/app/api/product/observatory_evidence.sha256 HEAD=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 worktree=6ea5a145eb3554b7d642e1e92fe2368913ce74e1 b8c4e0dd506f2bff594a7b00fa8a4c17d735449b3a1c335c55e03365b4d937a4
+docs/evidence/RH-011/observatory-summary.json HEAD=ab7709cc566306c1cf815f1a1bf89d149e52b355 worktree=4d4fb8dd1ed21b8e10cb37000ffbdbe6aeff2154 72615b8c762cb28400aa8d909aa03b5eb51ab35fcea1c2cbd941c5f830835ced
+docs/evidence/RH-011/benchmark-results.json HEAD=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce worktree=805d1fa396a0ee0d5a26eb8d914dcc462ca04146 9af3ccd3cc702856730a833fd9a52f1a3ad0c568856f0fc8b1f39e8192eda883
+docs/evidence/RH-011/manifest.json HEAD=31c6d717e98fc34a53917510e96bfc0334016044 worktree=8ff50025ebcd4f8df6ded71c10b29d06b2ecc221 80cc3f91f77c2f479a0e56d3b3b4e01e2cfd4d86aca5ecafa37282018fbcdae6
+docs/evidence/RH-011/query-equivalence.json HEAD=2661e5551f7de679aa3e9fa394717b78bba870e4 worktree=247049197e60246c65ddc741314c43f9484596a6 2ce26cbc45da8760b4a9d873e8e6502cc99910796ee295a02696eeab17a549e3
+core.autocrlf=false
+i/lf    w/lf    attr/                 	backend/app/api/product/observatory_evidence.json
+i/lf    w/lf    attr/                 	backend/app/api/product/observatory_evidence.sha256
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/benchmark-results.json
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/manifest.json
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/observatory-summary.json
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/query-equivalence.json
+backend/app/api/product/observatory_evidence.json HEAD=d063c95be33739c6608b3f1288d6eb228833fd15 worktree=d063c95be33739c6608b3f1288d6eb228833fd15 304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+backend/app/api/product/observatory_evidence.sha256 HEAD=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 worktree=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 4dc753c25a279f086d2f0298413f471521b6994d4417dad4a4c13f5616642f41
+docs/evidence/RH-011/observatory-summary.json HEAD=ab7709cc566306c1cf815f1a1bf89d149e52b355 worktree=ab7709cc566306c1cf815f1a1bf89d149e52b355 76e6c1925bedd197625bf6a5463a74e575c2d69ef55616569ef25d7e46861749
+docs/evidence/RH-011/benchmark-results.json HEAD=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce worktree=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce c3f78a543fd445d8405e122613a3ea4ea1ce03de9dd9604300ffbb6267c96b16
+docs/evidence/RH-011/manifest.json HEAD=31c6d717e98fc34a53917510e96bfc0334016044 worktree=31c6d717e98fc34a53917510e96bfc0334016044 405c4f57c92721faad2d20282b94b75f68e4672e371490c20dbff47fa5b9aa20
+docs/evidence/RH-011/query-equivalence.json HEAD=2661e5551f7de679aa3e9fa394717b78bba870e4 worktree=2661e5551f7de679aa3e9fa394717b78bba870e4 477f141d72bf6f6991a2a00d54ebe0a0da18963dd2cb10d92db594489164729f
+core.autocrlf=input
+i/lf    w/lf    attr/                 	backend/app/api/product/observatory_evidence.json
+i/lf    w/lf    attr/                 	backend/app/api/product/observatory_evidence.sha256
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/benchmark-results.json
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/manifest.json
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/observatory-summary.json
+i/lf    w/lf    attr/                 	docs/evidence/RH-011/query-equivalence.json
+backend/app/api/product/observatory_evidence.json HEAD=d063c95be33739c6608b3f1288d6eb228833fd15 worktree=d063c95be33739c6608b3f1288d6eb228833fd15 304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+backend/app/api/product/observatory_evidence.sha256 HEAD=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 worktree=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 4dc753c25a279f086d2f0298413f471521b6994d4417dad4a4c13f5616642f41
+docs/evidence/RH-011/observatory-summary.json HEAD=ab7709cc566306c1cf815f1a1bf89d149e52b355 worktree=ab7709cc566306c1cf815f1a1bf89d149e52b355 76e6c1925bedd197625bf6a5463a74e575c2d69ef55616569ef25d7e46861749
+docs/evidence/RH-011/benchmark-results.json HEAD=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce worktree=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce c3f78a543fd445d8405e122613a3ea4ea1ce03de9dd9604300ffbb6267c96b16
+docs/evidence/RH-011/manifest.json HEAD=31c6d717e98fc34a53917510e96bfc0334016044 worktree=31c6d717e98fc34a53917510e96bfc0334016044 405c4f57c92721faad2d20282b94b75f68e4672e371490c20dbff47fa5b9aa20
+docs/evidence/RH-011/query-equivalence.json HEAD=2661e5551f7de679aa3e9fa394717b78bba870e4 worktree=2661e5551f7de679aa3e9fa394717b78bba870e4 477f141d72bf6f6991a2a00d54ebe0a0da18963dd2cb10d92db594489164729f
+corrected core.autocrlf=true
+backend/app/api/product/observatory_evidence.json: text: unset
+docs/evidence/RH-011/observatory-summary.json: text: unset
+i/lf    w/lf    attr/-text            	backend/app/api/product/observatory_evidence.json
+i/lf    w/lf    attr/-text            	backend/app/api/product/observatory_evidence.sha256
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/benchmark-results.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/manifest.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/observatory-summary.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/query-equivalence.json
+RH022_INTEGRITY blobs=273 cases=480 package_sha256=304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+RH022_ARCHIVE environments=2 cases=480 validated=true
+backend/app/api/product/observatory_evidence.json HEAD=d063c95be33739c6608b3f1288d6eb228833fd15 worktree=d063c95be33739c6608b3f1288d6eb228833fd15 304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+backend/app/api/product/observatory_evidence.sha256 HEAD=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 worktree=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 4dc753c25a279f086d2f0298413f471521b6994d4417dad4a4c13f5616642f41
+docs/evidence/RH-011/observatory-summary.json HEAD=ab7709cc566306c1cf815f1a1bf89d149e52b355 worktree=ab7709cc566306c1cf815f1a1bf89d149e52b355 76e6c1925bedd197625bf6a5463a74e575c2d69ef55616569ef25d7e46861749
+docs/evidence/RH-011/benchmark-results.json HEAD=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce worktree=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce c3f78a543fd445d8405e122613a3ea4ea1ce03de9dd9604300ffbb6267c96b16
+docs/evidence/RH-011/manifest.json HEAD=31c6d717e98fc34a53917510e96bfc0334016044 worktree=31c6d717e98fc34a53917510e96bfc0334016044 405c4f57c92721faad2d20282b94b75f68e4672e371490c20dbff47fa5b9aa20
+docs/evidence/RH-011/query-equivalence.json HEAD=2661e5551f7de679aa3e9fa394717b78bba870e4 worktree=2661e5551f7de679aa3e9fa394717b78bba870e4 477f141d72bf6f6991a2a00d54ebe0a0da18963dd2cb10d92db594489164729f
+corrected core.autocrlf=false
+backend/app/api/product/observatory_evidence.json: text: unset
+docs/evidence/RH-011/observatory-summary.json: text: unset
+i/lf    w/lf    attr/-text            	backend/app/api/product/observatory_evidence.json
+i/lf    w/lf    attr/-text            	backend/app/api/product/observatory_evidence.sha256
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/benchmark-results.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/manifest.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/observatory-summary.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/query-equivalence.json
+RH022_INTEGRITY blobs=273 cases=480 package_sha256=304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+RH022_ARCHIVE environments=2 cases=480 validated=true
+backend/app/api/product/observatory_evidence.json HEAD=d063c95be33739c6608b3f1288d6eb228833fd15 worktree=d063c95be33739c6608b3f1288d6eb228833fd15 304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+backend/app/api/product/observatory_evidence.sha256 HEAD=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 worktree=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 4dc753c25a279f086d2f0298413f471521b6994d4417dad4a4c13f5616642f41
+docs/evidence/RH-011/observatory-summary.json HEAD=ab7709cc566306c1cf815f1a1bf89d149e52b355 worktree=ab7709cc566306c1cf815f1a1bf89d149e52b355 76e6c1925bedd197625bf6a5463a74e575c2d69ef55616569ef25d7e46861749
+docs/evidence/RH-011/benchmark-results.json HEAD=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce worktree=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce c3f78a543fd445d8405e122613a3ea4ea1ce03de9dd9604300ffbb6267c96b16
+docs/evidence/RH-011/manifest.json HEAD=31c6d717e98fc34a53917510e96bfc0334016044 worktree=31c6d717e98fc34a53917510e96bfc0334016044 405c4f57c92721faad2d20282b94b75f68e4672e371490c20dbff47fa5b9aa20
+docs/evidence/RH-011/query-equivalence.json HEAD=2661e5551f7de679aa3e9fa394717b78bba870e4 worktree=2661e5551f7de679aa3e9fa394717b78bba870e4 477f141d72bf6f6991a2a00d54ebe0a0da18963dd2cb10d92db594489164729f
+corrected core.autocrlf=input
+backend/app/api/product/observatory_evidence.json: text: unset
+docs/evidence/RH-011/observatory-summary.json: text: unset
+i/lf    w/lf    attr/-text            	backend/app/api/product/observatory_evidence.json
+i/lf    w/lf    attr/-text            	backend/app/api/product/observatory_evidence.sha256
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/benchmark-results.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/manifest.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/observatory-summary.json
+i/lf    w/lf    attr/-text            	docs/evidence/RH-011/query-equivalence.json
+RH022_INTEGRITY blobs=273 cases=480 package_sha256=304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+RH022_ARCHIVE environments=2 cases=480 validated=true
+backend/app/api/product/observatory_evidence.json HEAD=d063c95be33739c6608b3f1288d6eb228833fd15 worktree=d063c95be33739c6608b3f1288d6eb228833fd15 304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c
+backend/app/api/product/observatory_evidence.sha256 HEAD=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 worktree=fcbff0f932e1fc4494aa4dd6dc782abba3b902a0 4dc753c25a279f086d2f0298413f471521b6994d4417dad4a4c13f5616642f41
+docs/evidence/RH-011/observatory-summary.json HEAD=ab7709cc566306c1cf815f1a1bf89d149e52b355 worktree=ab7709cc566306c1cf815f1a1bf89d149e52b355 76e6c1925bedd197625bf6a5463a74e575c2d69ef55616569ef25d7e46861749
+docs/evidence/RH-011/benchmark-results.json HEAD=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce worktree=5bc78a3143cd1cbde4c0881dee2d3fc9724f31ce c3f78a543fd445d8405e122613a3ea4ea1ce03de9dd9604300ffbb6267c96b16
+docs/evidence/RH-011/manifest.json HEAD=31c6d717e98fc34a53917510e96bfc0334016044 worktree=31c6d717e98fc34a53917510e96bfc0334016044 405c4f57c92721faad2d20282b94b75f68e4672e371490c20dbff47fa5b9aa20
+docs/evidence/RH-011/query-equivalence.json HEAD=2661e5551f7de679aa3e9fa394717b78bba870e4 worktree=2661e5551f7de679aa3e9fa394717b78bba870e4 477f141d72bf6f6991a2a00d54ebe0a0da18963dd2cb10d92db594489164729f
+All 290 RH-011 tree entries and Observatory package blobs unchanged relative to main.
+Baseline before package --check exit=1
+AssertionError
+Baseline before-false package --check exit=0
+RH022_ARCHIVE environments=2 cases=480 validated=true
+Baseline before-input package --check exit=0
+RH022_ARCHIVE environments=2 cases=480 validated=true

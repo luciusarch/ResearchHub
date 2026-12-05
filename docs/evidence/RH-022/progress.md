@@ -15,3 +15,7 @@ Yönetici menüsünde erişilen Gözlemevi canlı katalog, odaklı ER, nesne tü
 ## O4 · Bulut kabulü
 
 611 benzersiz test ve sekiz tarayıcı doğrulayıcısı geçti. Uygulama CI başarılı. RH-022 **TESTED**. Bağımsız Windows ve yayın kapıları açık. [Son kabul kaydı](../RH-022.md)
+
+## Windows bütünlük düzeltmesi
+
+Bildirilen PowerShell ayrıştırma ve arşiv SHA-256 hataları ayrı Linux checkout’larında yeniden üretildi. Git bayt koruması, çalıştırıcı ön kontrolü ve güvenli test tanılaması eklendi. Bağımsız Windows koşusu yeniden bekleniyor. [Kanıtlar](windows-integrity/README.md)

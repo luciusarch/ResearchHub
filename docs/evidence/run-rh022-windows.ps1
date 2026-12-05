@@ -13,7 +13,7 @@ $origin = & git -C $root remote get-url origin
 if ($LASTEXITCODE -ne 0 -or $origin -notmatch '^(?:https://github[.]com/|git@github[.]com:|ssh://git@github[.]com/)luciusarch/ResearchHub(?:[.]git)?/?$') {
   throw 'origin, GitHub üzerindeki luciusarch/ResearchHub deposunu göstermelidir.'
 }
-$commit = 'c256fa2b3b58944c235c8da04bf9e416bef73108'
+$commit = '86807d719da64066cc876e40b6cd2555335c7dee'
 $run = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
 $worktree = Join-Path ([IO.Path]::GetTempPath()) "researchhub-rh022-$run"
 $files = Join-Path ([IO.Path]::GetTempPath()) "ResearchHub-RH-022-Windows-Evidence-$run-$($commit.Substring(0, 12))"
@@ -40,7 +40,11 @@ function Invoke-Logged($file, $program, [string[]] $arguments) {
   } finally { $ErrorActionPreference = $oldPreference }
   $lines = @($output | ForEach-Object { $_.ToString() })
   $safe = @($lines | ForEach-Object {
-    $_.Replace($worktree, '[WORKTREE]').Replace($files, '[EVIDENCE]').Replace($root, '[CHECKOUT]')
+    if ($_ -match '\bauthorization\b|\bbearer\b|\bjwt\b|eyJ[A-Za-z0-9_-]+|\bpassword\b|\bpasswd\b|access.token|\bdsn\b|[a-z][a-z0-9+.-]*://[^\s/]+@') {
+      '[redacted credential-bearing line]'
+    } else {
+      $_.Replace($worktree, '[WORKTREE]').Replace($files, '[EVIDENCE]').Replace($root, '[CHECKOUT]')
+    }
   })
   if (($safe -join "`n") -cne ($lines -join "`n")) {
     $local = "$files-private"
