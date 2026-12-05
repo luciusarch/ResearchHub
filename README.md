@@ -46,3 +46,5 @@ RH-021 bağımsız Windows kabulü doğrulandı. [Windows kanıtı](docs/evidenc
 RH-022 Gözlemevi, yönetici oturumunda canlı katalog ve RH-011 deney arşivini ayrı API okumalarından sunar. [Sözleşme](docs/DATABASE_OBSERVATORY.md) · [Kabul kanıtı](docs/evidence/RH-022.md)
 
 RH-022 bağımsız Windows kabulü, arşiv bütünlüğü ve bulut gözlem karşılaştırması doğrulandı. [Windows kanıtı](docs/evidence/RH-022/windows/README.md)
+
+RH-023 Yönetim Merkezi, güncel admin rolüyle sınırlı hesap yönetimi ve audit metadata’sı sunar. Öz parola değişikliği Ayarlar ekranındadır. [Yönetim sözleşmesi](docs/ADMINISTRATION.md)

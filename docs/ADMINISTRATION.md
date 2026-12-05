@@ -32,3 +32,13 @@ Rol ve hesap komutları READ COMMITTED altında önce ortak işlem yerel advisor
 Parola değişikliği mevcut kısıtlı credential lookup ve Argon2id doğrulamasını kullanır. Yeni parola en az 12 karakter ve en çok 1024 UTF-8 bayt olmalıdır. SQL yordamı etkin aktör için eski hash ile koşullu güncelleme yapar. Çakışan yazım reddedilir. Parola ve hash audit, yanıt ve kanıt kayıtlarının dışındadır. Token politikası stateless kalır. Pasifken mevcut token reddedilir. Yeniden etkinleşmede süresi dolmamış token yeniden kullanılabilir. Parola değişikliği eski parolayla yeni girişi engeller. Önceden verilmiş token süresi, rol ve hesap durumu kurallarına tabidir.
 
 Rol ve hesap komutları yeni iş durumu ile tek audit satırını aynı işlemde yazar. Yönetim audit payload'ı rol kodu veya önceki ve sonraki boolean durumuyla sınırlıdır. Öz parola olayı boş JSON nesnesi taşır. Mevcut audit satırları append-only sözleşmesine tabidir. Veritabanı bootstrap yöneticisi ayrı güven sınırıdır. Alembic 0032 geri alma işlemi, yeni yönetim audit geçmişi varsa veri kaybını önlemek için reddedilir. [Migration envanteri](../database/migrations/versions/0032_secure_administration.py)
+
+| PostgreSQL sonucu | HTTP davranışı |
+| --- | --- |
+| 42501 | 403 |
+| P0002 | 404 |
+| P2001, 23505, 40001, 40P01 | 409 |
+| 23514 veya HTTP girdi doğrulaması | 422 |
+| 55P03, 57014 ve bağlantı hatası | 503 |
+
+Öz parola kurtarma, yönetici sıfırlaması ve token iptal defteri ürün kapsamı dışındadır. İstemci, kısıtlı çalışma zamanı kimliğine API üzerinden erişir. Şema ve audit üzerinde yetkili PostgreSQL işletmecisi ayrı güven sınırındadır.

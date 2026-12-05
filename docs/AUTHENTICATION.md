@@ -50,3 +50,5 @@ Yayımlanan çalışma zamanı origin listesi Compose ortamı tarafından belirl
 Auth etkin modda RH-013 ürün uçları aynı iş birimine bağlanır. OpenAPI bearer şeması doğrulama sözleşmesini gösterir. Ürün yanıtları bigint kimliklerini metin olarak serileştirir. Öz kimlik önceki tipini korur. [Ürün uçları](CORE_API.md)
 
 RH-014 tarayıcı oturumu girişten sonra `auth/me` doğrulamasıyla açılır. Bearer uygulama belleğinde tutulur ve sayfa yenilemesi yeniden giriş gerektirir. Çıkış ve güncel oturumun 401 yanıtı özel sorguları iptal edip temizler. Eski neslin yanıtı yeni kimliği etkileyemez. [Tarayıcı oturumu sözleşmesi](FRONTEND_FOUNDATION.md)
+
+RH-023 öz parola değişikliği mevcut parola doğrulamasını, Argon2id’yi ve eski hash ile koşullu güncellemeyi kullanır. Pasif hesap mevcut token ile erişemez. Süresi dolmamış token yeniden etkinleşmede mevcut stateless kurallarla kullanılabilir. [Parola yaşam döngüsü](ADMINISTRATION.md#kilitler-audit-ve-geri-alma)

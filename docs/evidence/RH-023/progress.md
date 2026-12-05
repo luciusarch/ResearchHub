@@ -1,0 +1,9 @@
+# RH-023 · Aşama kaydı
+
+G1 tabanı f841d5027d2fa349616634b1c9be25de84e93c1f. RH-022 akademik kapanışından sonraki Main CI başarılı. [Yetki matrisi](../../ADMINISTRATION.md)
+
+G2/G3, 0032 migration'ı, PostgreSQL definer komutları ve gerçek restricted HTTP testlerini kapsar. İlk odaklı koşuda startup ACL sorgusu, credential reader'ın public şemasında ad çözümlemeye çalıştı. OID temelli katalog denetimine geçildi. Tek rol testi, çift rollü koordinatör fixture'ı seçtiğinde yanlış önkoşulla başarısız oldu. Tek rollü sentetik hesap kullanıldı. İlk tam backend koşusunda eski SQL nesnesi envanteri yeni nesneleri içermiyordu. Yeni yordam ve audit tetikleyicisi açık beklentilere eklendi. Önceki nesne ve geri alma denetimleri korundu.
+
+G4/G5, gerçek rol, hesap, oturum ve parola işlemlerini tarayıcıda sınar. İlk Chromium denemesinde rol görünümü seçicisi ayrıntı bölümüne daraltıldı. Rol ekleme ve audit SQL sorguları ilk denemede doğru değerleri verdi. App Vitest senaryosundaki eski Yönetim başlığı, gerçek Yönetim Merkezi ve hesap özeti beklentisine güncellendi. Başarı kayıtlarında parola sözcüğü içeren yeni senaryo başlığı güvenli kayıt filtresine takıldı ve başlık credential rotation olarak güncellendi.
+
+Tarihsel RH-014 admin kabuğu testindeki planlanan modül beklentisi, aynı test kimliği ile canlı yönetim özeti denetimine geçirildi.
