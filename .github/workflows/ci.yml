@@ -77,7 +77,7 @@ jobs:
 
       - name: Verify authenticated APIs, native CALL workflows and restricted TCP startup
         timeout-minutes: 5
-        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/core_api
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=no tests/core_api
 
       - name: Verify RH-019 consent, recommendations and restricted startup
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s --tb=short tests/recommendations
@@ -107,6 +107,7 @@ jobs:
           docker compose exec -T backend python -m app.api.export_contract inventory > "$RUNNER_TEMP/researchhub-inventory.json"
           cmp "$RUNNER_TEMP/researchhub-openapi.json" docs/evidence/RH-022/openapi.json
           cmp "$RUNNER_TEMP/researchhub-inventory.json" docs/evidence/RH-022/endpoint-inventory.json
+          node frontend/scripts/observatory-integrity.mjs
           npm --prefix frontend run contract:check
           npm --prefix frontend run contract:test
 

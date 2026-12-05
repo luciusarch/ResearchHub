@@ -1,0 +1,31 @@
+Application and browser rerun commit: 86807d719da64066cc876e40b6cd2555335c7dee
+Backend and initial browser run commit: c256fa2b3b58944c235c8da04bf9e416bef73108
+Backend, database and frontend application source unchanged between the run commits.
+✔ failed acceptance retains test and HTTP diagnosis without private traceback (2.313701ms)
+✔ acceptance output redacts credential-bearing lines and retains safe regression markers (0.704792ms)
+ℹ tests 34
+ℹ pass 34
+ℹ fail 0
+ℹ skipped 0
+ Test Files  15 passed (15)
+      Tests  173 passed (173)
+✓ built in 7.33s
+RH022_API operations=53 products=51 auth=2 protected=52 drift=0
+1602 local Markdown links resolve
+27 roadmap tasks, no dependency cycles
+20 tables, 30 ER relationships, 10 diagram sources
+5 procedures, 8 views, 7 functions
+10 academic criteria, 11 ADRs
+PASSED tests/performance/test_benchmark.py::test_real_postgres_smoke_equivalence_artifacts_and_authorization
+PASSED tests/seed/test_demo.py::test_demo_dataset_full_inventory_on_postgresql
+================== 370 passed, 1 warning in 357.84s (0:05:57) ==================
+RH022_EVIDENCE chromium=37 observatory=4 responsive=18 axe=6 png=15
+0031_observatory_revision_read (head)
+No new upgrade operations detected.
+backend healthy
+db healthy
+frontend healthy
+rh_app|rh_app
+rh_credential_reader|rh_credential_reader
+RH020_TCP live=200 ready=200 login=200 auth_me=200 restricted_actor_verified=true
+RH020_OPENAPI live=200 products=51 generated=53 operations=56 semantic_drift=0 sha256=565c83d2d917acb4861f74e3a94cc51b5ba04dcc2cb32cd03689a935590c075e
