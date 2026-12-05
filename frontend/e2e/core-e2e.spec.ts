@@ -11,7 +11,7 @@ type OpportunityTarget = { opportunity: string; project: string; leader: string;
 const fixture = readFixture<{
   analytics: AnalyticsFixture
   opportunity_workflow: Record<'ready' | 'closed' | 'lost', OpportunityTarget>
-  team_builder: { project: string; scored: string }
+  team_builder: { leader: string; project: string; scored: string }
 }>()
 
 const a = fixture.analytics
@@ -279,9 +279,11 @@ test('core e2e team recommendation, research library and mentor boundaries on re
   expect(recRes.status()).toBe(200)
   const recItems: Array<{ user_id: string; total_score: string }> = (await recRes.json()).items
   const sqlRec = database<Array<{ user_id: string; total_score: string }>>(`
-    SELECT COALESCE(json_agg(json_build_object('user_id', user_id::text, 'total_score', to_char(total_score, 'FM999990.00')) ORDER BY total_score DESC, user_id ASC), '[]'::json)
-    FROM fn_recommend_team_members(:'pid'::bigint, 10);
-  `, { pid: tb.scored })
+    SET LOCAL ROLE rh_app;
+    SELECT set_config('researchhub.actor_id', :'actor', true) AS actor \\gset
+    SELECT COALESCE(json_agg(json_build_object('user_id', user_id::text, 'total_score', total_score::text) ORDER BY total_score DESC, user_id ASC), '[]'::json)
+    FROM public.fn_recommend_team_members(:'pid'::bigint, 10);
+  `, { actor: tb.leader, pid: tb.scored })
   expect(recItems.map((r) => ({ user_id: r.user_id, total_score: r.total_score }))).toEqual(sqlRec)
   expect(database<number>(`SELECT count(*) FROM project_members WHERE project_id = :'pid'::bigint;`, { pid: tb.scored })).toBe(beforeMembers)
 
