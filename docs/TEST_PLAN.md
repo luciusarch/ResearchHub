@@ -69,3 +69,5 @@ RH-020 bağımsız Windows koşusu 27 Chromium ve 26 Node testi ile doğrulandı
 RH-021 A4 bulut regresyonunda 352 backend, 171 Vitest, 31 Node, 33 Chromium olmak üzere 587 benzersiz test geçti. Tüm backend paketleri, gerçek PostgreSQL demo seed testi ve RH-011 smoke dahildir. Üç ölçekli RH-011 tam benchmark kapsam dışıdır. RH-021 yerleşim, axe ve doğrulayıcı gözlemleri test toplamına eklenmez. [Envanter](evidence/RH-021/final/test-inventory.json) · [Windows PowerShell 5.1 kılavuzu](evidence/RH-021-windows.md)
 
 RH-021 bağımsız Windows koşusu 33 Chromium ve 31 Node testi ile doğrulandı. Bu tekrarlar 587 benzersiz test envanterini artırmaz. [Windows sonuçları](evidence/RH-021/windows/README.md)
+
+RH-022 bulut regresyonu 369 backend, 173 Vitest, 32 Node ve 37 Chromium testini kapsadı. Demo seed ve RH-011 smoke çalıştı. [Test envanteri](evidence/RH-022/final/test-inventory.json) · [Windows kılavuzu](evidence/RH-022-windows.md)

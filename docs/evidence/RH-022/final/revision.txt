@@ -1,0 +1,2 @@
+0031_observatory_revision_read (head)
+No new upgrade operations detected.

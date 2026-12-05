@@ -93,3 +93,5 @@ Proje seçimi sonrası `GET /api/v1/projects/{project_id}/recommendation-context
 RH-021 A1 iki yetkili okuma ekler. `GET /analytics/summary` görünür proje ve kanonik rapor toplamlarını döndürür. `GET /analytics/projects` başlık ve durum filtreli, sıralı bir koleksiyondur. Envanter 48 ürün, 50 istemci ve 53 OpenAPI işlemidir. [Analitik sözleşmesi](ANALYTICS.md)
 
 RH-021 A4 canlı TCP sözleşmesi, iki analitik okuma dahil 48 ürün, 50 üretilen istemci ve 53 OpenAPI işlemini doğruladı. Özet pay ve paydaları RLS kapsamındaki kanonik satırlardan gelir. Para birimleri ayrıdır ve tutarlar iki ondalıklı metin olarak taşınır. [Canlı OpenAPI karşılaştırması](evidence/RH-021/final/openapi-verification.txt)
+
+RH-022 üç yönetici GET işlemi ekler. Sözleşme 51 ürün işlemi, 53 istemci işlemi ve 56 OpenAPI işlemini içerir. [API ve izin matrisi](DATABASE_OBSERVATORY.md#izinler-ve-veri-akışı)

@@ -1,0 +1,51 @@
+
+> researchhub-web@0.1.0 build
+> npm run typecheck && vite build
+
+
+> researchhub-web@0.1.0 typecheck
+> tsc --noEmit
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2489 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.40 kB │ gzip:   0.27 kB
+dist/assets/AnalyticsCenter-CGlOsUVY.css     0.88 kB │ gzip:   0.41 kB
+dist/assets/MentorCenter-CCKVjIBu.css        1.20 kB │ gzip:   0.56 kB
+dist/assets/workflow-BHP90XPt.css            1.46 kB │ gzip:   0.59 kB
+dist/assets/Observatory-B40CVUnB.css         1.48 kB │ gzip:   0.63 kB
+dist/assets/LibraryCenter-Bq76XrEr.css       1.57 kB │ gzip:   0.67 kB
+dist/assets/BudgetCenter-DANqNNqh.css        1.74 kB │ gzip:   0.72 kB
+dist/assets/ProjectCenter-CwqT0F0R.css       2.09 kB │ gzip:   0.75 kB
+dist/assets/DashboardPage-Cvo5ErF6.css       6.12 kB │ gzip:   1.53 kB
+dist/assets/index-ohqgWF4P.css              25.15 kB │ gzip:   6.51 kB
+dist/assets/arrow-left-jYKINwn8.js           0.17 kB │ gzip:   0.16 kB
+dist/assets/format-BlZFfxvE.js               1.22 kB │ gzip:   0.63 kB
+dist/assets/data-CTVN6VfZ.js                 1.74 kB │ gzip:   0.94 kB
+dist/assets/data-Cr8zwcHP.js                 2.41 kB │ gzip:   1.20 kB
+dist/assets/useQueries-BBw4zUYr.js           3.69 kB │ gzip:   1.57 kB
+dist/assets/ApplicationCenter-57iTrD6c.js    4.88 kB │ gzip:   1.98 kB
+dist/assets/TeamBuilder-CBadLBc9.js          5.55 kB │ gzip:   2.15 kB
+dist/assets/AnalyticsCenter-qsaIGtwM.js     12.82 kB │ gzip:   3.99 kB
+dist/assets/OpportunityCenter-Tw4debEf.js   14.75 kB │ gzip:   5.05 kB
+dist/assets/Observatory-C9tOmIjT.js         14.76 kB │ gzip:   4.81 kB
+dist/assets/BudgetCenter-Cqb-ASIT.js        14.92 kB │ gzip:   5.18 kB
+dist/assets/LibraryCenter-CdKGk9Bo.js       15.96 kB │ gzip:   5.79 kB
+dist/assets/DashboardPage-DGw-HhLP.js       22.99 kB │ gzip:   7.85 kB
+dist/assets/MentorCenter-chYzYSfu.js        24.84 kB │ gzip:   7.78 kB
+dist/assets/ProjectCenter-nLOC2It3.js       34.65 kB │ gzip:  10.12 kB
+dist/assets/BarChart-RTIhQP1_.js           373.55 kB │ gzip: 110.40 kB
+dist/assets/index-DOc1BlnY.js              374.19 kB │ gzip: 115.18 kB
+✓ built in 11.82s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

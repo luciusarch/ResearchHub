@@ -1,0 +1,17 @@
+{
+  "screenshots/rh022-catalog-error.png": "Katalog hatası ve yeniden deneme",
+  "screenshots/rh022-constraints-indexes.png": "FK filtresi uygulanmış kısıt görünümü",
+  "screenshots/rh022-denied.png": "Üye doğrudan rota erişim reddi",
+  "screenshots/rh022-function.png": "Kanonik UDF listesi",
+  "screenshots/rh022-overview-mobile.png": "360 px genel bakış",
+  "screenshots/rh022-overview.png": "Canlı katalog genel bakışı",
+  "screenshots/rh022-performance-cloud.png": "Bulut küçük dengeli Q07 karşılaştırması",
+  "screenshots/rh022-performance-mobile.png": "360 px performans",
+  "screenshots/rh022-performance-windows.png": "Windows orta çarpık Q07 karşılaştırması",
+  "screenshots/rh022-plan.png": "Arşiv planı açılmış performans sayfası",
+  "screenshots/rh022-procedure.png": "Prosedür görünümü",
+  "screenshots/rh022-schema-er.png": "Görev tablosu ve ER görünümü",
+  "screenshots/rh022-schema-mobile.png": "360 px ER ve şema",
+  "screenshots/rh022-security.png": "Yönetilen rol sınıfları ve RLS görünümü",
+  "screenshots/rh022-view.png": "Rapor görünümleri"
+}

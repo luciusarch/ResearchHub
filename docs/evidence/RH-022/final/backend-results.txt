@@ -1,0 +1,1105 @@
+18.6 (Debian 18.6-1.pgdg12+2)
+0031_observatory_revision_read (head)
+No new upgrade operations detected.
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 369 items
+
+tests/authentication/test_actor_context.py::test_http_project_aggregates_and_actor_spoofing RH012_HTTP fan_out progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 cross_scope=404 spoof_body=422
+PASSED
+tests/authentication/test_actor_context.py::test_same_physical_connection_commit_rollback_savepoint_and_audit RH012_POOL pid=125 role=rh_app actor_a=2 actor_b=25 rollback=409 persisted_audit=0 success=200 committed_audit=1 savepoint=22012 reused=true actor_leftover=false admin_rows=1 auditor_rows=0 student_rows=0
+PASSED
+tests/authentication/test_actor_context.py::test_current_membership_advisor_assignment_and_nonmember_application_roles RH012_HTTP member_closed=404 advisor_closed=404 evaluator=404 coordinator=404 admin=404
+PASSED
+tests/authentication/test_actor_context.py::test_dirty_pool_connection_fails_closed_and_is_replaced RH012_POOL dirty_pid=141 rejected=503 replacement_pid=143 actor_leftover=false
+PASSED
+tests/authentication/test_credentials.py::test_credential_function_returns_only_active_exact_email_match PASSED
+tests/authentication/test_credentials.py::test_demo_provisioning_works_on_empty_migrated_database PASSED
+tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection RH012_HTTP login=200 me=200 runtime=rh_app credential=rh_credential_reader inactive=401 live_roles=true
+PASSED
+tests/authentication/test_http.py::test_generic_failures_validation_and_login_throttling RH012_HTTP generic_failures=5 status=401 validation=422 limit=429
+PASSED
+tests/authentication/test_http.py::test_body_limit_and_explicit_cors[default-origins] PASSED
+tests/authentication/test_http.py::test_body_limit_and_explicit_cors[inherited-port-15127] PASSED
+tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature RH012_HTTP invalid_bearers=36 rejection=401 stale_roles_ignored=true
+PASSED
+tests/authentication/test_http.py::test_production_requires_restricted_logins_and_safe_secrets PASSED
+tests/authentication/test_passwords.py::test_argon2id_preserves_whitespace_and_detects_rehash PASSED
+tests/authentication/test_passwords.py::test_invalid_hashes_and_byte_bounds PASSED
+tests/authentication/test_security.py::test_actual_logins_keep_raw_credentials_and_business_permissions_separate RH012_SECURITY app_raw=42501 app_lookup=42501 ddl=42501 audit_write=42501 reader_business=42501 owner_assumption=42501 observer_lookup=42501 public_execute=false temp_shadow=false bootstrap_rejected=true
+PASSED
+tests/authentication/test_security.py::test_authentication_migration_round_trip_preserves_business_and_cluster_roles RH012_SECURITY lifecycle=0021-0022-0021-0022 fingerprint_preserved=true indexes=33 force_rls=20 policies=71
+PASSED
+tests/authorization/test_boundaries.py::test_direct_restricted_login_pool_and_privilege_boundary BOUNDARY sqlstate=42501 statement=SET ROLE rh_owner
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_command
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_report
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+BOUNDARY sqlstate=42501 statement=CREATE ROLE rh009_must_not_exist
+BOUNDARY sqlstate=42501 statement=GRANT rh_command TO "rh009_login_2dab514d10c241b2b3dede40029f4616"
+BOUNDARY sqlstate=42501 statement=CREATE TABLE public.rh009_must_not_exist (id bigint)
+BOUNDARY sqlstate=42501 statement=ALTER TABLE public.users DISABLE ROW LEVEL SECURITY
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.roles(code) VALUES ('rh009_invalid')
+BOUNDARY sqlstate=42501 statement=UPDATE public.tasks SET project_id = 1 WHERE id = 1
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.project_members
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.projects
+BOUNDARY sqlstate=42501 statement=SELECT a.old_data FROM public.audit_logs a
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(actor_id) VALUES (1)
+BOUNDARY sqlstate=42501 statement=SELECT u.id FROM public.users u WHERE u.email IS NOT NULL
+BOUNDARY sqlstate=42501 statement=SELECT u.id FROM public.users u JOIN public.user_roles r ON r.user_id = u.id AND u.phone IS NOT NULL
+BOUNDARY sqlstate=42501 statement=SELECT (SELECT password_hash FROM public.users LIMIT 1)
+BOUNDARY sqlstate=42501 statement=SELECT public.rh006_has_role(1, ARRAY['admin'], false)
+BOUNDARY sqlstate=42501 statement=SELECT rh_private.report_budget(1)
+BOUNDARY sqlstate=42501 statement=SELECT * FROM public.recommendation_profiles
+POOL direct_login=rh009_login_* effective=restricted actor_a=1 actor_b=2 reused_pid=220
+PASSED
+tests/authorization/test_boundaries.py::test_shadowing_and_row_security_setting_do_not_change_command_scope BOUNDARY sqlstate=42501 statement=SELECT id FROM public.users
+PASSED
+tests/authorization/test_boundaries.py::test_command_write_policies_reject_wrong_actor_and_lock_only_updates BOUNDARY sqlstate=42501 statement=UPDATE public.user_roles SET user_id = user_id WHERE user_id = 12
+BOUNDARY sqlstate=23514 statement=
+            INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, occurred_at)
+            VALUES (12, 'unsupported', 'project', 2, statement_timestamp())
+
+BOUNDARY sqlstate=42501 statement=
+            INSERT INTO public.audit_logs(actor_id, action, entity_type, entity_id, occurred_at, new_data)
+            VALUES (13, 'project_created', 'project', 2, statement_timestamp(),
+                    '{"status":"planning","opportunity_id":null}')
+
+BOUNDARY sqlstate=42501 statement=
+            UPDATE public.project_members SET member_role = 'member'
+            WHERE project_id = 2
+
+PASSED
+tests/authorization/test_boundaries.py::test_multi_role_union_draft_scope_and_membership_revocation PASSED
+tests/authorization/test_commands.py::test_five_restricted_calls_commit_with_deferred_integrity_and_audit CALL role=rh_app actor=12 command=sp_create_project committed output={'project_id': 13}
+CALL role=rh_app actor=3 command=sp_submit_application committed output={'application_id': 6}
+CALL role=rh_app actor=3 command=sp_add_project_member committed output={'member_user_id': 12}
+CALL role=rh_app actor=2 command=sp_update_task_status committed output={'applied_status': 'in_progress'}
+CALL role=rh_app actor=17 command=sp_approve_expense committed output={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+PASSED
+tests/authorization/test_commands.py::test_restricted_command_denials_and_existing_business_errors DENIED role=rh_app actor=16 command=sp_add_project_member state=42501 message=Project scope is not accessible
+DENIED role=rh_app actor=3 command=sp_add_project_member state=P0002 message=Eligible candidate is unavailable
+DENIED role=rh_app actor=2 command=sp_add_project_member state=23505 message=The project already has this active member
+DENIED role=rh_app actor=2 command=sp_add_project_member state=P2001 message=Active team exceeds its capacity
+DENIED role=rh_app actor=12 command=sp_submit_application state=42501 message=Project scope is not accessible
+DENIED role=rh_app actor=3 command=sp_submit_application state=P2001 message=Application must be submitted within the open opportunity window
+DENIED role=rh_app actor=23 command=sp_update_task_status state=42501 message=Task scope is not accessible
+DENIED role=rh_app actor=18 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=42501 message=Expense approval is not permitted
+DENIED role=rh_app actor=17 command=sp_approve_expense state=P2001 message=Expense exceeds the available allocation
+PASSED
+tests/authorization/test_commands.py::test_unlisted_opportunity_and_unknown_id_return_identical_denial REVIEW closed_unlisted_and_absent=42501 owned_closed=P2001
+PASSED
+tests/authorization/test_concurrency.py::test_actor_deactivation_while_application_waits RH009_WRITER pid=266 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"actor_active": false, "applications": 0, "audit_events": 0}, "overlap": {"b_blocked_by": [265], "observer_pid": 259}, "scenario": "actor_deactivation_while_waiting", "transaction_a": {"out": {"is_active": false}, "pid": 265, "result": "committed"}, "transaction_b": {"constraint": null, "pid": 266, "result": "rolled_back", "sqlstate": "42501"}}
+PASSED
+tests/authorization/test_concurrency.py::test_clock_expires_while_application_waits RH009_WRITER pid=274 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "open", "window_expired": true}, "overlap": {"b_blocked_by": [273], "observer_pid": 268}, "scenario": "application_window_expires_while_waiting", "transaction_a": {"out": {"status": "open"}, "pid": 273, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 274, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/authorization/test_concurrency.py::test_competing_candidates_for_final_team_slot RH009_WRITER pid=281 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH009_WRITER pid=282 session=researchhub effective=rh_app actor=3 call=sp_add_project_member
+RH006_RACE {"committed_state": {"active_members": 4, "audit_events": 1, "capacity": 4, "second_candidate_added": false}, "overlap": {"b_blocked_by": [281], "observer_pid": 276}, "scenario": "final_team_slot", "transaction_a": {"out": {"member_user_id": 12}, "pid": 281, "result": "committed"}, "transaction_b": {"constraint": "rh004_team_capacity", "pid": 282, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/authorization/test_concurrency.py::test_competing_expense_approvals[duplicate] RH009_WRITER pid=289 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=290 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "approved", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [289], "observer_pid": 284}, "scenario": "duplicate_expense_approval", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 289, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_state", "pid": 290, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/authorization/test_concurrency.py::test_competing_expense_approvals[shared-budget] RH009_WRITER pid=297 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH009_WRITER pid=298 session=researchhub effective=rh_app actor=17 call=sp_approve_expense
+RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "pending", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [297], "observer_pid": 292}, "scenario": "shared_budget_overflow", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 297, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_insufficient_budget", "pid": 298, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/authorization/test_concurrency.py::test_competing_task_updates_with_same_expected_state RH009_WRITER pid=305 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH009_WRITER pid=306 session=researchhub effective=rh_app actor=2 call=sp_update_task_status
+RH006_RACE {"committed_state": {"audit_events": 1, "completed_at": null, "status": "in_progress"}, "overlap": {"b_blocked_by": [305], "observer_pid": 300}, "scenario": "same_expected_task_status", "transaction_a": {"out": {"applied_status": "in_progress"}, "pid": 305, "result": "committed"}, "transaction_b": {"constraint": "rh006_stale_task_status", "pid": 306, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/authorization/test_concurrency.py::test_duplicate_application_submission RH009_WRITER pid=313 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH009_WRITER pid=314 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 1, "audit_events": 1, "status": "submitted"}, "overlap": {"b_blocked_by": [313], "observer_pid": 308}, "scenario": "duplicate_application", "transaction_a": {"out": {"application_id": 6}, "pid": 313, "result": "committed"}, "transaction_b": {"constraint": "uq_applications_project_id_opportunity_id", "pid": 314, "result": "rolled_back", "sqlstate": "23505"}}
+PASSED
+tests/authorization/test_concurrency.py::test_opportunity_close_blocks_application_admission RH009_WRITER pid=322 session=researchhub effective=rh_app actor=3 call=sp_submit_application
+RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [321], "observer_pid": 316}, "scenario": "opportunity_close_vs_application", "transaction_a": {"out": {"status": "closed"}, "pid": 321, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 322, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/authorization/test_concurrency.py::test_opportunity_close_blocks_linked_project_creation RH009_WRITER pid=330 session=researchhub effective=rh_app actor=12 call=sp_create_project
+RH006_RACE {"committed_state": {"audit_events": 0, "created_projects": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [329], "observer_pid": 324}, "scenario": "opportunity_close_vs_project_creation", "transaction_a": {"out": {"status": "closed"}, "pid": 329, "result": "committed"}, "transaction_b": {"constraint": "rh006_project_window", "pid": 330, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/authorization/test_migrations.py::test_forward_preserves_dataset_and_exact_historical_rollback MIGRATION 0014_business_functions -> 0031_observatory_revision_read -> 0014_business_functions -> 0031_observatory_revision_read rows=402 fingerprint_preserved=True
+PASSED
+tests/authorization/test_migrations.py::test_fresh_head_catalog_separates_ownership_and_revokes_public PASSED
+tests/authorization/test_migrations.py::test_upgrade_rejects_unrelated_objects_without_reassigning_them PASSED
+tests/authorization/test_migrations.py::test_provisioning_rejects_existing_members_of_privileged_roles PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[None] context=None effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[] context='' effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[01] context='01' effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[-1] context='-1' effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[0] context='0' effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[NaN] context='NaN' effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[9223372036854775808] context='9223372036854775808' effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[9223372036854775807] context=9223372036854775807 effective=rh_app users=0 projects=0
+PASSED
+tests/authorization/test_policy.py::test_own_profile_without_private_columns_and_forced_security PASSED
+tests/authorization/test_reports.py::test_fan_out_complete_under_partial_source_visibility REPORT effective=rh_app actor=5 project=2 direct_task_rows=1 full_progress=(4, 1, Decimal('25.00'))
+REPORT effective=rh_app actor=5 project=2 direct_expenses=0 budget=('TRY', Decimal('100.00'), Decimal('57.75'), Decimal('80.00'), Decimal('42.25')) success=(1, 1, Decimal('85.00'))
+PASSED
+tests/authorization/test_reports.py::test_auxiliary_reports_and_observer_default_deny PASSED
+tests/authorization/test_reports.py::test_budget_report_reads_own_command_and_reverts_on_rollback REPORT expense_commit actor=17 project=2 approved=77.75 remaining=22.25 rollback=42.25
+PASSED
+tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports PASSED
+tests/core_api/test_analytics.py::test_analytics_pagination_and_scope PASSED
+tests/core_api/test_analytics.py::test_weighted_totals_and_exact_currency_coverage PASSED
+tests/core_api/test_analytics.py::test_member_report_scope_changes_under_existing_token PASSED
+tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries RH013_SECURITY product_routes=51 protected=51 malformed=401 expired=401 inactive=401 bootstrap_routes=0
+PASSED
+tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write RH013_SECURITY mass_assignment=422 body_limit=413 exact_id=true literal_search=true audit=0
+PASSED
+tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation RH013_AUTHZ leader_tasks=6 member_tasks=1 full_progress=25.00 coordinator_own=200 unrelated=404 advisor_ended=404 member_ended=404 evaluator_role_removed=404
+PASSED
+tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[application-201-application_submitted] RH013_CONCURRENCY scenario=application blocked=2 writer_pids=488,485 http=201,409 audit=1
+PASSED
+tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[member-200-member_added] RH013_CONCURRENCY scenario=member blocked=2 writer_pids=495,498 http=200,409 audit=1
+PASSED
+tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[task-200-task_status_changed] RH013_CONCURRENCY scenario=task blocked=2 writer_pids=508,505 http=200,409 audit=1
+PASSED
+tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[expense-200-expense_approved] RH013_CONCURRENCY scenario=expense blocked=2 writer_pids=518,515 http=200,409 audit=1
+PASSED
+tests/core_api/test_denials.py::test_negative_workflows_remain_native_no_audit_or_mutation RH013_AUTHZ hidden_unknown_equal=true closed=409 full_team=409 inactive_candidate=404 self_approval=403 independent_approval=403 insufficient=409 invalid_transition=409 audit=0
+PASSED
+tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit RH013_COMMAND application_submitted=201 duplicate=409 cross_scope=404 audit=1
+PASSED
+tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget RH013_COMMAND expense_approved=200 approved=77.75 remaining=22.25 audit=1
+PASSED
+tests/core_api/test_library.py::test_versioned_library_reads_and_native_resource_commands RH020_L31 library native_create=201 native_edit=200 duplicate=409 stale=409 scoped_read=404 exact_id=true
+PASSED
+tests/core_api/test_library.py::test_library_inputs_and_body_limits PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[audit-422] RH020_L31 rollback=audit http=422 resource_delta=0 audit_delta=0
+PASSED
+tests/core_api/test_library.py::test_library_mutation_rollback[response-500] RH020_L31 rollback=response http=500 resource_delta=0 audit_delta=0
+PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[resource-write] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[session-write] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[reader-data] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[public-call] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[reader-call] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[observer-call] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[grant-option] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-grant] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-version-read] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[wrong-owner] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[invoker] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[search-path] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[rls-off] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-signature] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[overload] PASSED
+tests/core_api/test_library_mentor_runtime.py::test_rh020_preserves_supported_historical_startup_contracts RH020_STARTUP compatible_revisions=9 current=0031_observatory_revision_read
+PASSED
+tests/core_api/test_library_mentor_runtime.py::test_actual_restricted_uvicorn_tcp_library_and_mentor RH020_TCP application_startup=complete bind=loopback transport=tcp access_log=disabled
+RH020_TCP revision=0031_observatory_revision_read roles=rh_app,rh_credential_reader live=200 ready=200 login=200 me=200 library=200 create=201 edit=200 assignments=200 schedule=201 complete=200 feedback=200 denied=401,403,404
+PASSED
+tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback RH020_L32 schedule=201 reschedule=200 complete=200 cancel=200 stale=409 terminal=409 revoked=true audit=5
+PASSED
+tests/core_api/test_mentor.py::test_mentor_rejects_forged_fields_dates_and_oversized_bodies PASSED
+tests/core_api/test_mentor.py::test_project_feedback_hides_legacy_drafts_and_cancelled_content PASSED
+tests/core_api/test_mentor.py::test_current_project_membership_cannot_replace_revoked_advisor_role PASSED
+tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[audit-422] RH020_L32 rollback=audit http=422 session_version=1 audit_delta=0
+PASSED
+tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[response-500] RH020_L32 rollback=response http=500 session_version=1 audit_delta=0
+PASSED
+tests/core_api/test_observatory.py::test_observatory_catalog_matches_live_metadata RH022_CATALOG {"at_head": true, "checks": 34, "constraint_triggers": 4, "expected_head": "0031_observatory_revision_read", "force_rls_tables": 20, "foreign_keys": 30, "functions": 8, "indexes": 33, "not_null": 91, "partial_unique_indexes": 1, "postgres": "18.6 (Debian 18.6-1.pgdg12+2)", "primary_keys": 20, "procedures": 11, "revision": "0031_observatory_revision_read", "rls_tables": 20, "source": "live_catalog", "tables": 20, "unique_constraints": 6, "views": 9}
+PASSED
+tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/catalog] PASSED
+tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/benchmarks] PASSED
+tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/plans/cloud-small-balanced-Q07-application] PASSED
+tests/core_api/test_observatory.py::test_observatory_role_revocation_applies_to_existing_token PASSED
+tests/core_api/test_observatory.py::test_observatory_archive_context_pagination_and_invalid_filters RH022_BENCH cloud=0.183 windows=0.169 negative=true equivalence=true
+PASSED
+tests/core_api/test_observatory.py::test_observatory_minimal_revision_privileges PASSED
+tests/core_api/test_observatory.py::test_observatory_plan_recursively_excludes_expressions PASSED
+tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad0] PASSED
+tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad1] PASSED
+tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad2] PASSED
+tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad3] PASSED
+tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad4] PASSED
+tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad5] PASSED
+tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad6] PASSED
+tests/core_api/test_observatory.py::test_observatory_invalid_archive_unavailable PASSED
+tests/core_api/test_observatory.py::test_observatory_revision_acl_roundtrip PASSED
+tests/core_api/test_reads.py::test_project_scope_and_native_read_projections PASSED
+tests/core_api/test_reads.py::test_opportunity_projection_and_pagination RH013_HTTP project_detail=200 child_pages=200 opportunity=200 cross_scope=404
+PASSED
+tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics RH013_REPORT fan_out_progress=25.00 approved=57.75 pending=80.00 remaining=42.25 score=85.00 large_pending=2000000000079.98 zero_allocation=0.00 fully_used=0.00 currencies=TRY,USD
+PASSED
+tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit RH013_AUTHZ masked_self=200 global_admin_scan=empty auditor_audit=403 unrelated_budget=404 masked_fields=4
+PASSED
+tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[deferred-422] RH013_TRANSACTION failure=deferred http=422 business=0 audit=0 clean=true replacement=False
+PASSED
+tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[audit-422] RH013_TRANSACTION failure=audit http=422 business=0 audit=0 clean=true replacement=False
+PASSED
+tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[response-500] RH013_TRANSACTION failure=response http=500 business=0 audit=0 clean=true replacement=False
+PASSED
+tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[disconnect-503] RH013_TRANSACTION failure=disconnect http=503 business=0 audit=0 clean=true replacement=True
+PASSED
+tests/core_api/test_work.py::test_create_project_and_add_member_commit RH013_COMMAND project_created=201 member_added=200 persisted=true audit=2
+PASSED
+tests/core_api/test_work.py::test_task_transition_and_measured_cursor RH013_REPORT task_keyset_plan=Limit child=Index Scan scope=rh_app
+RH013_COMMAND task_update=200 completion_timestamp=true stale=409 audit=3 keyset=true
+PASSED
+tests/functions/test_catalog.py::test_clean_install_catalog_signatures_options_and_dependencies PASSED
+tests/functions/test_catalog.py::test_public_default_privileges_are_revoked_and_execute_does_not_grant_select RH008_REVIEW {"case": "actual_role_permissions", "denied_functions": 4, "masked_view_denied": true, "missing_relation_permission_sqlstate": "42501"}
+PASSED
+tests/functions/test_catalog.py::test_migration_restores_exact_placeholder_and_preserves_existing_objects_and_data RH008_MIGRATION {"downgrade": "0013_reporting_views", "placeholder_restored": true, "reupgrade_mask": "r***", "upgrade": "0014_business_functions"}
+PASSED
+tests/functions/test_mask.py::test_mask_is_strict_deterministic_and_handles_unicode_code_points RH008_MASK {"ascii": "F***", "characters": 4, "null": null, "supplementary": "\ud801\udc00***", "unicode": "\u015e***"}
+PASSED
+tests/functions/test_mask.py::test_mask_applies_grammar_and_octet_bounds_without_input_leakage RH008_MASK {"max_supported_octets": 254, "unsupported": "****", "unsupported_cases": 34}
+PASSED
+tests/functions/test_mask.py::test_unicode_classification_works_under_an_ascii_caller_collation RH008_REVIEW {"case": "unicode_classification", "masked": "\u015e***", "under_c": false, "under_unicode": true}
+PASSED
+tests/functions/test_mask.py::test_profile_view_masks_the_same_unicode_address_once_and_preserves_null_phone RH008_MASK {"active_multirole_rows": 1, "inactive_rows": 0, "masked_email": "\u015e***", "masked_phone": null, "view": "v_masked_student_profiles"}
+PASSED
+tests/functions/test_procedure_consistency.py::test_procedure_writes_and_rollback_agree_with_both_views_and_functions[commit] RH008_DYNAMIC {"before": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "final": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "inside": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "outcome": "commit"}
+PASSED
+tests/functions/test_procedure_consistency.py::test_procedure_writes_and_rollback_agree_with_both_views_and_functions[rollback] RH008_DYNAMIC {"before": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "final": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}, "inside": {"progress": "50.00", "published_score": "85.00", "remaining_budget": "22.25"}, "outcome": "rollback"}
+PASSED
+tests/functions/test_reports.py::test_named_fixtures_match_the_views_and_independent_arithmetic RH008_RESULT {"currency": "TRY", "fixture": "fan_out", "project_id": 2, "values": {"progress": "25.00", "published_score": "85.00", "remaining_budget": "42.25"}}
+RH008_RESULT {"currency": null, "fixture": "empty_progress", "project_id": 1, "values": {"progress": "0.00", "published_score": null, "remaining_budget": null}}
+RH008_RESULT {"currency": "TRY", "fixture": "expense_free_budget", "project_id": 6, "values": {"progress": "25.00", "published_score": null, "remaining_budget": "125.00"}}
+RH008_RESULT {"currency": "TRY", "fixture": "fully_consumed_budget", "project_id": 7, "values": {"progress": "33.33", "published_score": "87.50", "remaining_budget": "0.00"}}
+RH008_RESULT {"currency": "TRY", "fixture": "zero_allocation", "project_id": 5, "values": {"progress": "0.00", "published_score": null, "remaining_budget": "0.00"}}
+PASSED
+tests/functions/test_reports.py::test_missing_and_null_projects_return_null RH008_RESULT {"fixture": "null_project", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+RH008_RESULT {"fixture": "missing_project", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+PASSED
+tests/functions/test_reports.py::test_progress_ignores_terminal_exclusions_and_preserves_rounding RH008_RESULT {"excluded_tasks": 2, "fixture": "complete_progress", "progress": "100.00"}
+PASSED
+tests/functions/test_reports.py::test_budget_pending_rejected_cancellation_and_currency_isolation RH008_RESULT {"eur_approved": "28.75", "eur_cancelled": "30.00", "fixture": "currency_and_cancellation", "try_unchanged": "42.25"}
+PASSED
+tests/functions/test_reports.py::test_evaluation_empty_draft_only_and_published_mean_boundaries RH008_RESULT {"draft_only": null, "fixture": "evaluation_boundaries", "maximum": "100.00", "minimum": "0.00", "rounded_published_mean": "50.01"}
+PASSED
+tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[tasks] RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "25.00", "relation": "tasks", "unguarded_value": "100.00", "view_value": "100.00"}
+PASSED
+tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[applications] RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "85.00", "relation": "applications", "unguarded_value": "85.00", "view_value": "85.00"}
+PASSED
+tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[evaluations] RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "85.00", "relation": "application_evaluations", "unguarded_value": "80.00", "view_value": "80.00"}
+PASSED
+tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[expenses] RH008_REVIEW {"case": "child_rls", "function_value": null, "owner_value": "42.25", "relation": "expenses", "unguarded_value": "100.00", "view_value": null}
+PASSED
+tests/functions/test_visibility.py::test_inaccessible_project_and_budget_rows_are_null RH008_REVIEW {"case": "inaccessible_rows", "values": {"progress": null, "published_score": null, "remaining_budget": null}}
+PASSED
+tests/functions/test_visibility.py::test_temporary_decoy_relations_do_not_change_canonical_function_results PASSED
+tests/integration/test_postgres.py::test_readiness_uses_real_postgres PASSED
+tests/integration/test_postgres.py::test_server_runs_postgresql_18 PASSED
+tests/integration/test_postgres.py::test_connection_returns_to_pool_after_exception PASSED
+tests/integrity/test_concurrency.py::test_last_team_slot[1] RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Independent project with active leader and limit 2.", "overlap": {"b_blocked_by": [1054], "observer_connection": 1053}, "repetition": 1, "scenario": "last_team_slot", "transaction_a": {"affected_rows": 1, "connection": 1054, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1055, "constraint": "rh004_team_capacity", "operation": "Insert another active member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_last_team_slot[2] RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Independent project with active leader and limit 2.", "overlap": {"b_blocked_by": [1058], "observer_connection": 1057}, "repetition": 2, "scenario": "last_team_slot", "transaction_a": {"affected_rows": 1, "connection": 1058, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1059, "constraint": "rh004_team_capacity", "operation": "Insert another active member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_last_team_slot[3] RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Independent project with active leader and limit 2.", "overlap": {"b_blocked_by": [1063], "observer_connection": 1061}, "repetition": 3, "scenario": "last_team_slot", "transaction_a": {"affected_rows": 1, "connection": 1063, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1064, "constraint": "rh004_team_capacity", "operation": "Insert another active member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_slot_insertion_vs_reactivation RH004_RACE {"final_state": {"active_members": 2, "first_candidate_active": 1, "second_candidate_active": 0}, "initial_state": "Limit 2, one active leader and one historical member.", "overlap": {"b_blocked_by": [1067], "observer_connection": 1066}, "repetition": 1, "scenario": "slot_vs_reactivation", "transaction_a": {"affected_rows": 1, "connection": 1067, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1068, "constraint": "rh004_team_capacity", "operation": "Reactivate the historical member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_addition_vs_capacity_reduction[independent] RH004_RACE {"final_state": {"active_members": 2, "capacity": 3}, "initial_state": "Independent capacity 3 with one active leader.", "overlap": {"b_blocked_by": [1071], "observer_connection": 1070}, "repetition": 1, "scenario": "addition_vs_independent_capacity_reduction", "transaction_a": {"affected_rows": 1, "connection": 1071, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1072, "constraint": "rh004_team_capacity", "operation": "Reduce independent limit to 1", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_addition_vs_capacity_reduction[opportunity] RH004_RACE {"final_state": {"active_members": 2, "capacity": 3}, "initial_state": "Opportunity capacity 3 with one active leader.", "overlap": {"b_blocked_by": [1075], "observer_connection": 1074}, "repetition": 1, "scenario": "addition_vs_opportunity_capacity_reduction", "transaction_a": {"affected_rows": 1, "connection": 1075, "constraint": null, "operation": "Insert an active member", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1076, "constraint": "rh004_team_capacity", "operation": "Reduce opportunity limit to 1", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_competing_leaders RH004_RACE {"final_state": {"active_leaders": 1, "leader": 2}, "initial_state": "Archived project with capacity 3 and no active leader.", "overlap": {"b_blocked_by": [1079], "observer_connection": 1078}, "repetition": 1, "scenario": "competing_leaders", "transaction_a": {"affected_rows": 1, "connection": 1079, "constraint": null, "operation": "Insert first active leader", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1080, "constraint": "ux_project_members_active_leader", "operation": "Insert second active leader", "phase": "statement", "result": "rolled_back", "sqlstate": "23505"}}
+PASSED
+tests/integrity/test_concurrency.py::test_task_assignment_vs_membership_end[1] RH004_RACE {"final_state": {"member_ended": true, "tasks": 0}, "initial_state": "Active member without assigned tasks.", "overlap": {"b_blocked_by": [1083], "observer_connection": 1082}, "repetition": 1, "scenario": "task_assignment_vs_membership_end", "transaction_a": {"affected_rows": 1, "connection": 1083, "constraint": null, "operation": "End the membership", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1084, "constraint": "ri_tasks_active_assignee", "operation": "Create a task assigned to that member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_task_assignment_vs_membership_end[2] RH004_RACE {"final_state": {"member_ended": true, "tasks": 0}, "initial_state": "Active member without assigned tasks.", "overlap": {"b_blocked_by": [1087], "observer_connection": 1086}, "repetition": 2, "scenario": "task_assignment_vs_membership_end", "transaction_a": {"affected_rows": 1, "connection": 1087, "constraint": null, "operation": "End the membership", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1088, "constraint": "ri_tasks_active_assignee", "operation": "Create a task assigned to that member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_task_assignment_vs_membership_end[3] RH004_RACE {"final_state": {"member_ended": true, "tasks": 0}, "initial_state": "Active member without assigned tasks.", "overlap": {"b_blocked_by": [1091], "observer_connection": 1090}, "repetition": 3, "scenario": "task_assignment_vs_membership_end", "transaction_a": {"affected_rows": 1, "connection": 1091, "constraint": null, "operation": "End the membership", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1092, "constraint": "ri_tasks_active_assignee", "operation": "Create a task assigned to that member", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_session_scheduling_vs_advisor_end RH004_RACE {"final_state": {"advisor_ended": true, "sessions": 0}, "initial_state": "Active advisor without scheduled sessions.", "overlap": {"b_blocked_by": [1095], "observer_connection": 1094}, "repetition": 1, "scenario": "session_scheduling_vs_advisor_end", "transaction_a": {"affected_rows": 1, "connection": 1095, "constraint": null, "operation": "End the advisor assignment", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1096, "constraint": "ri_mentor_sessions_active_advisor", "operation": "Schedule a session with that advisor", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_two_approvals_above_budget[1] RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100 and two pending expenses of 60 each.", "overlap": {"b_blocked_by": [1099], "observer_connection": 1098}, "repetition": 1, "scenario": "two_approvals_above_budget", "transaction_a": {"affected_rows": 1, "connection": 1099, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1100, "constraint": "rh004_budget_limit", "operation": "Approve the second pending expense", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_two_approvals_above_budget[2] RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100 and two pending expenses of 60 each.", "overlap": {"b_blocked_by": [1103], "observer_connection": 1102}, "repetition": 2, "scenario": "two_approvals_above_budget", "transaction_a": {"affected_rows": 1, "connection": 1103, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1104, "constraint": "rh004_budget_limit", "operation": "Approve the second pending expense", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_two_approvals_above_budget[3] RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100 and two pending expenses of 60 each.", "overlap": {"b_blocked_by": [1107], "observer_connection": 1106}, "repetition": 3, "scenario": "two_approvals_above_budget", "transaction_a": {"affected_rows": 1, "connection": 1107, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1108, "constraint": "rh004_budget_limit", "operation": "Approve the second pending expense", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_two_approvals_of_same_expense RH004_RACE {"final_state": {"approved_total": 60, "decided_by": 1, "first_status": "approved"}, "initial_state": "Allocation 100 and first expense pending for amount 60.", "overlap": {"b_blocked_by": [1111], "observer_connection": 1110}, "repetition": 1, "scenario": "two_approvals_of_same_expense", "transaction_a": {"affected_rows": 1, "connection": 1111, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1112, "constraint": "rh004_expense_state", "operation": "Attempt a second approval with a different decider", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_approval_vs_budget_reduction RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "approved", "second_status": "pending"}, "initial_state": "Allocation 100, pending expense 60, no approved expenses.", "overlap": {"b_blocked_by": [1115], "observer_connection": 1114}, "repetition": 1, "scenario": "approval_vs_budget_reduction", "transaction_a": {"affected_rows": 1, "connection": 1115, "constraint": null, "operation": "Approve the first pending expense", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1116, "constraint": "rh004_budget_limit", "operation": "Reduce allocation below newly approved total", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_approval_vs_cancellation RH004_RACE {"final_state": {"allocation": 100, "approved_total": 60, "first_status": "cancelled", "second_status": "approved"}, "initial_state": "Allocation 100, approved expense 60, and another 60 pending.", "overlap": {"b_blocked_by": [1120], "observer_connection": 1118}, "repetition": 1, "scenario": "approval_vs_cancellation", "transaction_a": {"affected_rows": 1, "connection": 1120, "constraint": null, "operation": "Cancel approved expense while preserving its decision", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": 1, "connection": 1121, "constraint": null, "operation": "Approve second pending expense using released budget", "phase": null, "result": "committed", "sqlstate": null}}
+PASSED
+tests/integrity/test_concurrency.py::test_submission_vs_opportunity_closure RH004_RACE {"final_state": {"applications": 0, "status": "closed"}, "initial_state": "Open opportunity with one linked project and its active leader.", "overlap": {"b_blocked_by": [1124], "observer_connection": 1123}, "repetition": 1, "scenario": "submission_vs_opportunity_closure", "transaction_a": {"affected_rows": 1, "connection": 1124, "constraint": null, "operation": "Close the opportunity", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1125, "constraint": "rh004_application_window", "operation": "Submit application as the active leader", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_concurrency.py::test_project_date_change_vs_child_creation RH004_RACE {"final_state": {"milestones": 0, "start_changed": true}, "initial_state": "Project starts 2026-01-01 00:00 UTC with no tasks or milestones.", "overlap": {"b_blocked_by": [1128], "observer_connection": 1127}, "repetition": 1, "scenario": "project_date_change_vs_child_creation", "transaction_a": {"affected_rows": 1, "connection": 1128, "constraint": null, "operation": "Move the empty project's start to 2026-01-03 UTC", "phase": null, "result": "committed", "sqlstate": null}, "transaction_b": {"affected_rows": null, "connection": 1129, "constraint": "ri_milestones_project_start", "operation": "Create a milestone on 2026-01-02 UTC", "phase": "statement", "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/integrity/test_migrations.py::test_preflight_refuses_legacy_violations_atomically[leader-rh004_active_leader] PASSED
+tests/integrity/test_migrations.py::test_preflight_refuses_legacy_violations_atomically[deadline-ri_tasks_project_start] PASSED
+tests/integrity/test_migrations.py::test_preflight_refuses_legacy_violations_atomically[budget-rh004_budget_limit] PASSED
+tests/integrity/test_migrations.py::test_downgrade_and_reupgrade_preserve_rh003_objects_and_rows PASSED
+tests/integrity/test_records.py::test_budget_exact_limit_overflow_and_approved_cancellation PASSED
+tests/integrity/test_records.py::test_zero_budget_self_approval_and_currency_history PASSED
+tests/integrity/test_records.py::test_multirow_budget_write_rolls_back_all_expense_approvals PASSED
+tests/integrity/test_records.py::test_application_window_history_and_duplicate_uniqueness PASSED
+tests/integrity/test_records.py::test_forged_submission_and_archived_project_rejected PASSED
+tests/integrity/test_records.py::test_writable_cte_cannot_insert_expense_before_its_budget PASSED
+tests/integrity/test_records.py::test_null_application_project_preserves_not_null_contract PASSED
+tests/integrity/test_team.py::test_project_creation_commit_and_missing_leader_rollback PASSED
+tests/integrity/test_team.py::test_removing_only_active_leader_fails_commit[delete] PASSED
+tests/integrity/test_team.py::test_removing_only_active_leader_fails_commit[end] PASSED
+tests/integrity/test_team.py::test_removing_only_active_leader_fails_commit[demote] PASSED
+tests/integrity/test_team.py::test_leader_unique_transfer_and_archiving PASSED
+tests/integrity/test_team.py::test_independent_capacity_limit_upsert_and_interval PASSED
+tests/integrity/test_team.py::test_linked_capacity_checks_every_project_and_multirow_dml PASSED
+tests/integrity/test_team.py::test_account_inactivity_and_status_boundaries PASSED
+tests/integrity/test_team.py::test_integrity_writes_reject_stronger_snapshot_isolation[REPEATABLE READ] PASSED
+tests/integrity/test_team.py::test_integrity_writes_reject_stronger_snapshot_isolation[SERIALIZABLE] PASSED
+tests/integrity/test_team.py::test_null_and_truncate_do_not_bypass_team_integrity PASSED
+tests/integrity/test_work.py::test_task_assignment_and_atomic_membership_end PASSED
+tests/integrity/test_work.py::test_advisor_end_requires_resolving_scheduled_sessions PASSED
+tests/integrity/test_work.py::test_work_date_boundaries_and_parent_changes PASSED
+tests/integrity/test_work.py::test_task_completion_reopen_and_terminal_history PASSED
+tests/integrity/test_work.py::test_milestone_and_session_terminal_transitions PASSED
+tests/integrity/test_work.py::test_writable_cte_cannot_validate_work_before_its_parent PASSED
+tests/library/test_migration.py::test_forward_migration_preserves_legacy_resources_audit_and_consent AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+No new upgrade operations detected.
+RH020_MIGRATION previous=0026_team_builder_context head=0027_library_resource_commands resources=31 business_audit=5 consent=2 index=unchanged latest_head_drift=0
+PASSED
+tests/library/test_resources.py::test_leader_creates_and_edits_with_minimal_audit PASSED
+tests/library/test_resources.py::test_nonleaders_and_inactive_projects_or_accounts_are_denied PASSED
+tests/library/test_resources.py::test_current_leader_can_edit_without_inheriting_creator_identity PASSED
+tests/library/test_resources.py::test_database_guards_resource_project_creator_and_original_doi PASSED
+tests/library/test_resources.py::test_doi_uniqueness_is_normalized_per_project PASSED
+tests/library/test_resources.py::test_valid_url_only_resources_and_literal_http_authorities PASSED
+tests/library/test_resources.py::test_rejects_invalid_locators_on_create_and_edit PASSED
+tests/library/test_resources.py::test_concurrent_normalized_duplicate_commits_one_resource_and_event RH020_RACE duplicate overlap=pg_blocking_pids committed=1 rejected=23505 resources=1 audit=1
+PASSED
+tests/library/test_resources.py::test_concurrent_stale_edit_cannot_overwrite_first_commit RH020_RACE edit overlap=pg_blocking_pids committed=1 stale=P2001 final_version=2 edit_audit=1
+PASSED
+tests/library/test_resources.py::test_resource_and_audit_rollback_together_on_caller_or_validator_failure RH020_ATOMIC caller_rollback=true audit_validation=23514 resource_delta=0 audit_delta=0
+PASSED
+tests/library/test_resources.py::test_restricted_roles_have_command_only_write_access PASSED
+tests/masking_audit/test_audit_security.py::test_sanitized_admin_report_and_role_revocation AUDIT_REPORT actor_role=admin rows=1
+AUDIT_REPORT actor_role=auditor rows=0
+AUDIT_REPORT actor_role=student rows=0
+AUDIT_REPORT actor_role=coordinator rows=0
+AUDIT_REPORT actor_role=missing rows=0
+BOUNDARY sqlstate=42501 statement=SELECT old_data, new_data FROM public.audit_logs
+BOUNDARY sqlstate=42703 statement=SELECT old_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT new_data FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT phone FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT password_hash FROM public.v_audit_events
+BOUNDARY sqlstate=42703 statement=SELECT token FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SELECT * FROM public.v_audit_events
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_report
+PASSED
+tests/masking_audit/test_audit_security.py::test_audit_append_only_privileges_and_defense_in_depth BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_app mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_observer mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_report mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=INSERT INTO public.audit_logs(action) VALUES ('project_created')
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_mask mutation_sqlstate=42501
+BOUNDARY sqlstate=42501 statement=UPDATE public.audit_logs SET action = action
+BOUNDARY sqlstate=42501 statement=DELETE FROM public.audit_logs
+BOUNDARY sqlstate=42501 statement=TRUNCATE public.audit_logs
+BOUNDARY sqlstate=42501 statement=WITH removed AS (DELETE FROM public.audit_logs RETURNING id) SELECT count(*) FROM removed
+BOUNDARY sqlstate=42501 statement=SELECT nextval('public.audit_logs_id_seq')
+AUDIT_LOCK role=rh_command mutation_sqlstate=42501
+PASSED
+tests/masking_audit/test_audit_security.py::test_event_validation_rejects_malformed_payloads AUDIT_VALIDATION variants=22 classifications={'action': 1, 'entity_type': 1, 'entity_id': 1, 'new_object': 2, 'unexpected_old': 1, 'new_keys': 2, 'payload_id': 5, 'status': 4, 'payload_size': 1, 'boolean': 2, 'old_object': 1, 'old_keys': 1}
+PASSED
+tests/masking_audit/test_audit_transactions.py::test_five_command_business_and_exact_audit_commits AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+PASSED
+tests/masking_audit/test_audit_transactions.py::test_rollback_savepoint_and_rejected_commands_leave_no_audit AUDIT_TRANSACTION caller_rollback=5 savepoint_rollback=1 invalid_call=22023 unauthorized=42501
+PASSED
+tests/masking_audit/test_audit_transactions.py::test_audit_validation_failure_rolls_back_business_mutation AUDIT_TRANSACTION validator_failure=23514 committed_business_rows=0 committed_audit_rows=0
+PASSED
+tests/masking_audit/test_audit_transactions.py::test_populated_history_survives_upgrade_downgrade_and_reupgrade AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+AUDIT_MIGRATION 0018->0020->0018->0020 preserved_rows=5
+PASSED
+tests/masking_audit/test_audit_transactions.py::test_historical_violation_preflight_reports_counts_without_values AUDIT_PREFLIGHT rejected=3 unchanged_history=True categories=action,new_keys,entity_missing
+PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[None-None] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[1234542-****42] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[+123456789012342-****42] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[555 123 45 42-****42] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[+90 555-123.45-42-****42] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[123456-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[1234567890123456-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[+90 (555) 123 45 42-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[12a34542-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[+90+5551234542-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[+90\t5551234542-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[5551234542\n-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[ 5551234542-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[555\xa01234542-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[\uff11\uff12\uff13\uff14\uff15\uff14\uff12-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[123--4542-****] PASSED
+tests/masking_audit/test_masking.py::test_phone_grammar[value16-****] PASSED
+tests/masking_audit/test_masking.py::test_canonical_email_is_reused MASK email=None
+MASK email='t***'
+MASK email='Ş***'
+MASK email='𐐀***'
+MASK phone='****42'
+MASK phone='****'
+MASK phone=None
+PASSED
+tests/masking_audit/test_profile_security.py::test_visible_students_exact_scope_and_revoked_assignment PROFILE actor=25 visible=[25, 26]
+PROFILE actor=26 visible=[25, 26]
+PROFILE actor=30 visible=[25, 26]
+PROFILE actor=31 visible=[25, 26]
+PROFILE actor=29 visible=[29]
+PROFILE actor=28 visible=[28]
+PROFILE actor=27 visible=[]
+PROFILE actor=32 visible=[]
+PROFILE actor=None visible=[]
+PROFILE actor='001' visible=[]
+PASSED
+tests/masking_audit/test_profile_security.py::test_view_catalog_and_restricted_query_paths BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+BOUNDARY sqlstate=42501 statement=SELECT email FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT phone FROM public.users
+BOUNDARY sqlstate=42501 statement=SELECT password_hash FROM public.users
+BOUNDARY sqlstate=42703 statement=SELECT email FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p JOIN public.users u ON u.email = p.masked_email
+BOUNDARY sqlstate=42501 statement=SELECT p.user_id FROM public.v_masked_student_profiles p WHERE EXISTS (SELECT 1 FROM public.users u WHERE u.phone = p.masked_phone)
+BOUNDARY sqlstate=42501 statement=SELECT rh_private.can_mask_student(1)
+BOUNDARY sqlstate=42501 statement=SELECT user_id FROM public.v_masked_student_profiles
+BOUNDARY sqlstate=42501 statement=SET ROLE rh_mask
+PASSED
+tests/masking_audit/test_profile_security.py::test_masking_downgrade_restores_previous_view_privileges PASSED
+tests/mentor/test_commands.py::test_schedule_uses_actor_and_writes_exact_audit PASSED
+tests/mentor/test_commands.py::test_reschedule_preserves_identity_and_normalizes_timestamp PASSED
+tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[null] PASSED
+tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[text] PASSED
+tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[at-bound] PASSED
+tests/mentor/test_commands.py::test_cancellation_preserves_schedule_and_assignment_history PASSED
+tests/mentor/test_commands.py::test_terminal_sessions_do_not_reopen_or_accept_product_edits PASSED
+tests/mentor/test_commands.py::test_actor_scope_denies_unassigned_inactive_wrong_project_or_other_advisor PASSED
+tests/mentor/test_commands.py::test_assignment_alone_does_not_authorize_student_admin_or_coordinator PASSED
+tests/mentor/test_commands.py::test_nonfinite_timestamps_invalid_versions_and_oversize_feedback_are_rejected PASSED
+tests/mentor/test_commands.py::test_concurrent_reschedule_accepts_one_expected_version RH020_L2_RACE reschedule overlap=pg_blocking_pids committed=1 stale=P2001 version=2 audit_delta=1
+PASSED
+tests/mentor/test_commands.py::test_assignment_end_and_schedule_serialize_without_unresolved_session[end] RH020_L2_RACE assignment first=end overlap=pg_blocking_pids unresolved=0
+PASSED
+tests/mentor/test_commands.py::test_assignment_end_and_schedule_serialize_without_unresolved_session[schedule] RH020_L2_RACE assignment first=schedule overlap=pg_blocking_pids unresolved=0
+PASSED
+tests/mentor/test_commands.py::test_command_rechecks_account_and_role_after_project_lock_wait[account] RH020_L2_RACE revoked=account overlap=pg_blocking_pids rejected=42501
+PASSED
+tests/mentor/test_commands.py::test_command_rechecks_account_and_role_after_project_lock_wait[role] RH020_L2_RACE revoked=role overlap=pg_blocking_pids rejected=42501
+PASSED
+tests/mentor/test_commands.py::test_canonical_workload_tracks_only_future_scheduled_sessions RH020_L2_WORKLOAD upcoming=1,2,1,0 source=v_mentor_workload
+PASSED
+tests/mentor/test_commands.py::test_completed_projection_keeps_drafts_and_cancelled_feedback_private RH020_L2_PROJECTION completed=1 scheduled=0 cancelled=0 own_read=unchanged
+PASSED
+tests/mentor/test_commands.py::test_project_projection_rejects_cross_project_and_unauthorized_actors PASSED
+tests/mentor/test_commands.py::test_mentor_audit_rolls_back_with_command_and_rejects_invalid_envelopes RH020_L2_ATOMIC caller_rollback=true malformed_audit=6 session_delta=0 audit_delta=0
+PASSED
+tests/mentor/test_commands.py::test_restricted_logins_cannot_use_raw_dml_or_elevate PASSED
+tests/mentor/test_migration.py::test_0027_round_trip_preserves_business_library_consent_and_session_history AUDIT action=project_created actor=12 entity=13 old=None new={'status': 'planning', 'opportunity_id': None} out={'project_id': 13}
+AUDIT action=application_submitted actor=3 entity=6 old=None new={'project_id': 3, 'opportunity_id': 2, 'status': 'submitted'} out={'application_id': 6}
+AUDIT action=member_added actor=3 entity=3 old=None new={'member_user_id': 12, 'reactivated': False} out={'member_user_id': 12}
+AUDIT action=task_status_changed actor=2 entity=1 old={'status': 'todo'} new={'status': 'in_progress'} out={'applied_status': 'in_progress'}
+AUDIT action=expense_approved actor=17 entity=3 old={'status': 'pending'} new={'status': 'approved', 'budget_id': 1} out={'expense_status': 'approved', 'remaining_amount': Decimal('22.25')}
+No new upgrade operations detected.
+RH020_L2_MIGRATION previous=0027_library_resource_commands head=0028_mentor_session_commands round_trip=ok sessions=15 business_audit=5 resource_audit=2 consent=2 latest_head_drift=0
+PASSED
+tests/mentor/test_migration.py::test_downgrade_fails_closed_when_mentor_audit_exists RH020_L2_MIGRATION downgrade_with_mentor_history=blocked history=preserved
+PASSED
+tests/performance/test_benchmark.py::test_exact_three_scale_distribution_contract PASSED
+tests/performance/test_benchmark.py::test_benchmark_seed_is_reproducible_and_rh005_canonical_data_is_preserved PASSED
+tests/performance/test_benchmark.py::test_rejects_non_disposable_target[researchhub] PASSED
+tests/performance/test_benchmark.py::test_rejects_non_disposable_target[postgres] PASSED
+tests/performance/test_benchmark.py::test_rejects_non_disposable_target[researchhub_seed_bench_a] PASSED
+tests/performance/test_benchmark.py::test_rejects_non_disposable_target[bench.with.dot] PASSED
+tests/performance/test_benchmark.py::test_value_equivalence_preserves_columns_order_null_scale_and_duplicates PASSED
+tests/performance/test_benchmark.py::test_plan_statistics_and_allowlisted_projection PASSED
+tests/performance/test_benchmark.py::test_invalid_cli_workload_is_rejected_before_database_access PASSED
+tests/performance/test_benchmark.py::test_disposable_cleanup_after_failure PASSED
+tests/performance/test_benchmark.py::test_real_postgres_smoke_equivalence_artifacts_and_authorization small/balanced: 26 blocks, 4369e790cb6e781e9c6b27c42a63472a7eddb2de7398de3bc8bb178ac2f0a4db
+PASSED
+tests/performance/test_migration.py::test_index_upgrade_rollback_and_reupgrade_preserve_data_and_security PASSED
+tests/procedures/test_catalog.py::test_fresh_install_has_native_procedures_and_exact_catalog PASSED
+tests/procedures/test_catalog.py::test_public_cannot_call_or_execute_helpers PASSED
+tests/procedures/test_catalog.py::test_upgrade_downgrade_and_reupgrade_preserve_tables_triggers_and_data PASSED
+tests/procedures/test_commands.py::test_five_call_outputs_and_committed_audit_payloads RH006_CALL {"out": {"project_id": 13}, "procedure": "sp_create_project"}
+RH006_CALL {"out": {"application_id": 6}, "procedure": "sp_submit_application"}
+RH006_CALL {"out": {"member_user_id": 12}, "procedure": "sp_add_project_member"}
+RH006_CALL {"out": {"applied_status": "in_progress"}, "procedure": "sp_update_task_status"}
+RH006_CALL {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "procedure": "sp_approve_expense"}
+RH006_AUDIT {"action": "project_created", "actor_id": 12, "entity_id": 13, "entity_type": "project", "new_data": {"opportunity_id": null, "status": "planning"}, "old_data": null}
+RH006_AUDIT {"action": "application_submitted", "actor_id": 3, "entity_id": 6, "entity_type": "application", "new_data": {"opportunity_id": 2, "project_id": 3, "status": "submitted"}, "old_data": null}
+RH006_AUDIT {"action": "member_added", "actor_id": 3, "entity_id": 3, "entity_type": "project", "new_data": {"member_user_id": 12, "reactivated": false}, "old_data": null}
+RH006_AUDIT {"action": "task_status_changed", "actor_id": 2, "entity_id": 1, "entity_type": "task", "new_data": {"status": "in_progress"}, "old_data": {"status": "todo"}}
+RH006_AUDIT {"action": "expense_approved", "actor_id": 17, "entity_id": 3, "entity_type": "expense", "new_data": {"budget_id": 1, "status": "approved"}, "old_data": {"status": "pending"}}
+PASSED
+tests/procedures/test_commands.py::test_caller_rollback_removes_all_command_writes_and_audits PASSED
+tests/procedures/test_commands.py::test_absent_malformed_unknown_and_inactive_actors PASSED
+tests/procedures/test_commands.py::test_actor_context_does_not_survive_transaction_boundaries PASSED
+tests/procedures/test_commands.py::test_procedures_require_read_committed PASSED
+tests/procedures/test_commands.py::test_create_linked_project_as_own_coordinator_with_audit PASSED
+tests/procedures/test_commands.py::test_create_input_and_role_validation PASSED
+tests/procedures/test_commands.py::test_scope_denials_conceal_missing_and_other_resources PASSED
+tests/procedures/test_commands.py::test_opportunity_admission_window_for_creation_and_application[expired] PASSED
+tests/procedures/test_commands.py::test_opportunity_admission_window_for_creation_and_application[unopened] PASSED
+tests/procedures/test_commands.py::test_opportunity_admission_window_for_creation_and_application[closed] PASSED
+tests/procedures/test_commands.py::test_application_requires_linked_planning_or_active_project PASSED
+tests/procedures/test_commands.py::test_membership_full_duplicate_ineligible_and_planning_project PASSED
+tests/procedures/test_commands.py::test_historical_membership_reactivation_preserves_join_date PASSED
+tests/procedures/test_commands.py::test_task_assignee_boundary_and_completed_at_lifecycle PASSED
+tests/procedures/test_commands.py::test_task_invalid_input_and_stale_or_unchanged_status PASSED
+tests/procedures/test_commands.py::test_expense_overflow_self_approval_and_independent_scope RH006_BUDGET {"approved_total": "57.75", "error": "Expense exceeds the available allocation", "expense_status": "pending", "rejected_amount": "60.00"}
+PASSED
+tests/procedures/test_commands.py::test_expense_exact_balance PASSED
+tests/procedures/test_commands.py::test_create_project_with_immediate_leader_constraints PASSED
+tests/procedures/test_commands.py::test_temporary_tables_do_not_shadow_command_tables PASSED
+tests/procedures/test_commands.py::test_audit_failure_rolls_back_the_entire_call PASSED
+tests/procedures/test_concurrency.py::test_opportunity_close_blocks_linked_project_creation RH006_RACE {"committed_state": {"audit_events": 0, "created_projects": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1654], "observer_pid": 1649}, "scenario": "opportunity_close_vs_project_creation", "transaction_a": {"out": {"status": "closed"}, "pid": 1654, "result": "committed"}, "transaction_b": {"constraint": "rh006_project_window", "pid": 1655, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/procedures/test_concurrency.py::test_duplicate_application_submission RH006_RACE {"committed_state": {"applications": 1, "audit_events": 1, "status": "submitted"}, "overlap": {"b_blocked_by": [1662], "observer_pid": 1657}, "scenario": "duplicate_application", "transaction_a": {"out": {"application_id": 6}, "pid": 1662, "result": "committed"}, "transaction_b": {"constraint": "uq_applications_project_id_opportunity_id", "pid": 1663, "result": "rolled_back", "sqlstate": "23505"}}
+PASSED
+tests/procedures/test_concurrency.py::test_opportunity_close_blocks_application_admission RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "closed"}, "overlap": {"b_blocked_by": [1670], "observer_pid": 1665}, "scenario": "opportunity_close_vs_application", "transaction_a": {"out": {"status": "closed"}, "pid": 1670, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1671, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/procedures/test_concurrency.py::test_competing_candidates_for_final_team_slot RH006_RACE {"committed_state": {"active_members": 4, "audit_events": 1, "capacity": 4, "second_candidate_added": false}, "overlap": {"b_blocked_by": [1678], "observer_pid": 1673}, "scenario": "final_team_slot", "transaction_a": {"out": {"member_user_id": 12}, "pid": 1678, "result": "committed"}, "transaction_b": {"constraint": "rh004_team_capacity", "pid": 1679, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/procedures/test_concurrency.py::test_competing_task_updates_with_same_expected_state RH006_RACE {"committed_state": {"audit_events": 1, "completed_at": null, "status": "in_progress"}, "overlap": {"b_blocked_by": [1686], "observer_pid": 1681}, "scenario": "same_expected_task_status", "transaction_a": {"out": {"applied_status": "in_progress"}, "pid": 1686, "result": "committed"}, "transaction_b": {"constraint": "rh006_stale_task_status", "pid": 1687, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/procedures/test_concurrency.py::test_competing_expense_approvals[duplicate] RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "approved", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1694], "observer_pid": 1689}, "scenario": "duplicate_expense_approval", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1694, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_state", "pid": 1695, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/procedures/test_concurrency.py::test_competing_expense_approvals[shared-budget] RH006_RACE {"committed_state": {"approved_total": "77.75", "audit_events": 1, "contended_expense_status": "pending", "first_expense_status": "approved"}, "overlap": {"b_blocked_by": [1702], "observer_pid": 1697}, "scenario": "shared_budget_overflow", "transaction_a": {"out": {"expense_status": "approved", "remaining_amount": "22.25"}, "pid": 1702, "result": "committed"}, "transaction_b": {"constraint": "rh006_expense_insufficient_budget", "pid": 1703, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/procedures/test_concurrency.py::test_actor_deactivation_while_application_waits RH006_RACE {"committed_state": {"actor_active": false, "applications": 0, "audit_events": 0}, "overlap": {"b_blocked_by": [1710], "observer_pid": 1705}, "scenario": "actor_deactivation_while_waiting", "transaction_a": {"out": {"is_active": false}, "pid": 1710, "result": "committed"}, "transaction_b": {"constraint": null, "pid": 1711, "result": "rolled_back", "sqlstate": "42501"}}
+PASSED
+tests/procedures/test_concurrency.py::test_clock_expires_while_application_waits RH006_RACE {"committed_state": {"applications": 0, "audit_events": 0, "opportunity_status": "open", "window_expired": true}, "overlap": {"b_blocked_by": [1719], "observer_pid": 1713}, "scenario": "application_window_expires_while_waiting", "transaction_a": {"out": {"status": "open"}, "pid": 1719, "result": "committed"}, "transaction_b": {"constraint": "rh006_application_window", "pid": 1720, "result": "rolled_back", "sqlstate": "P2001"}}
+PASSED
+tests/recommendations/test_consent.py::test_historical_profile_requires_explicit_grant_and_regrant RH019_CONSENT historical=opted_out edit=unchanged explicit=visible withdrawal=hidden regrant=visible events=3
+PASSED
+tests/recommendations/test_consent.py::test_consent_version_and_invalid_profile_states RH019_CONSENT invalid_version=22023 invalid_state=23514 noncurrent_version=excluded
+PASSED
+tests/recommendations/test_consent.py::test_restricted_login_and_actor_ownership RH019_AUTHZ actual_logins=2 own_only=true private_fields=42501 credential_reader=42501 observer=42501
+PASSED
+tests/recommendations/test_consent.py::test_runtime_rejects_granted_profile_privilege PASSED
+tests/recommendations/test_consent.py::test_local_actor_boundary_and_append_only_atomic_history RH019_CONSENT grant_rollback=atomic withdrawal_rollback=atomic append_only=true actor_transaction_local=true
+PASSED
+tests/recommendations/test_consent.py::test_consistent_concurrent_withdrawal_then_regrant RH019_CONSENT simultaneous=blocked_then_serialized distinct_backends=true final=regranted
+PASSED
+tests/recommendations/test_consent.py::test_existing_business_audit_is_unchanged RH019_CONSENT existing_audit=project_created unchanged_payload=true history_separate=true
+PASSED
+tests/recommendations/test_consent.py::test_empty_downgrade_reup_and_guard_preserves_nonempty_history RH019_MIGRATION empty=0022-0023-0022-0023 populated_downgrade=23514 history_preserved=true
+PASSED
+tests/recommendations/test_product.py::test_explicit_version_idempotency_preferences_and_atomic_history RH019_HTTP_CONSENT opt_in=explicit version=1 preference_only=false duplicate=no_change transitions=3
+PASSED
+tests/recommendations/test_product.py::test_rank_and_direct_compatibility_share_only_authorized_projection RH019_HTTP_RANK exact=78.25 direct=identical unauthorized=404 hidden=404 withdrawn=empty fields=minimum
+PASSED
+tests/recommendations/test_product.py::test_profile_is_self_only_and_inactive_or_nonstudent_are_denied RH019_HTTP_PRIVACY own_only=true unauthenticated=401 nonstudent=403 forged_subject=422 reader=42501
+PASSED
+tests/recommendations/test_product.py::test_product_reads_downgrade_without_removing_consent_or_scoring RH019_HTTP_MIGRATION scoring_retained=true consent_retained=true completed=404 full=404
+PASSED
+tests/recommendations/test_product.py::test_context_is_project_scoped_and_independent_of_eligible_candidates PASSED
+tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision PASSED
+tests/recommendations/test_product.py::test_fresh_startup_rejects_invalid_context_routine[ALTER FUNCTION rh_team.recommendation_project_context(bigint) SET row_security = off-rh_app] PASSED
+tests/recommendations/test_product.py::test_fresh_startup_rejects_invalid_context_routine[REVOKE EXECUTE ON FUNCTION rh_team.recommendation_project_context(bigint) FROM rh_app-rh_app] PASSED
+tests/recommendations/test_product.py::test_fresh_startup_rejects_invalid_context_routine[GRANT EXECUTE ON FUNCTION rh_team.recommendation_project_context(bigint) TO rh_credential_reader-rh_credential_reader] PASSED
+tests/recommendations/test_product.py::test_context_matches_canonical_gaps_at_threshold_and_full_coverage RH019_CONTEXT slots=2,1 threshold=3 history=excluded gaps=2,1,0 canonical_http=agree
+PASSED
+tests/recommendations/test_scoring.py::test_weighted_example_candidate_needs_consent_and_both_functions_agree RH019_SCORE gap=4 covered=3 components=41.25,16.00,15.00,6.00 total=78.25 unconsented=excluded
+PASSED
+tests/recommendations/test_scoring.py::test_proficiency_threshold_repeated_slots_history_and_full_coverage RH019_SCORE threshold=3 lower=ignored historical=ignored gap_before=3 gap_after=2 full_gap=0
+PASSED
+tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[None-None-None-expected0] PASSED
+tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[0-computing-2-expected1] PASSED
+tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[10-Computing-5-expected2] PASSED
+tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[12-Computing -7-expected3] PASSED
+tests/recommendations/test_scoring.py::test_round_total_from_exact_fraction_and_independent_interest RH019_SCORE unrounded_total=9.17 displayed_parts=9.18 maximum=100.00 independent_interest=0.00
+PASSED
+tests/recommendations/test_scoring.py::test_rank_limits_stable_ties_and_nulls RH019_RANK eligible=51 limits=1,50 invalid=22023 ties=user_id_asc inaccessible=empty
+PASSED
+tests/recommendations/test_scoring.py::test_leader_scope_membership_capacity_and_project_status RH019_AUTHZ actor=active_student_leader full_linked=empty full_independent=empty inactive_projects=empty member=excluded
+PASSED
+tests/recommendations/test_scoring.py::test_candidate_role_active_memberships_and_historical_slots RH019_AUTHZ two_active_plus_history_and_inactive_projects=eligible three_active=excluded inactive=excluded nonstudent=excluded
+PASSED
+tests/recommendations/test_scoring.py::test_scoring_runtime_acl_and_reapply_preserve_consent_history RH019_MIGRATION scoring=0024-0023-0024 history=preserved reader=42501 observer=42501 public_drift=rejected
+PASSED
+tests/schema/test_schema.py::test_fresh_install_and_downgrade_round_trip PASSED
+tests/schema/test_schema.py::test_schema_catalog_matches_model_contract No new upgrade operations detected.
+PASSED
+tests/schema/test_schema.py::test_identity_and_skill_constraints PASSED
+tests/schema/test_schema.py::test_task_and_advisor_scope PASSED
+tests/schema/test_schema.py::test_application_and_evaluation_constraints PASSED
+tests/schema/test_schema.py::test_finance_constraints PASSED
+tests/schema/test_schema.py::test_resource_locators PASSED
+tests/seed/test_demo.py::test_demo_dataset_full_inventory_on_postgresql PASSED
+tests/seed/test_loader.py::test_fresh_migration_smoke_seed_and_catalog_preservation PASSED
+tests/seed/test_loader.py::test_reproducible_across_identity_offsets_and_different_seed PASSED
+tests/seed/test_loader.py::test_repeat_noop_and_same_counts_with_a_business_edit_refused PASSED
+tests/seed/test_loader.py::test_nonempty_foreign_or_partial_dataset_refused_without_writes[unrelated] PASSED
+tests/seed/test_loader.py::test_nonempty_foreign_or_partial_dataset_refused_without_writes[partial] PASSED
+tests/seed/test_loader.py::test_failure_before_commit_rolls_back_every_domain_table PASSED
+tests/seed/test_loader.py::test_precommit_verification_rejects_a_mutated_seed_before_publishing PASSED
+tests/seed/test_loader.py::test_concurrent_loaders_serialize_first_commit_and_second_noop PASSED
+tests/seed/test_loader.py::test_invalid_reference_fails_before_committing_data[expired] PASSED
+tests/seed/test_loader.py::test_invalid_reference_fails_before_committing_data[future] PASSED
+tests/seed/test_loader.py::test_explicit_target_and_nonproduction_environment_required PASSED
+tests/seed/test_loader.py::test_libpq_endpoint_overrides_refused_before_connecting PASSED
+tests/seed/test_loader.py::test_prior_revision_is_refused_and_kept_empty PASSED
+tests/seed/test_loader.py::test_privacy_validation_detects_nonexample_address_after_a_clean_seed PASSED
+tests/seed/test_loader.py::test_scale_profile_multiplies_smoke_shapes_and_loads_validly PASSED
+tests/seed/test_scenarios.py::test_smoke_covers_project_work_and_finance_boundaries PASSED
+tests/seed/test_scenarios.py::test_live_admission_then_and_historical_opportunity_states PASSED
+tests/seed/test_scenarios.py::test_named_fanout_uses_separate_aggregate_scopes PASSED
+tests/unit/test_api.py::test_liveness_is_independent_of_the_database PASSED
+tests/unit/test_api.py::test_readiness_returns_safe_503_on_connection_failure PASSED
+tests/unit/test_api.py::test_info_contains_only_application_metadata PASSED
+tests/unit/test_api.py::test_cors_only_allows_configured_origins PASSED
+tests/views/test_catalog.py::test_fresh_install_has_eight_native_views_with_expected_contracts PASSED
+tests/views/test_catalog.py::test_public_revocation_and_invoker_checks_base_table_grants PASSED
+tests/views/test_catalog.py::test_upgrade_downgrade_and_reupgrade_preserve_rh004_rh006_and_data PASSED
+tests/views/test_finance_and_success.py::test_budget_empty_zero_and_consumed_allocations RH007_VIEW {"budget": {"allocated_amount": "0.00", "approved_amount": "0.00", "currency": "TRY", "pending_amount": "230.56", "project_id": 5, "remaining_amount": "0.00", "utilization_pct": "0.00"}, "fixture": "zero_allocation"}
+RH007_VIEW {"budget": {"allocated_amount": "125.00", "approved_amount": "0.00", "currency": "TRY", "pending_amount": "0.00", "project_id": 6, "remaining_amount": "125.00", "utilization_pct": "0.00"}, "fixture": "expense_free_budget"}
+RH007_VIEW {"budget": {"allocated_amount": "42.42", "approved_amount": "42.42", "currency": "TRY", "pending_amount": "20.72", "project_id": 7, "remaining_amount": "0.00", "utilization_pct": "100.00"}, "fixture": "fully_consumed_budget"}
+PASSED
+tests/views/test_finance_and_success.py::test_budget_keeps_currencies_separate_and_excludes_other_decisions PASSED
+tests/views/test_finance_and_success.py::test_pending_sum_can_exceed_the_maximum_single_expense RH007_REVIEW {"case": "pending_sum_exceeds_amount_typmod", "pending_amount": "1999999999999.98", "sqlstate": "22003"}
+PASSED
+tests/views/test_finance_and_success.py::test_budget_withholds_authoritative_balance_when_expense_rls_is_active RH007_REVIEW {"authoritative_balance": "42.25", "case": "partial_expense_rls", "guarded_view_rows": 0, "unguarded_visible_balance": "100.00"}
+PASSED
+tests/views/test_finance_and_success.py::test_publication_filters_and_rounds_the_score_at_report_grain PASSED
+tests/views/test_procedure_consistency.py::test_five_procedures_change_views_automatically_at_commit_and_restore_on_rollback[commit] RH007_DYNAMIC {"before": {"application": {"accepted_count": 0, "application_count": 0, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "new_member": null, "new_project_progress": null, "task_assignee": {"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}}, "final": {"application": {"accepted_count": 0, "application_count": 1, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "77.75", "currency": "TRY", "pending_amount": "60.00", "project_id": 2, "remaining_amount": "22.25", "utilization_pct": "77.75"}, "new_member": {"done_count": 0, "open_count": 0, "project_id": 3, "user_id": 12}, "new_project_progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 13}, "task_assignee": {"done_count": 2, "open_count": 0, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 2, "eligible_count": 4, "progress_pct": "50.00", "project_id": 2}}, "inside": {"application": {"accepted_count": 0, "application_count": 1, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "77.75", "currency": "TRY", "pending_amount": "60.00", "project_id": 2, "remaining_amount": "22.25", "utilization_pct": "77.75"}, "new_member": {"done_count": 0, "open_count": 0, "project_id": 3, "user_id": 12}, "new_project_progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 13}, "task_assignee": {"done_count": 2, "open_count": 0, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 2, "eligible_count": 4, "progress_pct": "50.00", "project_id": 2}}, "outcome": "commit"}
+PASSED
+tests/views/test_procedure_consistency.py::test_five_procedures_change_views_automatically_at_commit_and_restore_on_rollback[rollback] RH007_DYNAMIC {"before": {"application": {"accepted_count": 0, "application_count": 0, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "new_member": null, "new_project_progress": null, "task_assignee": {"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}}, "final": {"application": {"accepted_count": 0, "application_count": 0, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "new_member": null, "new_project_progress": null, "task_assignee": {"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}}, "inside": {"application": {"accepted_count": 0, "application_count": 1, "project_id": 3, "published_avg_score": null}, "budget": {"allocated_amount": "100.00", "approved_amount": "77.75", "currency": "TRY", "pending_amount": "60.00", "project_id": 2, "remaining_amount": "22.25", "utilization_pct": "77.75"}, "new_member": {"done_count": 0, "open_count": 0, "project_id": 3, "user_id": 12}, "new_project_progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 13}, "task_assignee": {"done_count": 2, "open_count": 0, "project_id": 2, "user_id": 2}, "task_project": {"done_count": 2, "eligible_count": 4, "progress_pct": "50.00", "project_id": 2}}, "outcome": "rollback"}
+PASSED
+tests/views/test_reporting.py::test_smoke_row_grains_and_fan_out RH007_COUNTS {"profile": "smoke", "seed": 42, "views": {"v_active_opportunities": 5, "v_masked_student_profiles": 12, "v_mentor_workload": 3, "v_project_budget_summary": 9, "v_project_progress": 12, "v_project_success_stats": 12, "v_student_skills": 46, "v_team_workload": 31}}
+RH007_VIEW {"active_members": 3, "budget": {"allocated_amount": "100.00", "approved_amount": "57.75", "currency": "TRY", "pending_amount": "80.00", "project_id": 2, "remaining_amount": "42.25", "utilization_pct": "57.75"}, "evaluations": 3, "fixture": "fan_out", "mentor": {"active_project_count": 3, "advisor_id": 13, "upcoming_session_count": 3}, "progress": {"done_count": 1, "eligible_count": 4, "progress_pct": "25.00", "project_id": 2}, "published_evaluations": 2, "success": {"accepted_count": 1, "application_count": 1, "project_id": 2, "published_avg_score": "85.00"}, "tasks": 6, "workload": [{"done_count": 1, "open_count": 1, "project_id": 2, "user_id": 2}, {"done_count": 0, "open_count": 0, "project_id": 2, "user_id": 5}, {"done_count": 0, "open_count": 1, "project_id": 2, "user_id": 6}]}
+RH007_VIEW {"budget": null, "fixture": "empty_progress", "progress": {"done_count": 0, "eligible_count": 0, "progress_pct": "0.00", "project_id": 1}, "success": {"accepted_count": 0, "application_count": 0, "project_id": 1, "published_avg_score": null}}
+RH007_VIEW {"fixture": "student_without_skills", "masked_profile": {"display_name": "Deniz Akarsu (Kurgu)", "masked_email": "s***", "masked_phone": null, "user_id": 12}, "skills": {"proficiency": null, "skill_id": null, "skill_label": null, "user_id": 12}}
+RH007_VIEW {"fixture": "application_ready", "opportunity": {"category": "T\u00dcB\u0130TAK 2209-B", "closes_at": "2031-12-02 20:32:18.022326+00:00", "max_team_size": 5, "opportunity_id": 2, "organizer": "ResearchHub Kurgu Ara\u015ft\u0131rma Program\u0131", "title": "[Kurgu] T\u00dcB\u0130TAK 2209-B \u2014 Ara\u015ft\u0131rma \u00e7a\u011fr\u0131s\u0131 002"}}
+PASSED
+tests/views/test_reporting.py::test_progress_empty_eligible_sets_and_exact_rounding PASSED
+tests/views/test_reporting.py::test_student_roles_actual_skills_inactive_and_canonical_redaction PASSED
+tests/views/test_reporting.py::test_workload_scopes_tasks_by_project_and_skips_historical_members PASSED
+tests/views/test_reporting.py::test_active_opportunities_respect_status_and_statement_time_boundaries PASSED
+tests/views/test_reporting.py::test_mentor_independent_counts_upcoming_sessions_and_active_assignments PASSED
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________ test_login_uses_live_postgresql_credential_and_safe_projection ________
+------------------------------ Captured log call -------------------------------
+INFO     uvicorn.error.researchhub.auth:auth.py:98 auth_login_accepted
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/auth/login "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/v1/auth/me "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/v1/auth/me "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/v1/auth/me "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/api/v1/auth/me "HTTP/1.1 401 Unauthorized"
+=========================== short test summary info ============================
+PASSED tests/authentication/test_actor_context.py::test_http_project_aggregates_and_actor_spoofing
+PASSED tests/authentication/test_actor_context.py::test_same_physical_connection_commit_rollback_savepoint_and_audit
+PASSED tests/authentication/test_actor_context.py::test_current_membership_advisor_assignment_and_nonmember_application_roles
+PASSED tests/authentication/test_actor_context.py::test_dirty_pool_connection_fails_closed_and_is_replaced
+PASSED tests/authentication/test_credentials.py::test_credential_function_returns_only_active_exact_email_match
+PASSED tests/authentication/test_credentials.py::test_demo_provisioning_works_on_empty_migrated_database
+PASSED tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection
+PASSED tests/authentication/test_http.py::test_generic_failures_validation_and_login_throttling
+PASSED tests/authentication/test_http.py::test_body_limit_and_explicit_cors[default-origins]
+PASSED tests/authentication/test_http.py::test_body_limit_and_explicit_cors[inherited-port-15127]
+PASSED tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature
+PASSED tests/authentication/test_http.py::test_production_requires_restricted_logins_and_safe_secrets
+PASSED tests/authentication/test_passwords.py::test_argon2id_preserves_whitespace_and_detects_rehash
+PASSED tests/authentication/test_passwords.py::test_invalid_hashes_and_byte_bounds
+PASSED tests/authentication/test_security.py::test_actual_logins_keep_raw_credentials_and_business_permissions_separate
+PASSED tests/authentication/test_security.py::test_authentication_migration_round_trip_preserves_business_and_cluster_roles
+PASSED tests/authorization/test_boundaries.py::test_direct_restricted_login_pool_and_privilege_boundary
+PASSED tests/authorization/test_boundaries.py::test_shadowing_and_row_security_setting_do_not_change_command_scope
+PASSED tests/authorization/test_boundaries.py::test_command_write_policies_reject_wrong_actor_and_lock_only_updates
+PASSED tests/authorization/test_boundaries.py::test_multi_role_union_draft_scope_and_membership_revocation
+PASSED tests/authorization/test_commands.py::test_five_restricted_calls_commit_with_deferred_integrity_and_audit
+PASSED tests/authorization/test_commands.py::test_restricted_command_denials_and_existing_business_errors
+PASSED tests/authorization/test_commands.py::test_unlisted_opportunity_and_unknown_id_return_identical_denial
+PASSED tests/authorization/test_concurrency.py::test_actor_deactivation_while_application_waits
+PASSED tests/authorization/test_concurrency.py::test_clock_expires_while_application_waits
+PASSED tests/authorization/test_concurrency.py::test_competing_candidates_for_final_team_slot
+PASSED tests/authorization/test_concurrency.py::test_competing_expense_approvals[duplicate]
+PASSED tests/authorization/test_concurrency.py::test_competing_expense_approvals[shared-budget]
+PASSED tests/authorization/test_concurrency.py::test_competing_task_updates_with_same_expected_state
+PASSED tests/authorization/test_concurrency.py::test_duplicate_application_submission
+PASSED tests/authorization/test_concurrency.py::test_opportunity_close_blocks_application_admission
+PASSED tests/authorization/test_concurrency.py::test_opportunity_close_blocks_linked_project_creation
+PASSED tests/authorization/test_migrations.py::test_forward_preserves_dataset_and_exact_historical_rollback
+PASSED tests/authorization/test_migrations.py::test_fresh_head_catalog_separates_ownership_and_revokes_public
+PASSED tests/authorization/test_migrations.py::test_upgrade_rejects_unrelated_objects_without_reassigning_them
+PASSED tests/authorization/test_migrations.py::test_provisioning_rejects_existing_members_of_privileged_roles
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[None]
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[]
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[01]
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[-1]
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[0]
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[NaN]
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[9223372036854775808]
+PASSED tests/authorization/test_policy.py::test_invalid_context_exposes_no_rows[9223372036854775807]
+PASSED tests/authorization/test_policy.py::test_own_profile_without_private_columns_and_forced_security
+PASSED tests/authorization/test_reports.py::test_fan_out_complete_under_partial_source_visibility
+PASSED tests/authorization/test_reports.py::test_auxiliary_reports_and_observer_default_deny
+PASSED tests/authorization/test_reports.py::test_budget_report_reads_own_command_and_reverts_on_rollback
+PASSED tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports
+PASSED tests/core_api/test_analytics.py::test_analytics_pagination_and_scope
+PASSED tests/core_api/test_analytics.py::test_weighted_totals_and_exact_currency_coverage
+PASSED tests/core_api/test_analytics.py::test_member_report_scope_changes_under_existing_token
+PASSED tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries
+PASSED tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write
+PASSED tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation
+PASSED tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[application-201-application_submitted]
+PASSED tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[member-200-member_added]
+PASSED tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[task-200-task_status_changed]
+PASSED tests/core_api/test_concurrency.py::test_http_writers_share_native_lock_and_commit_one[expense-200-expense_approved]
+PASSED tests/core_api/test_denials.py::test_negative_workflows_remain_native_no_audit_or_mutation
+PASSED tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit
+PASSED tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget
+PASSED tests/core_api/test_library.py::test_versioned_library_reads_and_native_resource_commands
+PASSED tests/core_api/test_library.py::test_library_inputs_and_body_limits
+PASSED tests/core_api/test_library.py::test_library_mutation_rollback[audit-422]
+PASSED tests/core_api/test_library.py::test_library_mutation_rollback[response-500]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[resource-write]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[session-write]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[reader-data]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[public-call]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[reader-call]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[observer-call]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[grant-option]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-grant]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-version-read]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[wrong-owner]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[invoker]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[search-path]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[rls-off]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[missing-signature]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_startup_fails_closed_on_catalog_drift[overload]
+PASSED tests/core_api/test_library_mentor_runtime.py::test_rh020_preserves_supported_historical_startup_contracts
+PASSED tests/core_api/test_library_mentor_runtime.py::test_actual_restricted_uvicorn_tcp_library_and_mentor
+PASSED tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback
+PASSED tests/core_api/test_mentor.py::test_mentor_rejects_forged_fields_dates_and_oversized_bodies
+PASSED tests/core_api/test_mentor.py::test_project_feedback_hides_legacy_drafts_and_cancelled_content
+PASSED tests/core_api/test_mentor.py::test_current_project_membership_cannot_replace_revoked_advisor_role
+PASSED tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[audit-422]
+PASSED tests/core_api/test_mentor.py::test_completion_rolls_back_audit_and_feedback[response-500]
+PASSED tests/core_api/test_observatory.py::test_observatory_catalog_matches_live_metadata
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/catalog]
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/benchmarks]
+PASSED tests/core_api/test_observatory.py::test_observatory_auth_required_per_resource[/plans/cloud-small-balanced-Q07-application]
+PASSED tests/core_api/test_observatory.py::test_observatory_role_revocation_applies_to_existing_token
+PASSED tests/core_api/test_observatory.py::test_observatory_archive_context_pagination_and_invalid_filters
+PASSED tests/core_api/test_observatory.py::test_observatory_minimal_revision_privileges
+PASSED tests/core_api/test_observatory.py::test_observatory_plan_recursively_excludes_expressions
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad0]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad1]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad2]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad3]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad4]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad5]
+PASSED tests/core_api/test_observatory.py::test_observatory_rejects_invalid_plan_values[bad6]
+PASSED tests/core_api/test_observatory.py::test_observatory_invalid_archive_unavailable
+PASSED tests/core_api/test_observatory.py::test_observatory_revision_acl_roundtrip
+PASSED tests/core_api/test_reads.py::test_project_scope_and_native_read_projections
+PASSED tests/core_api/test_reads.py::test_opportunity_projection_and_pagination
+PASSED tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics
+PASSED tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit
+PASSED tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[deferred-422]
+PASSED tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[audit-422]
+PASSED tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[response-500]
+PASSED tests/core_api/test_transactions.py::test_product_transaction_failure_rolls_back_before_success[disconnect-503]
+PASSED tests/core_api/test_work.py::test_create_project_and_add_member_commit
+PASSED tests/core_api/test_work.py::test_task_transition_and_measured_cursor
+PASSED tests/functions/test_catalog.py::test_clean_install_catalog_signatures_options_and_dependencies
+PASSED tests/functions/test_catalog.py::test_public_default_privileges_are_revoked_and_execute_does_not_grant_select
+PASSED tests/functions/test_catalog.py::test_migration_restores_exact_placeholder_and_preserves_existing_objects_and_data
+PASSED tests/functions/test_mask.py::test_mask_is_strict_deterministic_and_handles_unicode_code_points
+PASSED tests/functions/test_mask.py::test_mask_applies_grammar_and_octet_bounds_without_input_leakage
+PASSED tests/functions/test_mask.py::test_unicode_classification_works_under_an_ascii_caller_collation
+PASSED tests/functions/test_mask.py::test_profile_view_masks_the_same_unicode_address_once_and_preserves_null_phone
+PASSED tests/functions/test_procedure_consistency.py::test_procedure_writes_and_rollback_agree_with_both_views_and_functions[commit]
+PASSED tests/functions/test_procedure_consistency.py::test_procedure_writes_and_rollback_agree_with_both_views_and_functions[rollback]
+PASSED tests/functions/test_reports.py::test_named_fixtures_match_the_views_and_independent_arithmetic
+PASSED tests/functions/test_reports.py::test_missing_and_null_projects_return_null
+PASSED tests/functions/test_reports.py::test_progress_ignores_terminal_exclusions_and_preserves_rounding
+PASSED tests/functions/test_reports.py::test_budget_pending_rejected_cancellation_and_currency_isolation
+PASSED tests/functions/test_reports.py::test_evaluation_empty_draft_only_and_published_mean_boundaries
+PASSED tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[tasks]
+PASSED tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[applications]
+PASSED tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[evaluations]
+PASSED tests/functions/test_visibility.py::test_routines_fail_closed_under_child_rls[expenses]
+PASSED tests/functions/test_visibility.py::test_inaccessible_project_and_budget_rows_are_null
+PASSED tests/functions/test_visibility.py::test_temporary_decoy_relations_do_not_change_canonical_function_results
+PASSED tests/integration/test_postgres.py::test_readiness_uses_real_postgres
+PASSED tests/integration/test_postgres.py::test_server_runs_postgresql_18
+PASSED tests/integration/test_postgres.py::test_connection_returns_to_pool_after_exception
+PASSED tests/integrity/test_concurrency.py::test_last_team_slot[1]
+PASSED tests/integrity/test_concurrency.py::test_last_team_slot[2]
+PASSED tests/integrity/test_concurrency.py::test_last_team_slot[3]
+PASSED tests/integrity/test_concurrency.py::test_slot_insertion_vs_reactivation
+PASSED tests/integrity/test_concurrency.py::test_addition_vs_capacity_reduction[independent]
+PASSED tests/integrity/test_concurrency.py::test_addition_vs_capacity_reduction[opportunity]
+PASSED tests/integrity/test_concurrency.py::test_competing_leaders
+PASSED tests/integrity/test_concurrency.py::test_task_assignment_vs_membership_end[1]
+PASSED tests/integrity/test_concurrency.py::test_task_assignment_vs_membership_end[2]
+PASSED tests/integrity/test_concurrency.py::test_task_assignment_vs_membership_end[3]
+PASSED tests/integrity/test_concurrency.py::test_session_scheduling_vs_advisor_end
+PASSED tests/integrity/test_concurrency.py::test_two_approvals_above_budget[1]
+PASSED tests/integrity/test_concurrency.py::test_two_approvals_above_budget[2]
+PASSED tests/integrity/test_concurrency.py::test_two_approvals_above_budget[3]
+PASSED tests/integrity/test_concurrency.py::test_two_approvals_of_same_expense
+PASSED tests/integrity/test_concurrency.py::test_approval_vs_budget_reduction
+PASSED tests/integrity/test_concurrency.py::test_approval_vs_cancellation
+PASSED tests/integrity/test_concurrency.py::test_submission_vs_opportunity_closure
+PASSED tests/integrity/test_concurrency.py::test_project_date_change_vs_child_creation
+PASSED tests/integrity/test_migrations.py::test_preflight_refuses_legacy_violations_atomically[leader-rh004_active_leader]
+PASSED tests/integrity/test_migrations.py::test_preflight_refuses_legacy_violations_atomically[deadline-ri_tasks_project_start]
+PASSED tests/integrity/test_migrations.py::test_preflight_refuses_legacy_violations_atomically[budget-rh004_budget_limit]
+PASSED tests/integrity/test_migrations.py::test_downgrade_and_reupgrade_preserve_rh003_objects_and_rows
+PASSED tests/integrity/test_records.py::test_budget_exact_limit_overflow_and_approved_cancellation
+PASSED tests/integrity/test_records.py::test_zero_budget_self_approval_and_currency_history
+PASSED tests/integrity/test_records.py::test_multirow_budget_write_rolls_back_all_expense_approvals
+PASSED tests/integrity/test_records.py::test_application_window_history_and_duplicate_uniqueness
+PASSED tests/integrity/test_records.py::test_forged_submission_and_archived_project_rejected
+PASSED tests/integrity/test_records.py::test_writable_cte_cannot_insert_expense_before_its_budget
+PASSED tests/integrity/test_records.py::test_null_application_project_preserves_not_null_contract
+PASSED tests/integrity/test_team.py::test_project_creation_commit_and_missing_leader_rollback
+PASSED tests/integrity/test_team.py::test_removing_only_active_leader_fails_commit[delete]
+PASSED tests/integrity/test_team.py::test_removing_only_active_leader_fails_commit[end]
+PASSED tests/integrity/test_team.py::test_removing_only_active_leader_fails_commit[demote]
+PASSED tests/integrity/test_team.py::test_leader_unique_transfer_and_archiving
+PASSED tests/integrity/test_team.py::test_independent_capacity_limit_upsert_and_interval
+PASSED tests/integrity/test_team.py::test_linked_capacity_checks_every_project_and_multirow_dml
+PASSED tests/integrity/test_team.py::test_account_inactivity_and_status_boundaries
+PASSED tests/integrity/test_team.py::test_integrity_writes_reject_stronger_snapshot_isolation[REPEATABLE READ]
+PASSED tests/integrity/test_team.py::test_integrity_writes_reject_stronger_snapshot_isolation[SERIALIZABLE]
+PASSED tests/integrity/test_team.py::test_null_and_truncate_do_not_bypass_team_integrity
+PASSED tests/integrity/test_work.py::test_task_assignment_and_atomic_membership_end
+PASSED tests/integrity/test_work.py::test_advisor_end_requires_resolving_scheduled_sessions
+PASSED tests/integrity/test_work.py::test_work_date_boundaries_and_parent_changes
+PASSED tests/integrity/test_work.py::test_task_completion_reopen_and_terminal_history
+PASSED tests/integrity/test_work.py::test_milestone_and_session_terminal_transitions
+PASSED tests/integrity/test_work.py::test_writable_cte_cannot_validate_work_before_its_parent
+PASSED tests/library/test_migration.py::test_forward_migration_preserves_legacy_resources_audit_and_consent
+PASSED tests/library/test_resources.py::test_leader_creates_and_edits_with_minimal_audit
+PASSED tests/library/test_resources.py::test_nonleaders_and_inactive_projects_or_accounts_are_denied
+PASSED tests/library/test_resources.py::test_current_leader_can_edit_without_inheriting_creator_identity
+PASSED tests/library/test_resources.py::test_database_guards_resource_project_creator_and_original_doi
+PASSED tests/library/test_resources.py::test_doi_uniqueness_is_normalized_per_project
+PASSED tests/library/test_resources.py::test_valid_url_only_resources_and_literal_http_authorities
+PASSED tests/library/test_resources.py::test_rejects_invalid_locators_on_create_and_edit
+PASSED tests/library/test_resources.py::test_concurrent_normalized_duplicate_commits_one_resource_and_event
+PASSED tests/library/test_resources.py::test_concurrent_stale_edit_cannot_overwrite_first_commit
+PASSED tests/library/test_resources.py::test_resource_and_audit_rollback_together_on_caller_or_validator_failure
+PASSED tests/library/test_resources.py::test_restricted_roles_have_command_only_write_access
+PASSED tests/masking_audit/test_audit_security.py::test_sanitized_admin_report_and_role_revocation
+PASSED tests/masking_audit/test_audit_security.py::test_audit_append_only_privileges_and_defense_in_depth
+PASSED tests/masking_audit/test_audit_security.py::test_event_validation_rejects_malformed_payloads
+PASSED tests/masking_audit/test_audit_transactions.py::test_five_command_business_and_exact_audit_commits
+PASSED tests/masking_audit/test_audit_transactions.py::test_rollback_savepoint_and_rejected_commands_leave_no_audit
+PASSED tests/masking_audit/test_audit_transactions.py::test_audit_validation_failure_rolls_back_business_mutation
+PASSED tests/masking_audit/test_audit_transactions.py::test_populated_history_survives_upgrade_downgrade_and_reupgrade
+PASSED tests/masking_audit/test_audit_transactions.py::test_historical_violation_preflight_reports_counts_without_values
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[None-None]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[1234542-****42]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[+123456789012342-****42]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[555 123 45 42-****42]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[+90 555-123.45-42-****42]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[123456-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[1234567890123456-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[+90 (555) 123 45 42-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[12a34542-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[+90+5551234542-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[+90\t5551234542-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[5551234542\n-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[ 5551234542-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[555\xa01234542-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[\uff11\uff12\uff13\uff14\uff15\uff14\uff12-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[123--4542-****]
+PASSED tests/masking_audit/test_masking.py::test_phone_grammar[value16-****]
+PASSED tests/masking_audit/test_masking.py::test_canonical_email_is_reused
+PASSED tests/masking_audit/test_profile_security.py::test_visible_students_exact_scope_and_revoked_assignment
+PASSED tests/masking_audit/test_profile_security.py::test_view_catalog_and_restricted_query_paths
+PASSED tests/masking_audit/test_profile_security.py::test_masking_downgrade_restores_previous_view_privileges
+PASSED tests/mentor/test_commands.py::test_schedule_uses_actor_and_writes_exact_audit
+PASSED tests/mentor/test_commands.py::test_reschedule_preserves_identity_and_normalizes_timestamp
+PASSED tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[null]
+PASSED tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[text]
+PASSED tests/mentor/test_commands.py::test_completion_keeps_schedule_and_audits_metadata_without_feedback[at-bound]
+PASSED tests/mentor/test_commands.py::test_cancellation_preserves_schedule_and_assignment_history
+PASSED tests/mentor/test_commands.py::test_terminal_sessions_do_not_reopen_or_accept_product_edits
+PASSED tests/mentor/test_commands.py::test_actor_scope_denies_unassigned_inactive_wrong_project_or_other_advisor
+PASSED tests/mentor/test_commands.py::test_assignment_alone_does_not_authorize_student_admin_or_coordinator
+PASSED tests/mentor/test_commands.py::test_nonfinite_timestamps_invalid_versions_and_oversize_feedback_are_rejected
+PASSED tests/mentor/test_commands.py::test_concurrent_reschedule_accepts_one_expected_version
+PASSED tests/mentor/test_commands.py::test_assignment_end_and_schedule_serialize_without_unresolved_session[end]
+PASSED tests/mentor/test_commands.py::test_assignment_end_and_schedule_serialize_without_unresolved_session[schedule]
+PASSED tests/mentor/test_commands.py::test_command_rechecks_account_and_role_after_project_lock_wait[account]
+PASSED tests/mentor/test_commands.py::test_command_rechecks_account_and_role_after_project_lock_wait[role]
+PASSED tests/mentor/test_commands.py::test_canonical_workload_tracks_only_future_scheduled_sessions
+PASSED tests/mentor/test_commands.py::test_completed_projection_keeps_drafts_and_cancelled_feedback_private
+PASSED tests/mentor/test_commands.py::test_project_projection_rejects_cross_project_and_unauthorized_actors
+PASSED tests/mentor/test_commands.py::test_mentor_audit_rolls_back_with_command_and_rejects_invalid_envelopes
+PASSED tests/mentor/test_commands.py::test_restricted_logins_cannot_use_raw_dml_or_elevate
+PASSED tests/mentor/test_migration.py::test_0027_round_trip_preserves_business_library_consent_and_session_history
+PASSED tests/mentor/test_migration.py::test_downgrade_fails_closed_when_mentor_audit_exists
+PASSED tests/performance/test_benchmark.py::test_exact_three_scale_distribution_contract
+PASSED tests/performance/test_benchmark.py::test_benchmark_seed_is_reproducible_and_rh005_canonical_data_is_preserved
+PASSED tests/performance/test_benchmark.py::test_rejects_non_disposable_target[researchhub]
+PASSED tests/performance/test_benchmark.py::test_rejects_non_disposable_target[postgres]
+PASSED tests/performance/test_benchmark.py::test_rejects_non_disposable_target[researchhub_seed_bench_a]
+PASSED tests/performance/test_benchmark.py::test_rejects_non_disposable_target[bench.with.dot]
+PASSED tests/performance/test_benchmark.py::test_value_equivalence_preserves_columns_order_null_scale_and_duplicates
+PASSED tests/performance/test_benchmark.py::test_plan_statistics_and_allowlisted_projection
+PASSED tests/performance/test_benchmark.py::test_invalid_cli_workload_is_rejected_before_database_access
+PASSED tests/performance/test_benchmark.py::test_disposable_cleanup_after_failure
+PASSED tests/performance/test_benchmark.py::test_real_postgres_smoke_equivalence_artifacts_and_authorization
+PASSED tests/performance/test_migration.py::test_index_upgrade_rollback_and_reupgrade_preserve_data_and_security
+PASSED tests/procedures/test_catalog.py::test_fresh_install_has_native_procedures_and_exact_catalog
+PASSED tests/procedures/test_catalog.py::test_public_cannot_call_or_execute_helpers
+PASSED tests/procedures/test_catalog.py::test_upgrade_downgrade_and_reupgrade_preserve_tables_triggers_and_data
+PASSED tests/procedures/test_commands.py::test_five_call_outputs_and_committed_audit_payloads
+PASSED tests/procedures/test_commands.py::test_caller_rollback_removes_all_command_writes_and_audits
+PASSED tests/procedures/test_commands.py::test_absent_malformed_unknown_and_inactive_actors
+PASSED tests/procedures/test_commands.py::test_actor_context_does_not_survive_transaction_boundaries
+PASSED tests/procedures/test_commands.py::test_procedures_require_read_committed
+PASSED tests/procedures/test_commands.py::test_create_linked_project_as_own_coordinator_with_audit
+PASSED tests/procedures/test_commands.py::test_create_input_and_role_validation
+PASSED tests/procedures/test_commands.py::test_scope_denials_conceal_missing_and_other_resources
+PASSED tests/procedures/test_commands.py::test_opportunity_admission_window_for_creation_and_application[expired]
+PASSED tests/procedures/test_commands.py::test_opportunity_admission_window_for_creation_and_application[unopened]
+PASSED tests/procedures/test_commands.py::test_opportunity_admission_window_for_creation_and_application[closed]
+PASSED tests/procedures/test_commands.py::test_application_requires_linked_planning_or_active_project
+PASSED tests/procedures/test_commands.py::test_membership_full_duplicate_ineligible_and_planning_project
+PASSED tests/procedures/test_commands.py::test_historical_membership_reactivation_preserves_join_date
+PASSED tests/procedures/test_commands.py::test_task_assignee_boundary_and_completed_at_lifecycle
+PASSED tests/procedures/test_commands.py::test_task_invalid_input_and_stale_or_unchanged_status
+PASSED tests/procedures/test_commands.py::test_expense_overflow_self_approval_and_independent_scope
+PASSED tests/procedures/test_commands.py::test_expense_exact_balance
+PASSED tests/procedures/test_commands.py::test_create_project_with_immediate_leader_constraints
+PASSED tests/procedures/test_commands.py::test_temporary_tables_do_not_shadow_command_tables
+PASSED tests/procedures/test_commands.py::test_audit_failure_rolls_back_the_entire_call
+PASSED tests/procedures/test_concurrency.py::test_opportunity_close_blocks_linked_project_creation
+PASSED tests/procedures/test_concurrency.py::test_duplicate_application_submission
+PASSED tests/procedures/test_concurrency.py::test_opportunity_close_blocks_application_admission
+PASSED tests/procedures/test_concurrency.py::test_competing_candidates_for_final_team_slot
+PASSED tests/procedures/test_concurrency.py::test_competing_task_updates_with_same_expected_state
+PASSED tests/procedures/test_concurrency.py::test_competing_expense_approvals[duplicate]
+PASSED tests/procedures/test_concurrency.py::test_competing_expense_approvals[shared-budget]
+PASSED tests/procedures/test_concurrency.py::test_actor_deactivation_while_application_waits
+PASSED tests/procedures/test_concurrency.py::test_clock_expires_while_application_waits
+PASSED tests/recommendations/test_consent.py::test_historical_profile_requires_explicit_grant_and_regrant
+PASSED tests/recommendations/test_consent.py::test_consent_version_and_invalid_profile_states
+PASSED tests/recommendations/test_consent.py::test_restricted_login_and_actor_ownership
+PASSED tests/recommendations/test_consent.py::test_runtime_rejects_granted_profile_privilege
+PASSED tests/recommendations/test_consent.py::test_local_actor_boundary_and_append_only_atomic_history
+PASSED tests/recommendations/test_consent.py::test_consistent_concurrent_withdrawal_then_regrant
+PASSED tests/recommendations/test_consent.py::test_existing_business_audit_is_unchanged
+PASSED tests/recommendations/test_consent.py::test_empty_downgrade_reup_and_guard_preserves_nonempty_history
+PASSED tests/recommendations/test_product.py::test_explicit_version_idempotency_preferences_and_atomic_history
+PASSED tests/recommendations/test_product.py::test_rank_and_direct_compatibility_share_only_authorized_projection
+PASSED tests/recommendations/test_product.py::test_profile_is_self_only_and_inactive_or_nonstudent_are_denied
+PASSED tests/recommendations/test_product.py::test_product_reads_downgrade_without_removing_consent_or_scoring
+PASSED tests/recommendations/test_product.py::test_context_is_project_scoped_and_independent_of_eligible_candidates
+PASSED tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision
+PASSED tests/recommendations/test_product.py::test_fresh_startup_rejects_invalid_context_routine[ALTER FUNCTION rh_team.recommendation_project_context(bigint) SET row_security = off-rh_app]
+PASSED tests/recommendations/test_product.py::test_fresh_startup_rejects_invalid_context_routine[REVOKE EXECUTE ON FUNCTION rh_team.recommendation_project_context(bigint) FROM rh_app-rh_app]
+PASSED tests/recommendations/test_product.py::test_fresh_startup_rejects_invalid_context_routine[GRANT EXECUTE ON FUNCTION rh_team.recommendation_project_context(bigint) TO rh_credential_reader-rh_credential_reader]
+PASSED tests/recommendations/test_product.py::test_context_matches_canonical_gaps_at_threshold_and_full_coverage
+PASSED tests/recommendations/test_scoring.py::test_weighted_example_candidate_needs_consent_and_both_functions_agree
+PASSED tests/recommendations/test_scoring.py::test_proficiency_threshold_repeated_slots_history_and_full_coverage
+PASSED tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[None-None-None-expected0]
+PASSED tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[0-computing-2-expected1]
+PASSED tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[10-Computing-5-expected2]
+PASSED tests/recommendations/test_scoring.py::test_signals_caps_and_projects_without_required_skills[12-Computing -7-expected3]
+PASSED tests/recommendations/test_scoring.py::test_round_total_from_exact_fraction_and_independent_interest
+PASSED tests/recommendations/test_scoring.py::test_rank_limits_stable_ties_and_nulls
+PASSED tests/recommendations/test_scoring.py::test_leader_scope_membership_capacity_and_project_status
+PASSED tests/recommendations/test_scoring.py::test_candidate_role_active_memberships_and_historical_slots
+PASSED tests/recommendations/test_scoring.py::test_scoring_runtime_acl_and_reapply_preserve_consent_history
+PASSED tests/schema/test_schema.py::test_fresh_install_and_downgrade_round_trip
+PASSED tests/schema/test_schema.py::test_schema_catalog_matches_model_contract
+PASSED tests/schema/test_schema.py::test_identity_and_skill_constraints
+PASSED tests/schema/test_schema.py::test_task_and_advisor_scope
+PASSED tests/schema/test_schema.py::test_application_and_evaluation_constraints
+PASSED tests/schema/test_schema.py::test_finance_constraints
+PASSED tests/schema/test_schema.py::test_resource_locators
+PASSED tests/seed/test_demo.py::test_demo_dataset_full_inventory_on_postgresql
+PASSED tests/seed/test_loader.py::test_fresh_migration_smoke_seed_and_catalog_preservation
+PASSED tests/seed/test_loader.py::test_reproducible_across_identity_offsets_and_different_seed
+PASSED tests/seed/test_loader.py::test_repeat_noop_and_same_counts_with_a_business_edit_refused
+PASSED tests/seed/test_loader.py::test_nonempty_foreign_or_partial_dataset_refused_without_writes[unrelated]
+PASSED tests/seed/test_loader.py::test_nonempty_foreign_or_partial_dataset_refused_without_writes[partial]
+PASSED tests/seed/test_loader.py::test_failure_before_commit_rolls_back_every_domain_table
+PASSED tests/seed/test_loader.py::test_precommit_verification_rejects_a_mutated_seed_before_publishing
+PASSED tests/seed/test_loader.py::test_concurrent_loaders_serialize_first_commit_and_second_noop
+PASSED tests/seed/test_loader.py::test_invalid_reference_fails_before_committing_data[expired]
+PASSED tests/seed/test_loader.py::test_invalid_reference_fails_before_committing_data[future]
+PASSED tests/seed/test_loader.py::test_explicit_target_and_nonproduction_environment_required
+PASSED tests/seed/test_loader.py::test_libpq_endpoint_overrides_refused_before_connecting
+PASSED tests/seed/test_loader.py::test_prior_revision_is_refused_and_kept_empty
+PASSED tests/seed/test_loader.py::test_privacy_validation_detects_nonexample_address_after_a_clean_seed
+PASSED tests/seed/test_loader.py::test_scale_profile_multiplies_smoke_shapes_and_loads_validly
+PASSED tests/seed/test_scenarios.py::test_smoke_covers_project_work_and_finance_boundaries
+PASSED tests/seed/test_scenarios.py::test_live_admission_then_and_historical_opportunity_states
+PASSED tests/seed/test_scenarios.py::test_named_fanout_uses_separate_aggregate_scopes
+PASSED tests/unit/test_api.py::test_liveness_is_independent_of_the_database
+PASSED tests/unit/test_api.py::test_readiness_returns_safe_503_on_connection_failure
+PASSED tests/unit/test_api.py::test_info_contains_only_application_metadata
+PASSED tests/unit/test_api.py::test_cors_only_allows_configured_origins
+PASSED tests/views/test_catalog.py::test_fresh_install_has_eight_native_views_with_expected_contracts
+PASSED tests/views/test_catalog.py::test_public_revocation_and_invoker_checks_base_table_grants
+PASSED tests/views/test_catalog.py::test_upgrade_downgrade_and_reupgrade_preserve_rh004_rh006_and_data
+PASSED tests/views/test_finance_and_success.py::test_budget_empty_zero_and_consumed_allocations
+PASSED tests/views/test_finance_and_success.py::test_budget_keeps_currencies_separate_and_excludes_other_decisions
+PASSED tests/views/test_finance_and_success.py::test_pending_sum_can_exceed_the_maximum_single_expense
+PASSED tests/views/test_finance_and_success.py::test_budget_withholds_authoritative_balance_when_expense_rls_is_active
+PASSED tests/views/test_finance_and_success.py::test_publication_filters_and_rounds_the_score_at_report_grain
+PASSED tests/views/test_procedure_consistency.py::test_five_procedures_change_views_automatically_at_commit_and_restore_on_rollback[commit]
+PASSED tests/views/test_procedure_consistency.py::test_five_procedures_change_views_automatically_at_commit_and_restore_on_rollback[rollback]
+PASSED tests/views/test_reporting.py::test_smoke_row_grains_and_fan_out
+PASSED tests/views/test_reporting.py::test_progress_empty_eligible_sets_and_exact_rounding
+PASSED tests/views/test_reporting.py::test_student_roles_actual_skills_inactive_and_canonical_redaction
+PASSED tests/views/test_reporting.py::test_workload_scopes_tasks_by_project_and_skips_historical_members
+PASSED tests/views/test_reporting.py::test_active_opportunities_respect_status_and_statement_time_boundaries
+PASSED tests/views/test_reporting.py::test_mentor_independent_counts_upcoming_sessions_and_active_assignments
+================== 369 passed, 1 warning in 398.01s (0:06:38) ==================
