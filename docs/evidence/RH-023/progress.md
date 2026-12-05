@@ -9,3 +9,5 @@ G4/G5, gerçek rol, hesap, oturum ve parola işlemlerini tarayıcıda sınar. İ
 Tarihsel RH-014 admin kabuğu testindeki planlanan modül beklentisi, aynı test kimliği ile canlı yönetim özeti denetimine geçirildi.
 
 G6, 636 benzersiz test ve dokuz tarayıcı doğrulayıcısıyla tamamlandı. Eski RH-021 ve RH-022 Windows arşivleri doğrulayıcılarla tekrar okundu. RH-022’nin 273 arşiv blob’u ve 480 senaryosu korundu. [Bulut kabulü](../RH-023.md)
+
+CI düzeltmesi: PR CI'ında `tsc --noEmit`, `administration.spec.ts` giriş yardımcısının birleşik dönüş tipini `headers` için reddetti (TS2322, dört satır). Hata yerelde yeniden üretildi. Açık `Promise<Record<string, string>>` dönüş tipi `6dda1eb3c62a195976438c82fdfa31b4f01e7583` ile eklendi. Yerel Windows doğrulamasında typecheck, 173 Vitest, 35 Node, üretim derlemesi, sözleşme denetimi, izole PostgreSQL üzerinde 16 odaklı yönetim backend testi ve beş RH-023 Chromium senaryosu geçti. Tam bulut regresyonu PR CI'ına bırakıldı. Windows çalıştırıcısı bu commit'e sabitlendi. Bağımsız Windows kabulü bekleniyor.
