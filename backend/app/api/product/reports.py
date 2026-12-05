@@ -2,7 +2,7 @@
 
 from typing import Annotated, Literal
 
-from fastapi import Query
+from fastapi import Query, Response
 from pydantic import AwareDatetime
 from sqlalchemy import text
 
@@ -102,8 +102,9 @@ class MaskedProfile(Projection):
     masked_phone: str | None
 
 
-AuditAction = Literal["project_created", "application_submitted", "member_added", "task_status_changed", "expense_approved"]
-AuditEntity = Literal["project", "application", "task", "expense"]
+AuditAction = Literal["project_created", "application_submitted", "member_added", "task_status_changed", "expense_approved",
+                      "user_role_assigned", "user_role_revoked", "user_account_status_changed", "password_changed"]
+AuditEntity = Literal["project", "application", "task", "expense", "user"]
 
 
 class AuditEvent(Projection):
@@ -234,14 +235,16 @@ def masked_students(work: AuthenticatedWork, query: Search) -> Page[MaskedProfil
 
 
 @router.get("/admin/audit-events", operation_id="list_admin_audit_events")
-def audit_events(work: AuthenticatedWork, query: Annotated[AuditFilter, Query()]) -> Page[AuditEvent]:
+def audit_events(work: AuthenticatedWork, response: Response, query: Annotated[AuditFilter, Query()]) -> Page[AuditEvent]:
     if "admin" not in work.identity.roles:
         raise AuthError(403, "forbidden", "Operation not permitted.")
+    response.headers["Cache-Control"] = "no-store"
     if query.occurred_from is not None and query.occurred_to is not None and query.occurred_from >= query.occurred_to:
         raise invalid_request()
     return offset_page(work, AuditEvent, """
         SELECT id,actor_id,action,entity_type,entity_id,occurred_at FROM public.v_audit_events
-        WHERE action IN ('project_created','application_submitted','member_added','task_status_changed','expense_approved')
+        WHERE action IN ('project_created','application_submitted','member_added','task_status_changed','expense_approved',
+                         'user_role_assigned','user_role_revoked','user_account_status_changed','password_changed')
           AND (CAST(:action AS text) IS NULL OR action=:action)
           AND (CAST(:entity AS text) IS NULL OR entity_type=:entity)
           AND (CAST(:actor AS bigint) IS NULL OR actor_id=:actor)

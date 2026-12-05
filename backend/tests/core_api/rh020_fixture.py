@@ -15,7 +15,7 @@ from core_api.runtime_smoke import require
 from integrity.fixtures import add_task, add_expense, add_budget, approve, add_advisor, add_member, add_opportunity, add_project, execute
 from recommendations.conftest import account
 
-REVISION = "0031_observatory_revision_read"
+REVISION = "0032_secure_administration"
 BIG_ID = 9_007_199_254_741_011
 
 
@@ -187,6 +187,15 @@ def analytics(db, data):
                 observer=observer, admin=admin, advisor=advisor, expense=expense, task=task)
 
 
+def administration(db, data):
+    return {
+        "admin": person(db, data, "admin-owner", "admin"),
+        "subject": person(db, data, "admin-subject", "student"),
+        "status": person(db, data, "admin-status", "student"),
+        "other": person(db, data, "admin-other", "student"),
+    }
+
+
 def prepare(state, database, modules):
     settings = Settings()
     require(settings.app_env == "testing" and settings.postgres_host == "db" and settings.postgres_db == database
@@ -200,7 +209,7 @@ def prepare(state, database, modules):
             require(db.exec_driver_sql("SELECT version_num FROM public.alembic_version").scalar_one() == REVISION,
                     "Unexpected RH-020 migration.")
             for module in modules:
-                prepare_module = {"library": library, "mentor": mentor, "analytics": analytics}[module]
+                prepare_module = {"library": library, "mentor": mentor, "analytics": analytics, "administration": administration}[module]
                 data[module] = {name: str(value) for name, value in prepare_module(db, data).items()}
         state.write_text(json.dumps(data), encoding="utf-8")
     finally:
@@ -211,7 +220,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--database", required=True)
-    parser.add_argument("--module", choices=("library", "mentor", "analytics"), action="append", required=True)
+    parser.add_argument("--module", choices=("library", "mentor", "analytics", "administration"), action="append", required=True)
     try:
         args = parser.parse_args()
         prepare(args.state, args.database, args.module)
