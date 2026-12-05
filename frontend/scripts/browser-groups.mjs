@@ -13,7 +13,7 @@ export const rh023BrowserCounts = [...rh022BrowserCounts, 3, 2]
 export const rh024FocusedCounts = [3, 2]
 export const rh024BrowserCounts = [...rh023BrowserCounts, ...rh024FocusedCounts]
 
-export const rh025FocusedCounts = [2]
+export const rh025FocusedCounts = [3]
 export const rh025BrowserCounts = [...rh024BrowserCounts, ...rh025FocusedCounts]
 
 export function groupsOf(report) {

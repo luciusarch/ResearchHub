@@ -23,25 +23,32 @@ export function validate(folder, focused = false) {
   requireRecords(groups.at(-1).body, ['security-acceptance'], [
     'rh025 private project cache isolation across same-context user switch and XSS safe rendering @rh025-security',
     'rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security',
+    'rh025 integrated financial UI approval consistency across SQL, Budget, Dashboard and Analytics @rh025-security',
   ])
 
   const lines = report.split(/\r?\n/).filter((line) => line.startsWith('RH025_'))
   const cachePat = /^RH025_CACHE_ISOLATION created=201 detail_loaded=true xss_executed=0 leaked_project_ui=0 direct_read=404 user_b_own_loaded=true$/
   const secPat = /^RH025_SECURITY_E2E rec_count=([1-9]\d*) rec_sql_match=true withdraw_excluded=true doi_race=201,409 doi_rows=1 doi_audit=1 lost_ui_reconciled=true lost_rows=1 lost_audit=1 anon=401 bad_limit=422$/
+  const finPat = /^RH025_FINANCE_UI approve_http=200 sql_delta=15\.00 budget_ui_match=true dashboard_match=true analytics_ui_match=true audit_delta=1$/
   assert.equal(lines.filter((line) => cachePat.test(line)).length, 1, 'Missing or invalid RH025_CACHE_ISOLATION')
   const secMatches = lines.filter((line) => secPat.test(line))
   assert.equal(secMatches.length, 1, 'Missing or invalid RH025_SECURITY_E2E')
   assert.ok(Number(secPat.exec(secMatches[0])[1]) >= 1, 'Recommendation count must be non-empty')
-  assert.equal(lines.length, 2)
+  assert.equal(lines.filter((line) => finPat.test(line)).length, 1, 'Missing or invalid RH025_FINANCE_UI')
+  assert.equal(lines.length, 3)
 
   const files = readdirSync(join(folder, 'screenshots')).filter((name) => name.startsWith('rh025-')).sort()
-  assert.deepEqual(files, ['rh025-library-security-desktop.png', 'rh025-private-project-desktop.png'])
+  assert.deepEqual(files, [
+    'rh025-finance-consistency-desktop.png',
+    'rh025-library-security-desktop.png',
+    'rh025-private-project-desktop.png',
+  ])
   for (const name of files) {
     const png = readFileSync(join(folder, 'screenshots', name))
     assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1440, 900])
   }
-  return `RH025_EVIDENCE chromium=${focused ? 2 : 49} security_e2e=2 png=${files.length}`
+  return `RH025_EVIDENCE chromium=${focused ? 3 : 50} security_e2e=3 png=${files.length}`
 }
 
 if (import.meta.url === `file:///${process.argv[1]?.replaceAll('\\', '/')}` || process.argv[1]?.endsWith('security-acceptance-evidence.mjs')) {
