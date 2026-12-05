@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
-import { requireRecords, requireSuccessfulReport, rh020BrowserCounts, rh020FocusedCounts, rh021BrowserCounts, rh022BrowserCounts, rh023BrowserCounts, rh024BrowserCounts } from './browser-groups.mjs'
+import { requireRecords, requireSuccessfulReport, rh020BrowserCounts, rh020FocusedCounts, rh021BrowserCounts, rh022BrowserCounts, rh023BrowserCounts, rh024BrowserCounts, rh025BrowserCounts } from './browser-groups.mjs'
 
 const library = [
   'library discovery, server paging, locators and committed creation agree',
@@ -27,8 +27,8 @@ const screenshots = {
   'mentor-feedback-desktop': 1440, 'mentor-feedback-mobile': 360,
 }
 
-export function browserObservations(report, focused = false, extended = false, observatory = false, administration = false, coreE2e = false) {
-  const groups = requireSuccessfulReport(report, focused ? rh020FocusedCounts : coreE2e ? rh024BrowserCounts : administration ? rh023BrowserCounts : observatory ? rh022BrowserCounts : extended ? rh021BrowserCounts : rh020BrowserCounts)
+export function browserObservations(report, focused = false, extended = false, observatory = false, administration = false, coreE2e = false, security = false) {
+  const groups = requireSuccessfulReport(report, focused ? rh020FocusedCounts : security ? rh025BrowserCounts : coreE2e ? rh024BrowserCounts : administration ? rh023BrowserCounts : observatory ? rh022BrowserCounts : extended ? rh021BrowserCounts : rh020BrowserCounts)
   const relevant = groups.filter(({ body }) => /e2e[\\/](?:library|mentor)\.spec\.ts:/.test(body))
   assert.deepEqual(relevant.map(({ count }) => count), rh020FocusedCounts, 'Unexpected RH-020 groups')
   const [resources, commands, reads] = relevant
@@ -72,8 +72,8 @@ export function browserObservations(report, focused = false, extended = false, o
   ]) assert.equal(lines.filter((line) => proof.test(line)).length, 1, proof.source)
 }
 
-export function validate(folder, focused = false, analyticsContract = false, extended = false, observatory = false, administration = false, coreE2e = false) {
-  const withAdmin = coreE2e || administration
+export function validate(folder, focused = false, analyticsContract = false, extended = false, observatory = false, administration = false, coreE2e = false, security = false) {
+  const withAdmin = security || coreE2e || administration
   const read = (name) => readFileSync(join(folder, name), 'utf8')
   assert.match(read('commit.txt').trim(), /^[0-9a-f]{40}$/)
   const revision = browserRevision(read('revision.txt'))
@@ -91,7 +91,7 @@ export function validate(folder, focused = false, analyticsContract = false, ext
   const actualSchema = JSON.parse(body)
   const expectedSchema = JSON.parse(readFileSync(new URL(`../../docs/evidence/${withAdmin ? 'RH-023' : observatory ? 'RH-022' : analyticsContract ? 'RH-021' : 'RH-020'}/openapi.json`, import.meta.url), 'utf8'))
   assert.deepEqual(actualSchema, expectedSchema)
-  browserObservations(read('browser-results.txt'), focused, extended, observatory, administration, coreE2e)
+  browserObservations(read('browser-results.txt'), focused, extended, observatory, administration, coreE2e, security)
   const files = readdirSync(join(folder, 'screenshots')).filter((name) => name.startsWith('rh020-')).sort()
   assert.deepEqual(files, Object.keys(screenshots).map((name) => `rh020-${name}.png`).sort())
   for (const [name, width] of Object.entries(screenshots)) {
@@ -106,6 +106,6 @@ export function validate(folder, focused = false, analyticsContract = false, ext
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const [, , folder, mode, extra] = process.argv
-  assert.ok(folder && [undefined, '--focused', '--analytics-contract', '--with-rh021', '--with-rh022', '--with-rh023', '--with-rh024'].includes(mode) && !extra, 'Usage: library-mentor-evidence.mjs <evidence-dir> [--focused]')
-  validate(folder, mode === '--focused', mode === '--analytics-contract' || mode === '--with-rh021' || mode === '--with-rh022', mode === '--with-rh021', mode === '--with-rh022', mode === '--with-rh023', mode === '--with-rh024')
+  assert.ok(folder && [undefined, '--focused', '--analytics-contract', '--with-rh021', '--with-rh022', '--with-rh023', '--with-rh024', '--with-rh025'].includes(mode) && !extra, 'Usage: library-mentor-evidence.mjs <evidence-dir> [--focused]')
+  validate(folder, mode === '--focused', mode === '--analytics-contract' || mode === '--with-rh021' || mode === '--with-rh022', mode === '--with-rh021', mode === '--with-rh022', mode === '--with-rh023', mode === '--with-rh024', mode === '--with-rh025')
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { requireRecords, requireSuccessfulReport, rh022BrowserCounts, rh023BrowserCounts, rh024BrowserCounts } from './browser-groups.mjs'
+import { requireRecords, requireSuccessfulReport, rh022BrowserCounts, rh023BrowserCounts, rh024BrowserCounts, rh025BrowserCounts } from './browser-groups.mjs'
 import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 
 const titles = [
@@ -18,8 +18,9 @@ const screenshots = [
 ].map((name) => `rh022-${name}.png`).sort()
 
 const [folder, mode, extra] = process.argv.slice(2)
-assert.ok(folder && !extra && [undefined, '--focused', '--with-rh023', '--with-rh024'].includes(mode), 'Expected evidence directory [--focused]')
-const coreE2e = mode === '--with-rh024'
+assert.ok(folder && !extra && [undefined, '--focused', '--with-rh023', '--with-rh024', '--with-rh025'].includes(mode), 'Expected evidence directory [--focused]')
+const security = mode === '--with-rh025'
+const coreE2e = security || mode === '--with-rh024'
 const administration = coreE2e || mode === '--with-rh023'
 const read = (file) => readFileSync(join(folder, file), 'utf8')
 const revision = browserRevision(read('revision.txt'))
@@ -37,8 +38,8 @@ assert.equal(read('openapi-verification.txt').trim(),
   `RH020_OPENAPI live=200 products=${administration ? 58 : 51} generated=${administration ? 60 : 53} operations=${administration ? 63 : 56} semantic_drift=0 sha256=${sha}`)
 assert.deepEqual(JSON.parse(live), JSON.parse(readFileSync(new URL(`../../docs/evidence/${administration ? 'RH-023' : 'RH-022'}/openapi.json`, import.meta.url))))
 const report = read('browser-results.txt')
-const groups = requireSuccessfulReport(report, mode === '--focused' ? [4] : coreE2e ? rh024BrowserCounts : administration ? rh023BrowserCounts : rh022BrowserCounts)
-requireRecords(groups.at(coreE2e ? -5 : administration ? -3 : -1).body, ['observatory'], titles)
+const groups = requireSuccessfulReport(report, mode === '--focused' ? [4] : security ? rh025BrowserCounts : coreE2e ? rh024BrowserCounts : administration ? rh023BrowserCounts : rh022BrowserCounts)
+requireRecords(groups.at(security ? -6 : coreE2e ? -5 : administration ? -3 : -1).body, ['observatory'], titles)
 const catalog = JSON.parse(read('rh022-catalog.json'))
 const benchmark = JSON.parse(read('rh022-benchmark.json'))
 const plan = JSON.parse(read('rh022-plan.json'))
@@ -86,4 +87,4 @@ for (const name of screenshots) {
   assert.equal(file.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
   assert.deepEqual([file.readUInt32BE(16), file.readUInt32BE(20)], [name.endsWith('-mobile.png') ? 360 : 1440, 900])
 }
-console.log(`RH022_EVIDENCE chromium=${mode === '--focused' ? 4 : coreE2e ? 47 : administration ? 42 : 37} observatory=4 responsive=18 axe=6 png=${screenshots.length}`)
+console.log(`RH022_EVIDENCE chromium=${mode === '--focused' ? 4 : security ? 49 : coreE2e ? 47 : administration ? 42 : 37} observatory=4 responsive=18 axe=6 png=${screenshots.length}`)
