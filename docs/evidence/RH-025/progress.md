@@ -8,3 +8,5 @@
   - `backend/tools/rh025_runtime_perf.py`: canlı `current_setting('researchhub.actor_id', true)`, boş olmayan `P04b_opportunity_search_coordinator` (`3` satır, `0.650 ms`) ve `P06b_mentor_workload_advisor` (`1` satır, `6.995 ms`), concurrency `1`≡`4` SHA-256 eşitliği ve kanonik SQL↔HTTP tutarlılığı eklendi (`runtime-performance-v2.json`).
   - `frontend/e2e/security-acceptance.spec.ts`: bütünleşik finansal UI gider onayı testi (`RH025_FINANCE_UI approve_http=200 sql_delta=15.00 budget_ui_match=true dashboard_match=true analytics_ui_match=true audit_delta=1`) eklendi → `50/50` Chromium testi + `660` genel test envanteri.
   - `.github/workflows/ci.yml` ve `docs/evidence/run-rh025-windows.ps1` tekrar üretilebilir performans + demo seed + doğrulayıcı adımlarıyla güncellendi ve yerel tam kabul geçişi (`ALL_FULL_GATES_PASSED=true`) doğrulandı.
+
+- PR #49 ve #50 birleşti; CI #114 ve Main CI #115 SUCCESS. 2026-12-05 bağımsız Windows arşivinde 135/135 test tekrarı, 12 doğrulayıcı, 10 SQL ve 80 HTTP isteği geçti; SHA-256 ve manifest bağımsız doğrulandı. [Windows kanıtı](windows/README.md). Akademik kapanış PR/Main CI beklenir; RH-026 açık konuları korunur.
