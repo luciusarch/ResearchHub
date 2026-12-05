@@ -1,0 +1,386 @@
+{
+  "timestamp_utc": "2026-12-05T20:38:01.935976+00:00",
+  "source_commit": "ced8926460f84813a94fdf84976cad9a06c95222",
+  "python_osv_audit": {
+    "requirements_file": "backend/requirements.txt",
+    "requirements_sha256": "5c4bbcd8469a76b922c295d723ff3081684f8e185c31bf236b99c36f41b529c6",
+    "endpoint": "https://api.osv.dev/v1/querybatch",
+    "http_status": 200,
+    "request_failed": false,
+    "error": null,
+    "total_packages": 38,
+    "total_findings": 0,
+    "packages": [
+      {
+        "package": "alembic",
+        "version": "1.20.1",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "annotated-doc",
+        "version": "0.0.7",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "annotated-types",
+        "version": "0.8.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "anyio",
+        "version": "4.16.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "argon2-cffi",
+        "version": "25.1.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "argon2-cffi-bindings",
+        "version": "26.2.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "certifi",
+        "version": "2026.11.20",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "cffi",
+        "version": "2.1.1",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "click",
+        "version": "8.5.1",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "colorama",
+        "version": "0.4.6",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "fastapi",
+        "version": "0.165.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "greenlet",
+        "version": "3.5.6",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "h11",
+        "version": "0.16.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "httpcore",
+        "version": "1.0.9",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "httpx",
+        "version": "0.28.1",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "idna",
+        "version": "3.20",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "iniconfig",
+        "version": "2.3.1",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "mako",
+        "version": "1.4.3",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "markupsafe",
+        "version": "3.0.4",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "opentelemetry-api",
+        "version": "1.45.2",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "packaging",
+        "version": "26.4",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pluggy",
+        "version": "1.7.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "psycopg",
+        "version": "3.3.9",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "psycopg-binary",
+        "version": "3.3.9",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pycparser",
+        "version": "3.12",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pydantic",
+        "version": "2.14.4",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pydantic-core",
+        "version": "2.50.5",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pydantic-settings",
+        "version": "2.16.3",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pygments",
+        "version": "2.21.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pyjwt",
+        "version": "2.15.1",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "pytest",
+        "version": "9.2.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "python-dotenv",
+        "version": "1.2.4",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "sqlalchemy",
+        "version": "2.0.58",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "starlette",
+        "version": "1.10.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "typing-extensions",
+        "version": "4.16.0",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "typing-inspection",
+        "version": "0.4.5",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "tzdata",
+        "version": "2026.6",
+        "finding_count": 0,
+        "advisories": []
+      },
+      {
+        "package": "uvicorn",
+        "version": "0.55.0",
+        "finding_count": 0,
+        "advisories": []
+      }
+    ]
+  },
+  "frontend_npm_audit": {
+    "lockfile": "frontend/package-lock.json",
+    "installed_flagged_versions": {
+      "vitest": "3.2.7",
+      "tinypool": "1.1.1",
+      "@vitest/mocker": "3.2.7"
+    },
+    "production_omit_dev_summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "full_dev_and_prod_summary": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 2,
+      "total": 3
+    },
+    "flagged_packages": {
+      "@vitest/mocker": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "<=4.1.11",
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      "tinypool": {
+        "severity": "critical",
+        "isDirect": false,
+        "range": "<=2.1.1",
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      "vitest": {
+        "severity": "critical",
+        "isDirect": true,
+        "range": "0.0.95 - 4.1.10",
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      }
+    },
+    "official_ghsa_verification": [
+      {
+        "ghsa_id": "GHSA-5gmw-xhrv-c9v3",
+        "cve_id": "CVE-2026-104848",
+        "severity": "critical",
+        "summary": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+        "vulnerabilities": [
+          {
+            "package": "tinypool",
+            "ecosystem": "npm",
+            "vulnerable_version_range": "<= 2.1.0",
+            "first_patched_version": "2.1.1"
+          }
+        ],
+        "verified_via": "github_advisory_api"
+      },
+      {
+        "ghsa_id": "GHSA-85c8-ppgw-ccpr",
+        "cve_id": "CVE-2026-104849",
+        "severity": "critical",
+        "summary": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
+        "vulnerabilities": [
+          {
+            "package": "tinypool",
+            "ecosystem": "npm",
+            "vulnerable_version_range": "< 2.1.2",
+            "first_patched_version": "2.1.2"
+          }
+        ],
+        "verified_via": "github_advisory_api"
+      },
+      {
+        "ghsa_id": "GHSA-82fw-gwwq-j7x9",
+        "cve_id": "CVE-2026-84373",
+        "severity": "medium",
+        "summary": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+        "vulnerabilities": [
+          {
+            "package": "@vitest/mocker",
+            "ecosystem": "npm",
+            "vulnerable_version_range": ">= 2.1.0, < 4.1.11",
+            "first_patched_version": "4.1.11"
+          },
+          {
+            "package": "vitest",
+            "ecosystem": "npm",
+            "vulnerable_version_range": ">= 2.1.0, < 4.1.11",
+            "first_patched_version": "4.1.11"
+          },
+          {
+            "package": "vitest",
+            "ecosystem": "npm",
+            "vulnerable_version_range": ">= 5.0.0-beta.1, < 5.0.0-rc.2",
+            "first_patched_version": "5.0.0-rc.2"
+          },
+          {
+            "package": "@vitest/mocker",
+            "ecosystem": "npm",
+            "vulnerable_version_range": ">= 5.0.0-beta.1, < 5.0.0-rc.2",
+            "first_patched_version": "5.0.0-rc.2"
+          }
+        ],
+        "verified_via": "github_advisory_api"
+      },
+      {
+        "ghsa_id": "GHSA-qxg6-89mg-rqv8",
+        "cve_id": "CVE-2026-112949",
+        "severity": "medium",
+        "summary": "Vitest: Code injection via unauthenticated manual mock registration",
+        "vulnerabilities": [
+          {
+            "package": "@vitest/mocker",
+            "ecosystem": "npm",
+            "vulnerable_version_range": ">= 2.1.0-beta.7, < 4.1.12",
+            "first_patched_version": "4.1.12"
+          },
+          {
+            "package": "@vitest/mocker",
+            "ecosystem": "npm",
+            "vulnerable_version_range": ">= 5.0.0-beta.1, < 5.0.3",
+            "first_patched_version": "5.0.3"
+          }
+        ],
+        "verified_via": "github_advisory_api"
+      }
+    ]
+  }
+}
