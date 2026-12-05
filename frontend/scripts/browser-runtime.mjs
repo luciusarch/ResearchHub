@@ -41,7 +41,9 @@ const env = {
   ]),
 }
 
-const rh024 = process.env.RH024_ACCEPTANCE === '1'
+const rh025 = process.env.RH025_ACCEPTANCE === '1'
+const rh025Focus = process.env.RH025_FOCUS === '1'
+const rh024 = rh025 || process.env.RH024_ACCEPTANCE === '1'
 const rh024Focus = process.env.RH024_FOCUS === '1'
 const rh023 = rh024 || process.env.RH023_ACCEPTANCE === '1'
 const rh023Focus = process.env.RH023_FOCUS === '1'
@@ -56,8 +58,8 @@ const rh020Focus = process.env.RH020_FOCUS
 if (rh020Focus && (rh020 || !['library', 'mentor', 'both'].includes(rh020Focus))) {
   throw new Error('Unknown or conflicting RH-020 acceptance mode')
 }
-const includeTeamBuilder = rh020 || rh024Focus || process.env.RH019_ACCEPTANCE === '1'
-const includeBudget = rh020 || rh024Focus || process.env.RH018_ACCEPTANCE === '1'
+const includeTeamBuilder = rh020 || rh024Focus || rh025Focus || process.env.RH019_ACCEPTANCE === '1'
+const includeBudget = rh020 || rh024Focus || rh025Focus || process.env.RH018_ACCEPTANCE === '1'
 const includeWorkspace = includeBudget || process.env.RH017_ACCEPTANCE === '1'
 const includeWorkflow = includeWorkspace || process.env.RH016_ACCEPTANCE === '1'
 const includeDashboard = includeWorkflow || process.env.RH015_ACCEPTANCE === '1'
@@ -113,6 +115,13 @@ try {
     ], { diagnosticFile: 'rh023-backend.txt' })
     note('rh023-backend.txt', result)
   }
+  if ((rh025 || rh025Focus) && process.env.RH025_VERIFY_BACKEND === '1') {
+    const result = docker('Verify RH-025 Security Acceptance against disposable PostgreSQL', [
+      ...base, 'exec', '-T', '-e', 'APP_ENV=testing', 'backend',
+      'python', '-m', 'pytest', '-q', '-s', '-rA', '--tb=no', 'tests/core_api/test_security_acceptance.py',
+    ], { diagnosticFile: 'rh025-backend.txt' })
+    note('rh025-backend.txt', result)
+  }
   note('revision.txt', revision + drift)
   docker('Prepare synthetic identities', [
     ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
@@ -148,9 +157,9 @@ try {
       'backend', 'python', '-m', 'core_api.team_builder_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
     ])
   }
-  if (rh020 || rh020Focus || rh021Focus || rh022Focus || rh023Focus || rh024Focus) {
-    const modules = (rh021 || rh024Focus) ? ['library', 'mentor', 'analytics'] : rh021Focus || rh022Focus || rh023Focus ? ['analytics'] : rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
-    if (rh023 || rh023Focus || rh024Focus) modules.push('administration')
+  if (rh020 || rh020Focus || rh021Focus || rh022Focus || rh023Focus || rh024Focus || rh025Focus) {
+    const modules = (rh021 || rh024Focus || rh025Focus) ? ['library', 'mentor', 'analytics'] : rh021Focus || rh022Focus || rh023Focus ? ['analytics'] : rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
+    if (rh023 || rh023Focus || rh024Focus || rh025Focus) modules.push('administration')
     docker('Prepare isolated module fixtures', [
       ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
       'backend', 'python', '-m', 'core_api.rh020_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
@@ -183,7 +192,7 @@ try {
   }
   note('services.txt', health)
 
-  if (rh020 || rh020Focus || rh021Focus || rh022Focus || rh023Focus || rh024Focus) {
+  if (rh020 || rh020Focus || rh021Focus || rh022Focus || rh023Focus || rh024Focus || rh025Focus) {
     if (fixtureRevision !== '0032_secure_administration') throw new Error('Unexpected RH-020 acceptance revision')
     const identities = [['rh_app', env.RH_APP_PASSWORD], ['rh_credential_reader', env.RH_CREDENTIALS_PASSWORD]]
     const observed = identities.map(([role, password]) => {
@@ -230,8 +239,9 @@ try {
   const observatoryGroups = rh022 || rh022Focus ? [['observatory.spec.ts']] : []
   const administrativeGroups = rh023 || rh023Focus ? [['administration.spec.ts', '--grep', '@admin-commands'], ['administration.spec.ts', '--grep', '@admin-security']] : []
   const coreE2eGroups = rh024 || rh024Focus ? [['core-e2e.spec.ts', '--grep', '@e2e-lifecycle'], ['core-e2e.spec.ts', '--grep', '@e2e-governance']] : []
-  const runGroups = rh024Focus ? coreE2eGroups : rh023Focus ? administrativeGroups : rh022Focus ? observatoryGroups : rh021Focus ? analyticsGroups : rh020
-    ? [...suites, ...allRh020, ...analyticsGroups, ...observatoryGroups, ...administrativeGroups, ...coreE2eGroups]
+  const securityGroups = rh025 || rh025Focus ? [['security-acceptance.spec.ts', '--grep', '@rh025-security']] : []
+  const runGroups = rh025Focus ? securityGroups : rh024Focus ? coreE2eGroups : rh023Focus ? administrativeGroups : rh022Focus ? observatoryGroups : rh021Focus ? analyticsGroups : rh020
+    ? [...suites, ...allRh020, ...analyticsGroups, ...observatoryGroups, ...administrativeGroups, ...coreE2eGroups, ...securityGroups]
     : rh020Focus === 'both' ? allRh020 : rh020Focus ? focused[rh020Focus] : suites
   const summaries = []
   for (const specs of runGroups) {
