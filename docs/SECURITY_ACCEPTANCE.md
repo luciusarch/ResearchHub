@@ -26,19 +26,21 @@ Bu belge, ResearchHub mimarisi (PostgreSQL 18.6, Alembic `0032_secure_administra
 
 ## 3. Uç Nokta Güvenlik Kapsam Matrisi (`58` Ürün / `63` OpenAPI İşlemi)
 
-| Alan | İşlem Sayısı | Yetkili Roller | Doğrulanan Pozitif / Negatif Testler |
-| --- | ---: | --- | --- |
-| Sistem sağlığı & OpenAPI (`health`, `ready`) | 5 | Herkese açık (yalnız sağlık) | `tests/core_api/test_health.py` |
-| Kimlik doğrulama (`/api/v1/auth/*`) | 4 | Kimliği doğrulanmış / giriş | `test_authentication.py`, `test_rh025_jwt_and_authentication_negative_matrix` |
-| Projeler, üyeler, kilometre taşları, görevler | 14 | Proje lideri, üye, danışman | `test_projects.py`, `test_workspace.py`, `core-e2e.spec.ts`, `security-acceptance.spec.ts` |
-| Fırsatlar, başvurular, değerlendirmeler | 9 | Koordinatör, proje lideri, değerlendirici | `test_opportunities.py`, `test_applications.py`, `core-e2e.spec.ts` |
-| Bütçeler & giderler | 6 | Proje lideri, koordinatör, danışman | `test_budgets.py`, `budgets.spec.ts`, `core-e2e.spec.ts` |
-| Ekip kurucu & öneri rızası | 5 | Proje lideri, rıza veren öğrenci | `test_recommendations.py`, `team-builder.spec.ts`, `security-acceptance.spec.ts` (`withdraw_excluded=true`) |
-| Kaynak kütüphanesi (`/projects/{id}/resources`) | 3 | Proje üyesi, lider, danışman | `test_library.py`, `test_rh025_rbac_and_object_level_negative_matrix`, `security-acceptance.spec.ts` (`doi_race=201,409`, `doi_audit=1`, `lost_ui_reconciled=true`) |
-| Mentorluk görüşmeleri | 4 | Danışman, proje lideri | `test_mentor_sessions.py`, `library-mentor.spec.ts` |
-| Raporlar, analitik, pano (`/dashboard/summary`, `/analytics/*`) | 5 | Kimliği doğrulanmış proje/rol kapsamı | `test_reports.py`, `test_analytics.py`, `analytics.spec.ts`, `rh025_runtime_perf.py` |
-| Gözlemevi (`/observatory/*`) | 3 | `admin`, `auditor` | `test_observatory.py`, `observatory.spec.ts`, `test_rh025_rbac_and_object_level_negative_matrix` |
-| Yönetim Merkezi (`/admin/*`) | 5 | `admin` (okuma/yazma), `auditor` (salt okunur) | `test_administration.py`, `administration.spec.ts`, `test_rh025_rbac_and_object_level_negative_matrix` |
+Aşağıdaki tablo tüm OpenAPI işlemlerini alanlara göre gruplar ve doğrudan doğrulanmış HTTP method/path + test kimliklerini eşleştirir. Modül düzeyinde gruplama tek başına 58 ürün işleminin tamamında bireysel negatif güvenlik testi koşulduğu iddiası taşımaz; doğrudan negatif matriste sınanan uç noktalar ve kapsam dışındaki kalan uç noktalar açıkça ayırt edilmiştir.
+
+| Alan | İşlem | Doğrudan Sınanan Örnek HTTP Method / Path | Yetkili Roller | Pozitif / Negatif Test Kimlikleri |
+| --- | ---: | --- | --- | --- |
+| Sistem sağlığı (`health`, `ready`) | 5 | `GET /health`, `GET /health/ready` | Sağlık uç noktası (kimliksiz) | `tests/core_api/test_health.py` |
+| Kimlik doğrulama | 4 | `POST /api/v1/auth/login`, `GET /api/v1/auth/me` | Kimliği doğrulanmış / giriş | `test_authentication.py`, `test_rh025_jwt_and_authentication_negative_matrix` (eksik/bozuk/süresi dolmuş/imza/pasif → `401`) |
+| Projeler, üyeler, kilometre taşları, görevler | 14 | `GET/POST /api/v1/projects`, `GET /api/v1/projects/{id}`, `PATCH /api/v1/tasks/{id}/status` | Proje lideri, üye, danışman | `test_projects.py`, `test_workspace.py`, `test_rh025_rbac_and_object_level_negative_matrix` (kapsam dışı proje → `404`), `test_rh025_input_safety_mass_assignment_and_error_hygiene` (`actor_id` → `422`), `security-acceptance.spec.ts` |
+| Fırsatlar, başvurular, değerlendirmeler | 9 | `GET /api/v1/opportunities`, `POST /api/v1/projects/{id}/applications` | Koordinatör, proje lideri, değerlendirici | `test_opportunities.py`, `test_applications.py`, `test_rh025_input_safety_mass_assignment_and_error_hygiene` (`limit=9999` → `422`), `core-e2e.spec.ts` |
+| Bütçeler & giderler | 6 | `GET /api/v1/projects/{id}/budget`, `POST /api/v1/expenses/{id}/approve` | Koordinatör, proje lideri, danışman | `test_budgets.py`, `budgets.spec.ts` (üye → `404`), `security-acceptance.spec.ts` (`RH025_FINANCE_UI`) |
+| Ekip kurucu & öneri rızası | 5 | `POST /api/v1/team-builder/consent`, `POST /api/v1/team-builder/withdrawal`, `GET /api/v1/projects/{id}/recommendations` | Proje lideri, rıza veren öğrenci | `test_recommendations.py`, `team-builder.spec.ts`, `security-acceptance.spec.ts` (`withdraw_excluded=true`) |
+| Kaynak kütüphanesi | 3 | `GET/POST /api/v1/projects/{id}/resources`, `PATCH /api/v1/projects/{id}/resources/{rid}` | Proje üyesi, lider, danışman | `test_library.py`, `test_rh025_rbac_and_object_level_negative_matrix` (yetkisiz yazım → `403`, `audit_delta=0`), `security-acceptance.spec.ts` (`doi_race=201,409`, `doi_audit=1`, `lost_ui_reconciled=true`) |
+| Mentorluk görüşmeleri | 4 | `GET/POST /api/v1/projects/{id}/mentor-sessions` | Danışman, proje lideri | `test_mentor_sessions.py`, `library-mentor.spec.ts` |
+| Raporlar, analitik, pano | 5 | `GET /api/v1/dashboard/summary`, `GET /api/v1/analytics/summary`, `GET /api/v1/analytics/projects` | Kimliği doğrulanmış proje/rol kapsamı | `test_reports.py`, `test_analytics.py`, `analytics.spec.ts`, `rh025_runtime_perf.py` |
+| Gözlemevi | 3 | `GET /api/v1/observatory/catalog`, `GET /api/v1/observatory/benchmarks` | `admin`, `auditor` | `test_observatory.py`, `observatory.spec.ts`, `test_rh025_rbac_and_object_level_negative_matrix` (5 rol negatif matris → `403`) |
+| Yönetim Merkezi | 5 | `GET /api/v1/admin/accounts`, `POST /api/v1/admin/accounts/{id}/roles`, `PATCH /api/v1/admin/accounts/{id}/status` | `admin` (okuma/yazma), `auditor` (salt okunur) | `test_administration.py`, `administration.spec.ts`, `test_rh025_rbac_and_object_level_negative_matrix` (5 rol negatif matris → `403`, `audit_delta=0`) |
 
 ## 4. Bağımlılık Denetimi ve GHSA Kayıtları
 
