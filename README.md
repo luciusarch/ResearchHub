@@ -48,3 +48,5 @@ RH-022 Gözlemevi, yönetici oturumunda canlı katalog ve RH-011 deney arşivini
 RH-022 bağımsız Windows kabulü, arşiv bütünlüğü ve bulut gözlem karşılaştırması doğrulandı. [Windows kanıtı](docs/evidence/RH-022/windows/README.md)
 
 RH-023 Yönetim Merkezi, güncel admin rolüyle sınırlı hesap yönetimi ve audit metadata’sı sunar. Öz parola değişikliği Ayarlar ekranındadır. [Yönetim sözleşmesi](docs/ADMINISTRATION.md)
+
+RH-023 bağımsız Windows kabulü, 111 mevcut test tekrarı, arşiv bütünlüğü ve 391 gözlemlik bulut karşılaştırması doğrulandı. [Windows kanıtı](docs/evidence/RH-023/windows/README.md)

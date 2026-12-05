@@ -26,7 +26,7 @@ Süreler Europe/Istanbul saat dilimindedir. İç teslim 24 Aralık 2026, akademi
 | RH-020 | Kaynak ve danışman | RH-024 | P2/M | feat/rh-020-library-mentor | VERIFIED · Bulut ve bağımsız Windows kabulü tamamlandı; kapanış CI yayın kapısıdır. [Sözleşme](docs/LIBRARY_MENTOR.md) · [Aşama kanıtları](docs/evidence/RH-020/progress.md) · [Windows](docs/evidence/RH-020/windows/README.md) | 03/07/10 |
 | RH-021 | Gelişmiş analitik | RH-024 | P2/M | feat/rh-021-analytics | VERIFIED · Bulut ve bağımsız Windows kabulü tamamlandı; kapanış CI yayın kapısıdır. [Kanıt](docs/evidence/RH-021.md) · [Windows](docs/evidence/RH-021/windows/README.md) | 07/10 |
 | RH-022 | Güvenli Gözlemevi | RH-011, RH-013, RH-014 | P1/M | feat/rh-022-observatory | VERIFIED · Bulut ve bağımsız Windows kabulü doğrulandı. Akademik kapanış CI kapısı açık. [Kanıt](docs/evidence/RH-022.md) | 01/04/05/09/10 |
-| RH-023 | Yönetim | RH-013, RH-014 | P1/M | web/rh-023-administration | TESTED · Bulut kabulü tamamlandı. [Kanıt](docs/evidence/RH-023.md) | 09/10 |
+| RH-023 | Yönetim | RH-013, RH-014 | P1/M | web/rh-023-administration | VERIFIED · Bulut, PR #45/Main CI ve bağımsız Windows kabulü doğrulandı. Akademik kapanış PR/Main CI kapısı açık. [Kanıt](docs/evidence/RH-023.md) · [Windows](docs/evidence/RH-023/windows/README.md) | 09/10 |
 | RH-024 | Çekirdek uçtan uca | RH-015, RH-016, RH-017, RH-018, RH-022, RH-023 | P1/L | qa/rh-024-e2e | Playwright gerçek DB ile temel iş akışları | 06/09/10 |
 | RH-025 | Güvenlik, regresyon ve kabul testleri | RH-024 | P1/L | qa/rh-025-acceptance-tests | Gerçek CI raporu ve AC negatif kontrolleri | 01–10 |
 | RH-026 | Akademik denetim | RH-025 | P1/M | docs/rh-026-academic-audit | On ölçüt kanıtla izlenebilir, puan iddiası kanıta bağlı | 01–10 |

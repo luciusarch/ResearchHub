@@ -62,3 +62,5 @@ RH-022 Gözlemevi, AC-02–05 için tablo ve kısıt metadata’sı, AC-06–08 
 RH-022’nin bağımsız Windows kanıtı, Gözlemevi kapsamındaki önceki akademik eşleştirmeleri destekler. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. RH-024 ve RH-025 kabul kapıları açıktır. [Windows kanıtı](evidence/RH-022/windows/README.md)
 
 RH-023, AC-09 için güncel rol ve hesap kapsamı ile işlemsel denetim kaydını, AC-10 için gerçek yönetim akışlarını destekler. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. RH-024 ve RH-025 açık. [Yönetim](ADMINISTRATION.md)
+
+RH-023 bağımsız Windows kabulü; 14 saklı yordam, 9 görünüm, 9 kanonik işlev, 20 FORCE RLS tablosu, 98 politika ve 29/29 RH-023 gözlem eşleşmesiyle AC-09 ve AC-10 eşleştirmelerini destekler. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**. RH-024 ve RH-025 kabul kapıları açıktır. [Windows kanıtı](evidence/RH-023/windows/README.md)

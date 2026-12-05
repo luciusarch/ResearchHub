@@ -1,0 +1,64 @@
+{
+  "source": "archived_benchmark",
+  "case": {
+    "scenario_key": "cloud-small-balanced-q07-application",
+    "environment": "cloud",
+    "scale": "small",
+    "distribution": "balanced",
+    "configuration": "application",
+    "workload": "Q07",
+    "description": "Fırsatın durum filtreli başvuruları",
+    "baseline_ms": 0.177,
+    "median_ms": 0.183,
+    "min_ms": 0.167,
+    "max_ms": 0.224,
+    "iqr_ms": 0.046999999999999986,
+    "planning_ms": 0.056,
+    "shared_hit": 10,
+    "shared_read": 0,
+    "speedup": 0.9672131147540983,
+    "reduction_percent": -3.3898305084745797,
+    "equivalent": true,
+    "indexes": [
+      {
+        "name": "ix_rh011_application_call_state",
+        "relation": "applications",
+        "bytes": 16384,
+        "build_ms": 1.4880560047458857
+      }
+    ]
+  },
+  "root": {
+    "node_type": "Sort",
+    "relation": null,
+    "index": null,
+    "plan_rows": 1,
+    "actual_rows": 1,
+    "loops": 1,
+    "startup_cost": 3.58,
+    "total_cost": 3.59,
+    "shared_hit": 10,
+    "shared_read": 0,
+    "temp_read": 0,
+    "temp_written": 0,
+    "heap_fetches": null,
+    "children": [
+      {
+        "node_type": "Seq Scan",
+        "relation": "applications",
+        "index": null,
+        "plan_rows": 1,
+        "actual_rows": 1,
+        "loops": 1,
+        "startup_cost": 0,
+        "total_cost": 3.57,
+        "shared_hit": 10,
+        "shared_read": 0,
+        "temp_read": 0,
+        "temp_written": 0,
+        "heap_fetches": null,
+        "children": []
+      }
+    ]
+  }
+}

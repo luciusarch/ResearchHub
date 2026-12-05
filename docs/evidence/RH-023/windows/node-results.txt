@@ -1,0 +1,225 @@
+
+> researchhub-web@0.1.0 contract:test
+> node --test scripts/api-contract.test.mjs scripts/browser-schema.test.mjs scripts/team-builder-evidence.test.mjs scripts/library-mentor-evidence.test.mjs scripts/analytics-evidence.test.mjs scripts/browser-safe-output.test.mjs
+
+TAP version 13
+# RH021_EVIDENCE chromium_tests=6 analytics_tests=6 responsive_checks=30 axe_scans=10 screenshots=10
+# Subtest: RH-021 validates the actual focused Linux output and PNGs
+ok 1 - RH-021 validates the actual focused Linux output and PNGs
+  ---
+  duration_ms: 167.9166
+  type: 'test'
+  ...
+# Subtest: RH-021 accepts extended Linux and CRLF Windows-style groups
+ok 2 - RH-021 accepts extended Linux and CRLF Windows-style groups
+  ---
+  duration_ms: 9.4617
+  type: 'test'
+  ...
+# Subtest: RH-021 rejects nonpassing, duplicate and wrong-spec records
+ok 3 - RH-021 rejects nonpassing, duplicate and wrong-spec records
+  ---
+  duration_ms: 4.2968
+  type: 'test'
+  ...
+# Subtest: RH-021 rejects wrong arithmetic and missing or changed accessibility observations
+ok 4 - RH-021 rejects wrong arithmetic and missing or changed accessibility observations
+  ---
+  duration_ms: 1.4434
+  type: 'test'
+  ...
+# Subtest: RH-021 rejects a wrong PNG width in otherwise valid evidence
+ok 5 - RH-021 rejects a wrong PNG width in otherwise valid evidence
+  ---
+  duration_ms: 106.4055
+  type: 'test'
+  ...
+# Subtest: the committed LF contract passes without a rewrite
+ok 6 - the committed LF contract passes without a rewrite
+  ---
+  duration_ms: 163.2359
+  type: 'test'
+  ...
+# Subtest: RH-021 adds two operations and preserves the original operations and schemas
+ok 7 - RH-021 adds two operations and preserves the original operations and schemas
+  ---
+  duration_ms: 17.0807
+  type: 'test'
+  ...
+# Subtest: RH-022 adds three read operations and preserves the RH-021 contract
+ok 8 - RH-022 adds three read operations and preserves the RH-021 contract
+  ---
+  duration_ms: 16.6608
+  type: 'test'
+  ...
+# Subtest: the equivalent CRLF contract passes and preserves CRLF bytes
+ok 9 - the equivalent CRLF contract passes and preserves CRLF bytes
+  ---
+  duration_ms: 111.9758
+  type: 'test'
+  ...
+# Subtest: rejects field drift in a CRLF checkout without rewriting it
+ok 10 - rejects field drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 108.9074
+  type: 'test'
+  ...
+# Subtest: rejects type drift in a CRLF checkout without rewriting it
+ok 11 - rejects type drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 103.3647
+  type: 'test'
+  ...
+# Subtest: rejects enum drift in a CRLF checkout without rewriting it
+ok 12 - rejects enum drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 94.0306
+  type: 'test'
+  ...
+# Subtest: rejects missing operation drift in a CRLF checkout without rewriting it
+ok 13 - rejects missing operation drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 112.9714
+  type: 'test'
+  ...
+# Subtest: rejects operation metadata drift in a CRLF checkout without rewriting it
+ok 14 - rejects operation metadata drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 106.9019
+  type: 'test'
+  ...
+# Subtest: rejects trailing content drift in a CRLF checkout without rewriting it
+ok 15 - rejects trailing content drift in a CRLF checkout without rewriting it
+  ---
+  duration_ms: 103.9544
+  type: 'test'
+  ...
+# Subtest: rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion
+ok 16 - rejects spaces, tabs, bare CR and trailing whitespace outside CRLF conversion
+  ---
+  duration_ms: 320.8846
+  type: 'test'
+  ...
+# Subtest: rejects a source inventory mismatch even with an exact generated contract
+ok 17 - rejects a source inventory mismatch even with an exact generated contract
+  ---
+  duration_ms: 97.0006
+  type: 'test'
+  ...
+# Subtest: explicit generation still emits the committed canonical LF bytes
+ok 18 - explicit generation still emits the committed canonical LF bytes
+  ---
+  duration_ms: 117.3039
+  type: 'test'
+  ...
+# Subtest: emits the finite sparse status dictionary type and runtime metadata
+ok 19 - emits the finite sparse status dictionary type and runtime metadata
+  ---
+  duration_ms: 103.0377
+  type: 'test'
+  ...
+# Subtest: rejects an unbounded or mixed dictionary instead of silently emitting an empty object
+ok 20 - rejects an unbounded or mixed dictionary instead of silently emitting an empty object
+  ---
+  duration_ms: 154.0513
+  type: 'test'
+  ...
+# Subtest: RH-023 adds seven secured operations and extends only audit event metadata
+ok 21 - RH-023 adds seven secured operations and extends only audit event metadata
+  ---
+  duration_ms: 15.4961
+  type: 'test'
+  ...
+# Subtest: failed acceptance retains test and HTTP diagnosis without private traceback
+ok 22 - failed acceptance retains test and HTTP diagnosis without private traceback
+  ---
+  duration_ms: 2.5928
+  type: 'test'
+  ...
+# Subtest: acceptance output redacts credential-bearing lines and retains safe regression markers
+ok 23 - acceptance output redacts credential-bearing lines and retains safe regression markers
+  ---
+  duration_ms: 0.8373
+  type: 'test'
+  ...
+# Subtest: accepts current and historical browser revisions
+ok 24 - accepts current and historical browser revisions
+  ---
+  duration_ms: 20.4349
+  type: 'test'
+  ...
+# Subtest: rejects wrong revision, schema drift and changed catalog values
+ok 25 - rejects wrong revision, schema drift and changed catalog values
+  ---
+  duration_ms: 2.2707
+  type: 'test'
+  ...
+# Subtest: RH-020 accepts the archived browser records and the extended Linux inventory
+ok 26 - RH-020 accepts the archived browser records and the extended Linux inventory
+  ---
+  duration_ms: 12.1107
+  type: 'test'
+  ...
+# Subtest: RH-020 accepts equivalent CRLF, Windows separators and ok records
+ok 27 - RH-020 accepts equivalent CRLF, Windows separators and ok records
+  ---
+  duration_ms: 4.3693
+  type: 'test'
+  ...
+# Subtest: RH-020 rejects failed, skipped, flaky and missing groups
+ok 28 - RH-020 rejects failed, skipped, flaky and missing groups
+  ---
+  duration_ms: 4.5187
+  type: 'test'
+  ...
+# Subtest: RH-020 rejects duplicates, wrong specs and unrecognized successful titles
+ok 29 - RH-020 rejects duplicates, wrong specs and unrecognized successful titles
+  ---
+  duration_ms: 1.6444
+  type: 'test'
+  ...
+# Subtest: RH-020 rejects overflow, axe violations and missing keyboard observations
+ok 30 - RH-020 rejects overflow, axe violations and missing keyboard observations
+  ---
+  duration_ms: 1.8554
+  type: 'test'
+  ...
+# Subtest: RH-019 accepts the original Windows browser archive without changing its bytes
+ok 31 - RH-019 accepts the original Windows browser archive without changing its bytes
+  ---
+  duration_ms: 182.4072
+  type: 'test'
+  ...
+# Subtest: RH-019 accepts original Linux browser evidence
+ok 32 - RH-019 accepts original Linux browser evidence
+  ---
+  duration_ms: 118.1549
+  type: 'test'
+  ...
+# Subtest: RH-019 rejects missing, duplicate and wrong-spec success records
+ok 33 - RH-019 rejects missing, duplicate and wrong-spec success records
+  ---
+  duration_ms: 307.5476
+  type: 'test'
+  ...
+# Subtest: RH-019 rejects failed or skipped runs and changed canonical score
+ok 34 - RH-019 rejects failed or skipped runs and changed canonical score
+  ---
+  duration_ms: 309.0401
+  type: 'test'
+  ...
+# Subtest: RH-019 selects the Team Builder spec even when three RH-020 groups follow it
+ok 35 - RH-019 selects the Team Builder spec even when three RH-020 groups follow it
+  ---
+  duration_ms: 119.6189
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1918.7323

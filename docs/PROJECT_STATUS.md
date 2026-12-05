@@ -46,4 +46,4 @@ RH-021 **VERIFIED**. 587 benzersiz testle tamamlanan A4 bulut kabulünde yetkili
 
 RH-022 **VERIFIED**. Bulutta 614 benzersiz test ve bağımsız Windows’ta 18 backend, 34 Node ve 37 Chromium testi geçti. Akademik kapanış PR birleşimi ve son Main CI ile kesinleşir. RH-024 ve RH-025 açıktır. [Windows kanıtı](evidence/RH-022/windows/README.md)
 
-RH-023 **TESTED**. Yerel yönetim komutları, audit atomikliği ve öz parola değişimi gerçek PostgreSQL ve Chromium ile doğrulandı. 636 benzersiz bulut testi geçti. Bağımsız Windows kabulü ve RH-024/RH-025 kapıları açık. [Kabul kanıtı](evidence/RH-023.md)
+RH-023 **VERIFIED**. Bulutta 636 benzersiz test, PR #45 (`47511470967`) ile Main CI (`47512323705`) ve bağımsız Windows’ta 18 Gözlemevi backend, 16 Yönetim backend, 35 Node ve 42 Chromium testi (111 tekrar, 29/29 RH-023 gözlem eşleşmesi) geçti. Akademik kapanış PR birleşimi ve son Main CI ile kesinleşir. AC-01–08 **VERIFIED**, AC-09 **TESTED**, AC-10 **PLANNED**; RH-024–RH-027 açıktır. [Windows kanıtı](evidence/RH-023/windows/README.md) · [Bulut kabulü](evidence/RH-023.md)
