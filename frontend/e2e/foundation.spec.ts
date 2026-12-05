@@ -128,8 +128,8 @@ test('current admin identity receives the permitted module shell', async ({ page
   expect(account.roles).toContain('admin')
   await expect(page).toHaveURL(/\/admin$/)
   await expect(page.getByRole('link', { name: 'Yönetim', exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Yönetim' })).toBeVisible()
-  await expect(page.getByText('Planlanan modül')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Yönetim Merkezi' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hesap özeti' })).toBeVisible()
   console.log('RH014_AUTH admin_me=200 admin_shell=allowed')
 })
 
