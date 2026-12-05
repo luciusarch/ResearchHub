@@ -50,3 +50,5 @@ RH-022 bağımsız Windows kabulü, arşiv bütünlüğü ve bulut gözlem karş
 RH-023 Yönetim Merkezi, güncel admin rolüyle sınırlı hesap yönetimi ve audit metadata’sı sunar. Öz parola değişikliği Ayarlar ekranındadır. [Yönetim sözleşmesi](docs/ADMINISTRATION.md)
 
 RH-023 bağımsız Windows kabulü, 111 mevcut test tekrarı, arşiv bütünlüğü ve 391 gözlemlik bulut karşılaştırması doğrulandı. [Windows kanıtı](docs/evidence/RH-023/windows/README.md)
+
+RH-024 çekirdek uçtan uca bütünleşik kabul paketi (`core-e2e.spec.ts`, 5 modüller arası Chromium senaryosu, 2 yeni Node doğrulayıcı testi) eklendi ve CI akışına bağlandı. [Sözleşme](docs/CORE_E2E_ACCEPTANCE.md) · [Kanıt](docs/evidence/RH-024.md) · [Windows PowerShell 5.1](docs/evidence/RH-024-windows.md)
