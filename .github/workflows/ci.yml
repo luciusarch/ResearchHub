@@ -50,6 +50,10 @@ jobs:
       - name: Verify deterministic synthetic seed data on disposable PostgreSQL databases
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/seed --ignore=tests/seed/test_demo.py
 
+      - name: Verify RH-025 full synthetic demo dataset inventory on PostgreSQL
+        timeout-minutes: 5
+        run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/seed/test_demo.py
+
       - name: Verify RH-006 PostgreSQL procedures, privileges and concurrent calls
         run: docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/procedures
 
@@ -125,7 +129,7 @@ jobs:
             frontend:
               image: $frontend_image
           EOF
-          RH024_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
+          RH025_ACCEPTANCE=1 RH014_COMPOSE_OVERRIDE="$RUNNER_TEMP/rh014-images.yaml" npm --prefix frontend run test:browser -- "$RUNNER_TEMP/rh014-evidence"
 
       - name: Verify RH-015 live dashboard and database-to-UI acceptance
         run: node frontend/scripts/dashboard-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
@@ -134,28 +138,29 @@ jobs:
         run: node frontend/scripts/opportunity-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: RH-017 project workspace and native Kanban acceptance
-        run: node frontend/scripts/workspace-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh024
+        run: node frontend/scripts/workspace-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
 
       - name: RH-018 budget management and native expense approval acceptance
-        run: node frontend/scripts/budget-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh024
+        run: node frontend/scripts/budget-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
 
       - name: RH-019 consent, recommendations and browser evidence
-        run: node frontend/scripts/team-builder-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh024
+        run: node frontend/scripts/team-builder-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
 
       - name: RH-020 real Research Library and Mentor Center acceptance
-        run: node frontend/scripts/library-mentor-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh024
+        run: node frontend/scripts/library-mentor-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
 
       - name: RH-021 real Analytics acceptance
-        run: node frontend/scripts/analytics-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh024
+        run: node frontend/scripts/analytics-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
 
-      - name: Verify RH-022 through RH-024 archived evidence packaging and core E2E acceptance
+      - name: Verify RH-022 through RH-025 archived evidence packaging, core E2E and security acceptance
         run: |
           backend_image=$(docker inspect --format '{{.Config.Image}}' "$(docker compose ps -q backend)")
           docker run --rm -v "$PWD:/contract:ro" -e PYTHONPATH=/contract/backend "$backend_image" \
             python /contract/backend/tools/package_observatory.py --check
-          node frontend/scripts/observatory-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh024
-          node frontend/scripts/administration-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh024
-          node frontend/scripts/core-e2e-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
+          node frontend/scripts/observatory-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
+          node frontend/scripts/administration-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
+          node frontend/scripts/core-e2e-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
+          node frontend/scripts/security-acceptance-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
       - name: Stop CI services
         if: always()

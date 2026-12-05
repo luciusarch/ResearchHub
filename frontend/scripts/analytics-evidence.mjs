@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
-import { requireRecords, requireSuccessfulReport, rh021BrowserCounts, rh022BrowserCounts, rh023BrowserCounts, rh024BrowserCounts, rh021FocusedCounts } from './browser-groups.mjs'
+import { requireRecords, requireSuccessfulReport, rh021BrowserCounts, rh022BrowserCounts, rh023BrowserCounts, rh024BrowserCounts, rh025BrowserCounts, rh021FocusedCounts } from './browser-groups.mjs'
 
 const canonical = [
   'canonical weighted overview, exact money and direct workload @canonical',
@@ -27,10 +27,10 @@ const observations = [
 const views = ['overview', 'collection', 'mentors', 'detail', 'team']
 const widths = [360, 390, 768, 1024, 1280, 1440]
 
-export function analyticsObservations(report, focused = false, observatory = false, administration = false, coreE2e = false) {
+export function analyticsObservations(report, focused = false, observatory = false, administration = false, coreE2e = false, security = false) {
   assert.doesNotMatch(report, /^[ \t]*(?:✘|×|x|not ok|-)\s+\d+\s+e2e[\\/]/m)
-  const groups = requireSuccessfulReport(report, focused ? rh021FocusedCounts : coreE2e ? rh024BrowserCounts : administration ? rh023BrowserCounts : observatory ? rh022BrowserCounts : rh021BrowserCounts)
-  const [readGroup, writeGroup] = coreE2e ? groups.slice(-7, -5) : administration ? groups.slice(-5, -3) : observatory ? groups.slice(-3, -1) : groups.slice(-2)
+  const groups = requireSuccessfulReport(report, focused ? rh021FocusedCounts : security ? rh025BrowserCounts : coreE2e ? rh024BrowserCounts : administration ? rh023BrowserCounts : observatory ? rh022BrowserCounts : rh021BrowserCounts)
+  const [readGroup, writeGroup] = security ? groups.slice(-8, -6) : coreE2e ? groups.slice(-7, -5) : administration ? groups.slice(-5, -3) : observatory ? groups.slice(-3, -1) : groups.slice(-2)
   requireRecords(readGroup.body, ['analytics'], canonical)
   requireRecords(writeGroup.body, ['analytics'], changes)
   const markers = report.split(/\r?\n/).filter((line) => line.startsWith('RH021_'))
@@ -51,8 +51,8 @@ export function analyticsObservations(report, focused = false, observatory = fal
   }
 }
 
-export function validate(folder, focused = false, observatory = false, administration = false, coreE2e = false) {
-  const withAdmin = coreE2e || administration
+export function validate(folder, focused = false, observatory = false, administration = false, coreE2e = false, security = false) {
+  const withAdmin = security || coreE2e || administration
   const read = (name) => readFileSync(join(folder, name), 'utf8')
   assert.match(read('commit.txt').trim(), /^[a-f0-9]{40}$/)
   const revision = browserRevision(read('revision.txt'))
@@ -69,7 +69,7 @@ export function validate(folder, focused = false, observatory = false, administr
     `RH020_OPENAPI live=200 products=${withAdmin ? 58 : observatory ? 51 : 48} generated=${withAdmin ? 60 : observatory ? 53 : 50} operations=${withAdmin ? 63 : observatory ? 56 : 53} semantic_drift=0 sha256=${hash}`)
   const published = readFileSync(new URL(`../../docs/evidence/${withAdmin ? 'RH-023' : observatory ? 'RH-022' : 'RH-021'}/openapi.json`, import.meta.url), 'utf8')
   assert.deepEqual(JSON.parse(body), JSON.parse(published))
-  analyticsObservations(read('browser-results.txt'), focused, observatory, administration, coreE2e)
+  analyticsObservations(read('browser-results.txt'), focused, observatory, administration, coreE2e, security)
   const names = views.flatMap((view) => ['mobile', 'desktop'].map((size) => `rh021-analytics-${view}-${size}.png`)).sort()
   assert.deepEqual(readdirSync(join(folder, 'screenshots')).filter((name) => name.startsWith('rh021-')).sort(), names)
   for (const name of names) {
@@ -84,6 +84,6 @@ export function validate(folder, focused = false, observatory = false, administr
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const [, , folder, mode, extra] = process.argv
-  assert.ok(folder && [undefined, '--focused', '--with-rh022', '--with-rh023', '--with-rh024'].includes(mode) && !extra, 'Usage: analytics-evidence.mjs <evidence-dir> [--focused]')
-  validate(folder, mode === '--focused', mode === '--with-rh022', mode === '--with-rh023', mode === '--with-rh024')
+  assert.ok(folder && [undefined, '--focused', '--with-rh022', '--with-rh023', '--with-rh024', '--with-rh025'].includes(mode) && !extra, 'Usage: analytics-evidence.mjs <evidence-dir> [--focused]')
+  validate(folder, mode === '--focused', mode === '--with-rh022', mode === '--with-rh023', mode === '--with-rh024', mode === '--with-rh025')
 }

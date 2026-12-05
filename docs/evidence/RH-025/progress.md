@@ -1,0 +1,11 @@
+# RH-025 · İlerleme ve Doğrulama Günlüğü
+
+- Başlangıç: `b67c2a4449108b58e4a1338e29e698ef1d4df760` (`origin/main`), izole worktree `C:\Dev\ResearchHub-RH025`, dal `qa/rh-025-acceptance-tests`.
+- S1–S6: `backend/tests/core_api/test_security_acceptance.py` (9 test) ve [SECURITY_ACCEPTANCE.md](../../SECURITY_ACCEPTANCE.md) oluşturuldu. Tek rollü sentetik hesaplarla 9/9 test gerçek kısıtlı `rh_app` ve `rh_credential_reader` bağlantılarında geçti (`11.21s`).
+- S7 & A3: `frontend/e2e/security-acceptance.spec.ts` (2 Chromium testi), `security-acceptance-evidence.mjs` ve `security-acceptance-evidence.test.mjs` (2 Node testi → `40/40`) eklendi; 8 tarihsel doğrulayıcıya `--with-rh025` desteği eklendi.
+- S8 & P1–P5: `tests/seed/test_demo.py` gerçek PostgreSQL 18.6'da geçti (`2.88s`) ve CI'a eklendi. `backend/tools/rh025_perf_probe.py` tam demo veri kümesinde (`310` kullanıcı, `100` proje, `1000` görev, `500` gider) 8/8 sorguda eşikleri geçti (`all_thresholds_passed=true`). İlk PR #49 CI #111 (`47551239855`) `SUCCESS` ile tamamlandı.
+- Boşluk kapatma turu (`f05fc20d42b9e79c14a337d68afa64e48aaf0af3`):
+  - Backend güvenlik testleri kesin `SQLSTATE 42501`, `SECURITY DEFINER` `search_path=pg_catalog` + yönetilen sahip, `audit_logs` `UPDATE`/`DELETE` reddi ve rollback audit değişmezliği ile güçlendirildi (`9/9 passed`).
+  - Chromium güvenlik kabul testleri özel proje detay UI + User B kendi projesi, rıza geri çekme dışlama (`withdraw_excluded=true`), eşzamanlı DOI kesin `1` `research_resource_created` audit (`doi_audit=1`) ve gerçek Kütüphane UI formu kayıp-yanıt uzlaşması (`lost_ui_reconciled=true`, `lost_rows=1`, `lost_audit=1`) ile güçlendirildi (`2/2 passed`, `security-acceptance-evidence.mjs --focused` `VAL=0`, `40/40` Node testi, `tsc --noEmit` `0`).
+  - `backend/tools/rh025_runtime_perf.py` gerçek kısıtlı `rh_app` LOGIN + `SET LOCAL researchhub.actor_id` ve eşzamanlılık `1`/`4` kontrollü Compose HTTP API okumalarıyla çalıştırıldı (`runtime-performance.json`, `all_thresholds_passed=true`).
+  - `npm audit --json` GHSA kimlikleri ve Python CVE tarama aracı durumu (`pip_audit=False`, `safety=False`) belgelendi; `run-rh025-windows.ps1` yeni uygulama commit'ine (`f05fc20d42b9e79c14a337d68afa64e48aaf0af3`) sabitlendi.

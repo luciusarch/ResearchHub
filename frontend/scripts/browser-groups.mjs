@@ -13,6 +13,9 @@ export const rh023BrowserCounts = [...rh022BrowserCounts, 3, 2]
 export const rh024FocusedCounts = [3, 2]
 export const rh024BrowserCounts = [...rh023BrowserCounts, ...rh024FocusedCounts]
 
+export const rh025FocusedCounts = [2]
+export const rh025BrowserCounts = [...rh024BrowserCounts, ...rh025FocusedCounts]
+
 export function groupsOf(report) {
   const text = report.replaceAll('\r\n', '\n')
   return [...text.matchAll(/^Running (\d+) tests? using 1 worker\b[\s\S]*?(?=^Running \d+ tests? using 1 worker\b|(?![\s\S]))/gm)]

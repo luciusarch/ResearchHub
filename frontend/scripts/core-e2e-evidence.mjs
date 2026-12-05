@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { requireRecords, requireSuccessfulReport, rh024BrowserCounts, rh024FocusedCounts } from './browser-groups.mjs'
+import { requireRecords, requireSuccessfulReport, rh024BrowserCounts, rh024FocusedCounts, rh025BrowserCounts } from './browser-groups.mjs'
 import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 
-export function validate(folder, focused = false) {
+export function validate(folder, focused = false, withRh025 = false) {
   const read = (name) => readFileSync(join(folder, name), 'utf8')
   const revision = browserRevision(read('revision.txt'))
   assert.equal(revision, '0032_secure_administration')
@@ -18,13 +18,14 @@ export function validate(folder, focused = false) {
     `RH020_OPENAPI live=200 products=58 generated=60 operations=63 semantic_drift=0 sha256=${hash}`)
   assert.deepEqual(JSON.parse(live), JSON.parse(readFileSync(new URL('../../docs/evidence/RH-023/openapi.json', import.meta.url))))
   const report = read('browser-results.txt')
-  const groups = requireSuccessfulReport(report, focused ? rh024FocusedCounts : rh024BrowserCounts)
-  requireRecords(groups.at(-2).body, ['core-e2e'], [
+  const groups = requireSuccessfulReport(report, focused ? rh024FocusedCounts : withRh025 ? rh025BrowserCounts : rh024BrowserCounts)
+  const offset = withRh025 ? -3 : -2
+  requireRecords(groups.at(offset).body, ['core-e2e'], [
     'core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle',
     'core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle',
     'core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle',
   ])
-  requireRecords(groups.at(-1).body, ['core-e2e'], [
+  requireRecords(groups.at(offset + 1).body, ['core-e2e'], [
     'core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance',
     'core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance',
   ])
@@ -70,12 +71,14 @@ export function validate(folder, focused = false) {
     assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [name.endsWith('-desktop.png') ? 1440 : 360, 900])
   }
-  return `RH024_EVIDENCE chromium=${focused ? 5 : 47} core_e2e=5 responsive=12 axe=4 png=${files.length}`
+  return `RH024_EVIDENCE chromium=${focused ? 5 : withRh025 ? 49 : 47} core_e2e=5 responsive=12 axe=4 png=${files.length}`
 }
 
 if (import.meta.url === `file:///${process.argv[1]?.replaceAll('\\', '/')}` || process.argv[1]?.endsWith('core-e2e-evidence.mjs')) {
   const folder = process.argv[2]
-  const focused = process.argv[3] === '--focused'
-  assert.ok(folder && (!process.argv[3] || focused), 'Usage: core-e2e-evidence.mjs <evidence-dir> [--focused]')
-  console.log(validate(folder, focused))
+  const mode = process.argv[3]
+  const focused = mode === '--focused'
+  const withRh025 = mode === '--with-rh025'
+  assert.ok(folder && (!mode || focused || withRh025), 'Usage: core-e2e-evidence.mjs <evidence-dir> [--focused|--with-rh025]')
+  console.log(validate(folder, focused, withRh025))
 }
