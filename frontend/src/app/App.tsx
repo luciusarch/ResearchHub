@@ -31,12 +31,13 @@ const LibraryCenter = lazy(() => import('../features/library/LibraryCenter'))
 const MentorCenter = lazy(() => import('../features/mentor/MentorCenter'))
 const AnalyticsCenter = lazy(() => import('../features/analytics/AnalyticsCenter'))
 const Observatory = lazy(() => import('../features/observatory/Observatory'))
-const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter, budgets: BudgetCenter, team: TeamBuilder, library: LibraryCenter, mentors: MentorCenter, analytics: AnalyticsCenter, observatory: Observatory }
+const Administration = lazy(() => import('../features/administration/Administration'))
+const workflowViews = { opportunities: OpportunityCenter, applications: ApplicationCenter, projects: ProjectCenter, budgets: BudgetCenter, team: TeamBuilder, library: LibraryCenter, mentors: MentorCenter, analytics: AnalyticsCenter, observatory: Observatory, admin: Administration }
 
 function Workflow({ kind }: { kind: keyof typeof workflowViews }) {
   const { session, state } = useAuthentication()
   const View = workflowViews[kind]
-  if (kind === 'observatory' && state.phase === 'authenticated' && !canVisit(navigation.observatory, state.identity.roles)) return <AccessDenied />
+  if ((kind === 'observatory' || kind === 'admin') && state.phase === 'authenticated' && !canVisit(navigation[kind], state.identity.roles)) return <AccessDenied />
   return state.phase === 'authenticated' ? <Suspense fallback={<DataState state="loading" />}>
     <View key={state.generation} session={session} generation={state.generation} identity={state.identity} />
   </Suspense> : null
@@ -98,6 +99,7 @@ export function App() {
       <Route path={navigation.analytics.path} element={<Workflow kind="analytics" />} />
       <Route path={paths.analyticsDetail} element={<Workflow kind="analytics" />} />
       <Route path={navigation.observatory.path} element={<Workflow kind="observatory" />} />
+      <Route path={navigation.admin.path} element={<Workflow kind="admin" />} />
       {routeList.filter(({ phase }) => phase).map((route) => <Route key={route.path} path={route.path} element={<Module route={route} />} />)}
     </Route>
     <Route path="*" element={<Unknown />} />

@@ -8,6 +8,7 @@ const inventories = {
   '0027_library_resource_commands': [87, 7, 10, 1, 7],
   '0028_mentor_session_commands': [91, 8, 10, 1, 11],
   '0029_library_version_read': [91, 8, 10, 1, 11],
+  '0032_secure_administration': [98, 9, 10, 1, 14],
   '0031_observatory_revision_read': [91, 8, 10, 1, 11],
   '0030_library_runtime_contract': [91, 8, 10, 1, 11],
 }
@@ -15,7 +16,7 @@ const inventories = {
 export function assertTeamBuilderRevision(revision) {
   assert.ok([
     '0026_team_builder_context', '0027_library_resource_commands', '0028_mentor_session_commands',
-    '0029_library_version_read', '0030_library_runtime_contract', '0031_observatory_revision_read',
+    '0029_library_version_read', '0030_library_runtime_contract', '0031_observatory_revision_read', '0032_secure_administration',
   ].includes(revision),
     'Unexpected Team Builder migration head')
 }

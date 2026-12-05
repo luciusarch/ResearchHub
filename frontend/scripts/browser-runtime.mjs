@@ -41,7 +41,9 @@ const env = {
   ]),
 }
 
-const rh022 = process.env.RH022_ACCEPTANCE === '1'
+const rh023 = process.env.RH023_ACCEPTANCE === '1'
+const rh023Focus = process.env.RH023_FOCUS === '1'
+const rh022 = rh023 || process.env.RH022_ACCEPTANCE === '1'
 const rh022Focus = process.env.RH022_FOCUS === '1'
 const rh021 = rh022 || process.env.RH021_ACCEPTANCE === '1'
 if (rh022Focus && (rh021 || process.env.RH021_FOCUS || process.env.RH020_FOCUS)) throw new Error('Conflicting Observatory acceptance modes')
@@ -102,6 +104,13 @@ try {
     ], { diagnosticFile: 'rh022-backend.txt' })
     note('rh022-backend.txt', result)
   }
+  if ((rh023 || rh023Focus) && process.env.RH023_VERIFY_BACKEND === '1') {
+    const result = docker('Verify Administration against disposable PostgreSQL', [
+      ...base, 'exec', '-T', '-e', 'APP_ENV=testing', 'backend',
+      'python', '-m', 'pytest', '-q', '-s', '-rA', '--tb=no', 'tests/core_api/test_administration.py',
+    ], { diagnosticFile: 'rh023-backend.txt' })
+    note('rh023-backend.txt', result)
+  }
   note('revision.txt', revision + drift)
   docker('Prepare synthetic identities', [
     ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
@@ -137,9 +146,10 @@ try {
       'backend', 'python', '-m', 'core_api.team_builder_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
     ])
   }
-  if (rh020 || rh020Focus || rh021Focus || rh022Focus) {
-    const modules = rh021 ? ['library', 'mentor', 'analytics'] : rh021Focus || rh022Focus ? ['analytics'] : rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
-    docker('Prepare isolated RH-020 fixtures', [
+  if (rh020 || rh020Focus || rh021Focus || rh022Focus || rh023Focus) {
+    const modules = rh021 ? ['library', 'mentor', 'analytics'] : rh021Focus || rh022Focus || rh023Focus ? ['analytics'] : rh020Focus && rh020Focus !== 'both' ? [rh020Focus] : ['library', 'mentor']
+    if (rh023 || rh023Focus) modules.push('administration')
+    docker('Prepare isolated module fixtures', [
       ...base, 'exec', '-T', '-e', 'APP_ENV=testing', '-e', 'PYTHONPATH=/opt/researchhub/backend:/opt/researchhub/backend/tests',
       'backend', 'python', '-m', 'core_api.rh020_fixture', '--database', env.POSTGRES_DB, '--state', '/tmp/rh014-fixture.json',
       ...modules.flatMap((module) => ['--module', module]),
@@ -171,8 +181,8 @@ try {
   }
   note('services.txt', health)
 
-  if (rh020 || rh020Focus || rh021Focus || rh022Focus) {
-    if (fixtureRevision !== '0031_observatory_revision_read') throw new Error('Unexpected RH-020 acceptance revision')
+  if (rh020 || rh020Focus || rh021Focus || rh022Focus || rh023Focus) {
+    if (fixtureRevision !== '0032_secure_administration') throw new Error('Unexpected RH-020 acceptance revision')
     const identities = [['rh_app', env.RH_APP_PASSWORD], ['rh_credential_reader', env.RH_CREDENTIALS_PASSWORD]]
     const observed = identities.map(([role, password]) => {
       const line = docker('Verify restricted database LOGIN', ['exec', '-e', 'PGPASSWORD', `${project}-db-1`,
@@ -216,8 +226,9 @@ try {
   const analyticsGroups = ['canonical', 'changes'].filter((group) => rh021 || rh021Focus === 'both' || rh021Focus === group)
     .map((group) => ['analytics.spec.ts', '--grep', '@' + group])
   const observatoryGroups = rh022 || rh022Focus ? [['observatory.spec.ts']] : []
-  const runGroups = rh022Focus ? observatoryGroups : rh021Focus ? analyticsGroups : rh020
-    ? [...suites, ...allRh020, ...analyticsGroups, ...observatoryGroups]
+  const administrativeGroups = rh023 || rh023Focus ? [['administration.spec.ts', '--grep', '@admin-commands'], ['administration.spec.ts', '--grep', '@admin-security']] : []
+  const runGroups = rh023Focus ? administrativeGroups : rh022Focus ? observatoryGroups : rh021Focus ? analyticsGroups : rh020
+    ? [...suites, ...allRh020, ...analyticsGroups, ...observatoryGroups, ...administrativeGroups]
     : rh020Focus === 'both' ? allRh020 : rh020Focus ? focused[rh020Focus] : suites
   const summaries = []
   for (const specs of runGroups) {

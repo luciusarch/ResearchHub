@@ -120,11 +120,15 @@ test('protects deep links and restores an allowed route with verified identity',
 
 test('restores a permitted admin route and shows only approved current roles', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(loginSuccess))
-    .mockResolvedValueOnce(Response.json({ ...identity, roles: ['admin'] })))
+    .mockResolvedValueOnce(Response.json({ ...identity, roles: ['admin'] }))
+    .mockImplementation((url: string) => Promise.resolve(Response.json(url.endsWith('/admin/summary') ? {
+      accounts: 2, active_accounts: 1, active_admins: 1, role_counts: [{role: 'admin', accounts: 1}],
+    } : { items: [], has_more: false }))))
   view('/admin')
   await screen.findByRole('heading', { name: 'Oturum aç' })
   submit()
-  await screen.findByRole('heading', { name: 'Yönetim' })
+  await screen.findByRole('heading', { name: 'Yönetim Merkezi' }, { timeout: 4000 })
+  await screen.findByRole('heading', { name: 'Hesap özeti' })
   expect(within(screen.getByRole('navigation', { name: 'Ana gezinme' })).getByRole('link', { name: 'Yönetim' })).toBeTruthy()
 })
 

@@ -36,8 +36,9 @@ try {
   const schema = JSON.parse(raw)
   const analytics = Object.hasOwn(schema.paths, '/api/v1/analytics/summary')
   const observatory = Object.hasOwn(schema.paths, '/api/v1/observatory/catalog')
-  const release = observatory ? 'RH-022' : analytics ? 'RH-021' : 'RH-020'
-  const [products, clients, paths] = observatory ? [51, 53, 56] : analytics ? [48, 50, 53] : [46, 48, 51]
+  const administration = Object.hasOwn(schema.paths, '/api/v1/admin/summary')
+  const release = administration ? 'RH-023' : observatory ? 'RH-022' : analytics ? 'RH-021' : 'RH-020'
+  const [products, clients, paths] = administration ? [58, 60, 63] : observatory ? [51, 53, 56] : analytics ? [48, 50, 53] : [46, 48, 51]
   const snapshot = (name) => JSON.parse(readFileSync(new URL('../../docs/evidence/' + release + '/' + name, import.meta.url), 'utf8'))
   const expected = snapshot('openapi.json')
   assert.deepEqual(schema, expected)
