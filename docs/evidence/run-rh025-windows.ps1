@@ -13,7 +13,7 @@ $origin = & git -C $root remote get-url origin
 if ($LASTEXITCODE -ne 0 -or $origin -notmatch '^(?:https://github[.]com/|git@github[.]com:|ssh://git@github[.]com/)luciusarch/ResearchHub(?:[.]git)?/?$') {
   throw 'origin, GitHub üzerindeki luciusarch/ResearchHub deposunu göstermelidir.'
 }
-$commit = 'f05fc20d42b9e79c14a337d68afa64e48aaf0af3'
+$commit = 'e8fa73727fca40d55e2b68d03b230b8a500c17a2'
 $run = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
 $worktree = Join-Path ([IO.Path]::GetTempPath()) "researchhub-rh025-$run"
 $files = Join-Path ([IO.Path]::GetTempPath()) "ResearchHub-RH-025-Windows-Evidence-$run-$($commit.Substring(0, 12))"
@@ -107,8 +107,10 @@ try {
     if ($name -in @('workspace','budget','team-builder','library-mentor','analytics','observatory','administration','core-e2e')) { $validatorArgs += '--with-rh025' }
     Invoke-Logged "$name-validation.txt" node $validatorArgs
   }
+  Invoke-Logged 'runtime-performance-command.txt' node @('frontend/scripts/rh025-runtime-perf.mjs', (Join-Path $files 'rh025-runtime-performance.json'), '--demo-seed-out', (Join-Path $files 'rh025-demo-seed.txt'))
+  Invoke-Logged 'runtime-performance-validation.txt' node @('frontend/scripts/runtime-performance-evidence.mjs', (Join-Path $files 'rh025-runtime-performance.json'), '--evidence-dir', $files, '--commit', $commit)
 
-  foreach ($required in @('rh025-backend.txt','rh023-backend.txt','rh022-backend.txt','rh022-catalog.json','rh022-benchmark.json','rh022-plan.json','observatory-validation.txt','administration-validation.txt','core-e2e-validation.txt','security-acceptance-validation.txt','runtime.txt','revision.txt')) {
+  foreach ($required in @('rh025-backend.txt','rh025-demo-seed.txt','rh025-runtime-performance.json','runtime-performance-validation.txt','rh023-backend.txt','rh022-backend.txt','rh022-catalog.json','rh022-benchmark.json','rh022-plan.json','observatory-validation.txt','administration-validation.txt','core-e2e-validation.txt','security-acceptance-validation.txt','runtime.txt','revision.txt')) {
     if (-not (Test-Path -LiteralPath (Join-Path $files $required) -PathType Leaf)) { throw "Kanıt dosyası eksik $required" }
   }
 

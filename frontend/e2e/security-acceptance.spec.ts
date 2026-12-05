@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext } from '@playwright/test'
+import { formatMoney } from '../src/utils/format'
 import { database, login, readFixture, screenshot } from './rh020-support'
 
 type AnalyticsFixture = Record<
@@ -9,6 +10,7 @@ type AnalyticsFixture = Record<
 const fixture = readFixture<{
   analytics: AnalyticsFixture
   team_builder: { leader: string; project: string; scored: string; scorer: string }
+  finance: { actors: Record<'owner' | 'member', string>; cases: { empty: { project: string; budget: string; title: string } } }
 }>()
 
 const a = fixture.analytics
@@ -192,4 +194,85 @@ test('rh025 non-empty recommendation consent, DOI concurrency audit and UI libra
   await screenshot(page, 'library-security-desktop', 'rh025')
 
   console.log(`RH025_SECURITY_E2E rec_count=${recItems.length} rec_sql_match=true withdraw_excluded=true doi_race=${raceStatuses.join(',')} doi_rows=${raceCheck.rows} doi_audit=${raceCheck.audits} lost_ui_reconciled=true lost_rows=${lostCheck.rows} lost_audit=${lostCheck.audits} anon=${anonStatus} bad_limit=${badLimitStatus}`)
+})
+
+test('rh025 integrated financial UI approval consistency across SQL, Budget, Dashboard and Analytics @rh025-security', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const fin = fixture.finance
+  const emptyCase = fin.cases.empty
+  const category = 'RH-025 Bütünleşik Finans Gideri'
+  const deltaCents = 1500n
+  const exactMoney = (v: string) => BigInt(v.replace('.', ''))
+
+  // Insert one isolated pending expense into the untouched empty USD case (250.00 USD remaining)
+  const inserted = database<{ id: string }>(`
+    INSERT INTO public.expenses (budget_id, requester_id, category, amount, status, submitted_at)
+    VALUES (:'budget'::bigint, :'requester'::bigint, 'RH-025 Bütünleşik Finans Gideri', 15.00, 'pending', now() - interval '1 minute')
+    RETURNING json_build_object('id', id::text);
+  `, { budget: emptyCase.budget, requester: fin.actors.member }, true)
+  const expenseId = inserted.id
+
+  const sqlBudget = () => database<{ allocated_amount: string; approved_amount: string; remaining_amount: string; currency: string }>(`
+    SELECT set_config('researchhub.actor_id', :'actor', false) AS actor \\gset
+    SELECT json_build_object('allocated_amount', allocated_amount::text, 'approved_amount', approved_amount::text,
+      'remaining_amount', remaining_amount::text, 'currency', currency)
+    FROM public.v_project_budget_summary WHERE project_id = :'pid'::bigint;
+  `, { actor: fin.actors.owner, pid: emptyCase.project })
+
+  const beforeSql = sqlBudget()
+  const ownerAuth = await login(page, fixture, 'finance_owner', `/budgets/${emptyCase.project}`)
+  const beforeDash: { budgets_by_currency: Array<{ currency: string; remaining_amount: string }> } =
+    await (await page.request.get(`${api}/dashboard/summary`, { headers: ownerAuth })).json()
+  const beforeUsd = beforeDash.budgets_by_currency.find((r) => r.currency === 'USD')!
+
+  await expect(page.locator('.budget-report').getByText('Kalan bütçe', { exact: true }).locator('..').locator('dd'))
+    .toHaveText(formatMoney(beforeSql.remaining_amount, 'USD'))
+
+  // Approve expense through the native Budget UI
+  await page.getByLabel('Gider durumu').selectOption('pending')
+  await page.getByRole('button', { name: `${category} giderini onaya hazırla`, exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Gider onayını doğrula' })).toBeVisible()
+  const [approveRes] = await Promise.all([
+    page.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === `${api}/expenses/${expenseId}/approve`),
+    page.getByRole('button', { name: 'Gideri onayla', exact: true }).click(),
+  ])
+  expect(approveRes.status()).toBe(200)
+
+  // Verify canonical SQL + exact 1 expense_approved audit
+  const afterSql = sqlBudget()
+  expect(exactMoney(afterSql.approved_amount) - exactMoney(beforeSql.approved_amount)).toBe(deltaCents)
+  expect(exactMoney(beforeSql.remaining_amount) - exactMoney(afterSql.remaining_amount)).toBe(deltaCents)
+  const auditCount = database<number>(`
+    SELECT count(*) FROM public.audit_logs
+    WHERE entity_type = 'expense' AND action = 'expense_approved' AND entity_id = :'eid'::bigint;
+  `, { eid: expenseId })
+  expect(auditCount).toBe(1)
+
+  // Verify Budget API and Budget UI
+  const afterBudgetApi = await (await page.request.get(`${api}/projects/${emptyCase.project}/budget`, { headers: ownerAuth })).json()
+  expect(afterBudgetApi).toMatchObject(afterSql)
+  await expect(page.locator('.budget-report').getByText('Kalan bütçe', { exact: true }).locator('..').locator('dd'))
+    .toHaveText(formatMoney(afterSql.remaining_amount, 'USD'))
+
+  // Verify Dashboard API
+  const afterDash: { budgets_by_currency: Array<{ currency: string; remaining_amount: string }> } =
+    await (await page.request.get(`${api}/dashboard/summary`, { headers: ownerAuth })).json()
+  const afterUsd = afterDash.budgets_by_currency.find((r) => r.currency === 'USD')!
+  expect(exactMoney(beforeUsd.remaining_amount) - exactMoney(afterUsd.remaining_amount)).toBe(deltaCents)
+
+  // Verify Analytics API and Analytics UI
+  const analyticsProjects: { items: Array<{ id: string; approved_amount: string; remaining_amount: string }> } =
+    await (await page.request.get(`${api}/analytics/projects?limit=100`, { headers: ownerAuth })).json()
+  const projAnalytics = analyticsProjects.items.find((p) => p.id === emptyCase.project)!
+  expect(projAnalytics.approved_amount).toBe(afterSql.approved_amount)
+  expect(projAnalytics.remaining_amount).toBe(afterSql.remaining_amount)
+
+  await page.evaluate((pid) => {
+    history.pushState(history.state, '', `/analytics/${pid}`)
+    dispatchEvent(new PopStateEvent('popstate', { state: history.state }))
+  }, emptyCase.project)
+  await expect(page.getByText(formatMoney(afterSql.remaining_amount, 'USD')).first()).toBeVisible()
+  await screenshot(page, 'finance-consistency-desktop', 'rh025')
+
+  console.log(`RH025_FINANCE_UI approve_http=${approveRes.status()} sql_delta=15.00 budget_ui_match=true dashboard_match=true analytics_ui_match=true audit_delta=${auditCount}`)
 })

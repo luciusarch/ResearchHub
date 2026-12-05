@@ -162,6 +162,22 @@ jobs:
           node frontend/scripts/core-e2e-evidence.mjs "$RUNNER_TEMP/rh014-evidence" --with-rh025
           node frontend/scripts/security-acceptance-evidence.mjs "$RUNNER_TEMP/rh014-evidence"
 
+      - name: Verify RH-025 reproducible restricted runtime SQL and HTTP performance acceptance
+        timeout-minutes: 5
+        run: |
+          backend_image=$(docker inspect --format '{{.Config.Image}}' "$(docker compose ps -q backend)")
+          node frontend/scripts/rh025-runtime-perf.mjs "$RUNNER_TEMP/rh025-runtime-performance.json" --image "$backend_image" --demo-seed-out "$RUNNER_TEMP/rh025-demo-seed.txt"
+          node frontend/scripts/runtime-performance-evidence.mjs "$RUNNER_TEMP/rh025-runtime-performance.json" --commit "$(git rev-parse HEAD)"
+
+      - name: Upload RH-025 runtime performance evidence artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rh025-runtime-performance-${{ github.run_id }}
+          path: ${{ runner.temp }}/rh025-runtime-performance.json
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Stop CI services
         if: always()
         run: |
