@@ -52,10 +52,11 @@ export function analyticsObservations(report, focused = false, observatory = fal
 }
 
 export function validate(folder, focused = false, observatory = false, administration = false, coreE2e = false) {
+  const withAdmin = coreE2e || administration
   const read = (name) => readFileSync(join(folder, name), 'utf8')
   assert.match(read('commit.txt').trim(), /^[a-f0-9]{40}$/)
   const revision = browserRevision(read('revision.txt'))
-  assert.equal(revision, administration ? '0032_secure_administration' : observatory ? '0031_observatory_revision_read' : '0030_library_runtime_contract')
+  assert.equal(revision, withAdmin ? '0032_secure_administration' : observatory ? '0031_observatory_revision_read' : '0030_library_runtime_contract')
   checkBrowserCatalog(read('catalog.txt'), revision)
   assert.deepEqual(read('services.txt').trim().split(/\r?\n/).sort(), ['backend healthy', 'db healthy', 'frontend healthy'])
   assert.deepEqual(read('runtime.txt').trim().split(/\r?\n/), [
@@ -65,8 +66,8 @@ export function validate(folder, focused = false, observatory = false, administr
   const body = read('openapi-live.json')
   const hash = createHash('sha256').update(body).digest('hex')
   assert.equal(read('openapi-verification.txt').trim(),
-    `RH020_OPENAPI live=200 products=${administration ? 58 : observatory ? 51 : 48} generated=${administration ? 60 : observatory ? 53 : 50} operations=${administration ? 63 : observatory ? 56 : 53} semantic_drift=0 sha256=${hash}`)
-  const published = readFileSync(new URL(`../../docs/evidence/${administration ? 'RH-023' : observatory ? 'RH-022' : 'RH-021'}/openapi.json`, import.meta.url), 'utf8')
+    `RH020_OPENAPI live=200 products=${withAdmin ? 58 : observatory ? 51 : 48} generated=${withAdmin ? 60 : observatory ? 53 : 50} operations=${withAdmin ? 63 : observatory ? 56 : 53} semantic_drift=0 sha256=${hash}`)
+  const published = readFileSync(new URL(`../../docs/evidence/${withAdmin ? 'RH-023' : observatory ? 'RH-022' : 'RH-021'}/openapi.json`, import.meta.url), 'utf8')
   assert.deepEqual(JSON.parse(body), JSON.parse(published))
   analyticsObservations(read('browser-results.txt'), focused, observatory, administration, coreE2e)
   const names = views.flatMap((view) => ['mobile', 'desktop'].map((size) => `rh021-analytics-${view}-${size}.png`)).sort()

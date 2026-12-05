@@ -86,4 +86,4 @@ for (const name of screenshots) {
   assert.equal(file.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
   assert.deepEqual([file.readUInt32BE(16), file.readUInt32BE(20)], [name.endsWith('-mobile.png') ? 360 : 1440, 900])
 }
-console.log(`RH022_EVIDENCE chromium=${mode === '--focused' ? 4 : administration ? 42 : 37} observatory=4 responsive=18 axe=6 png=${screenshots.length}`)
+console.log(`RH022_EVIDENCE chromium=${mode === '--focused' ? 4 : coreE2e ? 47 : administration ? 42 : 37} observatory=4 responsive=18 axe=6 png=${screenshots.length}`)

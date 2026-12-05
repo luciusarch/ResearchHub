@@ -62,4 +62,4 @@ for (const name of files) {
   assert.equal(png.subarray(0,8).toString('hex'), '89504e470d0a1a0a')
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [name.endsWith('-desktop.png') ? 1440 : 360,900])
 }
-console.log(`RH023_EVIDENCE chromium=${focused ? 5 : 42} administration=5 responsive=18 axe=6 png=${files.length}`)
+console.log(`RH023_EVIDENCE chromium=${focused ? 5 : coreE2e ? 47 : 42} administration=5 responsive=18 axe=6 png=${files.length}`)

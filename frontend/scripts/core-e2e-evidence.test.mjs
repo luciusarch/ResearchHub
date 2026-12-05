@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { validate } from './core-e2e-evidence.mjs'
+import { validate as validateLibraryMentor } from './library-mentor-evidence.mjs'
+import { validate as validateAnalytics } from './analytics-evidence.mjs'
 
 function makePng(width, height) {
   const buf = Buffer.alloc(24)
@@ -70,6 +72,25 @@ test('RH-024 validator rejects unexpected audit delta or concurrency mismatch', 
     const tampered = readFileSync(join(dir, 'browser-results.txt'), 'utf8').replace('audit_delta=0', 'audit_delta=1')
     writeFileSync(join(dir, 'browser-results.txt'), tampered)
     assert.throws(() => validate(dir, true))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('RH-024 historical validators require 0032_secure_administration and reject older revisions in coreE2e mode', () => {
+  const dir = buildFixtureDir()
+  try {
+    writeFileSync(join(dir, 'commit.txt'), 'e729aeddcf849a41b600f83441b16df70ac9cb25\n')
+    writeFileSync(join(dir, 'revision.txt'), '0030_library_runtime_contract (head)\nNo new upgrade operations detected.\n')
+    assert.throws(() => validateLibraryMentor(dir, false, false, false, false, false, true), /0032_secure_administration/)
+    assert.throws(() => validateAnalytics(dir, false, false, false, true), /0032_secure_administration/)
+    writeFileSync(join(dir, 'revision.txt'), '0031_observatory_revision_read (head)\nNo new upgrade operations detected.\n')
+    assert.throws(() => validateLibraryMentor(dir, false, false, false, false, false, true), /0032_secure_administration/)
+    assert.throws(() => validateAnalytics(dir, false, false, false, true), /0032_secure_administration/)
+    // With 0032_secure_administration, revision & OpenAPI checks pass (it only stops later at missing RH-020/021 groups)
+    writeFileSync(join(dir, 'revision.txt'), '0032_secure_administration (head)\nNo new upgrade operations detected.\n')
+    assert.throws(() => validateLibraryMentor(dir, false, false, false, false, false, true), /Unexpected browser groups/)
+    assert.throws(() => validateAnalytics(dir, false, false, false, true), /Unexpected browser groups/)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
