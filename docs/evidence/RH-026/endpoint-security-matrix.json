@@ -1,0 +1,2278 @@
+{
+  "source_commit": "ef34f967dadebb9e1e8d359a440acddb1a498233",
+  "summary": {
+    "total_openapi_operations": 63,
+    "product_operations": 58,
+    "auth_generated_client_operations": 2,
+    "generated_client_total_operations": 60,
+    "system_health_operations": 3,
+    "semantic_drift": 0,
+    "all_ops_direct_positive": 29,
+    "all_ops_direct_negative": 23,
+    "product_ops_direct_positive": 25,
+    "product_ops_direct_negative": 21,
+    "product_ops_indirect_or_unverified_positive": 33,
+    "product_ops_indirect_or_unverified_negative": 37
+  },
+  "methodology": "Exact AST/line-level response binding: each direct assertion binds a single HTTP call (inline or named response variable before reassignment) to its exact status assertion and source line. Helper-wrapped or indirectly exercised routes are conservatively classified as INDIRECT_COVERAGE rather than cross-contaminating assertions.",
+  "stateless_jwt_limitations": [
+    "Password change does not revoke an existing unexpired access token (stateless JWT contract from RH-012/RH-023).",
+    "Account reactivation allows a previously issued unexpired access token to resume until natural exp."
+  ],
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit-events",
+      "operation_id": "list_admin_audit_events",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:87",
+          "response_binding": "inline",
+          "asserted_status": 403
+        },
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:94",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/roles",
+      "operation_id": "list_admin_roles",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/summary",
+      "operation_id": "get_admin_summary",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:189",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "operation_id": "list_admin_accounts",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:190",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users/{user_id}",
+      "operation_id": "get_admin_account",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/roles",
+      "operation_id": "set_admin_account_role",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:192",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/users/{user_id}/status",
+      "operation_id": "set_admin_account_status",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/projects",
+      "operation_id": "list_analytics_projects",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "401"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
+          "source_ref": "backend/tests/core_api/test_analytics.py:28",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/summary",
+      "operation_id": "get_analytics_summary",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
+          "source_ref": "backend/tests/core_api/test_analytics.py:23-24",
+          "response_binding": "summary",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/applications",
+      "operation_id": "list_applications",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
+          "source_ref": "backend/tests/core_api/test_authorization.py:128",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
+          "source_ref": "backend/tests/core_api/test_finance.py:25",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/applications/{application_id}",
+      "operation_id": "get_application",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "404"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:134-135",
+          "response_binding": "rereadApp",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate",
+          "source_ref": "frontend/e2e/opportunities.spec.ts:176",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
+          "source_ref": "backend/tests/core_api/test_authorization.py:147",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:126",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operation_id": "login_api_v1_auth_login_post",
+      "category": "auth_generated_client",
+      "authenticated": false,
+      "authorized_roles": "public (credential login)",
+      "openapi_declared_statuses": [
+        "200"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "401",
+        "413",
+        "422",
+        "429"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
+          "source_ref": "backend/tests/authentication/test_http.py:21-22",
+          "response_binding": "result",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:85",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:102",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
+          "source_ref": "backend/tests/core_api/test_authorization.py:41-42",
+          "response_binding": "login",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/mentor.spec.ts \u203a mentor participant and role boundaries keep project and account data isolated @mentor-read",
+          "source_ref": "frontend/e2e/mentor.spec.ts:235-236",
+          "response_binding": "response",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/team-builder.spec.ts \u203a SQL, HTTP and UI agree on recommendations and membership remains a separate decision",
+          "source_ref": "frontend/e2e/team-builder.spec.ts:240-241",
+          "response_binding": "scorerLogin",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/authentication/test_actor_context.py::test_same_physical_connection_commit_rollback_savepoint_and_audit",
+          "source_ref": "backend/tests/authentication/test_actor_context.py:136-137",
+          "response_binding": "result",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_generic_failures_validation_and_login_throttling",
+          "source_ref": "backend/tests/authentication/test_http.py:68-69",
+          "response_binding": "malformed",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_generic_failures_validation_and_login_throttling",
+          "source_ref": "backend/tests/authentication/test_http.py:70",
+          "response_binding": "inline",
+          "asserted_status": 429
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_body_limit_and_explicit_cors[default-origins]",
+          "source_ref": "backend/tests/authentication/test_http.py:78-79",
+          "response_binding": "huge",
+          "asserted_status": 413
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:81",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:101",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "operation_id": "me_api_v1_auth_me_get",
+      "category": "auth_generated_client",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "401"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:84",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/administration.spec.ts \u203a administration account state disables login and restores access under the stateless policy @admin-commands",
+          "source_ref": "frontend/e2e/administration.spec.ts:84",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
+          "source_ref": "backend/tests/authentication/test_http.py:44",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature",
+          "source_ref": "backend/tests/authentication/test_http.py:105",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature",
+          "source_ref": "backend/tests/authentication/test_http.py:114",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature",
+          "source_ref": "backend/tests/authentication/test_http.py:122",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:80",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_jwt_and_authentication_negative_matrix",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:166-167",
+          "response_binding": "res",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "e2e/administration.spec.ts \u203a administration account state disables login and restores access under the stateless policy @admin-commands",
+          "source_ref": "frontend/e2e/administration.spec.ts:81",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboard/summary",
+      "operation_id": "get_dashboard_summary",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
+          "source_ref": "backend/tests/core_api/test_reports.py:55-56",
+          "response_binding": "desk",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/expenses/{expense_id}/approve",
+      "operation_id": "approve_expense",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "coordinator / project leader / advisor",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
+          "source_ref": "backend/tests/core_api/test_reports.py:51-52",
+          "response_binding": "approved",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:222-223",
+          "response_binding": "approveRes",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:258-262",
+          "response_binding": "denyExpense",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/info",
+      "operation_id": "info_api_v1_info_get",
+      "category": "system_health",
+      "authenticated": true,
+      "authorized_roles": "public (health)",
+      "openapi_declared_statuses": [
+        "200"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/password",
+      "operation_id": "change_own_password",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "429",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "401",
+        "403"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:95",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:96",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/skills",
+      "operation_id": "list_own_skills",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/assigned-projects",
+      "operation_id": "list_mentor_assigned_projects",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/managed-sessions",
+      "operation_id": "list_managed_mentor_sessions",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/sessions",
+      "operation_id": "list_mentor_sessions",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/workload",
+      "operation_id": "list_mentor_workload",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:83",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/benchmarks",
+      "operation_id": "list_observatory_benchmarks",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin, auditor",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/catalog",
+      "operation_id": "get_observatory_catalog",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin, auditor",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:191",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/plans/{scenario_id}",
+      "operation_id": "get_observatory_plan",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "admin, auditor",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/opportunities",
+      "operation_id": "list_opportunities",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
+          "source_ref": "backend/tests/core_api/test_reads.py:33-34",
+          "response_binding": "res",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:42-43",
+          "response_binding": "oppRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/opportunities.spec.ts \u203a denies a visible ordinary member and a leader with a stale opportunity after a real database close",
+          "source_ref": "frontend/e2e/opportunities.spec.ts:225-228",
+          "response_binding": "published",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/opportunities/{opportunity_id}",
+      "operation_id": "get_opportunity",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "operation_id": "list_projects",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "401",
+        "422"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:77",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:76",
+          "response_binding": "inline",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
+          "source_ref": "backend/tests/core_api/test_reads.py:48",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "operation_id": "create_project",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "201"
+      ],
+      "test_asserted_negative_statuses": [
+        "400",
+        "403",
+        "413",
+        "422"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
+          "source_ref": "backend/tests/core_api/test_reports.py:43-45",
+          "response_binding": "other",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:88-90",
+          "response_binding": "created",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:176-182",
+          "response_binding": "created",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:213-219",
+          "response_binding": "res",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:24-25",
+          "response_binding": "response",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:48-57",
+          "response_binding": "createRes",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:72-81",
+          "response_binding": "linkedRes",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 private project cache isolation across same-context user switch and XSS safe rendering @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:35-44",
+          "response_binding": "created",
+          "asserted_status": 201
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:71-72",
+          "response_binding": "huge",
+          "asserted_status": 413
+        },
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:70",
+          "response_binding": "inline",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:230-238",
+          "response_binding": "spoof",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:45",
+          "response_binding": "inline",
+          "asserted_status": 400
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:46",
+          "response_binding": "inline",
+          "asserted_status": 403
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:47",
+          "response_binding": "inline",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:112-121",
+          "response_binding": "closedProj",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}",
+      "operation_id": "get_project",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "404"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
+          "source_ref": "backend/tests/core_api/test_reads.py:12-13",
+          "response_binding": "response",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:223-224",
+          "response_binding": "detail",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
+          "source_ref": "backend/tests/core_api/test_authorization.py:119",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:198",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:68",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/applications",
+      "operation_id": "submit_application",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "201"
+      ],
+      "test_asserted_negative_statuses": [
+        "409"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:84-85",
+          "response_binding": "appRes",
+          "asserted_status": 201
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:98-99",
+          "response_binding": "dupApp",
+          "asserted_status": 409
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/budget",
+      "operation_id": "get_project_budget",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "coordinator / project leader / advisor",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "404"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:86",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/expenses",
+      "operation_id": "list_project_expenses",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "coordinator / project leader / advisor",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
+          "source_ref": "backend/tests/core_api/test_finance.py:54-55",
+          "response_binding": "detail",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/library-resources",
+      "operation_id": "list_library_resources",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/members",
+      "operation_id": "list_project_members",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [
+        "404"
+      ],
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
+          "source_ref": "backend/tests/core_api/test_reads.py:26",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
+      ],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/members",
+      "operation_id": "add_project_member",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:36-38",
+          "response_binding": "response",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:49-51",
+          "response_binding": "wrong_role",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/mentor-feedback",
+      "operation_id": "list_completed_mentor_feedback",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "404"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:335",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:336",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions",
+      "operation_id": "schedule_mentor_session",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "201"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:325-329",
+          "response_binding": "schedRes",
+          "asserted_status": 201
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/cancel",
+      "operation_id": "cancel_mentor_session",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/complete",
+      "operation_id": "complete_mentor_session",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/reschedule",
+      "operation_id": "reschedule_mentor_session",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/milestones",
+      "operation_id": "list_project_milestones",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/progress",
+      "operation_id": "get_project_progress",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendation-context",
+      "operation_id": "get_recommendation_context",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
+          "source_ref": "backend/tests/recommendations/test_product.py:238-242",
+          "response_binding": "response",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendations",
+      "operation_id": "list_team_recommendations",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:278-279",
+          "response_binding": "recRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:108-109",
+          "response_binding": "recRes",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendations/{candidate_id}",
+      "operation_id": "get_team_compatibility",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/resources",
+      "operation_id": "list_project_resources",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "404"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:84",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:85",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:321",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/resources",
+      "operation_id": "create_research_resource",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "201"
+      ],
+      "test_asserted_negative_statuses": [
+        "403",
+        "409"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:292-296",
+          "response_binding": "createRes",
+          "asserted_status": 201
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:199",
+          "response_binding": "inline",
+          "asserted_status": 403
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:301-305",
+          "response_binding": "dupRes",
+          "asserted_status": 409
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/projects/{project_id}/resources/{resource_id}",
+      "operation_id": "edit_research_resource",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "409"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:308-312",
+          "response_binding": "editRes",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:316-320",
+          "response_binding": "staleRes",
+          "asserted_status": 409
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/skills",
+      "operation_id": "list_project_skills",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/success",
+      "operation_id": "get_project_success",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/tasks",
+      "operation_id": "list_project_tasks",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/workload",
+      "operation_id": "list_project_workload",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/skills",
+      "operation_id": "list_skills",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/students/masked",
+      "operation_id": "list_masked_students",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:74-75",
+          "response_binding": "response",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}",
+      "operation_id": "get_task",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/workspace.spec.ts \u203a completes and reopens a native task, reconciles stale state and enforces actor boundaries",
+          "source_ref": "frontend/e2e/workspace.spec.ts:404-405",
+          "response_binding": "readback",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/tasks/{task_id}/status",
+      "operation_id": "update_task_status",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [
+        "403"
+      ],
+      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:159-163",
+          "response_binding": "mutateRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:192-196",
+          "response_binding": "reopenRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/dashboard.spec.ts \u203a native task procedure commits and manual refresh displays the changed canonical value",
+          "source_ref": "frontend/e2e/dashboard.spec.ts:190-193",
+          "response_binding": "result",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:253-257",
+          "response_binding": "denyTask",
+          "asserted_status": 403
+        }
+      ],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/team-builder/consent",
+      "operation_id": "grant_recommendation_consent",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:106",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:126",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/team-builder/preferences",
+      "operation_id": "update_recommendation_preferences",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/team-builder/profile",
+      "operation_id": "get_recommendation_profile",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "openapi_declared_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/team-builder/withdrawal",
+      "operation_id": "withdraw_recommendation_consent",
+      "category": "product",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "openapi_declared_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:123",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "operation_id": "live_health_live_get",
+      "category": "system_health",
+      "authenticated": false,
+      "authorized_roles": "public (health)",
+      "openapi_declared_statuses": [
+        "200"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
+          "source_ref": "backend/tests/recommendations/test_product.py:236",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "operation_id": "ready_health_ready_get",
+      "category": "system_health",
+      "authenticated": false,
+      "authorized_roles": "public (health)",
+      "openapi_declared_statuses": [
+        "200",
+        "503"
+      ],
+      "test_asserted_positive_statuses": [
+        "200"
+      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_library_mentor_runtime.py::test_rh020_preserves_supported_historical_startup_contracts",
+          "source_ref": "backend/tests/core_api/test_library_mentor_runtime.py:64",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
+          "source_ref": "backend/tests/recommendations/test_product.py:237",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/foundation.spec.ts \u203a six widths, native focus restoration, navigation and same-origin health",
+          "source_ref": "frontend/e2e/foundation.spec.ts:182",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
+      ],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": true,
+      "direct_negative_coverage_verified": false
+    }
+  ]
+}

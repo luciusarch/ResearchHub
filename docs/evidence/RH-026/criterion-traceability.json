@@ -1,0 +1,236 @@
+{
+  "audit_task": "RH-026",
+  "baseline_commit": "2237d01024e2f11aaf503749138f05b96e602fc6",
+  "baseline_main_ci": 47562917709,
+  "postgres_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "alembic_revision": "0032_secure_administration",
+  "passing_test_executions": 660,
+  "unique_canonical_test_ids": 660,
+  "unique_raw_display_titles": 659,
+  "unresolved_test_ids": 0,
+  "score_guarantee_claimed": false,
+  "criteria": [
+    {
+      "id": "AC-01",
+      "max_points": 10,
+      "academic_minimum": "En az 6 anlamli varlik iceren iliskisel ER modeli",
+      "implementation": "20 public alan tablosu, 20 PK, 30 FK, 1 ozel rh_private.recommendation_consent_events tablosu",
+      "source_symbols": ["database/migrations/versions/0002_identity.py", "database/migrations/versions/0003_projects.py", "database/migrations/versions/0023_recommendation_consent.py"],
+      "test_suites": ["backend/tests/schema/"],
+      "positive_test_ids": [
+        "tests/schema/test_schema.py::test_schema_catalog_matches_model_contract",
+        "tests/schema/test_schema.py::test_fresh_install_and_downgrade_round_trip"
+      ],
+      "negative_test_ids": [
+        "tests/schema/test_schema.py::test_task_and_advisor_scope",
+        "tests/schema/test_schema.py::test_application_and_evaluation_constraints"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/schema",
+      "evidence_files": ["docs/evidence/RH-003.md", "docs/evidence/RH-026/schema-inventory.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "Canli PG 18.6 katalogu 20 tablo ve 30 FK ile minimum 6 varlik kriterini dogrudan kanitlar.",
+      "limitations": "Gozlemevi katalog sunumu salt okunur admin/auditor kapsamindadir."
+    },
+    {
+      "id": "AC-02",
+      "max_points": 10,
+      "academic_minimum": "1NF-3NF normalizasyon, aday anahtarlar ve islevsel bagimlilik analizi",
+      "implementation": "Bagimsiz beceri/rol/uyelik/danisman/degerlendirme baglanti tablolari; applications.opportunity_id ve tasks.project_id bilesik FK ile kontrollu tekrar analizi",
+      "source_symbols": ["docs/NORMALIZATION.md", "database/migrations/versions/0004_assignments.py", "database/migrations/versions/0006_records.py"],
+      "test_suites": ["backend/tests/schema/", "backend/tests/integrity/"],
+      "positive_test_ids": [
+        "tests/schema/test_schema.py::test_schema_catalog_matches_model_contract",
+        "tests/schema/test_schema.py::test_identity_and_skill_constraints"
+      ],
+      "negative_test_ids": [
+        "tests/schema/test_schema.py::test_application_and_evaluation_constraints",
+        "tests/schema/test_schema.py::test_finance_constraints"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/schema tests/integrity",
+      "evidence_files": ["docs/NORMALIZATION.md", "docs/evidence/RH-003.md", "docs/evidence/RH-026/schema-inventory.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "Baglanti tablolari ve kontrollu bilesik FK tekrari canli katalogla uyumludur.",
+      "limitations": "applications.opportunity_id ve tasks.project_id bilesik FK hedefi icin kontrollu tekrar olarak acikca belgelenmistir."
+    },
+    {
+      "id": "AC-03",
+      "max_points": 10,
+      "academic_minimum": "Islem butunlugu, ertelenebilir iliski denetimi ve eszamanli yazim kontrolu",
+      "implementation": "Atomik proje+lider olusturma, FOR UPDATE satir kilitleri, 4 constraint trigger, eszamanli yaris testleri",
+      "source_symbols": ["public.sp_create_project", "public.sp_approve_expense", "database/migrations/versions/0009_integrity.py", "database/migrations/versions/0012_business_procedures.py"],
+      "test_suites": ["backend/tests/integrity/", "backend/tests/procedures/"],
+      "positive_test_ids": [
+        "tests/integrity/test_team.py::test_project_creation_commit_and_missing_leader_rollback",
+        "tests/procedures/test_commands.py::test_five_call_outputs_and_committed_audit_payloads"
+      ],
+      "negative_test_ids": [
+        "tests/integrity/test_concurrency.py::test_competing_leaders",
+        "tests/procedures/test_commands.py::test_caller_rollback_removes_all_command_writes_and_audits"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/integrity tests/procedures",
+      "evidence_files": ["docs/DATA_INTEGRITY.md", "docs/evidence/RH-004.md", "docs/evidence/RH-006.md"],
+      "status": "VERIFIED",
+      "verified_rationale": "Atomik commit/rollback ve gercek coklu oturum satir kilidi yarislari PG 18.6 uzerinde kanitlanmistir.",
+      "limitations": "Cok dugumlu uretim yuk testi kapsam disidir."
+    },
+    {
+      "id": "AC-04",
+      "max_points": 10,
+      "academic_minimum": "PK, FK, UNIQUE, NOT NULL, CHECK, kismi UNIQUE ve tetikleyici kisitlari",
+      "implementation": "20 PK, 30 FK, 34 CHECK, 91 NOT NULL, 6 UNIQUE, 1 kismi UNIQUE indeks, 4 constraint trigger (33 toplam kullanici tetikleyicisi)",
+      "source_symbols": ["database/migrations/versions/0009_integrity.py", "database/migrations/versions/0010_work_integrity.py", "database/migrations/versions/0011_finance_applications.py"],
+      "test_suites": ["backend/tests/integrity/", "backend/tests/schema/"],
+      "positive_test_ids": [
+        "tests/integrity/test_team.py::test_leader_unique_transfer_and_archiving",
+        "tests/integrity/test_team.py::test_independent_capacity_limit_upsert_and_interval"
+      ],
+      "negative_test_ids": [
+        "tests/integrity/test_team.py::test_removing_only_active_leader_fails_commit[delete]",
+        "tests/integrity/test_team.py::test_null_and_truncate_do_not_bypass_team_integrity",
+        "tests/schema/test_schema.py::test_resource_locators"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/integrity",
+      "evidence_files": ["docs/DATA_INTEGRITY.md", "docs/evidence/RH-004.md", "docs/evidence/RH-026/schema-inventory.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "Canli katalogda 20 PK, 30 FK, 34 CHECK, 91 NOT NULL, 6 UNIQUE, 1 kismi UNIQUE ve 4 constraint trigger 0 farkla dogrulanmistir.",
+      "limitations": "Kisitlar sentetik test verileri uzerinde dogrulanmistir."
+    },
+    {
+      "id": "AC-05",
+      "max_points": 10,
+      "academic_minimum": "Indeks tasarimi ve EXPLAIN ANALYZE performans analizi",
+      "implementation": "33 indeks (29 zorunlu + 4 istege bagli); RH-011 tarihsel benchmark arşivi (480 toplam okuma senaryosu, 3 olcek x 2 dagilim, 273 Git blob, SHA-256 304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c) + ayri RH-025 (8 kisitli rh_app SQL + 2 owner katalog SQL + 80 HTTP)",
+      "source_symbols": ["database/migrations/versions/0021_performance_indexes.py", "backend/tools/rh025_runtime_perf.py", "frontend/scripts/rh025-runtime-perf.mjs"],
+      "test_suites": ["backend/tests/performance/", "frontend/scripts/runtime-performance-evidence.test.mjs"],
+      "positive_test_ids": [
+        "tests/performance/test_benchmark.py::test_exact_three_scale_distribution_contract",
+        "tests/performance/test_benchmark.py::test_value_equivalence_preserves_columns_order_null_scale_and_duplicates",
+        "RH-025 runtime performance validator accepts valid report and evidence directory"
+      ],
+      "negative_test_ids": [
+        "tests/performance/test_benchmark.py::test_rejects_non_disposable_target[researchhub]",
+        "RH-025 runtime performance validator rejects missing file, tampered median, bad actor, missing sample, hash mismatch, and HTTP failure"
+      ],
+      "reproduction_command": "node frontend/scripts/rh025-runtime-perf.mjs /tmp/rh025-perf.json && node frontend/scripts/runtime-performance-evidence.mjs /tmp/rh025-perf.json",
+      "evidence_files": ["docs/PERFORMANCE_BENCHMARKS.md", "docs/evidence/RH-011/windows-comparison.md", "docs/evidence/RH-025/performance.md", "docs/evidence/RH-025/runtime-performance-v2.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "Tarihsel indeks oncesi/sonrasi RH-011 arşivi ve tekrar uretilebilir RH-025 kisitli runtime olcumleri esdeger sonuc hash'leriyle kanitlanmistir.",
+      "limitations": "Kucuk orneklem (n=7 SQL, n=8 HTTP); medyan ve P95 ayri raporlanir; uretim performansi garantisi verilmez."
+    },
+    {
+      "id": "AC-06",
+      "max_points": 10,
+      "academic_minimum": "Gercek PostgreSQL CREATE PROCEDURE / CALL sakli yordamlari (cekirdek 5 yordam)",
+      "implementation": "14 gercek CREATE PROCEDURE (public.sp_*) nesnesi; atomik audit, satir kilidi, OUT parametreleri",
+      "source_symbols": ["public.sp_create_project", "public.sp_add_project_member", "public.sp_update_task_status", "public.sp_submit_application", "public.sp_approve_expense", "public.sp_create_research_resource", "public.sp_admin_set_role"],
+      "test_suites": ["backend/tests/procedures/", "backend/tests/authorization/", "backend/tests/library/", "backend/tests/mentor/"],
+      "positive_test_ids": [
+        "tests/procedures/test_catalog.py::test_fresh_install_has_native_procedures_and_exact_catalog",
+        "tests/authorization/test_commands.py::test_five_restricted_calls_commit_with_deferred_integrity_and_audit"
+      ],
+      "negative_test_ids": [
+        "tests/procedures/test_catalog.py::test_public_cannot_call_or_execute_helpers",
+        "tests/authorization/test_commands.py::test_restricted_command_denials_and_existing_business_errors"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/procedures tests/library tests/mentor",
+      "evidence_files": ["docs/evidence/RH-006.md", "docs/evidence/RH-020.md", "docs/evidence/RH-023.md", "docs/evidence/RH-026/sql-object-inventory.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "Canli katalogda 14 gercek CREATE PROCEDURE nesnesi ve olumlu/olumsuz CALL testleri dogrulanmistir.",
+      "limitations": "Yordamlar yalniz yetkili roller ve kisitli rh_app baglantisi uzerinden cagirilir."
+    },
+    {
+      "id": "AC-07",
+      "max_points": 10,
+      "academic_minimum": "Gercek PostgreSQL CREATE VIEW rapor gorunumleri",
+      "implementation": "9 public CREATE VIEW (v_*) + 1 rh_observation.authorization_inventory (10 toplam gorunum; 8 public gorunumde security_invoker=false, security_barrier=true; v_audit_events ve authorization_inventory security_barrier=true)",
+      "source_symbols": ["public.v_project_progress", "public.v_project_budget_summary", "public.v_mentor_workload", "public.v_masked_student_profiles", "public.v_audit_events", "rh_observation.authorization_inventory"],
+      "test_suites": ["backend/tests/views/", "frontend/e2e/analytics.spec.ts"],
+      "positive_test_ids": [
+        "tests/views/test_catalog.py::test_fresh_install_has_eight_native_views_with_expected_contracts",
+        "tests/views/test_finance_and_success.py::test_budget_keeps_currencies_separate_and_excludes_other_decisions",
+        "e2e/analytics.spec.ts › canonical weighted overview, exact money and direct workload @canonical"
+      ],
+      "negative_test_ids": [
+        "tests/views/test_catalog.py::test_public_revocation_and_invoker_checks_base_table_grants",
+        "tests/views/test_finance_and_success.py::test_budget_withholds_authoritative_balance_when_expense_rls_is_active"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/views",
+      "evidence_files": ["docs/evidence/RH-007.md", "docs/evidence/RH-021.md", "docs/evidence/RH-026/sql-object-inventory.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "Canli katalogda 9 public + 1 observation gercek PostgreSQL VIEW nesnesi ve fan-out/yetki testleri dogrulanmistir.",
+      "limitations": "Gorunumler canli sorgulanir; materialized view kullanilmamistir."
+    },
+    {
+      "id": "AC-08",
+      "max_points": 10,
+      "academic_minimum": "Gercek PostgreSQL CREATE FUNCTION kanonik islevleri",
+      "implementation": "9 gercek public CREATE FUNCTION (fn_*) nesnesi: fn_admin_accounts, fn_calculate_project_eval_score, fn_calculate_project_progress, fn_calculate_team_compatibility, fn_completed_mentor_feedback, fn_get_remaining_budget, fn_mask_email, fn_mask_phone, fn_recommend_team_members",
+      "source_symbols": ["public.fn_get_remaining_budget", "public.fn_calculate_project_progress", "public.fn_calculate_team_compatibility", "public.fn_recommend_team_members", "public.fn_mask_email", "public.fn_mask_phone"],
+      "test_suites": ["backend/tests/functions/", "backend/tests/recommendations/"],
+      "positive_test_ids": [
+        "tests/functions/test_catalog.py::test_clean_install_catalog_signatures_options_and_dependencies",
+        "tests/functions/test_reports.py::test_named_fixtures_match_the_views_and_independent_arithmetic",
+        "tests/recommendations/test_scoring.py::test_weighted_example_candidate_needs_consent_and_both_functions_agree"
+      ],
+      "negative_test_ids": [
+        "tests/functions/test_catalog.py::test_public_default_privileges_are_revoked_and_execute_does_not_grant_select",
+        "tests/functions/test_reports.py::test_missing_and_null_projects_return_null",
+        "tests/functions/test_mask.py::test_mask_applies_grammar_and_octet_bounds_without_input_leakage"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q -s tests/functions tests/recommendations",
+      "evidence_files": ["docs/evidence/RH-008.md", "docs/evidence/RH-019.md", "docs/evidence/RH-026/sql-object-inventory.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "9 gercek public.fn_* UDF canli katalogda dogrulanmistir; Python hesaplamalari dahil edilmemistir.",
+      "limitations": "Oneri puanlama agirliklari sabit akademik model katsayilaridir."
+    },
+    {
+      "id": "AC-09",
+      "max_points": 10,
+      "academic_minimum": "RBAC, GRANT/REVOKE, FORCE RLS, append-only audit ve uygulama guvenligi",
+      "implementation": "10 yonetilen rol, 2 kisitli LOGIN (rh_app, rh_credential_reader), 20 FORCE RLS, 98 RLS politikasi, append-only audit, Argon2id + HS256 JWT, SQLSTATE 42501 redleri, pg_backend_pid() havuz yalitimi, ozel proje cache yalitimi",
+      "source_symbols": ["database/migrations/versions/0015_authorization_roles.py", "database/migrations/versions/0016_row_security.py", "database/migrations/versions/0020_audit_enforcement.py", "backend/app/auth/tokens.py"],
+      "test_suites": ["backend/tests/authorization/", "backend/tests/masking_audit/", "backend/tests/authentication/", "backend/tests/core_api/test_security_acceptance.py", "frontend/e2e/security-acceptance.spec.ts"],
+      "positive_test_ids": [
+        "tests/core_api/test_security_acceptance.py::test_rh025_catalog_security_definer_and_restricted_logins",
+        "tests/core_api/test_security_acceptance.py::test_rh025_connection_pool_pid_reuse_and_append_only_audit",
+        "tests/authorization/test_boundaries.py::test_direct_restricted_login_pool_and_privilege_boundary"
+      ],
+      "negative_test_ids": [
+        "tests/core_api/test_security_acceptance.py::test_rh025_jwt_and_authentication_negative_matrix",
+        "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+        "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[advisor]",
+        "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[coordinator]",
+        "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[evaluator]",
+        "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[auditor]",
+        "tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
+        "e2e/security-acceptance.spec.ts › rh025 private project cache isolation across same-context user switch and XSS safe rendering @rh025-security"
+      ],
+      "reproduction_command": "docker compose exec -T -e APP_ENV=testing backend python -m pytest -q tests/authorization tests/masking_audit tests/authentication tests/core_api/test_security_acceptance.py",
+      "evidence_files": ["docs/SECURITY_ACCEPTANCE.md", "docs/evidence/RH-025.md", "docs/evidence/RH-026/endpoint-security-matrix.json", "docs/evidence/RH-026/dependency-audit.json"],
+      "status": "VERIFIED",
+      "verified_rationale": "Akademik AC-09 minimum gereksinimleri (RBAC, GRANT/REVOKE, FORCE RLS, append-only audit, kisitli LOGIN, JWT/SQLi/XSS/havuz/cache yalitimi) canli PG 18.6 ve CI/Windows ile kanitlanmistir. Tum 58 endpoint'in satir-bazli dogrudan negatif test kapsami (21/58 dogrudan, 37/58 dolayli/yardimci sarici) akademik minimum rubrik ile ayni sey degildir ve acikca belgelenmistir.",
+      "limitations": "Stateless JWT (parola degisikligi/yeniden etkinlestirmede eski token iptal edilmez); frontend dev-only vitest@3.2.7/tinypool bulgulari (uretim paketi=0); 58 urun isleminin 25'inde satir-bagli dogrudan pozitif ve 21'inde satir-bagli dogrudan negatif assertion mevcuttur (digerleri yardimci saricilarla dolayli kapsanir)."
+    },
+    {
+      "id": "AC-10",
+      "max_points": 10,
+      "academic_minimum": "Gercek PostgreSQL destekli web uygulamasi ve uctan uca butunlesme",
+      "implementation": "FastAPI + React/TypeScript + PostgreSQL 18.6; 50 Chromium E2E testi, 58 urun API operasyonu (0 drift), gercek gider onayi SQL/Butce/Dashboard/Analytics UI esitligi (RH025_FINANCE_UI), Kutuphane UI kayip-yanit uzlasmasi, bagimsiz Windows (135 tekrar, 12 dogrulayici) + CI #117 kanitlari",
+      "source_symbols": ["backend/app/main.py", "frontend/src/app/App.tsx", "frontend/e2e/core-e2e.spec.ts", "frontend/e2e/security-acceptance.spec.ts"],
+      "test_suites": ["frontend/e2e/"],
+      "positive_test_ids": [
+        "e2e/security-acceptance.spec.ts › rh025 integrated financial UI approval consistency across SQL, Budget, Dashboard and Analytics @rh025-security",
+        "e2e/core-e2e.spec.ts › core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle"
+      ],
+      "negative_test_ids": [
+        "e2e/security-acceptance.spec.ts › rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+        "e2e/core-e2e.spec.ts › core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance"
+      ],
+      "reproduction_command": "RH025_ACCEPTANCE=1 npm --prefix frontend run test:browser -- /tmp/rh025-evidence",
+      "evidence_files": ["docs/CORE_E2E_ACCEPTANCE.md", "docs/evidence/RH-024.md", "docs/evidence/RH-025.md", "docs/evidence/RH-025/windows/README.md", "docs/evidence/RH-026/privacy-review.md"],
+      "status": "VERIFIED",
+      "verified_rationale": "Akademik AC-10 minimum gereksinimi (gercek PostgreSQL + FastAPI + React/TS uctan uca web butunlesmesi) 50 Chromium E2E testi, 0 OpenAPI drift, CI #117 ve bagimsiz Windows kabul arşiviyle kanitlanmistir.",
+      "limitations": "Ikincil capraz UI kombinasyonlari, 88/96 NOT_INSPECTED tarihsel PNG, rh025-private-project-desktop.png yukleme karesi ve 8 MANUAL_REVIEW_REQUIRED kontrast isaretcisi acik izlenebilirlik maddeleri olarak korunmustur."
+    }
+  ]
+}
