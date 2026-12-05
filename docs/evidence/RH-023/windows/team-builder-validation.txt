@@ -1,0 +1,4 @@
+RH019_SCREENSHOT rh019-consent-regranted.png 1132x682
+RH019_SCREENSHOT rh019-ranking-desktop.png 1440x1413
+RH019_SCREENSHOT rh019-ranking-mobile.png 360x1599
+RH019_EVIDENCE chromium_tests=2 responsive_checks=12 axe_scans=4 screenshots=3

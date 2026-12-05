@@ -1,0 +1,522 @@
+
+> researchhub-web@0.1.0 test:browser
+> node scripts/browser-runtime.mjs [EVIDENCE]
+
+
+Running 7 tests using 1 worker
+
+RH015_RESPONSIVE width=360 scroll=360 charts_fit=true
+RH015_RESPONSIVE width=390 scroll=390 charts_fit=true
+RH015_RESPONSIVE width=768 scroll=768 charts_fit=true
+RH015_RESPONSIVE width=1024 scroll=1024 charts_fit=true
+RH015_RESPONSIVE width=1280 scroll=1280 charts_fit=true
+RH015_RESPONSIVE width=1440 scroll=1440 charts_fit=true
+RH015_A11Y view=dashboard violations=0 passes=16 incomplete=color-contrast
+RH015_BROWSER chromium=159.0.8154.6 dashboard=200 real_charts=true keyboard_currency=true mobile_drawer=true
+RH015_KPI leader_active=2 leader_open_tasks=3 open_opportunities=23 published_preview=3
+RH015_PROGRESS leader=25.00 member=25.00 completed=1 eligible=4
+RH015_FINANCE TRY_allocated=100.00 TRY_approved=57.75 TRY_pending=2000000000079.98 TRY_remaining=42.25 USD_remaining=250.00
+RH015_AUTHZ leader_projects=2 member_projects=1 leader_tasks=3 member_tasks=1 member_budgets=0
+RH015_SECURITY logout_clears_private=true next_actor_no_prior_finance=true
+  ok 1 e2e\dashboard.spec.ts:67:1 › compares real leader and member scopes, exact currencies, charts and six widths (4.4s)
+RH015_CHANGE actor=project_leader mechanism=sp_update_task_status status=200 committed=true
+RH015_CHANGE before_db=25.00 before_http=25.00 before_ui=25.00 after_db=50.00 after_http=50.00 after_ui=50.00 audit=1 refresh=keyboard
+  ok 2 e2e\dashboard.spec.ts:184:1 › native task procedure commits and manual refresh displays the changed canonical value (1.8s)
+RH015_BROWSER injected_503=mocked stale_label=true timestamp_preserved=true recovery=real_http_200
+  ok 3 e2e\dashboard.spec.ts:213:1 › labels stale data after a simulated API outage and recovers with real HTTP (2.9s)
+RH014_A11Y view=login-desktop violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_A11Y view=shell-desktop violations=0 rules=- passes=23 incomplete=1 review=color-contrast
+RH014_BROWSER chromium=159.0.8154.6 login=200 me=200 keyboard=true student_admin=denied logout=true reload=login
+RH014_SECURITY cookies=0 local=0 session=0 indexeddb=0 history_bearer=false
+  ok 4 e2e\foundation.spec.ts:75:1 › keyboard login, scoped desktop shell, logout and refresh use restricted HTTP (3.3s)
+RH014_AUTH admin_me=200 admin_shell=allowed
+  ok 5 e2e\foundation.spec.ts:125:1 › current admin identity receives the permitted module shell (921ms)
+RH014_A11Y view=login-mobile violations=0 rules=- passes=20 incomplete=1 review=color-contrast
+RH014_RESPONSIVE width=360 scroll=360 navigation=drawer
+RH014_RESPONSIVE width=390 scroll=390 navigation=drawer
+RH014_RESPONSIVE width=768 scroll=768 navigation=drawer
+RH014_RESPONSIVE width=1024 scroll=1024 navigation=sidebar
+RH014_RESPONSIVE width=1280 scroll=1280 navigation=sidebar
+RH014_RESPONSIVE width=1440 scroll=1440 navigation=sidebar
+RH014_A11Y view=mobile-drawer violations=0 rules=- passes=12 incomplete=0 review=-
+RH014_BROWSER drawer=modal escape=true restore=true backdrop=true route_close=true health_proxy=200 reduced_motion=true compact_login=true
+  ok 6 e2e\foundation.spec.ts:136:1 › six widths, native focus restoration, navigation and same-origin health (2.3s)
+RH014_SESSION live_inactive_me=401 safe_login_notice=true private_shell=cleared
+  ok 7 e2e\foundation.spec.ts:198:1 › a real backend 401 on current identity clears the private browser session (915ms)
+
+  7 passed (18.0s)
+
+
+Running 3 tests using 1 worker
+
+RH016_RESPONSIVE route=opportunities width=360 scroll=360
+RH016_RESPONSIVE route=opportunities width=390 scroll=390
+RH016_RESPONSIVE route=opportunities width=768 scroll=768
+RH016_RESPONSIVE route=opportunities width=1024 scroll=1024
+RH016_RESPONSIVE route=opportunities width=1280 scroll=1280
+RH016_RESPONSIVE route=opportunities width=1440 scroll=1440
+RH016_SEARCH http=200 query=organizer category=exact limit=12
+RH016_PAGINATION first=12 next_offset=12 second=1 previous=12 ordering=closing_then_id
+RH016_RESPONSIVE route=confirmation width=360 scroll=360
+RH016_RESPONSIVE route=confirmation width=390 scroll=390
+RH016_RESPONSIVE route=confirmation width=768 scroll=768
+RH016_RESPONSIVE route=confirmation width=1024 scroll=1024
+RH016_RESPONSIVE route=confirmation width=1280 scroll=1280
+RH016_RESPONSIVE route=confirmation width=1440 scroll=1440
+RH016_A11Y view=confirmation violations=0 passes=19 incomplete=-
+RH016_RESPONSIVE route=application-detail width=360 scroll=360
+RH016_RESPONSIVE route=application-detail width=390 scroll=390
+RH016_RESPONSIVE route=application-detail width=768 scroll=768
+RH016_RESPONSIVE route=application-detail width=1024 scroll=1024
+RH016_RESPONSIVE route=application-detail width=1280 scroll=1280
+RH016_RESPONSIVE route=application-detail width=1440 scroll=1440
+RH016_A11Y view=application-detail violations=0 passes=9 incomplete=-
+RH016_RESPONSIVE route=applications width=360 scroll=360
+RH016_RESPONSIVE route=applications width=390 scroll=390
+RH016_RESPONSIVE route=applications width=768 scroll=768
+RH016_RESPONSIVE route=applications width=1024 scroll=1024
+RH016_RESPONSIVE route=applications width=1280 scroll=1280
+RH016_RESPONSIVE route=applications width=1440 scroll=1440
+RH016_OPPORTUNITY published_detail=200 optional_fields=unavailable
+RH016_SUBMIT http=201 actor=active_leader procedure=sp_submit_application keyboard=true project=3 opportunity=2 application=7
+RH016_DATABASE before_rows=0 before_audit=0 after_rows=1 after_audit=1 status=submitted pair_match=true
+RH016_READBACK detail=200 list=200 status_filter=submitted project_filter=true visible=true
+RH016_DUPLICATE http=409 code=conflict rows=1 audit=1 original_readable=true
+RH016_SECURITY unauthorized_detail=404 reauth_return=true history_back_forward=true
+RH016_BROWSER chromium=159.0.8154.6 application_mobile_no_overflow=true
+  ok 1 e2e\opportunities.spec.ts:103:1 › searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate (5.4s)
+RH016_AUTHZ role=ordinary_member ui_blocked=true http=403 code=forbidden rows=0 audit=0
+RH016_CLOSED before=open after=closed http=409 code=conflict published=unavailable rows=0 audit=0
+  ok 2 e2e\opportunities.spec.ts:200:1 › denies a visible ordinary member and a leader with a stale opportunity after a real database close (4.0s)
+RH016_RECONCILE injected_lost_response=true upstream=201 attempts=1 readback=true rows=1 audit=1
+  ok 3 e2e\opportunities.spec.ts:235:1 › reconciles a real committed POST after a simulated lost response without retry (2.2s)
+
+  3 passed (12.5s)
+
+
+Running 4 tests using 1 worker
+
+RH017_RESPONSIVE view=list width=360 scroll=360
+RH017_RESPONSIVE view=list width=390 scroll=390
+RH017_RESPONSIVE view=list width=768 scroll=768
+RH017_RESPONSIVE view=list width=1024 scroll=1024
+RH017_RESPONSIVE view=list width=1280 scroll=1280
+RH017_RESPONSIVE view=list width=1440 scroll=1440
+RH017_RESPONSIVE view=creation width=360 scroll=360
+RH017_RESPONSIVE view=creation width=390 scroll=390
+RH017_RESPONSIVE view=creation width=768 scroll=768
+RH017_RESPONSIVE view=creation width=1024 scroll=1024
+RH017_RESPONSIVE view=creation width=1280 scroll=1280
+RH017_RESPONSIVE view=creation width=1440 scroll=1440
+RH017_A11Y view=creation violations=0 passes=21 incomplete=-
+RH017_RESPONSIVE view=workspace width=360 scroll=360
+RH017_RESPONSIVE view=workspace width=390 scroll=390
+RH017_RESPONSIVE view=workspace width=768 scroll=768
+RH017_RESPONSIVE view=workspace width=1024 scroll=1024
+RH017_RESPONSIVE view=workspace width=1280 scroll=1280
+RH017_RESPONSIVE view=workspace width=1440 scroll=1440
+RH017_CREATE independent_http=201 linked_http=201 planning=2 leaders=2 audits=2 projects=53,54 linked_opportunity=2 keyboard=true
+RH017_TIMESTAMPS browser=Europe/Istanbul starts=2026-12-06T07:30:00.000Z target=2027-03-08T14:45:00.000Z database_equal=true
+RH017_CREATE_REJECT closed=403:forbidden capacity=422:invalid_request extra_projects=0 extra_leaders=0 extra_audits=0
+RH017_SEARCH q=title status=active http=200 matched=1 reauth=true history=true linked_application_candidate=true
+  ok 1 e2e\workspace.spec.ts:129:1 › discovers projects, creates independent and linked planning projects and rejects closed or invalid input (5.2s)
+RH017_RESPONSIVE view=team width=360 scroll=360
+RH017_RESPONSIVE view=team width=390 scroll=390
+RH017_RESPONSIVE view=team width=768 scroll=768
+RH017_RESPONSIVE view=team width=1024 scroll=1024
+RH017_RESPONSIVE view=team width=1280 scroll=1280
+RH017_RESPONSIVE view=team width=1440 scroll=1440
+RH017_RESPONSIVE view=milestones width=360 scroll=360
+RH017_RESPONSIVE view=milestones width=390 scroll=390
+RH017_RESPONSIVE view=milestones width=768 scroll=768
+RH017_RESPONSIVE view=milestones width=1024 scroll=1024
+RH017_RESPONSIVE view=milestones width=1280 scroll=1280
+RH017_RESPONSIVE view=milestones width=1440 scroll=1440
+RH017_RESPONSIVE view=skills width=360 scroll=360
+RH017_RESPONSIVE view=skills width=390 scroll=390
+RH017_RESPONSIVE view=skills width=768 scroll=768
+RH017_RESPONSIVE view=skills width=1024 scroll=1024
+RH017_RESPONSIVE view=skills width=1280 scroll=1280
+RH017_RESPONSIVE view=skills width=1440 scroll=1440
+RH017_RESPONSIVE view=workload width=360 scroll=360
+RH017_RESPONSIVE view=workload width=390 scroll=390
+RH017_RESPONSIVE view=workload width=768 scroll=768
+RH017_RESPONSIVE view=workload width=1024 scroll=1024
+RH017_RESPONSIVE view=workload width=1280 scroll=1280
+RH017_RESPONSIVE view=workload width=1440 scroll=1440
+RH017_MEMBER http=200 active_before=2 active_after=3 candidate=1 audit=1 role=member readback=200 keyboard=true
+RH017_MEMBER_REJECT duplicate=409:conflict full=409:conflict planning=409:conflict member=403:forbidden candidate=404:not_found new_writes=0
+RH017_REPORTS milestones=true skills=true workload=true
+  ok 2 e2e\workspace.spec.ts:224:1 › adds one known member and proves native membership rejections (3.8s)
+RH017_RESPONSIVE view=kanban width=360 scroll=360
+RH017_RESPONSIVE view=kanban width=390 scroll=390
+RH017_RESPONSIVE view=kanban width=768 scroll=768
+RH017_RESPONSIVE view=kanban width=1024 scroll=1024
+RH017_RESPONSIVE view=kanban width=1280 scroll=1280
+RH017_RESPONSIVE view=kanban width=1440 scroll=1440
+RH017_A11Y view=kanban violations=0 passes=22 incomplete=-
+RH017_CURSOR first=12 second=2 unique=14 ordered=true cross_filter=422 cross_project=422 filter_reset=true write_reset=true
+RH017_LOST_RESPONSE injected=true upstream=200 attempts=1 observed=review audit_delta=1 attribution=uncertain
+  ok 3 e2e\workspace.spec.ts:304:1 › loads stable opaque cursor pages, resets filters and resets the board after a status write (5.2s)
+RH017_RESPONSIVE view=task-detail width=360 scroll=360
+RH017_RESPONSIVE view=task-detail width=390 scroll=390
+RH017_RESPONSIVE view=task-detail width=768 scroll=768
+RH017_RESPONSIVE view=task-detail width=1024 scroll=1024
+RH017_RESPONSIVE view=task-detail width=1280 scroll=1280
+RH017_RESPONSIVE view=task-detail width=1440 scroll=1440
+RH017_RESPONSIVE view=conflict width=360 scroll=360
+RH017_RESPONSIVE view=conflict width=390 scroll=390
+RH017_RESPONSIVE view=conflict width=768 scroll=768
+RH017_RESPONSIVE view=conflict width=1024 scroll=1024
+RH017_RESPONSIVE view=conflict width=1280 scroll=1280
+RH017_RESPONSIVE view=conflict width=1440 scroll=1440
+RH017_TASK http=200 expected=review new=done progress=25.00:50.00 eligible=4 done=1:2 timestamp=server audit_delta=1 workload=true dashboard=true keyboard=true
+RH017_REOPEN http=200 expected=done new=review completed_at=null progress=25.00 audit_delta=1
+RH017_STALE expected=review competing=in_progress http=409 code=conflict final=in_progress extra_audit=0 refreshed=true
+RH017_SCOPE leader_rows=4 member_rows=1 canonical_eligible=4 canonical_done=1 progress=25.00
+RH017_AUTHZ member_own=200 member_cancel=403 member_archive=403 other_task=403 outsider_read=404 advisor_read=200 advisor_write=403 extra_audits=0
+RH017_ARCHIVE http=200 historical_completed_at=preserved eligible=4:3 progress=25.00:0.00 audit_delta=1 history=true
+RH017_BROWSER chromium=159.0.8154.6 real_tcp=true restricted_roles=true
+  ok 4 e2e\workspace.spec.ts:380:1 › completes and reopens a native task, reconciles stale state and enforces actor boundaries (6.8s)
+
+  4 passed (22.0s)
+
+
+Running 2 tests using 1 worker
+
+RH018_RESPONSIVE view=center width=360 scroll=360
+RH018_RESPONSIVE view=center width=390 scroll=390
+RH018_RESPONSIVE view=center width=768 scroll=768
+RH018_RESPONSIVE view=center width=1024 scroll=1024
+RH018_RESPONSIVE view=center width=1280 scroll=1280
+RH018_RESPONSIVE view=center width=1440 scroll=1440
+RH018_RESPONSIVE view=summary width=360 scroll=360
+RH018_RESPONSIVE view=summary width=390 scroll=390
+RH018_RESPONSIVE view=summary width=768 scroll=768
+RH018_RESPONSIVE view=summary width=1024 scroll=1024
+RH018_RESPONSIVE view=summary width=1280 scroll=1280
+RH018_RESPONSIVE view=summary width=1440 scroll=1440
+RH018_A11Y view=summary violations=0 passes=20 incomplete=-
+RH018_RESPONSIVE view=unavailable width=360 scroll=360
+RH018_RESPONSIVE view=unavailable width=390 scroll=390
+RH018_RESPONSIVE view=unavailable width=768 scroll=768
+RH018_RESPONSIVE view=unavailable width=1024 scroll=1024
+RH018_RESPONSIVE view=unavailable width=1280 scroll=1280
+RH018_RESPONSIVE view=unavailable width=1440 scroll=1440
+RH018_RESPONSIVE view=expenses width=360 scroll=360
+RH018_RESPONSIVE view=expenses width=390 scroll=390
+RH018_RESPONSIVE view=expenses width=768 scroll=768
+RH018_RESPONSIVE view=expenses width=1024 scroll=1024
+RH018_RESPONSIVE view=expenses width=1280 scroll=1280
+RH018_RESPONSIVE view=expenses width=1440 scroll=1440
+RH018_BUDGET project_filter=200 title_match=true authorized_report=200 missing_distinct=true
+RH018_CURRENCY primary=TRY separate=USD fx=false
+RH018_PRECISION pending=2000000000079.98 remaining=42.25 ratio=57.75
+RH018_ZERO currency=USD allocated=0.00 utilization=0.00 chart=absent
+RH018_EMPTY currency=USD allocated=250.00 pending=0.00 rows=0
+RH018_EXPENSE_PAGE first=12 next_offset=12 second=5 unique=17 ordered=true status=rejected reset=true
+RH018_SCOPE coordinator_rows=17 leader_rows=1 canonical_equal=true member_budget=404 member_expenses=404
+RH018_SECURITY logout_clears_finance=true next_actor_budget=404 approval_hidden=true requester_projection=false
+  ok 1 e2e\budgets.spec.ts:150:1 › discovers authorized budgets, separates exact currencies and paginates scoped expenses @budget-browser (5.2s)
+RH018_RESPONSIVE view=confirmation width=360 scroll=360
+RH018_RESPONSIVE view=confirmation width=390 scroll=390
+RH018_RESPONSIVE view=confirmation width=768 scroll=768
+RH018_RESPONSIVE view=confirmation width=1024 scroll=1024
+RH018_RESPONSIVE view=confirmation width=1280 scroll=1280
+RH018_RESPONSIVE view=confirmation width=1440 scroll=1440
+RH018_A11Y view=confirmation violations=0 passes=20 incomplete=-
+RH018_RESPONSIVE view=conflict width=360 scroll=360
+RH018_RESPONSIVE view=conflict width=390 scroll=390
+RH018_RESPONSIVE view=conflict width=768 scroll=768
+RH018_RESPONSIVE view=conflict width=1024 scroll=1024
+RH018_RESPONSIVE view=conflict width=1280 scroll=1280
+RH018_RESPONSIVE view=conflict width=1440 scroll=1440
+RH018_APPROVAL http=200 procedure=sp_approve_expense amount=20.00 currency=TRY keyboard=true
+RH018_DATABASE status=approved decided_by_match=true decided_at_present=true audit_delta=1 audit_timestamp_match=true
+RH018_BALANCE allocated=100.00 before_approved=57.75 after_approved=77.75 before_remaining=42.25 after_remaining=22.25 before_pending=26.00 after_pending=6.00
+RH018_READBACK response=22.25 database=22.25 http=22.25 ui=22.25 approved_filter=true
+RH018_DASHBOARD try_remaining_delta=-20.00 usd_unchanged=true workspace_remaining=22.25
+RH018_INSUFFICIENT http=409 amount=60.00 remaining=42.25 status=pending audit_delta=0
+RH018_EXACT_BALANCE http=200 amount=42.25 remaining=0.00 utilization=100.00 pending=0.00 audit_delta=1
+  ok 2 e2e\budgets.spec.ts:240:1 › approves by keyboard, verifies commit and refreshed reads, and exercises exact and insufficient balances @budget-browser (5.3s)
+
+  2 passed (11.6s)
+
+
+Running 2 tests using 1 worker
+
+RH018_DUPLICATE http=409 audit_delta=0 metadata_unchanged=true
+RH018_NONPENDING rejected=409 audit_delta=0
+RH018_SELF_APPROVAL http=403 status=pending audit_delta=0
+RH018_AUTHZ leader=403 member=403 advisor=403 unrelated_coordinator=403 admin=403 missing=403 unauthorized_reads=404 audit_delta=0
+RH018_INDEPENDENT http=403 status=pending audit_delta=0 balance_unchanged=true
+  ok 1 e2e\budgets.spec.ts:329:1 › rejects duplicates, nonpending, self approval and actors without scope @budget-integrity (3.3s)
+RH018_CONCURRENCY requests=2 pids=1189,1342 blocking=budget_lock_chain http=200,409 approved=1 pending=1 total=87.75 remaining=12.25 audit=1
+RH018_RECONCILE injected=true upstream=200 attempts=1 authorized_status=approved remaining=22.25 audit=1 attribution=uncertain
+RH018_BROWSER chromium=159.0.8154.6 tcp=true restricted_roles=true
+  ok 2 e2e\budgets.spec.ts:388:1 › observes two real budget lock waiters and reconciles an injected lost approval response @budget-integrity (2.8s)
+
+  2 passed (7.0s)
+
+
+Running 2 tests using 1 worker
+
+RH019_RESPONSIVE view=consent width=360 scroll=360
+RH019_A11Y view=consent width=360 violations=0 passes=9 incomplete=0 review=-
+RH019_RESPONSIVE view=consent width=390 scroll=390
+RH019_RESPONSIVE view=consent width=768 scroll=768
+RH019_RESPONSIVE view=consent width=1024 scroll=1024
+RH019_RESPONSIVE view=consent width=1280 scroll=1280
+RH019_RESPONSIVE view=consent width=1440 scroll=1440
+RH019_A11Y view=consent width=1440 violations=0 passes=9 incomplete=0 review=-
+RH019_KEYBOARD consent=tab,space,tab,enter
+RH019_CONSENT preferences_only=false version=1 duplicate=noop withdrawn=excluded post_withdrawal_edit=excluded regrant=eligible events=granted,withdrawn,granted atomic=true sessions=isolated
+  ok 1 e2e\team-builder.spec.ts:129:1 › explicit consent, withdrawal and regrant agree across isolated sessions and private history (5.2s)
+RH019_RESPONSIVE view=ranking width=360 scroll=360
+RH019_A11Y view=ranking width=360 violations=0 passes=6 incomplete=0 review=-
+RH019_RESPONSIVE view=ranking width=390 scroll=390
+RH019_RESPONSIVE view=ranking width=768 scroll=768
+RH019_RESPONSIVE view=ranking width=1024 scroll=1024
+RH019_RESPONSIVE view=ranking width=1280 scroll=1280
+RH019_RESPONSIVE view=ranking width=1440 scroll=1440
+RH019_A11Y view=ranking width=1440 violations=0 passes=6 incomplete=0 review=-
+RH019_KEYBOARD handoff=enter confirm=tab,enter
+RH019_RECOMMENDATION sql_http_ui=78.25 parts=41.25,16.00,15.00,6.00 scope=404 limits=1,50 invalid=422 withdrawn=excluded manual_membership=200 audit=1 member=excluded cache=isolated
+  ok 2 e2e\team-builder.spec.ts:234:1 › SQL, HTTP and UI agree on recommendations and membership remains a separate decision (3.4s)
+
+  2 passed (9.5s)
+
+
+Running 3 tests using 1 worker
+
+RH020_RESOURCE action=create status=201 id=9007199254741012 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741013 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741014 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741015 version=1 audit=1 read_db=true
+RH020_RESOURCE action=create status=201 id=9007199254741017 version=1 audit=1 read_db=true
+RH020_LIBRARY discovery=true paging=12,1 search=server duplicate=409 cross_project=201 missing=400 unsafe=blocked notes=plain
+RH020_RESPONSIVE view=library width=360 doc=360 region=328 client=328
+RH020_A11Y view=library width=360 violations=0 passes=22 incomplete=0 review=-
+RH020_RESPONSIVE view=library width=390 doc=390 region=358 client=358
+RH020_RESPONSIVE view=library width=768 doc=768 region=720 client=720
+RH020_RESPONSIVE view=library width=1024 doc=1024 region=716 client=716
+RH020_RESPONSIVE view=library width=1280 doc=1280 region=972 client=972
+RH020_RESPONSIVE view=library width=1440 doc=1440 region=1132 client=1132
+RH020_A11Y view=library width=1440 violations=0 passes=22 incomplete=0 review=-
+RH020_RESPONSIVE view=library-form width=360 doc=360 region=320 client=320
+RH020_A11Y view=library-form width=360 violations=0 passes=11 incomplete=0 review=-
+RH020_RESPONSIVE view=library-form width=390 doc=390 region=350 client=350
+RH020_RESPONSIVE view=library-form width=768 doc=768 region=618 client=618
+RH020_RESPONSIVE view=library-form width=1024 doc=1024 region=618 client=618
+RH020_RESPONSIVE view=library-form width=1280 doc=1280 region=618 client=618
+RH020_RESPONSIVE view=library-form width=1440 doc=1440 region=618 client=618
+RH020_A11Y view=library-form width=1440 violations=0 passes=11 incomplete=0 review=-
+RH020_KEYBOARD view=library-form open=enter close=escape focus_restored=true
+  ok 1 e2e\library.spec.ts:61:1 › library discovery, server paging, locators and committed creation agree (6.1s)
+RH020_RESOURCE action=edit status=200,409,200 id=9007199254741011 version=1,2,3 audit=2 review=true member=403 hidden=404 lost_leadership_no_write=true
+  ok 2 e2e\library.spec.ts:138:1 › library stale edit, explicit review and leadership loss preserve database identity (3.7s)
+RH020_RESOURCE_LOST upstream=201 id=9007199254741018 version=1 requests=1 audit=1 attribution=uncertain
+  ok 3 e2e\library.spec.ts:205:1 › library committed upstream write with a lost browser response remains uncertain (2.4s)
+
+  3 passed (13.3s)
+
+
+Running 2 tests using 1 worker
+
+RH020_MENTOR action=schedule status=201 id=9007199254741011 version=1 audit=1 utc=2090-11-01T10:30:00.000Z
+RH020_MENTOR action=schedule status=201 id=9007199254741012 version=1 audit=1 utc=2090-11-02T11:30:00.000Z
+RH020_MENTOR action=reschedule status=200,409,200 id=9007199254741011 version=1,2,3 audit_delta=2
+RH020_MENTOR action=complete status=200 id=9007199254741011 version=4 audit_delta=1
+RH020_MENTOR action=cancel status=200 id=9007199254741012 version=2 audit_delta=1
+RH020_MENTOR_WORKLOAD sequence=0,1,2,2,1,0 db_api_ui=true terminal=409
+RH020_RESPONSIVE view=mentor width=360 doc=360 region=328 client=328
+RH020_A11Y view=mentor width=360 violations=0 passes=20 incomplete=0 review=-
+RH020_RESPONSIVE view=mentor width=390 doc=390 region=358 client=358
+RH020_RESPONSIVE view=mentor width=768 doc=768 region=720 client=720
+RH020_RESPONSIVE view=mentor width=1024 doc=1024 region=716 client=716
+RH020_RESPONSIVE view=mentor width=1280 doc=1280 region=972 client=972
+RH020_RESPONSIVE view=mentor width=1440 doc=1440 region=1132 client=1132
+RH020_A11Y view=mentor width=1440 violations=0 passes=20 incomplete=0 review=-
+RH020_RESPONSIVE view=mentor-form width=360 doc=360 region=322 client=322
+RH020_A11Y view=mentor-form width=360 violations=0 passes=11 incomplete=0 review=-
+RH020_RESPONSIVE view=mentor-form width=390 doc=390 region=352 client=352
+RH020_RESPONSIVE view=mentor-form width=768 doc=768 region=540 client=540
+RH020_RESPONSIVE view=mentor-form width=1024 doc=1024 region=540 client=540
+RH020_RESPONSIVE view=mentor-form width=1280 doc=1280 region=540 client=540
+RH020_RESPONSIVE view=mentor-form width=1440 doc=1440 region=540 client=540
+RH020_A11Y view=mentor-form width=1440 violations=0 passes=11 incomplete=0 review=-
+RH020_KEYBOARD view=mentor-form open=enter close=escape focus_restored=true
+RH020_MENTOR_SCOPE assignment_ended=true ui_write_requests=0 former_advisor_http=403
+  ok 1 e2e\mentor.spec.ts:83:1 › mentor workflow uses native commands, exact versions and canonical workload @mentor-write (6.6s)
+RH020_MENTOR_RECOVERY confirmed=201 id=9007199254741013 refresh=503 reread=verified lost_upstream=201 lost_id=9007199254741014 writes=2 audit_each=1 uncertain=true
+  ok 2 e2e\mentor.spec.ts:256:1 › mentor confirmed refresh failure and committed lost response remain distinct @mentor-write (2.2s)
+
+  2 passed (9.9s)
+
+
+Running 2 tests using 1 worker
+
+RH020_MENTOR_PAGING assigned=12,1 upcoming=12,1 all_reset=0 own_only=true
+  ok 1 e2e\mentor.spec.ts:180:1 › mentor assigned and managed pages use server offsets and window filtering @mentor-read (1.2s)
+RH020_MENTOR_PRIVACY student=403 coordinator=403 admin=403 unassigned=403 unrelated=403 feedback_unauthorized=404 completed_only=true account_isolated=true plain_text=true
+RH020_RESPONSIVE view=mentor-feedback width=360 doc=360 region=328 client=328
+RH020_A11Y view=mentor-feedback width=360 violations=0 passes=15 incomplete=0 review=-
+RH020_RESPONSIVE view=mentor-feedback width=390 doc=390 region=358 client=358
+RH020_RESPONSIVE view=mentor-feedback width=768 doc=768 region=720 client=720
+RH020_RESPONSIVE view=mentor-feedback width=1024 doc=1024 region=716 client=716
+RH020_RESPONSIVE view=mentor-feedback width=1280 doc=1280 region=972 client=972
+RH020_RESPONSIVE view=mentor-feedback width=1440 doc=1440 region=1132 client=1132
+RH020_A11Y view=mentor-feedback width=1440 violations=0 passes=15 incomplete=0 review=-
+  ok 2 e2e\mentor.spec.ts:211:1 › mentor participant and role boundaries keep project and account data isolated @mentor-read (5.7s)
+
+  2 passed (7.8s)
+
+
+Running 3 tests using 1 worker
+
+RH021_CANONICAL projects=17 done=3 eligible=13 weighted=23.08 unweighted=6.37 accepted=1 applications=1 fan_progress=25.00 score=85.00 pending=2000000000079.98 remaining=42.25
+  ok 1 e2e\analytics.spec.ts:61:1 › canonical weighted overview, exact money and direct workload @canonical (1.8s)
+RH021_SCOPE member_progress=true hidden_finance=true coordinator=true advisor=true admin=404 outsider=404 revoked=404 direct_collection_reads=0
+  ok 2 e2e\analytics.spec.ts:109:1 › restricted roles and existing-token scope loss @canonical (3.8s)
+RH021_ZERO eligible=0 weighted=null applications=1 accepted=0 acceptance=0.00 published=0.00 project_progress=0.00
+  ok 3 e2e\analytics.spec.ts:153:1 › zero acceptance and published zero differ from missing rates @canonical (993ms)
+
+  3 passed (7.6s)
+
+
+Running 3 tests using 1 worker
+
+RH021_TASK status=200 before=25.00 after=50.00 audit_delta=1 workload_delta=1 weighted=30.77 done=4 eligible=13 spa=true
+  ok 1 e2e\analytics.spec.ts:183:1 › native task completion updates analytics without reload @changes (2.6s)
+RH021_EXPENSE status=200 approved=57.75,77.75 pending=20.00,0.00 remaining=42.25,22.25 utilization=57.75,77.75 audit_delta=1 usd_unchanged=true spa=true
+  ok 2 e2e\analytics.spec.ts:218:1 › native expense approval updates exact analytics balances @changes (2.1s)
+RH021_RESPONSIVE view=overview width=360 doc=360 region=326 client=326
+RH021_A11Y view=overview width=360 violations=0 passes=6 incomplete=1 review=color-contrast
+RH021_RESPONSIVE view=overview width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=overview width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=overview width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=overview width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=overview width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=overview width=1440 violations=0 passes=6 incomplete=1 review=color-contrast
+RH021_RESPONSIVE view=collection width=360 doc=360 region=326 client=326
+RH021_A11Y view=collection width=360 violations=0 passes=18 incomplete=0 review=-
+RH021_RESPONSIVE view=collection width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=collection width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=collection width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=collection width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=collection width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=collection width=1440 violations=0 passes=18 incomplete=0 review=-
+RH021_RESPONSIVE view=mentors width=360 doc=360 region=326 client=326
+RH021_A11Y view=mentors width=360 violations=0 passes=13 incomplete=0 review=-
+RH021_RESPONSIVE view=mentors width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=mentors width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=mentors width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=mentors width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=mentors width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=mentors width=1440 violations=0 passes=13 incomplete=0 review=-
+RH021_RESPONSIVE view=detail width=360 doc=360 region=326 client=326
+RH021_A11Y view=detail width=360 violations=0 passes=3 incomplete=0 review=-
+RH021_RESPONSIVE view=detail width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=detail width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=detail width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=detail width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=detail width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=detail width=1440 violations=0 passes=3 incomplete=0 review=-
+RH021_RESPONSIVE view=team width=360 doc=360 region=326 client=326
+RH021_A11Y view=team width=360 violations=0 passes=13 incomplete=0 review=-
+RH021_RESPONSIVE view=team width=390 doc=390 region=356 client=356
+RH021_RESPONSIVE view=team width=768 doc=768 region=718 client=718
+RH021_RESPONSIVE view=team width=1024 doc=1024 region=714 client=714
+RH021_RESPONSIVE view=team width=1280 doc=1280 region=970 client=970
+RH021_RESPONSIVE view=team width=1440 doc=1440 region=1130 client=1130
+RH021_A11Y view=team width=1440 violations=0 passes=13 incomplete=0 review=-
+RH021_RECOVERY injected=503 stale=true reread=200 keyboard=refresh,project responsive=30 axe=10
+  ok 3 e2e\analytics.spec.ts:242:1 › responsive analytics, accessibility and transient reread recovery @changes (6.7s)
+
+  3 passed (12.3s)
+
+
+Running 4 tests using 1 worker
+
+RH022_CATALOG tables=20 fk=30 indexes=33 force_rls=20 sql_http_ui=true
+  ok 1 e2e\observatory.spec.ts:18:1 › administrator navigation and live schema, ER, indexes, SQL objects and RLS (1.8s)
+RH022_BENCH cloud_baseline=0.177 cloud_case=0.183 windows_baseline=0.117 negative=true equivalent=true clean=true unknown=404
+  ok 2 e2e\observatory.spec.ts:75:1 › archived environment, scale, medians, negative effect and bounded clean plan (1.4s)
+RH022_SECURITY member=403 anonymous=401 direct_url=denied cache_isolated=true
+  ok 3 e2e\observatory.spec.ts:112:1 › isolated sessions deny direct catalog and archive access to ordinary members (2.0s)
+RH022_RESPONSIVE view=overview width=360 doc=360 region=328 client=328
+RH022_A11Y view=overview width=360 violations=0 passes=10 incomplete=0 review=-
+RH022_RESPONSIVE view=overview width=390 doc=390 region=358 client=358
+RH022_RESPONSIVE view=overview width=768 doc=768 region=720 client=720
+RH022_RESPONSIVE view=overview width=1024 doc=1024 region=716 client=716
+RH022_RESPONSIVE view=overview width=1280 doc=1280 region=972 client=972
+RH022_RESPONSIVE view=overview width=1440 doc=1440 region=1132 client=1132
+RH022_A11Y view=overview width=1440 violations=0 passes=10 incomplete=0 review=-
+RH022_RESPONSIVE view=schema width=360 doc=360 region=328 client=328
+RH022_A11Y view=schema width=360 violations=0 passes=18 incomplete=0 review=-
+RH022_RESPONSIVE view=schema width=390 doc=390 region=358 client=358
+RH022_RESPONSIVE view=schema width=768 doc=768 region=720 client=720
+RH022_RESPONSIVE view=schema width=1024 doc=1024 region=716 client=716
+RH022_RESPONSIVE view=schema width=1280 doc=1280 region=972 client=972
+RH022_RESPONSIVE view=schema width=1440 doc=1440 region=1132 client=1132
+RH022_A11Y view=schema width=1440 violations=0 passes=18 incomplete=0 review=-
+RH022_RESPONSIVE view=performance width=360 doc=360 region=328 client=328
+RH022_A11Y view=performance width=360 violations=0 passes=15 incomplete=0 review=-
+RH022_RESPONSIVE view=performance width=390 doc=390 region=358 client=358
+RH022_RESPONSIVE view=performance width=768 doc=768 region=720 client=720
+RH022_RESPONSIVE view=performance width=1024 doc=1024 region=716 client=716
+RH022_RESPONSIVE view=performance width=1280 doc=1280 region=972 client=972
+RH022_RESPONSIVE view=performance width=1440 doc=1440 region=1132 client=1132
+RH022_A11Y view=performance width=1440 violations=0 passes=15 incomplete=0 review=-
+RH022_RECOVERY injected=503 reread=200 keyboard=true
+  ok 4 e2e\observatory.spec.ts:136:1 › catalog error recovery, keyboard controls, responsive and axe checks (5.0s)
+
+  4 passed (11.2s)
+
+
+Running 3 tests using 1 worker
+
+RH023_ROLE assigned=200 database=true audit=1 reread=true
+  ok 1 e2e\administration.spec.ts:48:1 › administration native role assignment reloads the account and audit @admin-commands (1.4s)
+RH023_REVOKE before=200 after=403 existing_token=true audit=1
+  ok 2 e2e\administration.spec.ts:60:1 › administration existing token loses revoked admin access @admin-commands (1.3s)
+RH023_STATUS inactive_login=401 inactive_token=401 restored_token=200 audit=2
+  ok 3 e2e\administration.spec.ts:75:1 › administration account state disables login and restores access under the stateless policy @admin-commands (1.7s)
+
+  3 passed (5.3s)
+
+
+Running 2 tests using 1 worker
+
+RH023_SCOPE student_get=403 student_write=403 navigation=hidden direct=denied
+  ok 1 e2e\administration.spec.ts:89:1 › administration direct navigation and command deny the student @admin-security (803ms)
+RH023_RESPONSIVE view=users width=360 doc=360 region=326 client=326
+RH023_A11Y view=users width=360 violations=0 passes=16 incomplete=0 review=-
+RH023_RESPONSIVE view=users width=390 doc=390 region=356 client=356
+RH023_RESPONSIVE view=users width=768 doc=768 region=718 client=718
+RH023_RESPONSIVE view=users width=1024 doc=1024 region=714 client=714
+RH023_RESPONSIVE view=users width=1280 doc=1280 region=970 client=970
+RH023_RESPONSIVE view=users width=1440 doc=1440 region=1130 client=1130
+RH023_A11Y view=users width=1440 violations=0 passes=16 incomplete=0 review=-
+RH023_RESPONSIVE view=roles width=360 doc=360 region=326 client=326
+RH023_A11Y view=roles width=360 violations=0 passes=3 incomplete=0 review=-
+RH023_RESPONSIVE view=roles width=390 doc=390 region=356 client=356
+RH023_RESPONSIVE view=roles width=768 doc=768 region=718 client=718
+RH023_RESPONSIVE view=roles width=1024 doc=1024 region=714 client=714
+RH023_RESPONSIVE view=roles width=1280 doc=1280 region=970 client=970
+RH023_RESPONSIVE view=roles width=1440 doc=1440 region=1130 client=1130
+RH023_A11Y view=roles width=1440 violations=0 passes=3 incomplete=0 review=-
+RH023_RESPONSIVE view=audit width=360 doc=360 region=326 client=326
+RH023_A11Y view=audit width=360 violations=0 passes=16 incomplete=0 review=-
+RH023_RESPONSIVE view=audit width=390 doc=390 region=356 client=356
+RH023_RESPONSIVE view=audit width=768 doc=768 region=718 client=718
+RH023_RESPONSIVE view=audit width=1024 doc=1024 region=714 client=714
+RH023_RESPONSIVE view=audit width=1280 doc=1280 region=970 client=970
+RH023_RESPONSIVE view=audit width=1440 doc=1440 region=1130 client=1130
+RH023_A11Y view=audit width=1440 violations=0 passes=16 incomplete=0 review=-
+RH023_RECOVERY self=409 injected=503 recovered=200 password_old=401 password_new=200 password_audit=1
+  ok 2 e2e\administration.spec.ts:102:1 › administration self guard, recovery, accessibility and credential rotation @admin-security (7.0s)
+
+  2 passed (8.7s)
+
+RH014_BROWSER project=rh014-f71ec22224e5 evidence=[EVIDENCE]

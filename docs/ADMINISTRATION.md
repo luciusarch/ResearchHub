@@ -42,3 +42,5 @@ Rol ve hesap komutları yeni iş durumu ile tek audit satırını aynı işlemde
 | 55P03, 57014 ve bağlantı hatası | 503 |
 
 Öz parola kurtarma, yönetici sıfırlaması ve token iptal defteri ürün kapsamı dışındadır. İstemci, kısıtlı çalışma zamanı kimliğine API üzerinden erişir. Şema ve audit üzerinde yetkili PostgreSQL işletmecisi ayrı güven sınırındadır.
+
+Bağımsız Windows PowerShell 5.1 kabulünde `sp_admin_set_role`, `sp_admin_set_account_status`, `sp_change_own_password` ve `fn_admin_accounts` nesneleri, dar LOGIN ACL sınırları, 16 yönetim backend testi ve 5 RH-023 Chromium senaryosu PostgreSQL 18.6 ve Alembic `0032_secure_administration` üzerinde doğrulandı. [Windows kanıtı](evidence/RH-023/windows/README.md)

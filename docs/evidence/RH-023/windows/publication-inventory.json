@@ -1,0 +1,1163 @@
+[
+  {
+    "zip_path": "acceptance-ancestry.txt",
+    "repository_path": "docs/evidence/RH-023/windows/acceptance-ancestry.txt",
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repository_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "redacted": false
+  },
+  {
+    "zip_path": "administration-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/administration-validation.txt",
+    "original_bytes": 71,
+    "original_sha256": "85243d69c8bbf8a797866d20b0eac6ee2a2c651ec3b1271def9e954e6d1e82dd",
+    "repository_sha256": "85243d69c8bbf8a797866d20b0eac6ee2a2c651ec3b1271def9e954e6d1e82dd",
+    "git_blob": "9d0b100fd936cfb49c699d92b43e70b9c73aa691",
+    "redacted": false
+  },
+  {
+    "zip_path": "analytics-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/analytics-validation.txt",
+    "original_bytes": 101,
+    "original_sha256": "6df4e4fa7ce8c747bc23a8eeb46f153e71f07ee713cfc2ba4bdf2def38827454",
+    "repository_sha256": "6df4e4fa7ce8c747bc23a8eeb46f153e71f07ee713cfc2ba4bdf2def38827454",
+    "git_blob": "df391227ed12a750456c9a229a08ea798921de85",
+    "redacted": false
+  },
+  {
+    "zip_path": "archive-integrity.txt",
+    "repository_path": "docs/evidence/RH-023/windows/archive-integrity.txt",
+    "original_bytes": 117,
+    "original_sha256": "67b72470b153f46d237205d6654bf1195df1199bf33a878b3d84b7ebb54b83e4",
+    "repository_sha256": "67b72470b153f46d237205d6654bf1195df1199bf33a878b3d84b7ebb54b83e4",
+    "git_blob": "4891c974e21e5ef8d7ccaa6d86efee46b15bf131",
+    "redacted": false
+  },
+  {
+    "zip_path": "archive-inventory.json",
+    "repository_path": "docs/evidence/RH-023/windows/archive-inventory.json",
+    "original_bytes": 22951,
+    "original_sha256": "490abed68e879c137168622a6fb474ab026ab3a4e22debfdf831a97ac659541d",
+    "repository_sha256": "490abed68e879c137168622a6fb474ab026ab3a4e22debfdf831a97ac659541d",
+    "git_blob": "6cf3bc351a6b8acf94784cd7af7ae56244ab37f7",
+    "redacted": false
+  },
+  {
+    "zip_path": "browser-command.txt",
+    "repository_path": "docs/evidence/RH-023/windows/browser-command.txt",
+    "original_bytes": 35658,
+    "original_sha256": "2558a2ce9bc901cd4e31a5127cde5c7a3cdfdc204c28d7a0a1e04c51df5844e6",
+    "repository_sha256": "2558a2ce9bc901cd4e31a5127cde5c7a3cdfdc204c28d7a0a1e04c51df5844e6",
+    "git_blob": "fe2e86c6b796c7838a4120729da25af174fcb43a",
+    "redacted": false
+  },
+  {
+    "zip_path": "browser-results.txt",
+    "repository_path": "docs/evidence/RH-023/windows/browser-results.txt",
+    "original_bytes": 35003,
+    "original_sha256": "de848d2316763f233869946fb214a9d744d73a10377b57736f983a389f5804ef",
+    "repository_sha256": "de848d2316763f233869946fb214a9d744d73a10377b57736f983a389f5804ef",
+    "git_blob": "fd5ab8466dbbbda5c754281faa1c2f1f8099f250",
+    "redacted": false
+  },
+  {
+    "zip_path": "budget-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/budget-validation.txt",
+    "original_bytes": 70,
+    "original_sha256": "e7905acbb555d5c4eb5c2ccf0cc7491f076465c42f4506311d1c336c7c7cc873",
+    "repository_sha256": "e7905acbb555d5c4eb5c2ccf0cc7491f076465c42f4506311d1c336c7c7cc873",
+    "git_blob": "c8f9d525d51b8e0db6b8d8c3b6bbb9baf55732fd",
+    "redacted": false
+  },
+  {
+    "zip_path": "build.txt",
+    "repository_path": "docs/evidence/RH-023/windows/build.txt",
+    "original_bytes": 3809,
+    "original_sha256": "0d39a758c8fe21e283a815a6aff583b9d3e9997524b778bf73b0236e7d6b7ca3",
+    "repository_sha256": "0d39a758c8fe21e283a815a6aff583b9d3e9997524b778bf73b0236e7d6b7ca3",
+    "git_blob": "e969b097db002d832b54450f67224dae37d0b179",
+    "redacted": false
+  },
+  {
+    "zip_path": "catalog.txt",
+    "repository_path": "docs/evidence/RH-023/windows/catalog.txt",
+    "original_bytes": 1940,
+    "original_sha256": "ca7a6f98137752fbe75bf74ed28db294eefc1cc8ae5048ed4253e19486a57bc1",
+    "repository_sha256": "ca7a6f98137752fbe75bf74ed28db294eefc1cc8ae5048ed4253e19486a57bc1",
+    "git_blob": "e236fe4ce45a97a903fe0ed2d4191ace8cd73f7e",
+    "redacted": false
+  },
+  {
+    "zip_path": "commit.txt",
+    "repository_path": "docs/evidence/RH-023/windows/commit.txt",
+    "original_bytes": 41,
+    "original_sha256": "c0e869adc8452baccceaa3000daedf6f424020880c70e771dde6ac17210eb730",
+    "repository_sha256": "c0e869adc8452baccceaa3000daedf6f424020880c70e771dde6ac17210eb730",
+    "git_blob": "77ed1bbc1a49c5c7bef973ee8c70d134bdd19bba",
+    "redacted": false
+  },
+  {
+    "zip_path": "compose.txt",
+    "repository_path": "docs/evidence/RH-023/windows/compose.txt",
+    "original_bytes": 31,
+    "original_sha256": "54d343204178bf9abd5e3996bfa36c10abdec8d991a8d8e23d9f56be59f3c419",
+    "repository_sha256": "54d343204178bf9abd5e3996bfa36c10abdec8d991a8d8e23d9f56be59f3c419",
+    "git_blob": "b81bd25700d4144b8c447297446746f39fff7a74",
+    "redacted": false
+  },
+  {
+    "zip_path": "contract-check.txt",
+    "repository_path": "docs/evidence/RH-023/windows/contract-check.txt",
+    "original_bytes": 150,
+    "original_sha256": "f52f960d188d8022b7829b12229804dad1dacf647a171f4cd3c7d4d0a2d29241",
+    "repository_sha256": "f52f960d188d8022b7829b12229804dad1dacf647a171f4cd3c7d4d0a2d29241",
+    "git_blob": "b601e3fc6050dca61a92791aedd8dc41088cd6c7",
+    "redacted": false
+  },
+  {
+    "zip_path": "dashboard-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/dashboard-validation.txt",
+    "original_bytes": 74,
+    "original_sha256": "744a68794a0d412a7554bdd473e3745e398f9048b56118774c52eb8fe6bfbd20",
+    "repository_sha256": "744a68794a0d412a7554bdd473e3745e398f9048b56118774c52eb8fe6bfbd20",
+    "git_blob": "d01cbd5a279ceffe8681cae472b83f5804994a0b",
+    "redacted": false
+  },
+  {
+    "zip_path": "docker.txt",
+    "repository_path": "docs/evidence/RH-023/windows/docker.txt",
+    "original_bytes": 7,
+    "original_sha256": "521ed011c64e1f2b9f8d79ca8085143f54d1e075f3155361363311992390fd2a",
+    "repository_sha256": "521ed011c64e1f2b9f8d79ca8085143f54d1e075f3155361363311992390fd2a",
+    "git_blob": "a1dfe3416483c5c455e70f80335a33fad02af25a",
+    "redacted": false
+  },
+  {
+    "zip_path": "fetch.txt",
+    "repository_path": "docs/evidence/RH-023/windows/fetch.txt",
+    "original_bytes": 110,
+    "original_sha256": "fd9ea58c35f60026ec912c750203a613dde9f2cc98fda9a022cc40621cb40757",
+    "repository_sha256": "fd9ea58c35f60026ec912c750203a613dde9f2cc98fda9a022cc40621cb40757",
+    "git_blob": "7fd8fda1377d7bc9e904308798a219f605fc5b22",
+    "redacted": false
+  },
+  {
+    "zip_path": "git-status.txt",
+    "repository_path": "docs/evidence/RH-023/windows/git-status.txt",
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repository_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "redacted": false
+  },
+  {
+    "zip_path": "head.txt",
+    "repository_path": "docs/evidence/RH-023/windows/head.txt",
+    "original_bytes": 42,
+    "original_sha256": "dcc9ea503eee288eed8d6cc96282608e40c82dc6f92428e280403e9b0de143c2",
+    "repository_sha256": "dcc9ea503eee288eed8d6cc96282608e40c82dc6f92428e280403e9b0de143c2",
+    "git_blob": "a289985b29f4fc33518f59c1081ec2d1c2509bea",
+    "redacted": false
+  },
+  {
+    "zip_path": "library-mentor-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/library-mentor-validation.txt",
+    "original_bytes": 551,
+    "original_sha256": "ecf26cb0de067cf038e88b0b823d0f30074875dd625317a476beb4019935736e",
+    "repository_sha256": "ecf26cb0de067cf038e88b0b823d0f30074875dd625317a476beb4019935736e",
+    "git_blob": "efeaa869a2ef2f074832eaa65e864febe052d6b6",
+    "redacted": false
+  },
+  {
+    "zip_path": "node-results.txt",
+    "repository_path": "docs/evidence/RH-023/windows/node-results.txt",
+    "original_bytes": 7882,
+    "original_sha256": "0201665d399b4ebdbc972c3b8346993273e13c64a166ce5517ca3964633a9bb1",
+    "repository_sha256": "0201665d399b4ebdbc972c3b8346993273e13c64a166ce5517ca3964633a9bb1",
+    "git_blob": "d992b6974351aad7d448f2b03e78de365c6ee1a1",
+    "redacted": false
+  },
+  {
+    "zip_path": "node-version.txt",
+    "repository_path": "docs/evidence/RH-023/windows/node-version.txt",
+    "original_bytes": 10,
+    "original_sha256": "6aff48828de66fbac1ebde4c0c96dd197aa1013dc9964508988344265818e783",
+    "repository_sha256": "6aff48828de66fbac1ebde4c0c96dd197aa1013dc9964508988344265818e783",
+    "git_blob": "5bc4e4a182a58dc595e82918dfd50a98017a3328",
+    "redacted": false
+  },
+  {
+    "zip_path": "npm-install.txt",
+    "repository_path": "docs/evidence/RH-023/windows/npm-install.txt",
+    "original_bytes": 152,
+    "original_sha256": "dd7340adba31cd09463ac20e7ce94de457bcd49e66513fd4c1cd6c80aff3894d",
+    "repository_sha256": "dd7340adba31cd09463ac20e7ce94de457bcd49e66513fd4c1cd6c80aff3894d",
+    "git_blob": "05b97b1af68a8c4e65eb028d0165f1d94d309ea3",
+    "redacted": false
+  },
+  {
+    "zip_path": "observatory-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/observatory-validation.txt",
+    "original_bytes": 69,
+    "original_sha256": "9a21ab72db9957a38a6c28c814ed074304225f50857122fae16a23f30d71ddbe",
+    "repository_sha256": "9a21ab72db9957a38a6c28c814ed074304225f50857122fae16a23f30d71ddbe",
+    "git_blob": "110fe66a6b8e0da8e85b4c53c376f77e380e099d",
+    "redacted": false
+  },
+  {
+    "zip_path": "openapi-live.json",
+    "repository_path": "docs/evidence/RH-023/windows/openapi-live.json",
+    "original_bytes": 141129,
+    "original_sha256": "c289b6fa325ec3add4bba8e8abd74c51987171dda3585323b6bf32f42e239c04",
+    "repository_sha256": "c289b6fa325ec3add4bba8e8abd74c51987171dda3585323b6bf32f42e239c04",
+    "git_blob": "642c949ec6cfda33355cbe0a1ca4b92a1c35a893",
+    "redacted": false
+  },
+  {
+    "zip_path": "openapi-verification.txt",
+    "repository_path": "docs/evidence/RH-023/windows/openapi-verification.txt",
+    "original_bytes": 151,
+    "original_sha256": "f2cb550af3d3a3dcddf8d348a994cc984ee586b87a6a832d73d68ce891a30c20",
+    "repository_sha256": "f2cb550af3d3a3dcddf8d348a994cc984ee586b87a6a832d73d68ce891a30c20",
+    "git_blob": "b1079af0baf44cfbb555e0a203e51039b46ff463",
+    "redacted": false
+  },
+  {
+    "zip_path": "opportunity-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/opportunity-validation.txt",
+    "original_bytes": 73,
+    "original_sha256": "85a25cf138d83fbc156a72bb8c22b38886d5763d81518ecadac15b399e17f915",
+    "repository_sha256": "85a25cf138d83fbc156a72bb8c22b38886d5763d81518ecadac15b399e17f915",
+    "git_blob": "046839052c9faeb3616814638fd76a6a1b84c721",
+    "redacted": false
+  },
+  {
+    "zip_path": "playwright-install.txt",
+    "repository_path": "docs/evidence/RH-023/windows/playwright-install.txt",
+    "original_bytes": 0,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repository_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "redacted": false
+  },
+  {
+    "zip_path": "revision.txt",
+    "repository_path": "docs/evidence/RH-023/windows/revision.txt",
+    "original_bytes": 70,
+    "original_sha256": "087c22e1281195b8b21b5bace24db646139fd8b8250df67f8e6aff3ec7679e6a",
+    "repository_sha256": "087c22e1281195b8b21b5bace24db646139fd8b8250df67f8e6aff3ec7679e6a",
+    "git_blob": "7f61e9394071ebab232f511fa1efefd0290f24dc",
+    "redacted": false
+  },
+  {
+    "zip_path": "rh022-backend.txt",
+    "repository_path": "docs/evidence/RH-023/windows/rh022-backend.txt",
+    "original_bytes": 2869,
+    "original_sha256": "a18b07cb212c4ec825d9f4442a7238e7becba9160a2ef7e99d6dfd4ae4394a82",
+    "repository_sha256": "a18b07cb212c4ec825d9f4442a7238e7becba9160a2ef7e99d6dfd4ae4394a82",
+    "git_blob": "a1090b806f58bde904707227a72d597bda87ae5c",
+    "redacted": false
+  },
+  {
+    "zip_path": "rh022-benchmark.json",
+    "repository_path": "docs/evidence/RH-023/windows/rh022-benchmark.json",
+    "original_bytes": 1254,
+    "original_sha256": "108582c4c5956cd611160462eab2abbbb3bcead8a05fd162ecbce0c1683434eb",
+    "repository_sha256": "108582c4c5956cd611160462eab2abbbb3bcead8a05fd162ecbce0c1683434eb",
+    "git_blob": "bfc5db06c7d9eb87175a25ce52ef90adf021862a",
+    "redacted": false
+  },
+  {
+    "zip_path": "rh022-catalog.json",
+    "repository_path": "docs/evidence/RH-023/windows/rh022-catalog.json",
+    "original_bytes": 134801,
+    "original_sha256": "3b1c8866e22abe4a5610147188a08c2a379ded362bde69a08292a198d4a17066",
+    "repository_sha256": "3b1c8866e22abe4a5610147188a08c2a379ded362bde69a08292a198d4a17066",
+    "git_blob": "097304d822f668102d894fd9651b91ad9ef5a3bf",
+    "redacted": false
+  },
+  {
+    "zip_path": "rh022-plan.json",
+    "repository_path": "docs/evidence/RH-023/windows/rh022-plan.json",
+    "original_bytes": 1526,
+    "original_sha256": "a3270445f0352e0ebdbf21e337a68f1e88ffcda88a216edc7c69d6c71a909c9f",
+    "repository_sha256": "a3270445f0352e0ebdbf21e337a68f1e88ffcda88a216edc7c69d6c71a909c9f",
+    "git_blob": "183a0e1dd938a7d9b1de5a331f3ac4f2dc0025fa",
+    "redacted": false
+  },
+  {
+    "zip_path": "rh023-backend.txt",
+    "repository_path": "docs/evidence/RH-023/windows/rh023-backend.txt",
+    "original_bytes": 2209,
+    "original_sha256": "eea9425ef24ebb47db7d26cb9c20d819b4a5022533b67a60572a639575ce57e7",
+    "repository_sha256": "eea9425ef24ebb47db7d26cb9c20d819b4a5022533b67a60572a639575ce57e7",
+    "git_blob": "cfb2705ab6cc7c97d7a4be0e36ea01bf6704b3b5",
+    "redacted": false
+  },
+  {
+    "zip_path": "runtime.txt",
+    "repository_path": "docs/evidence/RH-023/windows/runtime.txt",
+    "original_bytes": 138,
+    "original_sha256": "2afb9dea81cc06b5a8bb3c239bcb57d0118bdf65beb102a342b8ef77dea82c95",
+    "repository_sha256": "2afb9dea81cc06b5a8bb3c239bcb57d0118bdf65beb102a342b8ef77dea82c95",
+    "git_blob": "311a8bbf3cd70addab88aea2094696c017f63a4a",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/access-denied.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/access-denied.png",
+    "original_bytes": 41631,
+    "original_sha256": "3eb45b3cbc2a4e1d04b91cc6079991ed8fa38c5e621656b6d29694c1acd69af6",
+    "repository_sha256": "3eb45b3cbc2a4e1d04b91cc6079991ed8fa38c5e621656b6d29694c1acd69af6",
+    "git_blob": "b748412be21d2d774c304e0370836771c58ab858",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/component-states.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/component-states.png",
+    "original_bytes": 54244,
+    "original_sha256": "0cac3d4d1eeb1ba7ca7ed122287d876499e5addb507b670292cbd7b5336b4de4",
+    "repository_sha256": "0cac3d4d1eeb1ba7ca7ed122287d876499e5addb507b670292cbd7b5336b4de4",
+    "git_blob": "9592b3f885543f13d88bd4d7cd32579c293d49c2",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-collapsed.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-collapsed.png",
+    "original_bytes": 88371,
+    "original_sha256": "1b1a408ef1e66147d3dcb7f70d0837c2c707e33f27f0e34a7365dcfa4bc81963",
+    "repository_sha256": "1b1a408ef1e66147d3dcb7f70d0837c2c707e33f27f0e34a7365dcfa4bc81963",
+    "git_blob": "43ff38fdd87b47671e23592ce4db56081417370a",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-currency.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-currency.png",
+    "original_bytes": 106007,
+    "original_sha256": "741151ed0a6a161a8cedd5c70b8bfed4a4ab57f29fb1b0a796dbbd121f8576b9",
+    "repository_sha256": "741151ed0a6a161a8cedd5c70b8bfed4a4ab57f29fb1b0a796dbbd121f8576b9",
+    "git_blob": "19709f8e95c2f24655f0420fea664fe2d78ee575",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-desktop.png",
+    "original_bytes": 146439,
+    "original_sha256": "6b1a9380299eaaf287a18f6a50b46bf2973c6261e0617fe00159588ce7e60689",
+    "repository_sha256": "6b1a9380299eaaf287a18f6a50b46bf2973c6261e0617fe00159588ce7e60689",
+    "git_blob": "8cd8d0b4d673dd4398854f56c5c69c2ffadb4347",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-keyboard.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-keyboard.png",
+    "original_bytes": 105475,
+    "original_sha256": "4197cc9b28701103767767eb46ec8849c1f91fccda616665b2b56fb0e9a5ec9d",
+    "repository_sha256": "4197cc9b28701103767767eb46ec8849c1f91fccda616665b2b56fb0e9a5ec9d",
+    "git_blob": "7703f338b42c204907ce85bc6bdfa245dc49f51c",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-member-no-budget.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-member-no-budget.png",
+    "original_bytes": 116327,
+    "original_sha256": "7cbfec0b03af2fe203b950635a6985e3999e2b71966a05da9955e3d3789159a6",
+    "repository_sha256": "7cbfec0b03af2fe203b950635a6985e3999e2b71966a05da9955e3d3789159a6",
+    "git_blob": "bc87d695e855bfea13f00855f93783f83594dcfa",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-mobile.png",
+    "original_bytes": 37371,
+    "original_sha256": "02d66114b1004d85380969d22b94423c696e342bda530101bc457f4bc84952b2",
+    "repository_sha256": "02d66114b1004d85380969d22b94423c696e342bda530101bc457f4bc84952b2",
+    "git_blob": "d108aa00b1167b8781bb52bf460d7308237243d1",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-mocked-refresh-error.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-mocked-refresh-error.png",
+    "original_bytes": 98211,
+    "original_sha256": "747bccf30ab147caf59e5f461f9be800dc6b396063aac739ca2710d0b62a2925",
+    "repository_sha256": "747bccf30ab147caf59e5f461f9be800dc6b396063aac739ca2710d0b62a2925",
+    "git_blob": "9df49f438c8cde3a8c016a9c0cacc782014f8284",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/dashboard-tablet.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/dashboard-tablet.png",
+    "original_bytes": 67353,
+    "original_sha256": "172d4ae6cd68d4167ff8c8aa30cc32cc1076a1a86f4982643d1f0b1846c1cb92",
+    "repository_sha256": "172d4ae6cd68d4167ff8c8aa30cc32cc1076a1a86f4982643d1f0b1846c1cb92",
+    "git_blob": "bc8df563a0873a85c29fd198d646384e04397f8c",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/desktop-collapsed.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/desktop-collapsed.png",
+    "original_bytes": 85980,
+    "original_sha256": "33d707526c2bfd3c9a8f21416b9f5a7b0c0ccb926028e3bc5790b31bbfbb1903",
+    "repository_sha256": "33d707526c2bfd3c9a8f21416b9f5a7b0c0ccb926028e3bc5790b31bbfbb1903",
+    "git_blob": "5286d2901b2d4ec4db6a9a96c1c0559ecf1faf57",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/desktop-login.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/desktop-login.png",
+    "original_bytes": 58338,
+    "original_sha256": "d9e43ab4998e2092f314f184dc495b745aabd55c86fcf8e38e864bac35c63404",
+    "repository_sha256": "d9e43ab4998e2092f314f184dc495b745aabd55c86fcf8e38e864bac35c63404",
+    "git_blob": "5d2528a5abfeff892a65905a1a6adb07b35477d4",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/desktop-shell.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/desktop-shell.png",
+    "original_bytes": 101010,
+    "original_sha256": "12a6e927bcd32087564a3494c42ecd95a5e73d85cf0f3d70ad9c2df7fdfdefc1",
+    "repository_sha256": "12a6e927bcd32087564a3494c42ecd95a5e73d85cf0f3d70ad9c2df7fdfdefc1",
+    "git_blob": "c3a9236d3cd5fffc5e4ae98ac3f65098bb50866e",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/mobile-drawer.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/mobile-drawer.png",
+    "original_bytes": 32602,
+    "original_sha256": "8a7d5bc02834a8023aa583b5641b1884007b93590e3172b9eba44de2b30108d0",
+    "repository_sha256": "8a7d5bc02834a8023aa583b5641b1884007b93590e3172b9eba44de2b30108d0",
+    "git_blob": "a13a999937796cd1b33f5c837f606e1404a3dc63",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/mobile-login.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/mobile-login.png",
+    "original_bytes": 18790,
+    "original_sha256": "7f4c92bc6f910fdd9b567f6891bea04131d38289020c69e434901d0c7f918508",
+    "repository_sha256": "7f4c92bc6f910fdd9b567f6891bea04131d38289020c69e434901d0c7f918508",
+    "git_blob": "4d5169a81c09516899a0194c85a978f2dedffc7d",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/mobile-shell.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/mobile-shell.png",
+    "original_bytes": 37972,
+    "original_sha256": "735d793cdb16f44a40c56c5de11fdd672ee59cd389414574f832889303810286",
+    "repository_sha256": "735d793cdb16f44a40c56c5de11fdd672ee59cd389414574f832889303810286",
+    "git_blob": "a869c4da42dcad6a46f76a4f15fcc60c218f22e6",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-application-detail.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-application-detail.png",
+    "original_bytes": 49518,
+    "original_sha256": "b6261063f72fb094bd630f165ccee40fdbf670f25d35181eba6783fe22557043",
+    "repository_sha256": "b6261063f72fb094bd630f165ccee40fdbf670f25d35181eba6783fe22557043",
+    "git_blob": "bbe1e32cfc383af24a8b8e43f080514484f5ad6c",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-application-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-application-mobile.png",
+    "original_bytes": 29093,
+    "original_sha256": "4d70a7a251e0d5c76e5133cfe836da85fe433110a4eb19bc072a5500d704c570",
+    "repository_sha256": "4d70a7a251e0d5c76e5133cfe836da85fe433110a4eb19bc072a5500d704c570",
+    "git_blob": "c063201533dd5fdb320c2b79aa3c561f5380fbe7",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-closed.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-closed.png",
+    "original_bytes": 55092,
+    "original_sha256": "d90427f56bb2c3219a4e5e293c4d7428de7443acd97bab4431bbc241e27c99f5",
+    "repository_sha256": "d90427f56bb2c3219a4e5e293c4d7428de7443acd97bab4431bbc241e27c99f5",
+    "git_blob": "20b5842c0000c1a7a4b0314c17c5677fb45d00f3",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-confirmation.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-confirmation.png",
+    "original_bytes": 79935,
+    "original_sha256": "29b259c763e3a2f2a648197b200257abf9f44a0ef5f22a4365d3f43071ec8586",
+    "repository_sha256": "29b259c763e3a2f2a648197b200257abf9f44a0ef5f22a4365d3f43071ec8586",
+    "git_blob": "d70aa42820a9c90998bc9eef242d3b684aa5e302",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-detail.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-detail.png",
+    "original_bytes": 74693,
+    "original_sha256": "59157d7580c92d0d07feaea7ce81bc9bc266e5918eb5462563c4cf76a870c236",
+    "repository_sha256": "59157d7580c92d0d07feaea7ce81bc9bc266e5918eb5462563c4cf76a870c236",
+    "git_blob": "680be17e9d5ce00c4b28d20973b7767e789068f1",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-filtered.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-filtered.png",
+    "original_bytes": 117439,
+    "original_sha256": "8a610703e98474e86b970879e9d7f0d0b1c1bd5f6e65fb6931225ad231a337ff",
+    "repository_sha256": "8a610703e98474e86b970879e9d7f0d0b1c1bd5f6e65fb6931225ad231a337ff",
+    "git_blob": "74e2838948ab99e280883bbb95862bec181d8844",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-list.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-list.png",
+    "original_bytes": 108893,
+    "original_sha256": "5e0491e075639e90806d679fc0ce143e0423b29618ffb0e33bd6ed81612c5947",
+    "repository_sha256": "5e0491e075639e90806d679fc0ce143e0423b29618ffb0e33bd6ed81612c5947",
+    "git_blob": "1574b955d92351dcc7bd45121a454c0b98118fa2",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-mobile.png",
+    "original_bytes": 33732,
+    "original_sha256": "80a4f038470cd7d0b9b38ba6c1b86502bffc570d73af2e7fb70ba1dff8b33473",
+    "repository_sha256": "80a4f038470cd7d0b9b38ba6c1b86502bffc570d73af2e7fb70ba1dff8b33473",
+    "git_blob": "85d471a2f90c13e306db7704bfe559fc7189eb63",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-submitted.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-submitted.png",
+    "original_bytes": 68804,
+    "original_sha256": "a98ecd7d8240403c13d14a2d31656519f0e63444e3301ed062101dcc771ddd59",
+    "repository_sha256": "a98ecd7d8240403c13d14a2d31656519f0e63444e3301ed062101dcc771ddd59",
+    "git_blob": "3080bc1d9e35127bd2275d6e99eceb469cfe4b13",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh016-uncertain.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh016-uncertain.png",
+    "original_bytes": 66656,
+    "original_sha256": "4f1669cab65ee1dbd78548ef6f91467df2616742904a83d21aae17d075e5681f",
+    "repository_sha256": "4f1669cab65ee1dbd78548ef6f91467df2616742904a83d21aae17d075e5681f",
+    "git_blob": "ac239344d8d4360c964962648d07c3b5051bfec4",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-create.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-create.png",
+    "original_bytes": 91713,
+    "original_sha256": "35843b6aad58a0fa586833baa7577ac718a10d5c7bbbd26f8c6885e5dbbaae56",
+    "repository_sha256": "35843b6aad58a0fa586833baa7577ac718a10d5c7bbbd26f8c6885e5dbbaae56",
+    "git_blob": "a0030fbe79b4bcc04f94ed91e75f77ac0a0c7f48",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-created.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-created.png",
+    "original_bytes": 75138,
+    "original_sha256": "8ea8472a543a0c0c00b08bf650d2a92b178b0111b377dfcd85d4af265f64f802",
+    "repository_sha256": "8ea8472a543a0c0c00b08bf650d2a92b178b0111b377dfcd85d4af265f64f802",
+    "git_blob": "cbe0cc1c93e11b26468744fa649670c8665273b1",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-kanban-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-kanban-mobile.png",
+    "original_bytes": 25637,
+    "original_sha256": "8c9566ad249df4236f611a30807311c9b10c1590be4bc1fc3883b60b9cf38acc",
+    "repository_sha256": "8c9566ad249df4236f611a30807311c9b10c1590be4bc1fc3883b60b9cf38acc",
+    "git_blob": "cd314934707c71ff525f21e5be738957259a27ec",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-kanban.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-kanban.png",
+    "original_bytes": 146237,
+    "original_sha256": "e865216da5b6db3e9bacb3ab0b1b514a988b538e6e12c09168463874dac20679",
+    "repository_sha256": "e865216da5b6db3e9bacb3ab0b1b514a988b538e6e12c09168463874dac20679",
+    "git_blob": "e81a7ff39008423517f28623ecf1fa28cf9b0f04",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-linked.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-linked.png",
+    "original_bytes": 135655,
+    "original_sha256": "fbdfd5eca18f8993f3c3940be90d9b5d6a69511cf0052b3f825b160b953a89c4",
+    "repository_sha256": "fbdfd5eca18f8993f3c3940be90d9b5d6a69511cf0052b3f825b160b953a89c4",
+    "git_blob": "4ea045f3c540dbacbbf34e8d2430e9f50315ee3d",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-member-added.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-member-added.png",
+    "original_bytes": 95049,
+    "original_sha256": "c8ad43e6c233566744862ae588c289fe2e075042fe8797fc1f0ccd2a94e3f501",
+    "repository_sha256": "c8ad43e6c233566744862ae588c289fe2e075042fe8797fc1f0ccd2a94e3f501",
+    "git_blob": "b588f4e7d1363baad12c56c3633044cd03308040",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-member-confirm.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-member-confirm.png",
+    "original_bytes": 97413,
+    "original_sha256": "de4a6e39d7b3916104774a6083e8b1a34f7f39dfd2897d3682844dc60ee8d435",
+    "repository_sha256": "de4a6e39d7b3916104774a6083e8b1a34f7f39dfd2897d3682844dc60ee8d435",
+    "git_blob": "5a673575d2270402dbd42fcf8001556a38f09906",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-milestones.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-milestones.png",
+    "original_bytes": 72487,
+    "original_sha256": "ad1618059c267f372642998bc5a339d9f4497325f6cfb4d2971c79d5fd717396",
+    "repository_sha256": "ad1618059c267f372642998bc5a339d9f4497325f6cfb4d2971c79d5fd717396",
+    "git_blob": "96ecca3b5db4281ea13a129e1f6b7128de0a2b57",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-projects-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-projects-mobile.png",
+    "original_bytes": 29428,
+    "original_sha256": "8f90ccea252189f20b999accb3adaba52de1cfeab1f35f856ee5f9b5537d71c9",
+    "repository_sha256": "8f90ccea252189f20b999accb3adaba52de1cfeab1f35f856ee5f9b5537d71c9",
+    "git_blob": "a537f616d195d2ab802ffe36ddbd35577dd915f4",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-projects.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-projects.png",
+    "original_bytes": 69881,
+    "original_sha256": "e74169954f48ebf513b141db8d7b344c01320229f2966c333a9aeb09a904b8f4",
+    "repository_sha256": "e74169954f48ebf513b141db8d7b344c01320229f2966c333a9aeb09a904b8f4",
+    "git_blob": "cc501c5e087a331669d9fec4a321f342aa5f5777",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-skills.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-skills.png",
+    "original_bytes": 70849,
+    "original_sha256": "82268cd9341000eafbc61675e414439481bb5733cc093ef550b75bcf509b322c",
+    "repository_sha256": "82268cd9341000eafbc61675e414439481bb5733cc093ef550b75bcf509b322c",
+    "git_blob": "27da7d6ff3e2d2ef874e8fa6c9042e9e9768ea43",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-task-done.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-task-done.png",
+    "original_bytes": 128131,
+    "original_sha256": "c202d61a9affd5f2a3bc9944d558e455920d1331aee6e42559220ae8733754e2",
+    "repository_sha256": "c202d61a9affd5f2a3bc9944d558e455920d1331aee6e42559220ae8733754e2",
+    "git_blob": "4ace750129691ff90af35ccb21164d7ef280ce74",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-task-stale.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-task-stale.png",
+    "original_bytes": 127542,
+    "original_sha256": "abecda0f4e89e83b8cf3af9607adfe6fa57940de0311c11be92de0d5db05e342",
+    "repository_sha256": "abecda0f4e89e83b8cf3af9607adfe6fa57940de0311c11be92de0d5db05e342",
+    "git_blob": "c9d713f6e813598b04274ac4535cff2e73a496a0",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh017-workload.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh017-workload.png",
+    "original_bytes": 75784,
+    "original_sha256": "4db6fec2ed112d730c4d71ba53617d2200b46bb857291e741261c432b16c63d8",
+    "repository_sha256": "4db6fec2ed112d730c4d71ba53617d2200b46bb857291e741261c432b16c63d8",
+    "git_blob": "a91480676096dd0fa36a27c8a6c7cd2e62a0287f",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-approved.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-approved.png",
+    "original_bytes": 98265,
+    "original_sha256": "cc363dc1a35ba8ee84a624cf388a1e029cfc84ff081eec81bf4d863b378b0eeb",
+    "repository_sha256": "cc363dc1a35ba8ee84a624cf388a1e029cfc84ff081eec81bf4d863b378b0eeb",
+    "git_blob": "cf8c664580d6a71985e771c57b2a942374144225",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-center.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-center.png",
+    "original_bytes": 81896,
+    "original_sha256": "5860875df17e3d4cb9ecb2b18c8184bc99ec1d8183c693163482fa128301f8d5",
+    "repository_sha256": "5860875df17e3d4cb9ecb2b18c8184bc99ec1d8183c693163482fa128301f8d5",
+    "git_blob": "555d6bf9710be8c50831f98779cbdbf8dcb7497e",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-confirmation.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-confirmation.png",
+    "original_bytes": 125659,
+    "original_sha256": "ba88a19bfccbe02219602da9da4bed909788965e4ca9ba7c5fd496a6dd7f23e8",
+    "repository_sha256": "ba88a19bfccbe02219602da9da4bed909788965e4ca9ba7c5fd496a6dd7f23e8",
+    "git_blob": "a9d483f04089e1a96c70b075771d8a54b329310d",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-currency.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-currency.png",
+    "original_bytes": 73415,
+    "original_sha256": "1065970152f5cadb07e302281fe524750da33dfd8f8a1a3c0133500900c2d8d1",
+    "repository_sha256": "1065970152f5cadb07e302281fe524750da33dfd8f8a1a3c0133500900c2d8d1",
+    "git_blob": "0b28333a21d22ada67d08abee700d923a706c174",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-expenses.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-expenses.png",
+    "original_bytes": 74356,
+    "original_sha256": "9a8b506871e4c6c58d287533efdedb6773a5a53f52cc94ac679f5d229056445c",
+    "repository_sha256": "9a8b506871e4c6c58d287533efdedb6773a5a53f52cc94ac679f5d229056445c",
+    "git_blob": "9492c974e44132c35286276b61404f70c086a408",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-fully-consumed.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-fully-consumed.png",
+    "original_bytes": 73854,
+    "original_sha256": "44880865d86bf60c5ce6bcd256615010359e07f5d2b1b6350670bfb6250a1148",
+    "repository_sha256": "44880865d86bf60c5ce6bcd256615010359e07f5d2b1b6350670bfb6250a1148",
+    "git_blob": "077fa4f22e9dc04013ae7061d7c3f82a7b6a490e",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-insufficient.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-insufficient.png",
+    "original_bytes": 72627,
+    "original_sha256": "3a37d2e7ad1c71df7fcf973c26d40c009ad062dfea91cc9793f474e09d7008e9",
+    "repository_sha256": "3a37d2e7ad1c71df7fcf973c26d40c009ad062dfea91cc9793f474e09d7008e9",
+    "git_blob": "df6f3a7214e678d774172c0761d9fac78f3a64bc",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-mobile.png",
+    "original_bytes": 32189,
+    "original_sha256": "cae70fe028b8a333726d11a851485c7af054700e9abc99ce860d260c82e41ba0",
+    "repository_sha256": "cae70fe028b8a333726d11a851485c7af054700e9abc99ce860d260c82e41ba0",
+    "git_blob": "3b90afb427ef31833410f6889850ab4d8c4bc7a1",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-reconciled.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-reconciled.png",
+    "original_bytes": 71417,
+    "original_sha256": "f73a4b9518adc60ba5bc25be29946653cc479d4bf4c5fa6aebe5fab1eca4f4a6",
+    "repository_sha256": "f73a4b9518adc60ba5bc25be29946653cc479d4bf4c5fa6aebe5fab1eca4f4a6",
+    "git_blob": "cc17804216957cdaa20785e13a8cb419da018d3f",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-restricted.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-restricted.png",
+    "original_bytes": 50642,
+    "original_sha256": "a62b0e12e61dadd83ed70efe659948c886b777abdfbff8a1b206568074dca9e5",
+    "repository_sha256": "a62b0e12e61dadd83ed70efe659948c886b777abdfbff8a1b206568074dca9e5",
+    "git_blob": "ce28928161859b797e4859edfba1df005547cffe",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh018-uncertain.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh018-uncertain.png",
+    "original_bytes": 71114,
+    "original_sha256": "136cfb501bf5805c9f8e0ae586e19025f73e103f1850abe5265e4f688c1e142d",
+    "repository_sha256": "136cfb501bf5805c9f8e0ae586e19025f73e103f1850abe5265e4f688c1e142d",
+    "git_blob": "57a4144502fb34980d7ce6f2fd8ee9c56b2e858d",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh019-consent-regranted.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh019-consent-regranted.png",
+    "original_bytes": 31855,
+    "original_sha256": "222c220b8cf31deb2dcc86d5e988c24e340bb1b67aff368058f29b256a79a1e8",
+    "repository_sha256": "222c220b8cf31deb2dcc86d5e988c24e340bb1b67aff368058f29b256a79a1e8",
+    "git_blob": "99e0360612739b5db053318b29dd32bd2235d8c2",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh019-ranking-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh019-ranking-desktop.png",
+    "original_bytes": 101400,
+    "original_sha256": "9f6cb8e579d31c1effbd3559ce18b09ad8cc1285ae0233ff6542abab4aef1661",
+    "repository_sha256": "9f6cb8e579d31c1effbd3559ce18b09ad8cc1285ae0233ff6542abab4aef1661",
+    "git_blob": "2092955b72ddd1fe17dc82f9f9bc91e2e07dcdbd",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh019-ranking-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh019-ranking-mobile.png",
+    "original_bytes": 59071,
+    "original_sha256": "3af93be567114c65d7f25c66ae5efc371bea6f6855752f549063a2ef9b3d0cbe",
+    "repository_sha256": "3af93be567114c65d7f25c66ae5efc371bea6f6855752f549063a2ef9b3d0cbe",
+    "git_blob": "1d7d33509a79d2f21e85d3a130868313e42a6254",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-library-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-library-desktop.png",
+    "original_bytes": 70458,
+    "original_sha256": "6cd25a7d18f40ed252c2bc9a56604f51f6164c181273fcd689cd0da8bc6bc733",
+    "repository_sha256": "6cd25a7d18f40ed252c2bc9a56604f51f6164c181273fcd689cd0da8bc6bc733",
+    "git_blob": "a33075dab127066bc6cd2d2ba34d88bd9246263a",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-library-form-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-library-form-mobile.png",
+    "original_bytes": 25264,
+    "original_sha256": "2945c1fdfed7e88e5ae9d3d1230f2773bb0e04d653ce06995f5c188df97d9f52",
+    "repository_sha256": "2945c1fdfed7e88e5ae9d3d1230f2773bb0e04d653ce06995f5c188df97d9f52",
+    "git_blob": "37be72a82e0b999a68f559a8e7d7a9e74207a2c5",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-library-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-library-mobile.png",
+    "original_bytes": 30255,
+    "original_sha256": "8e3d3cb056c8be9f07f2b2833361ebb785f173ce065f9a1004eebb951571d3e8",
+    "repository_sha256": "8e3d3cb056c8be9f07f2b2833361ebb785f173ce065f9a1004eebb951571d3e8",
+    "git_blob": "d055585e3726ce6a818ece49a3bcdc2e7c7d3d82",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-mentor-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-mentor-desktop.png",
+    "original_bytes": 67296,
+    "original_sha256": "b95a4c24dbc36c4adec6302874f3fd7bd92071f5d3206adb1ccc5656c857e479",
+    "repository_sha256": "b95a4c24dbc36c4adec6302874f3fd7bd92071f5d3206adb1ccc5656c857e479",
+    "git_blob": "1732ba53fe7fc786fd26e1cc9c8e3c1008213679",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-mentor-feedback-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-mentor-feedback-desktop.png",
+    "original_bytes": 56926,
+    "original_sha256": "57dccc792cda160706ac9d752b564d072ebb6ff46a366ab704545ff7d73a64b5",
+    "repository_sha256": "57dccc792cda160706ac9d752b564d072ebb6ff46a366ab704545ff7d73a64b5",
+    "git_blob": "d83576f7547cebfabf0401f8d659b4b6c7c3419d",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-mentor-feedback-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-mentor-feedback-mobile.png",
+    "original_bytes": 25244,
+    "original_sha256": "cce58dc275cc4c400fa7e359fd97a9374b7833f3d81e48abd10d8f91134488eb",
+    "repository_sha256": "cce58dc275cc4c400fa7e359fd97a9374b7833f3d81e48abd10d8f91134488eb",
+    "git_blob": "b928b2633ae5303aa8429e3a820fb0462000b90a",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-mentor-form-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-mentor-form-mobile.png",
+    "original_bytes": 29744,
+    "original_sha256": "251428a9359f0ed0e34ca6eca349ea5180c8b783d827bda86926ce499cd1a1e2",
+    "repository_sha256": "251428a9359f0ed0e34ca6eca349ea5180c8b783d827bda86926ce499cd1a1e2",
+    "git_blob": "891737c967c5c8b32ae7a10daaf8a36cdc6cd268",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh020-mentor-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh020-mentor-mobile.png",
+    "original_bytes": 29741,
+    "original_sha256": "a6c50dc949f93c78d094ad85ea44d194232b8fd386cdf33437fde5783f370398",
+    "repository_sha256": "a6c50dc949f93c78d094ad85ea44d194232b8fd386cdf33437fde5783f370398",
+    "git_blob": "11f9bc31917084532deaaa5968361730bbcd937f",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-collection-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-collection-desktop.png",
+    "original_bytes": 66569,
+    "original_sha256": "37c8764f2fca7ca3b6d32d0baee70faa540f235828a43868e7689452a2eaf9d6",
+    "repository_sha256": "37c8764f2fca7ca3b6d32d0baee70faa540f235828a43868e7689452a2eaf9d6",
+    "git_blob": "e30e402258ba2cf572762eb96c8c85c793d92b46",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-collection-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-collection-mobile.png",
+    "original_bytes": 27167,
+    "original_sha256": "bff8b07630799d261e8f8ad9633dbed652c5ddde151840ced29462cb99e2b554",
+    "repository_sha256": "bff8b07630799d261e8f8ad9633dbed652c5ddde151840ced29462cb99e2b554",
+    "git_blob": "b76d7bd07f4d6215d6be391ee8a67f3b23198245",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-detail-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-detail-desktop.png",
+    "original_bytes": 62826,
+    "original_sha256": "0c709188f341dbd46775e8da182d33c1b37d1bfbd906bf348e191da7c50f1ee4",
+    "repository_sha256": "0c709188f341dbd46775e8da182d33c1b37d1bfbd906bf348e191da7c50f1ee4",
+    "git_blob": "c8ed2d117bd8b514c4aa284dc63fd268fbade2d4",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-detail-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-detail-mobile.png",
+    "original_bytes": 28618,
+    "original_sha256": "dc49ac61f75f195198cd77c135918eeb7753a4adb0e80b9dc1dff535dcefb4f4",
+    "repository_sha256": "dc49ac61f75f195198cd77c135918eeb7753a4adb0e80b9dc1dff535dcefb4f4",
+    "git_blob": "00bba63ef2c0e78819ea72c5bc18e944c26a1484",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-mentors-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-mentors-desktop.png",
+    "original_bytes": 66569,
+    "original_sha256": "37c8764f2fca7ca3b6d32d0baee70faa540f235828a43868e7689452a2eaf9d6",
+    "repository_sha256": "37c8764f2fca7ca3b6d32d0baee70faa540f235828a43868e7689452a2eaf9d6",
+    "git_blob": "e30e402258ba2cf572762eb96c8c85c793d92b46",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-mentors-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-mentors-mobile.png",
+    "original_bytes": 27167,
+    "original_sha256": "bff8b07630799d261e8f8ad9633dbed652c5ddde151840ced29462cb99e2b554",
+    "repository_sha256": "bff8b07630799d261e8f8ad9633dbed652c5ddde151840ced29462cb99e2b554",
+    "git_blob": "b76d7bd07f4d6215d6be391ee8a67f3b23198245",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-overview-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-overview-desktop.png",
+    "original_bytes": 66569,
+    "original_sha256": "37c8764f2fca7ca3b6d32d0baee70faa540f235828a43868e7689452a2eaf9d6",
+    "repository_sha256": "37c8764f2fca7ca3b6d32d0baee70faa540f235828a43868e7689452a2eaf9d6",
+    "git_blob": "e30e402258ba2cf572762eb96c8c85c793d92b46",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-overview-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-overview-mobile.png",
+    "original_bytes": 27167,
+    "original_sha256": "bff8b07630799d261e8f8ad9633dbed652c5ddde151840ced29462cb99e2b554",
+    "repository_sha256": "bff8b07630799d261e8f8ad9633dbed652c5ddde151840ced29462cb99e2b554",
+    "git_blob": "b76d7bd07f4d6215d6be391ee8a67f3b23198245",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-team-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-team-desktop.png",
+    "original_bytes": 62826,
+    "original_sha256": "0c709188f341dbd46775e8da182d33c1b37d1bfbd906bf348e191da7c50f1ee4",
+    "repository_sha256": "0c709188f341dbd46775e8da182d33c1b37d1bfbd906bf348e191da7c50f1ee4",
+    "git_blob": "c8ed2d117bd8b514c4aa284dc63fd268fbade2d4",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh021-analytics-team-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh021-analytics-team-mobile.png",
+    "original_bytes": 28618,
+    "original_sha256": "dc49ac61f75f195198cd77c135918eeb7753a4adb0e80b9dc1dff535dcefb4f4",
+    "repository_sha256": "dc49ac61f75f195198cd77c135918eeb7753a4adb0e80b9dc1dff535dcefb4f4",
+    "git_blob": "00bba63ef2c0e78819ea72c5bc18e944c26a1484",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-catalog-error.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-catalog-error.png",
+    "original_bytes": 52672,
+    "original_sha256": "c2b5e3b727b34a4634da60580fc4fc7a1d6be619e8e48c31020a30be0475007c",
+    "repository_sha256": "c2b5e3b727b34a4634da60580fc4fc7a1d6be619e8e48c31020a30be0475007c",
+    "git_blob": "cb16acadcd9904a2f837952d7afb3148566f61b8",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-constraints-indexes.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-constraints-indexes.png",
+    "original_bytes": 117335,
+    "original_sha256": "63e5d94b20cc40a523785d32fa2ad1f4054a84390335e1118e8dfbb0a19dc160",
+    "repository_sha256": "63e5d94b20cc40a523785d32fa2ad1f4054a84390335e1118e8dfbb0a19dc160",
+    "git_blob": "92b01c96766e81018f95e42b24b446b8206925eb",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-denied.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-denied.png",
+    "original_bytes": 41689,
+    "original_sha256": "91a9992dd05ee1bd57eb5fcc17fb4e3bfe55f18dd0c6dc703897dcbf7e8b910e",
+    "repository_sha256": "91a9992dd05ee1bd57eb5fcc17fb4e3bfe55f18dd0c6dc703897dcbf7e8b910e",
+    "git_blob": "a861fd9a9bdb3d7db282fc2dc65228e385a7af6e",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-function.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-function.png",
+    "original_bytes": 106336,
+    "original_sha256": "2e6ccbb6f147a4adf4afd1f17fc16855e5ed1a9778544725c0cac2be7dad2f1b",
+    "repository_sha256": "2e6ccbb6f147a4adf4afd1f17fc16855e5ed1a9778544725c0cac2be7dad2f1b",
+    "git_blob": "f1b369a3c5d3ed038b0c765e6f321a89525b4f79",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-overview-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-overview-mobile.png",
+    "original_bytes": 29514,
+    "original_sha256": "c87050cb8c8d4b0a3314da3668aca4e2b1ebb42ea32703d55515a63f0e06e0c4",
+    "repository_sha256": "c87050cb8c8d4b0a3314da3668aca4e2b1ebb42ea32703d55515a63f0e06e0c4",
+    "git_blob": "ea342fd5328ac831a6634be206907b11c676d396",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-overview.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-overview.png",
+    "original_bytes": 75357,
+    "original_sha256": "c888d7830c38848531ae81d91158109d72b0a6d0fb82c278f18e006831ec4cb8",
+    "repository_sha256": "c888d7830c38848531ae81d91158109d72b0a6d0fb82c278f18e006831ec4cb8",
+    "git_blob": "4e2499fa3145161beb0dc1ea1d26943d144a0347",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-performance-cloud.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-performance-cloud.png",
+    "original_bytes": 92410,
+    "original_sha256": "6d773c014a9b30614e02bc44ff568ca4f8fb83e88554a12eaa043b1ce3aad8e2",
+    "repository_sha256": "6d773c014a9b30614e02bc44ff568ca4f8fb83e88554a12eaa043b1ce3aad8e2",
+    "git_blob": "a4c22cf6abd7e5c847aa219624c6a15723790d1c",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-performance-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-performance-mobile.png",
+    "original_bytes": 36407,
+    "original_sha256": "ab1cca674a2178a39fc654b68ef63ddde427d9da70be76eccb43248249c563b3",
+    "repository_sha256": "ab1cca674a2178a39fc654b68ef63ddde427d9da70be76eccb43248249c563b3",
+    "git_blob": "c15ae8f54c1fd4581ee2f6b40118d638c6ca47f2",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-performance-windows.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-performance-windows.png",
+    "original_bytes": 91388,
+    "original_sha256": "fd030e354ff55c2a66a383ed13b8272ee018dbdfc3e153729e5373e23abbd9d7",
+    "repository_sha256": "fd030e354ff55c2a66a383ed13b8272ee018dbdfc3e153729e5373e23abbd9d7",
+    "git_blob": "514b99dc0d21e796a6a850c0597261c9a85e6e12",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-plan.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-plan.png",
+    "original_bytes": 94685,
+    "original_sha256": "b6d932495705715210eeb02efdb0e6be234763a3544566fbe99c4b91a4877535",
+    "repository_sha256": "b6d932495705715210eeb02efdb0e6be234763a3544566fbe99c4b91a4877535",
+    "git_blob": "b9e5e4aeacc8058a9de6e613d019e519969b8a7b",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-procedure.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-procedure.png",
+    "original_bytes": 104920,
+    "original_sha256": "eaa58cec9866fb4d59f1a1812aef2e6d8562c100bdf61771d6219f41b0e37f1d",
+    "repository_sha256": "eaa58cec9866fb4d59f1a1812aef2e6d8562c100bdf61771d6219f41b0e37f1d",
+    "git_blob": "705d85370707538124f1e400aa3ecb8c6370e74a",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-schema-er.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-schema-er.png",
+    "original_bytes": 79502,
+    "original_sha256": "616203bb91b27255d0eef99f3cde3c9aad5453322a1c0d71cf88dfb4968b585a",
+    "repository_sha256": "616203bb91b27255d0eef99f3cde3c9aad5453322a1c0d71cf88dfb4968b585a",
+    "git_blob": "7f61eb84aa410beea07af0efd46bb71ef6883783",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-schema-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-schema-mobile.png",
+    "original_bytes": 32239,
+    "original_sha256": "c360a7949e9ff630137fa222a6f2c9bfe3584fdb456958e7141e132cfef597fb",
+    "repository_sha256": "c360a7949e9ff630137fa222a6f2c9bfe3584fdb456958e7141e132cfef597fb",
+    "git_blob": "384a08c0314dbac1e0e425046dcf26cebf4e8ca6",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-security.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-security.png",
+    "original_bytes": 87191,
+    "original_sha256": "84c9527bae7eb0eb68df8d62a625ab1abfabd91ef2d03fae15340d3f9da4cbe9",
+    "repository_sha256": "84c9527bae7eb0eb68df8d62a625ab1abfabd91ef2d03fae15340d3f9da4cbe9",
+    "git_blob": "7f8f4d6baf6b0ed5fa1f304d0b2c50a0ed3abf07",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh022-view.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh022-view.png",
+    "original_bytes": 94269,
+    "original_sha256": "f7b55ca95b269becbd44771658daad32f819091e8a6c2ca9f39907f15a7629a1",
+    "repository_sha256": "f7b55ca95b269becbd44771658daad32f819091e8a6c2ca9f39907f15a7629a1",
+    "git_blob": "89e884aa44f27db45ad25224ad132f5f291080aa",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh023-audit-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh023-audit-mobile.png",
+    "original_bytes": 27876,
+    "original_sha256": "5c80178f4dc658653dbf9732f6dcf959cc8dcf19867e2dbc609ce9a458861cee",
+    "repository_sha256": "5c80178f4dc658653dbf9732f6dcf959cc8dcf19867e2dbc609ce9a458861cee",
+    "git_blob": "806f8286e60f4299e3b7dd7f1d92559b158ff142",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh023-roles-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh023-roles-mobile.png",
+    "original_bytes": 24203,
+    "original_sha256": "9a75e1e01a68dca7e773a8cacea4a8628a113587af37406afaff622d3e95d9f1",
+    "repository_sha256": "9a75e1e01a68dca7e773a8cacea4a8628a113587af37406afaff622d3e95d9f1",
+    "git_blob": "2d37276169e40f313c7f3b928e99b722d49ebec0",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh023-users-desktop.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh023-users-desktop.png",
+    "original_bytes": 73238,
+    "original_sha256": "a15da93bfc7f1c0d95c2deca73763b0d887b2e3cf750d427a1d44fac497442ca",
+    "repository_sha256": "a15da93bfc7f1c0d95c2deca73763b0d887b2e3cf750d427a1d44fac497442ca",
+    "git_blob": "0941e6a6652ef7757df6b63d3a8a9b1861c92146",
+    "redacted": false
+  },
+  {
+    "zip_path": "screenshots/rh023-users-mobile.png",
+    "repository_path": "docs/evidence/RH-023/windows/screenshots/rh023-users-mobile.png",
+    "original_bytes": 24570,
+    "original_sha256": "56b2f0d1de38c71c21b9406408238fa16c9e8f11a2870681d87e298ac0eff43a",
+    "repository_sha256": "56b2f0d1de38c71c21b9406408238fa16c9e8f11a2870681d87e298ac0eff43a",
+    "git_blob": "14e0034c6c7bb95b40d3b05548fd378306cd61f1",
+    "redacted": false
+  },
+  {
+    "zip_path": "services.txt",
+    "repository_path": "docs/evidence/RH-023/windows/services.txt",
+    "original_bytes": 44,
+    "original_sha256": "326ab6542c603fd935bc9149434accec833c6c335a985f6982ab876865ae3a9a",
+    "repository_sha256": "326ab6542c603fd935bc9149434accec833c6c335a985f6982ab876865ae3a9a",
+    "git_blob": "6de89209073bdd255a34b15da5ff3607a9ea19c2",
+    "redacted": false
+  },
+  {
+    "zip_path": "team-builder-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/team-builder-validation.txt",
+    "original_bytes": 241,
+    "original_sha256": "8b767cfd316b130bf013a4bdd5487e10eaf8ee313d115fcb0448788ea0e4b007",
+    "repository_sha256": "8b767cfd316b130bf013a4bdd5487e10eaf8ee313d115fcb0448788ea0e4b007",
+    "git_blob": "b8004c8c7f263718687f2228aab499681fae2a6b",
+    "redacted": false
+  },
+  {
+    "zip_path": "workspace-validation.txt",
+    "repository_path": "docs/evidence/RH-023/windows/workspace-validation.txt",
+    "original_bytes": 73,
+    "original_sha256": "3522abbf7baa1d7ee6b952bc4df1ef9c3047b11e6302f480efeeabca40282712",
+    "repository_sha256": "3522abbf7baa1d7ee6b952bc4df1ef9c3047b11e6302f480efeeabca40282712",
+    "git_blob": "16bff70e0a513370516c79cca796273aaea83b1f",
+    "redacted": false
+  },
+  {
+    "zip_path": "worktree.txt",
+    "repository_path": "docs/evidence/RH-023/windows/worktree.txt",
+    "original_bytes": 1530,
+    "original_sha256": "b585a4cb9bb289c0766c74ffa1d212cb75736bcb769a72de630776cda571f5cb",
+    "repository_sha256": "b585a4cb9bb289c0766c74ffa1d212cb75736bcb769a72de630776cda571f5cb",
+    "git_blob": "60a3dbef3d2dcca9ad3eb2443b58e077a4e93980",
+    "redacted": false
+  }
+]

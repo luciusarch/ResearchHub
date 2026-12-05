@@ -1,0 +1,1 @@
+RH015_ACCEPTANCE browser_tests=7 observations=16 dashboard_screenshots=8

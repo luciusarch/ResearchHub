@@ -30,3 +30,7 @@ try {
 [Betiğin](run-rh023-windows.ps1) fetch satırı `Invoke-Logged 'fetch.txt' git @('-C',$root,'fetch','origin','web/rh-023-administration')` komutunu kullanır. Betik, sabit kabul commit’inin alınan dalın geçmişinde olduğunu doğrular ve kabul koşusunu o commit’e ait ayrı bir worktree’de çalıştırır. Git blob ve arşiv SHA-256 ön kontrolü npm ve Chromium işlemlerinden önce çalışır. RH-014–RH-022 ortam seçenekleri ve doğrulayıcıları, birleşik regresyon için kullanılır.
 
 Beklenen sonuç 14 grupta 42 Chromium senaryosu, 35 Node testi ve izole PostgreSQL üzerinde odaklı yönetim ile Gözlemevi testleridir. Arşivi paylaşmadan önce kişisel yol ve kimlik bilgileri için yerel kayıtları inceleyin. Hata halinde özgün kayıtlar ve worktree inceleme için kalır. Teslim paketinin kaynağı Cloud Linux’tur. Bağımsız Windows koşusu ve incelemesi bekleniyor. [Bulut kabulü](RH-023.md)
+
+## Bağımsız koşu kaydı
+
+Sabit kabul commit'i (`6dda1eb3c62a195976438c82fdfa31b4f01e7583`) üzerinde bağımsız Windows PowerShell 5.1 koşusu (`2026-12-05`) tamamlandı. Özgün ZIP (`5.868.472` bayt, SHA-256 `e3a2360da3f70529cf7bebc379b70c698bd320cedc7996f118c9ec6822b86ea1`), özgün `.sha256` yan dosyası, 128/128 manifest girdisi, 91/91 PNG ve 111 mevcut test tekrarı bağımsız olarak doğrulandı. [Sonuçlar](RH-023/windows/README.md) · [Karşılaştırma](RH-023/windows/comparison.md)
