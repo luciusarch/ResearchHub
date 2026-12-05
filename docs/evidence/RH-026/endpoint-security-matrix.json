@@ -1,5 +1,5 @@
 {
-  "source_commit": "2237d01024e2f11aaf503749138f05b96e602fc6",
+  "source_commit": "ef34f967dadebb9e1e8d359a440acddb1a498233",
   "summary": {
     "total_openapi_operations": 63,
     "product_operations": 58,
@@ -7,13 +7,14 @@
     "generated_client_total_operations": 60,
     "system_health_operations": 3,
     "semantic_drift": 0,
-    "all_ops_direct_positive": 49,
-    "all_ops_direct_negative": 49,
-    "product_ops_direct_positive": 44,
-    "product_ops_direct_negative": 45,
-    "product_ops_indirect_or_unverified_negative": 13
+    "all_ops_direct_positive": 29,
+    "all_ops_direct_negative": 23,
+    "product_ops_direct_positive": 25,
+    "product_ops_direct_negative": 21,
+    "product_ops_indirect_or_unverified_positive": 33,
+    "product_ops_indirect_or_unverified_negative": 37
   },
-  "methodology": "Direct matches require a concrete pytest test_* function (excluding conftest/fixtures) or Playwright test() block containing both the normalized HTTP route pattern, HTTP method call, and explicit positive (2xx) or negative (4xx) status assertion.",
+  "methodology": "Exact AST/line-level response binding: each direct assertion binds a single HTTP call (inline or named response variable before reassignment) to its exact status assertion and source line. Helper-wrapped or indirectly exercised routes are conservatively classified as INDIRECT_COVERAGE rather than cross-contaminating assertions.",
   "stateless_jwt_limitations": [
     "Password change does not revoke an existing unexpired access token (stateless JWT contract from RH-012/RH-023).",
     "Account reactivation allows a previously issued unexpired access token to resume until natural exp."
@@ -34,22 +35,27 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
-        "403",
-        "404"
+        "403"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:87",
+          "response_binding": "inline",
+          "asserted_status": 403
+        },
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:94",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -70,8 +76,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -90,27 +96,21 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "404"
+        "403"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:189",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -128,24 +128,21 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
-        "403",
-        "404"
+        "403"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:190",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -163,25 +160,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "POST",
@@ -201,20 +186,21 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
         "403"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:192",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
       ],
-      "direct_negative_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -238,8 +224,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -258,27 +244,21 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "422"
+        "401"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "frontend/e2e/analytics.spec.ts \u203a canonical weighted overview, exact money and direct workload @canonical",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 integrated financial UI approval consistency across SQL, Budget, Dashboard and Analytics @rh025-security"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
+          "source_ref": "backend/tests/core_api/test_analytics.py:28",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "backend/tests/core_api/test_analytics.py::test_analytics_pagination_and_scope",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -299,21 +279,19 @@
       "test_asserted_positive_statuses": [
         "200"
       ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "403"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
+          "source_ref": "backend/tests/core_api/test_analytics.py:23-24",
+          "response_binding": "summary",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -331,30 +309,27 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409",
-        "422"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
+          "source_ref": "backend/tests/core_api/test_authorization.py:128",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
+          "source_ref": "backend/tests/core_api/test_finance.py:25",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
-        "frontend/e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
-        "frontend/e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -372,24 +347,39 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409"
+        "404"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
-        "frontend/e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate"
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:134-135",
+          "response_binding": "rereadApp",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate",
+          "source_ref": "frontend/e2e/opportunities.spec.ts:176",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
-        "frontend/e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
+          "source_ref": "backend/tests/core_api/test_authorization.py:147",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:126",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -408,35 +398,87 @@
         "200"
       ],
       "test_asserted_negative_statuses": [
-        "400",
         "401",
-        "403",
-        "404",
-        "409",
         "413",
         "422",
         "429"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/authentication/test_actor_context.py::test_same_physical_connection_commit_rollback_savepoint_and_audit",
-        "backend/tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
-        "backend/tests/authentication/test_http.py::test_body_limit_and_explicit_cors",
-        "backend/tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
-        "backend/tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
-        "frontend/e2e/mentor.spec.ts \u203a mentor participant and role boundaries keep project and account data isolated @mentor-read",
-        "frontend/e2e/team-builder.spec.ts \u203a SQL, HTTP and UI agree on recommendations and membership remains a separate decision"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
+          "source_ref": "backend/tests/authentication/test_http.py:21-22",
+          "response_binding": "result",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:85",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:102",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
+          "source_ref": "backend/tests/core_api/test_authorization.py:41-42",
+          "response_binding": "login",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/mentor.spec.ts \u203a mentor participant and role boundaries keep project and account data isolated @mentor-read",
+          "source_ref": "frontend/e2e/mentor.spec.ts:235-236",
+          "response_binding": "response",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/team-builder.spec.ts \u203a SQL, HTTP and UI agree on recommendations and membership remains a separate decision",
+          "source_ref": "frontend/e2e/team-builder.spec.ts:240-241",
+          "response_binding": "scorerLogin",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/authentication/test_actor_context.py::test_same_physical_connection_commit_rollback_savepoint_and_audit",
-        "backend/tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
-        "backend/tests/authentication/test_http.py::test_generic_failures_validation_and_login_throttling",
-        "backend/tests/authentication/test_http.py::test_body_limit_and_explicit_cors",
-        "backend/tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
-        "backend/tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
-        "frontend/e2e/mentor.spec.ts \u203a mentor participant and role boundaries keep project and account data isolated @mentor-read"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/authentication/test_actor_context.py::test_same_physical_connection_commit_rollback_savepoint_and_audit",
+          "source_ref": "backend/tests/authentication/test_actor_context.py:136-137",
+          "response_binding": "result",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_generic_failures_validation_and_login_throttling",
+          "source_ref": "backend/tests/authentication/test_http.py:68-69",
+          "response_binding": "malformed",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_generic_failures_validation_and_login_throttling",
+          "source_ref": "backend/tests/authentication/test_http.py:70",
+          "response_binding": "inline",
+          "asserted_status": 429
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_body_limit_and_explicit_cors[default-origins]",
+          "source_ref": "backend/tests/authentication/test_http.py:78-79",
+          "response_binding": "huge",
+          "asserted_status": 413
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:81",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:101",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -452,34 +494,69 @@
         "200"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "404",
-        "409",
-        "422"
+        "401"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
-        "backend/tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
-        "frontend/e2e/administration.spec.ts \u203a administration account state disables login and restores access under the stateless policy @admin-commands",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:84",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/administration.spec.ts \u203a administration account state disables login and restores access under the stateless policy @admin-commands",
+          "source_ref": "frontend/e2e/administration.spec.ts:84",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
-        "backend/tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature",
-        "backend/tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_jwt_and_authentication_negative_matrix",
-        "frontend/e2e/administration.spec.ts \u203a administration account state disables login and restores access under the stateless policy @admin-commands",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/authentication/test_http.py::test_login_uses_live_postgresql_credential_and_safe_projection",
+          "source_ref": "backend/tests/authentication/test_http.py:44",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature",
+          "source_ref": "backend/tests/authentication/test_http.py:105",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature",
+          "source_ref": "backend/tests/authentication/test_http.py:114",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/authentication/test_http.py::test_http_checks_jwt_claim_types_purpose_and_signature",
+          "source_ref": "backend/tests/authentication/test_http.py:122",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy",
+          "source_ref": "backend/tests/core_api/test_administration.py:80",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_jwt_and_authentication_negative_matrix",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:166-167",
+          "response_binding": "res",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "e2e/administration.spec.ts \u203a administration account state disables login and restores access under the stateless policy @admin-commands",
+          "source_ref": "frontend/e2e/administration.spec.ts:81",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -500,33 +577,21 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "404",
-        "409"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
+          "source_ref": "backend/tests/core_api/test_reports.py:55-56",
+          "response_binding": "desk",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "frontend/e2e/budgets.spec.ts \u203a approves by keyboard, verifies commit and refreshed reads, and exercises exact and insufficient balances @budget-browser",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 integrated financial UI approval consistency across SQL, Budget, Dashboard and Analytics @rh025-security",
-        "frontend/e2e/workspace.spec.ts \u203a completes and reopens a native task, reconciles stale state and enforces actor boundaries"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "frontend/e2e/budgets.spec.ts \u203a approves by keyboard, verifies commit and refreshed reads, and exercises exact and insufficient balances @budget-browser",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/workspace.spec.ts \u203a completes and reopens a native task, reconciles stale state and enforces actor boundaries"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "POST",
@@ -547,23 +612,33 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409"
+        "403"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
+          "source_ref": "backend/tests/core_api/test_reports.py:51-52",
+          "response_binding": "approved",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:222-223",
+          "response_binding": "approveRes",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_denials.py::test_negative_workflows_remain_native_no_audit_or_mutation",
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle"
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:258-262",
+          "response_binding": "denyExpense",
+          "asserted_status": 403
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -578,22 +653,13 @@
       "openapi_declared_statuses": [
         "200"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
-      "test_asserted_negative_statuses": [
-        "401"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
-        "backend/tests/unit/test_api.py::test_info_contains_only_application_metadata"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "POST",
@@ -614,23 +680,28 @@
         "429",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
         "401",
-        "403",
-        "409"
+        "403"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:95",
+          "response_binding": "inline",
+          "asserted_status": 401
+        },
+        {
+          "test_id": "tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
+          "source_ref": "backend/tests/core_api/test_administration.py:96",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit",
-        "frontend/e2e/administration.spec.ts \u203a administration self guard, recovery, accessibility and credential rotation @admin-security"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -648,23 +719,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -681,24 +742,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_mentor.py::test_current_project_membership_cannot_replace_revoked_advisor_role"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback",
-        "backend/tests/core_api/test_mentor.py::test_current_project_membership_cannot_replace_revoked_advisor_role"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -716,18 +766,12 @@
         "503"
       ],
       "test_asserted_positive_statuses": [],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409"
-      ],
-      "coverage_status": "DIRECT_NEGATIVE_ONLY",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback"
-      ],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -744,26 +788,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_mentor.py::test_project_feedback_hides_legacy_drafts_and_cancelled_content",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -781,27 +812,21 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:83",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_mentor.py::test_mentor_commands_workload_and_project_feedback",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "frontend/e2e/analytics.spec.ts \u203a restricted roles and existing-token scope loss @canonical",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -818,21 +843,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
-      "test_asserted_negative_statuses": [
-        "403"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
-      ],
-      "direct_negative_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -849,24 +866,21 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
-        "403",
-        "404"
+        "403"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:191",
+          "response_binding": "inline",
+          "asserted_status": 403
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e observatory catalog, archive integrity and cross-role session isolation @e2e-governance"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -887,8 +901,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -908,38 +922,33 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "404",
-        "409",
-        "422"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
+          "source_ref": "backend/tests/core_api/test_reads.py:33-34",
+          "response_binding": "res",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:42-43",
+          "response_binding": "oppRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/opportunities.spec.ts \u203a denies a visible ordinary member and a leader with a stale opportunity after a real database close",
+          "source_ref": "frontend/e2e/opportunities.spec.ts:225-228",
+          "response_binding": "published",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
-        "frontend/e2e/dashboard.spec.ts \u203a compares real leader and member scopes, exact currencies, charts and six widths",
-        "frontend/e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate",
-        "frontend/e2e/opportunities.spec.ts \u203a denies a visible ordinary member and a leader with a stale opportunity after a real database close",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_authorization.py::test_actual_product_inventory_and_header_boundaries",
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
-        "frontend/e2e/opportunities.spec.ts \u203a searches and pages real opportunities, submits with the keyboard, reads committed data and checks a duplicate",
-        "frontend/e2e/opportunities.spec.ts \u203a denies a visible ordinary member and a leader with a stale opportunity after a real database close",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -956,26 +965,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "409",
-        "422"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
-        "frontend/e2e/opportunities.spec.ts \u203a denies a visible ordinary member and a leader with a stale opportunity after a real database close"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
-        "frontend/e2e/opportunities.spec.ts \u203a denies a visible ordinary member and a leader with a stale opportunity after a real database close"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -993,38 +989,34 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "400",
         "401",
-        "403",
-        "404",
-        "409",
-        "413",
         "422"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "backend/tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:77",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "backend/tests/core_api/test_analytics.py::test_analytics_pagination_and_scope",
-        "backend/tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:76",
+          "response_binding": "inline",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
+          "source_ref": "backend/tests/core_api/test_reads.py:48",
+          "response_binding": "inline",
+          "asserted_status": 401
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1048,38 +1040,108 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
         "201"
       ],
       "test_asserted_negative_statuses": [
         "400",
-        "401",
         "403",
-        "404",
-        "409",
         "413",
         "422"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
-        "backend/tests/core_api/test_work.py::test_create_project_and_add_member_commit"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
+          "source_ref": "backend/tests/core_api/test_reports.py:43-45",
+          "response_binding": "other",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:88-90",
+          "response_binding": "created",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:176-182",
+          "response_binding": "created",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:213-219",
+          "response_binding": "res",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:24-25",
+          "response_binding": "response",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:48-57",
+          "response_binding": "createRes",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:72-81",
+          "response_binding": "linkedRes",
+          "asserted_status": 201
+        },
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 private project cache isolation across same-context user switch and XSS safe rendering @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:35-44",
+          "response_binding": "created",
+          "asserted_status": 201
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
-        "backend/tests/core_api/test_denials.py::test_negative_workflows_remain_native_no_audit_or_mutation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:71-72",
+          "response_binding": "huge",
+          "asserted_status": 413
+        },
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_mass_assignment_and_bounded_input_do_not_write",
+          "source_ref": "backend/tests/core_api/test_authorization.py:70",
+          "response_binding": "inline",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:230-238",
+          "response_binding": "spoof",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:45",
+          "response_binding": "inline",
+          "asserted_status": 400
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:46",
+          "response_binding": "inline",
+          "asserted_status": 403
+        },
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:47",
+          "response_binding": "inline",
+          "asserted_status": 422
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:112-121",
+          "response_binding": "closedProj",
+          "asserted_status": 403
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1100,37 +1162,45 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "400",
-        "401",
-        "403",
-        "404",
-        "409",
-        "422"
+        "404"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
+          "source_ref": "backend/tests/core_api/test_reads.py:12-13",
+          "response_binding": "response",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_input_safety_mass_assignment_and_error_hygiene",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:223-224",
+          "response_binding": "detail",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_analytics.py::test_analytics_matches_canonical_reports",
-        "backend/tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
-        "backend/tests/core_api/test_reads.py::test_opportunity_projection_and_pagination",
-        "backend/tests/core_api/test_reports.py::test_canonical_reports_exact_finance_and_empty_semantics",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_authorization.py::test_actual_role_scope_and_live_membership_revocation",
+          "source_ref": "backend/tests/core_api/test_authorization.py:119",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:198",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:68",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1154,24 +1224,27 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
         "201"
       ],
       "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409",
-        "422"
+        "409"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle"
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:84-85",
+          "response_binding": "appRes",
+          "asserted_status": 201
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_denials.py::test_negative_workflows_remain_native_no_audit_or_mutation",
-        "backend/tests/core_api/test_finance.py::test_application_submission_commits_native_actor_and_audit",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle"
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e opportunity discovery, independent project creation and persistence across reload @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:98-99",
+          "response_binding": "dupApp",
+          "asserted_status": 409
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1191,27 +1264,21 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409",
-        "422"
+        "404"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 integrated financial UI approval consistency across SQL, Budget, Dashboard and Analytics @rh025-security"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:86",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -1232,21 +1299,19 @@
       "test_asserted_positive_statuses": [
         "200"
       ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409",
-        "422"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget",
+          "source_ref": "backend/tests/core_api/test_finance.py:54-55",
+          "response_binding": "detail",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_finance.py::test_expense_decision_updates_complete_canonical_budget"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -1263,27 +1328,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "404",
-        "409"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance"
-      ],
-      "direct_negative_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -1300,27 +1351,21 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
+      "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [
-        "400",
-        "403",
-        "404",
-        "409",
-        "422"
+        "404"
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
-        "backend/tests/core_api/test_work.py::test_create_project_and_add_member_commit"
+      "coverage_status": "DIRECT_NEGATIVE_ONLY",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
+          "source_ref": "backend/tests/core_api/test_reads.py:26",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reads.py::test_project_scope_and_native_read_projections",
-        "backend/tests/core_api/test_work.py::test_create_project_and_add_member_commit"
-      ],
-      "direct_positive_coverage_verified": true,
+      "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": true
     },
     {
@@ -1342,23 +1387,27 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "400",
-        "403",
-        "404",
-        "409",
-        "422"
+        "403"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_work.py::test_create_project_and_add_member_commit"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:36-38",
+          "response_binding": "response",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_denials.py::test_negative_workflows_remain_native_no_audit_or_mutation",
-        "backend/tests/core_api/test_work.py::test_create_project_and_add_member_commit"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_work.py::test_create_project_and_add_member_commit",
+          "source_ref": "backend/tests/core_api/test_work.py:49-51",
+          "response_binding": "wrong_role",
+          "asserted_status": 403
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1379,19 +1428,27 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "404",
-        "409"
+        "404"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:335",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:336",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1415,22 +1472,21 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
         "201"
       ],
-      "test_asserted_negative_statuses": [
-        "404",
-        "409"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:325-329",
+          "response_binding": "schedRes",
+          "asserted_status": 201
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
-      ],
-      "direct_negative_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "POST",
@@ -1453,8 +1509,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1479,8 +1535,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1505,8 +1561,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1528,8 +1584,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1551,8 +1607,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1574,21 +1630,19 @@
       "test_asserted_positive_statuses": [
         "200"
       ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "404"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
+          "source_ref": "backend/tests/recommendations/test_product.py:238-242",
+          "response_binding": "response",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/recommendations/test_product.py::test_context_is_project_scoped_and_independent_of_eligible_candidates",
-        "backend/tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
-        "backend/tests/recommendations/test_product.py::test_context_matches_canonical_gaps_at_threshold_and_full_coverage"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/recommendations/test_product.py::test_context_is_project_scoped_and_independent_of_eligible_candidates"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -1606,26 +1660,27 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "404",
-        "409",
-        "422"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:278-279",
+          "response_binding": "recRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:108-109",
+          "response_binding": "recRes",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
-      "direct_negative_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -1645,8 +1700,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1666,30 +1721,33 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "401",
-        "403",
-        "404",
-        "409",
-        "422"
+        "404"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:84",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:85",
+          "response_binding": "inline",
+          "asserted_status": 404
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:321",
+          "response_binding": "inline",
+          "asserted_status": 404
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1713,30 +1771,34 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
         "201"
       ],
       "test_asserted_negative_statuses": [
-        "401",
         "403",
-        "404",
-        "409",
-        "422"
+        "409"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:292-296",
+          "response_binding": "createRes",
+          "asserted_status": 201
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
-        "backend/tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e recovery, concurrency conflict, responsive layout and accessibility @e2e-governance",
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
+      "direct_negative_assertions": [
+        {
+          "test_id": "tests/core_api/test_security_acceptance.py::test_rh025_rbac_and_object_level_negative_matrix[outsider]",
+          "source_ref": "backend/tests/core_api/test_security_acceptance.py:199",
+          "response_binding": "inline",
+          "asserted_status": 403
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:301-305",
+          "response_binding": "dupRes",
+          "asserted_status": 409
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1760,19 +1822,27 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
       "test_asserted_negative_statuses": [
-        "404",
         "409"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:308-312",
+          "response_binding": "editRes",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle"
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e team recommendation, research library and mentor boundaries on real project lifecycle @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:316-320",
+          "response_binding": "staleRes",
+          "asserted_status": 409
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -1795,8 +1865,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1818,8 +1888,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1838,23 +1908,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200"
-      ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "409",
-        "422"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_work.py::test_task_transition_and_measured_cursor"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_work.py::test_task_transition_and_measured_cursor"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -1874,8 +1934,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -1894,23 +1954,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -1928,22 +1978,21 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit",
+          "source_ref": "backend/tests/core_api/test_reports.py:74-75",
+          "response_binding": "response",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_reports.py::test_privacy_limited_collections_dashboard_and_audit"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -1963,25 +2012,19 @@
       "test_asserted_positive_statuses": [
         "200"
       ],
-      "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409",
-        "422"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/workspace.spec.ts \u203a completes and reopens a native task, reconciles stale state and enforces actor boundaries",
+          "source_ref": "frontend/e2e/workspace.spec.ts:404-405",
+          "response_binding": "readback",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_work.py::test_task_transition_and_measured_cursor",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
-        "frontend/e2e/workspace.spec.ts \u203a completes and reopens a native task, reconciles stale state and enforces actor boundaries"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_work.py::test_task_transition_and_measured_cursor",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
-        "frontend/e2e/workspace.spec.ts \u203a completes and reopens a native task, reconciles stale state and enforces actor boundaries"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "PATCH",
@@ -2005,21 +2048,36 @@
         "200"
       ],
       "test_asserted_negative_statuses": [
-        "403",
-        "404",
-        "409",
-        "422"
+        "403"
       ],
       "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_work.py::test_task_transition_and_measured_cursor",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
-        "frontend/e2e/dashboard.spec.ts \u203a native task procedure commits and manual refresh displays the changed canonical value"
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:159-163",
+          "response_binding": "mutateRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:192-196",
+          "response_binding": "reopenRes",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/dashboard.spec.ts \u203a native task procedure commits and manual refresh displays the changed canonical value",
+          "source_ref": "frontend/e2e/dashboard.spec.ts:190-193",
+          "response_binding": "result",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [
-        "backend/tests/core_api/test_denials.py::test_negative_workflows_remain_native_no_audit_or_mutation",
-        "backend/tests/core_api/test_work.py::test_task_transition_and_measured_cursor",
-        "frontend/e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle"
+      "direct_negative_assertions": [
+        {
+          "test_id": "e2e/core-e2e.spec.ts \u203a core e2e workspace task, dashboard, budget and analytics stay consistent with PostgreSQL @e2e-lifecycle",
+          "source_ref": "frontend/e2e/core-e2e.spec.ts:253-257",
+          "response_binding": "denyTask",
+          "asserted_status": 403
+        }
       ],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": true
@@ -2043,22 +2101,27 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "422"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:106",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:126",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
-      "direct_negative_tests": [
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "PATCH",
@@ -2078,23 +2141,13 @@
         "422",
         "503"
       ],
-      "test_asserted_positive_statuses": [
-        "200",
-        "201"
-      ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "422"
-      ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
-      "direct_negative_tests": [
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
-      "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "test_asserted_positive_statuses": [],
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "INDIRECT_COVERAGE",
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
+      "direct_positive_coverage_verified": false,
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -2114,8 +2167,8 @@
       "test_asserted_positive_statuses": [],
       "test_asserted_negative_statuses": [],
       "coverage_status": "INDIRECT_COVERAGE",
-      "direct_positive_tests": [],
-      "direct_negative_tests": [],
+      "direct_positive_assertions": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": false,
       "direct_negative_coverage_verified": false
     },
@@ -2138,22 +2191,21 @@
         "503"
       ],
       "test_asserted_positive_statuses": [
-        "200",
-        "201"
+        "200"
       ],
-      "test_asserted_negative_statuses": [
-        "401",
-        "422"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security",
+          "source_ref": "frontend/e2e/security-acceptance.spec.ts:123",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
-      "direct_negative_tests": [
-        "frontend/e2e/security-acceptance.spec.ts \u203a rh025 non-empty recommendation consent, DOI concurrency audit and UI library reconciliation @rh025-security"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -2168,21 +2220,19 @@
       "test_asserted_positive_statuses": [
         "200"
       ],
-      "test_asserted_negative_statuses": [
-        "400",
-        "413"
+      "test_asserted_negative_statuses": [],
+      "coverage_status": "DIRECT_POSITIVE_ONLY",
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
+          "source_ref": "backend/tests/recommendations/test_product.py:236",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "coverage_status": "DIRECT_POSITIVE_AND_NEGATIVE",
-      "direct_positive_tests": [
-        "backend/tests/authentication/test_http.py::test_body_limit_and_explicit_cors",
-        "backend/tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
-        "backend/tests/unit/test_api.py::test_liveness_is_independent_of_the_database"
-      ],
-      "direct_negative_tests": [
-        "backend/tests/authentication/test_http.py::test_body_limit_and_explicit_cors"
-      ],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
-      "direct_negative_coverage_verified": true
+      "direct_negative_coverage_verified": false
     },
     {
       "method": "GET",
@@ -2200,13 +2250,27 @@
       ],
       "test_asserted_negative_statuses": [],
       "coverage_status": "DIRECT_POSITIVE_ONLY",
-      "direct_positive_tests": [
-        "backend/tests/core_api/test_library_mentor_runtime.py::test_rh020_preserves_supported_historical_startup_contracts",
-        "backend/tests/integration/test_postgres.py::test_readiness_uses_real_postgres",
-        "backend/tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
-        "frontend/e2e/foundation.spec.ts \u203a six widths, native focus restoration, navigation and same-origin health"
+      "direct_positive_assertions": [
+        {
+          "test_id": "tests/core_api/test_library_mentor_runtime.py::test_rh020_preserves_supported_historical_startup_contracts",
+          "source_ref": "backend/tests/core_api/test_library_mentor_runtime.py:64",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "tests/recommendations/test_product.py::test_fresh_restricted_startup_at_context_revision",
+          "source_ref": "backend/tests/recommendations/test_product.py:237",
+          "response_binding": "inline",
+          "asserted_status": 200
+        },
+        {
+          "test_id": "e2e/foundation.spec.ts \u203a six widths, native focus restoration, navigation and same-origin health",
+          "source_ref": "frontend/e2e/foundation.spec.ts:182",
+          "response_binding": "inline",
+          "asserted_status": 200
+        }
       ],
-      "direct_negative_tests": [],
+      "direct_negative_assertions": [],
       "direct_positive_coverage_verified": true,
       "direct_negative_coverage_verified": false
     }
