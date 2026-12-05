@@ -1,0 +1,7 @@
+# Byte-addressed Observatory runtime package and RH-011 cloud evidence.
+backend/app/api/product/observatory_evidence.json -text
+backend/app/api/product/observatory_evidence.sha256 -text
+docs/evidence/RH-011/*.json -text
+docs/evidence/RH-011/*.json.gz binary
+docs/evidence/RH-011/*.txt -text
+docs/evidence/RH-011/index-decisions.md -text

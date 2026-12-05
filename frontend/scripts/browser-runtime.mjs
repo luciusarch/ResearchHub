@@ -1,3 +1,4 @@
+import { redactBrowserOutput, safeTestFailure } from './browser-safe-output.mjs'
 import { browserRevision, checkBrowserCatalog } from './browser-schema.mjs'
 import { randomBytes } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
@@ -65,9 +66,7 @@ const psql = ['exec', '-T', 'db', 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', e
 const alembic = ['exec', '-T', 'backend', 'alembic', '-c', '../database/alembic.ini']
 
 function redact(value) {
-  let text = value ?? ''
-  for (const secret of secrets) text = text.split(secret).join('[redacted]')
-  return text.replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, '[redacted]')
+  return redactBrowserOutput(value, secrets)
 }
 
 function call(description, command, args, options = {}) {
@@ -75,7 +74,8 @@ function call(description, command, args, options = {}) {
     cwd: root, env, encoding: 'utf8', timeout: 180_000, maxBuffer: 6_000_000, ...options,
   })
   if (result.status !== 0) {
-    const detail = options.privateResult ? '' : redact(result.stderr || result.stdout).slice(-2800)
+    const detail = options.diagnosticFile ? safeTestFailure((result.stdout ?? '') + '\n' + (result.stderr ?? '')) : ''
+    if (options.diagnosticFile) note(options.diagnosticFile, detail + '\n')
     throw new Error(`${description} failed (${result.error?.code ?? result.status})\n${detail}`)
   }
   return result.stdout
@@ -98,8 +98,8 @@ try {
   if ((rh022 || rh022Focus) && process.env.RH022_VERIFY_BACKEND === '1') {
     const result = docker('Verify Observatory against disposable PostgreSQL', [
       ...base, 'exec', '-T', '-e', 'APP_ENV=testing', 'backend',
-      'python', '-m', 'pytest', '-q', '-s', '-rA', '--tb=short', 'tests/core_api/test_observatory.py',
-    ])
+      'python', '-m', 'pytest', '-q', '-s', '-rA', '--tb=no', 'tests/core_api/test_observatory.py',
+    ], { diagnosticFile: 'rh022-backend.txt' })
     note('rh022-backend.txt', result)
   }
   note('revision.txt', revision + drift)
@@ -199,7 +199,8 @@ try {
     const report = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...specs], {
       cwd: frontend, encoding: 'utf8', timeout: 150_000, maxBuffer: 5_000_000, env: browserEnv,
     })
-    const summary = redact((report.stdout ?? '') + (report.stderr ?? '')).replace(/\x1b\[[\d;]*[A-Za-z]/g, '')
+    const raw = (report.stdout ?? '') + '\n' + (report.stderr ?? '')
+    const summary = report.status === 0 ? redact(raw) : safeTestFailure(raw) + '\n'
     return { summary, status: report.status, error: report.error?.code }
   }
   const suites = [includeDashboard ? ['foundation.spec.ts', 'dashboard.spec.ts'] : ['foundation.spec.ts']]

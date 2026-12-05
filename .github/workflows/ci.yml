@@ -107,6 +107,7 @@ jobs:
           docker compose exec -T backend python -m app.api.export_contract inventory > "$RUNNER_TEMP/researchhub-inventory.json"
           cmp "$RUNNER_TEMP/researchhub-openapi.json" docs/evidence/RH-022/openapi.json
           cmp "$RUNNER_TEMP/researchhub-inventory.json" docs/evidence/RH-022/endpoint-inventory.json
+          node frontend/scripts/observatory-integrity.mjs
           npm --prefix frontend run contract:check
           npm --prefix frontend run contract:test
 

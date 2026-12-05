@@ -71,11 +71,21 @@ def test_observatory_auth_required_per_resource(auth_api, path):
     assert client.post(URL + path, headers=student).status_code == 405
 
 
+def report_archive_error(response, test):
+    if response.status_code != 200:
+        code = "unexpected_response"
+        if response.status_code == 503 and response.json().get("code") == "evidence_unavailable":
+            code = "evidence_unavailable"
+        print(f"RH022_HTTP test={test} status={response.status_code} code={code}")
+
+
 def test_observatory_role_revocation_applies_to_existing_token(observatory_api):
     auth_api = observatory_api
     actor, headers = admin(auth_api)
     client = auth_api.client()
-    assert client.get(URL + "/benchmarks", headers=headers).status_code == 200
+    response = client.get(URL + "/benchmarks", headers=headers)
+    report_archive_error(response, "role_revocation")
+    assert response.status_code == 200
     with auth_api.db.begin() as db:
         db.execute(text("""
             DELETE FROM public.user_roles WHERE user_id=:actor AND role_id=(SELECT id FROM public.roles WHERE code='admin')
@@ -96,7 +106,10 @@ def test_observatory_archive_context_pagination_and_invalid_filters(observatory_
         return client.get(URL + path, headers=headers)
 
     comparison = "/benchmarks?scale=small&distribution=balanced&workload=Q07&configuration=application"
-    cloud = get(comparison).json()["items"][0]
+    response = get(comparison)
+    report_archive_error(response, "archive_context")
+    assert response.status_code == 200
+    cloud = response.json()["items"][0]
     windows = get(comparison + "&environment=windows").json()["items"][0]
     assert (cloud["baseline_ms"], cloud["median_ms"]) == (0.177, 0.183)
     assert cloud["reduction_percent"] < 0
@@ -163,6 +176,23 @@ def test_observatory_invalid_archive_unavailable(observatory_api, tmp_path, monk
         result = client.get(URL + "/benchmarks", headers=headers)
         assert result.status_code == 503 and result.json()["code"] == "evidence_unavailable"
     read_archive.cache_clear()
+
+
+def test_observatory_modified_valid_archive_rejected(observatory_api, tmp_path, monkeypatch):
+    from app.api.product import observatory_evidence
+
+    payload = observatory_evidence.DATA.read_bytes()
+    path = tmp_path / "modified.json"
+    path.write_bytes(payload + b" ")
+    assert json.loads(path.read_bytes()) == json.loads(payload)
+    monkeypatch.setattr(observatory_evidence, "DATA", path)
+    read_archive.cache_clear()
+    try:
+        _, headers = admin(observatory_api)
+        result = observatory_api.client().get(URL + "/benchmarks", headers=headers)
+        assert result.status_code == 503 and result.json()["code"] == "evidence_unavailable"
+    finally:
+        read_archive.cache_clear()
 
 
 def test_observatory_revision_acl_roundtrip(observatory_api):

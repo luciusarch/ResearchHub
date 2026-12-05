@@ -66,13 +66,14 @@ $pushed = $false
 $passed = $false
 try {
   [Console]::OutputEncoding = $utf8
-  Invoke-Logged 'fetch.txt' git @('-C',$root,'fetch','origin','feat/rh-022-observatory')
+  Invoke-Logged 'fetch.txt' git @('-C',$root,'fetch','origin','fix/rh-022-windows-integrity')
   Invoke-Logged 'acceptance-ancestry.txt' git @('-C',$root,'merge-base','--is-ancestor',$commit,'FETCH_HEAD')
   Invoke-Logged 'worktree.txt' git @('-C',$root,'worktree','add','--detach',$worktree,$commit)
   Push-Location $worktree
   $pushed = $true
   Invoke-Logged 'head.txt' git @('rev-parse','HEAD')
-  if ([IO.File]::ReadAllText((Join-Path $files 'head.txt')).Trim() -ne $commit) { throw 'Kabul commit’i eşleşmedi' }
+  if ([IO.File]::ReadAllText((Join-Path $files 'head.txt')).Trim() -ne $commit) { throw 'Kabul commiti eşleşmedi' }
+  Invoke-Logged 'archive-integrity.txt' node @('frontend/scripts/observatory-integrity.mjs')
   Invoke-Logged 'git-status.txt' git @('status','--porcelain')
   if ((Get-Item -LiteralPath (Join-Path $files 'git-status.txt')).Length -ne 0) { throw 'Worktree temiz olmalı' }
 
@@ -92,7 +93,7 @@ try {
   Invoke-Logged 'contract-check.txt' npm.cmd @('--prefix','frontend','run','contract:check')
   Invoke-Logged 'build.txt' npm.cmd @('--prefix','frontend','run','build')
   Invoke-Logged 'browser-command.txt' npm.cmd @('--prefix','frontend','run','test:browser','--',$files)
-  if ([IO.File]::ReadAllText((Join-Path $files 'commit.txt')).Trim() -ne $commit) { throw 'Tarayıcı commit’i eşleşmedi' }
+  if ([IO.File]::ReadAllText((Join-Path $files 'commit.txt')).Trim() -ne $commit) { throw 'Tarayıcı commiti eşleşmedi' }
   foreach ($name in @('dashboard','opportunity','workspace','budget','team-builder','library-mentor','analytics','observatory')) {
     $validatorArgs = @("frontend/scripts/$name-evidence.mjs", $files)
     if ($name -in @('workspace','budget','team-builder','library-mentor','analytics')) { $validatorArgs += '--with-rh022' }
