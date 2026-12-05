@@ -45,3 +45,5 @@ Açık kararlar mimari onayı, veri saklama süresini, bağımsız proje onay ye
 RH-021 **VERIFIED**. 587 benzersiz testle tamamlanan A4 bulut kabulünde yetkili analitik, gerçek görev ve gider yazımlarından sonra güncellendi. Bağımsız Windows kabulü 33 Chromium, 31 Node ve 334 gözlem karşılaştırmasıyla doğrulandı. Kapanış CI yayın kapısıdır; RH-024 bütünleşik kabulü açık. [Windows kanıtı](evidence/RH-021/windows/README.md) [Bulut kanıtı](evidence/RH-021.md)
 
 RH-022 **VERIFIED**. Bulutta 614 benzersiz test ve bağımsız Windows’ta 18 backend, 34 Node ve 37 Chromium testi geçti. Akademik kapanış PR birleşimi ve son Main CI ile kesinleşir. RH-024 ve RH-025 açıktır. [Windows kanıtı](evidence/RH-022/windows/README.md)
+
+RH-023 **TESTED**. Yerel yönetim komutları, audit atomikliği ve öz parola değişimi gerçek PostgreSQL ve Chromium ile doğrulandı. 636 benzersiz bulut testi geçti. Bağımsız Windows kabulü ve RH-024/RH-025 kapıları açık. [Kabul kanıtı](evidence/RH-023.md)

@@ -77,6 +77,8 @@ try {
   $pushed = $true
   Invoke-Logged 'head.txt' git @('rev-parse','HEAD')
   if ([IO.File]::ReadAllText((Join-Path $files 'head.txt')).Trim() -ne $commit) { throw 'Kabul commiti eşleşmedi' }
+  Invoke-Logged 'node-version.txt' node @('--version')
+  if ([IO.File]::ReadAllText((Join-Path $files 'node-version.txt')).Trim() -notmatch '^v22\.') { throw 'Node 22 gerekli' }
   Invoke-Logged 'archive-integrity.txt' node @('frontend/scripts/observatory-integrity.mjs')
   Invoke-Logged 'git-status.txt' git @('status','--porcelain')
   if ((Get-Item -LiteralPath (Join-Path $files 'git-status.txt')).Length -ne 0) { throw 'Worktree temiz olmalı' }

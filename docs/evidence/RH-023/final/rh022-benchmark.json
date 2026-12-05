@@ -1,0 +1,47 @@
+{
+  "source": "archived_benchmark",
+  "experiment": {
+    "environment": "cloud",
+    "postgres": "18.6 (Debian 18.6-1.pgdg12+2)",
+    "datasets": 6,
+    "read_blocks": 240,
+    "write_blocks": 12,
+    "warmups": 2,
+    "repetitions": 7,
+    "workloads": 14,
+    "candidates": 11,
+    "retained": 4,
+    "source_sha256": "76e6c1925bedd197625bf6a5463a74e575c2d69ef55616569ef25d7e46861749"
+  },
+  "items": [
+    {
+      "scenario_key": "cloud-small-balanced-q07-application",
+      "environment": "cloud",
+      "scale": "small",
+      "distribution": "balanced",
+      "configuration": "application",
+      "workload": "Q07",
+      "description": "Fırsatın durum filtreli başvuruları",
+      "baseline_ms": 0.177,
+      "median_ms": 0.183,
+      "min_ms": 0.167,
+      "max_ms": 0.224,
+      "iqr_ms": 0.046999999999999986,
+      "planning_ms": 0.056,
+      "shared_hit": 10,
+      "shared_read": 0,
+      "speedup": 0.9672131147540983,
+      "reduction_percent": -3.3898305084745797,
+      "equivalent": true,
+      "indexes": [
+        {
+          "name": "ix_rh011_application_call_state",
+          "relation": "applications",
+          "bytes": 16384,
+          "build_ms": 1.4880560047458857
+        }
+      ]
+    }
+  ],
+  "next_offset": null
+}

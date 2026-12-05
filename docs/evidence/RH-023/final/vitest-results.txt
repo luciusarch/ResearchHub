@@ -1,0 +1,50 @@
+
+> researchhub-web@0.1.0 test
+> vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile.json=[EVIDENCE]/vitest-accepted.json
+
+
+ RUN  v3.2.7 frontend
+
+stderr | src/app/App.test.tsx > saves exact nullable preferences, then reads back explicit grant, withdrawal and regrant
+Encountered two children with the same key, `1`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ✓ src/app/App.test.tsx (10 tests) 6261ms
+   ✓ protects Mentor Center feedback and restores its project route after sign-in  933ms
+   ✓ restores the library deep route and opens the selector through mobile navigation  797ms
+   ✓ protects deep links and restores an allowed route with verified identity  705ms
+   ✓ restores a permitted admin route and shows only approved current roles  540ms
+   ✓ returns an auditor from a disallowed login target to the dashboard  973ms
+   ✓ saves exact nullable preferences, then reads back explicit grant, withdrawal and regrant  1011ms
+   ✓ selects only authorized projects and displays returned scores and project context  1189ms
+ ✓ src/features/analytics/analytics.test.tsx (9 tests) 3459ms
+   ✓ protected overview displays server rates, report coverage, exact currencies and hidden reports  887ms
+   ✓ collection uses the server offset and resets it when filters change  884ms
+   ✓ transient failure retains authorized summary, forbidden clears it  304ms
+   ✓ loading a second project keeps the first project reports out of the new view  342ms
+ ✓ src/features/mentor/mentor.test.tsx (25 tests) 2543ms
+   ✓ advisor discovery and own session pagination use only server offsets and supported windows  332ms
+ ✓ src/features/workspace/workspace.test.tsx (25 tests) 2623ms
+   ✓ passes title and status through the API and resets its returned offset on search  468ms
+   ✓ one exact native task write with outcome lost is followed by canonical read-back  391ms
+ ✓ src/features/library/library.test.tsx (21 tests) 1646ms
+ ✓ src/features/budgets/budget.test.tsx (19 tests) 1294ms
+ ✓ src/features/dashboard/DashboardPage.test.tsx (12 tests) 1415ms
+   ✓ shows authorized exact table values and switches currencies without summing  308ms
+ ✓ src/features/observatory/observatory.test.tsx (2 tests) 939ms
+   ✓ student sign-in drops a restricted return path and issues no metadata request  513ms
+   ✓ a successful metadata reread replaces the error state for an admin  426ms
+ ✓ src/features/opportunities/workflow.test.tsx (11 tests) 1018ms
+   ✓ searches title and organizer plus an exact category, uses the returned offset and resets on filter submission  303ms
+ ✓ src/api/client.test.ts (19 tests) 159ms
+ ✓ src/pages/SystemStatus.test.tsx (4 tests) 166ms
+ ✓ src/components/ui/controls.test.tsx (3 tests) 123ms
+ ✓ src/auth/session.test.ts (9 tests) 74ms
+ ✓ src/api/health.test.ts (2 tests) 31ms
+ ✓ src/utils/format.test.ts (2 tests) 5ms
+
+ Test Files  15 passed (15)
+      Tests  173 passed (173)
+   Start at  08:26:49
+   Duration  37.20s (transform 2.33s, setup 1.44s, collect 4.00s, tests 21.76s, environment 5.61s, prepare 1.41s)
+
+JSON report written to [EVIDENCE]/vitest-accepted.json

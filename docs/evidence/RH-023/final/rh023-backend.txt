@@ -1,0 +1,29 @@
+................
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+../../../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /opt/researchhub/backend/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/opt/researchhub/backend/pytest-cache-files-n_6tu_wd'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+PASSED tests/core_api/test_administration.py::test_administration_denies_non_admin_roles[student]
+PASSED tests/core_api/test_administration.py::test_administration_denies_non_admin_roles[advisor]
+PASSED tests/core_api/test_administration.py::test_administration_denies_non_admin_roles[coordinator]
+PASSED tests/core_api/test_administration.py::test_administration_denies_non_admin_roles[evaluator]
+PASSED tests/core_api/test_administration.py::test_administration_denies_non_admin_roles[auditor]
+PASSED tests/core_api/test_administration.py::test_administration_role_audit_and_current_permissions
+PASSED tests/core_api/test_administration.py::test_administration_active_status_and_existing_token_policy
+PASSED tests/core_api/test_administration.py::test_own_password_changes_with_one_secret_free_audit
+PASSED tests/core_api/test_administration.py::test_administration_same_role_race_and_savepoint
+PASSED tests/core_api/test_administration.py::test_administration_login_acl_and_forced_rls
+PASSED tests/core_api/test_administration.py::test_administration_competing_admin_removals_keep_a_live_admin[role]
+PASSED tests/core_api/test_administration.py::test_administration_competing_admin_removals_keep_a_live_admin[state]
+PASSED tests/core_api/test_administration.py::test_administration_audit_failure_rolls_back_role
+PASSED tests/core_api/test_administration.py::test_administration_rejects_work_dependency_loss
+PASSED tests/core_api/test_administration.py::test_administration_audit_history_blocks_lossy_downgrade
+PASSED tests/core_api/test_administration.py::test_own_password_concurrent_compare_and_swap
+16 passed, 2 warnings in 19.13s

@@ -7,3 +7,5 @@ G2/G3, 0032 migration'ı, PostgreSQL definer komutları ve gerçek restricted HT
 G4/G5, gerçek rol, hesap, oturum ve parola işlemlerini tarayıcıda sınar. İlk Chromium denemesinde rol görünümü seçicisi ayrıntı bölümüne daraltıldı. Rol ekleme ve audit SQL sorguları ilk denemede doğru değerleri verdi. App Vitest senaryosundaki eski Yönetim başlığı, gerçek Yönetim Merkezi ve hesap özeti beklentisine güncellendi. Başarı kayıtlarında parola sözcüğü içeren yeni senaryo başlığı güvenli kayıt filtresine takıldı ve başlık credential rotation olarak güncellendi.
 
 Tarihsel RH-014 admin kabuğu testindeki planlanan modül beklentisi, aynı test kimliği ile canlı yönetim özeti denetimine geçirildi.
+
+G6, 636 benzersiz test ve dokuz tarayıcı doğrulayıcısıyla tamamlandı. Eski RH-021 ve RH-022 Windows arşivleri doğrulayıcılarla tekrar okundu. RH-022’nin 273 arşiv blob’u ve 480 senaryosu korundu. [Bulut kabulü](../RH-023.md)
