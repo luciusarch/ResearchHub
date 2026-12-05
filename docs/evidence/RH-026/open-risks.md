@@ -1,0 +1,10 @@
+# RH-026 · Açık Riskler ve RH-027'ye Aktarılan Maddeler
+
+| ID | Alan | Risk / Sınırlılık | Mevcut Durum ve Gerekçe | Hedef |
+| --- | --- | --- | --- | --- |
+| R-01 | Frontend Bağımlılıkları | `vitest@3.2.7` / `tinypool` / `@vitest/mocker` dev-only zincirinde 3 bulgu (`GHSA-5gmw-xhrv-c9v3`, `GHSA-85c8-ppgw-ccpr`, `GHSA-82fw-gwwq-j7x9`, `GHSA-qxg6-89mg-rqv8`) | Üretim tarayıcı paketine girmez (`npm audit --omit=dev` = `0`); düzeltme kırıcı `vitest@5.1.2` major sürümü gerektirir. Risksiz ilan edilmez. | RH-027 / teslim sonrası |
+| R-02 | Kimlik Doğrulama | Durumsuz (stateless) JWT: parola değişikliği veya hesap yeniden etkinleştirmesinde süresi dolmamış eski erişim token'ı iptal edilmez | RH-012/RH-023 sözleşmesinde açıkça kabul edilmiş tasarım sınırıdır; geniş JWT revocation mimarisi akademik kapsam dışındadır. | Belgeli tasarım sınırı |
+| R-03 | Görsel Gizlilik | RH-025 Windows arşivindeki `96` PNG'den `93` tarihsel görüntü tekil görsel incelemeden geçmedi (`NOT_INSPECTED`); `rh025-private-project-desktop.png` yükleme karesinde yakalandı | Tüm görüntüler sentetik test verisiyle üretilmiş ve manifest/SHA-256 doğrulanmıştır; 3 RH-025 görüntüsü görsel olarak incelendi (`0` PII/sır). | RH-027 sunum kontrolü |
+| R-04 | Uç Nokta & UI Kapsamı | 58 ürün işleminin her birinde bireysel negatif güvenlik matrisi yerine kritik operasyonlar doğrudan sınanmıştır; görev/başvuru/manuel üyelik/kaynak düzenleme/danışman ek çapraz UI kombinasyonları tekil modül testlerinde (RH-016–RH-024) kapsanır | Finansal gider onayı için bütünleşik UI eşitliği (`RH025_FINANCE_UI`) doğrulanmıştır; tüm olası UI kombinasyonları garanti edilmez. | Belgeli test sınırı |
+| R-05 | Erişilebilirlik | Otomatik `axe-core` `0` ihlal ve `8` `color-contrast` incomplete işaretçisi | Gradyan/SVG arka plan kaynaklı; manuel ekran okuyucu sertifikasyonu kapsam dışındadır. | Belgeli erişilebilirlik sınırı |
+| R-06 | Performans Örneklemi | RH-025 kısıtlı runtime performans deneyi `n=7` (SQL) ve `n=8` (HTTP) küçük örneklemlidir | İzole sentetik ölçüm kapısıdır; üretim yük/ölçek garantisi değildir. | Belgeli ölçüm sınırı |

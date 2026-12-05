@@ -1,0 +1,2214 @@
+{
+  "postgres_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "alembic_revision": "0032_secure_administration",
+  "summary": {
+    "domain_tables": 20,
+    "primary_keys": 20,
+    "foreign_keys": 30,
+    "check_constraints": 34,
+    "not_null_columns": 91,
+    "unique_constraints": 6,
+    "indexes_total": 33,
+    "partial_unique_indexes": 1,
+    "constraint_triggers": 4,
+    "all_user_triggers": 33,
+    "force_rls_tables": 20,
+    "rls_policies_public": 98,
+    "managed_roles": 10,
+    "restricted_login_roles": 2,
+    "private_tables": 1
+  },
+  "tables": [
+    {
+      "relname": "application_evaluations",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "applications",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "audit_logs",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "budgets",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "expenses",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "mentor_sessions",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "milestones",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "opportunities",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "project_advisors",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "project_members",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "project_skills",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "projects",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "recommendation_profiles",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "research_resources",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "roles",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "skills",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "tasks",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "user_roles",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "user_skills",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    },
+    {
+      "relname": "users",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true,
+      "owner": "rh_owner"
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "application_evaluations",
+      "conname": "ck_application_evaluations_publication",
+      "contype": "c",
+      "definition": "CHECK (((published_at IS NULL) OR (score IS NOT NULL)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "application_evaluations",
+      "conname": "ck_application_evaluations_score",
+      "contype": "c",
+      "definition": "CHECK (((score >= (0)::numeric) AND (score <= (100)::numeric)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "application_evaluations",
+      "conname": "fk_application_evaluations_application_id_applications",
+      "contype": "f",
+      "definition": "FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "application_evaluations",
+      "conname": "fk_application_evaluations_evaluator_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (evaluator_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "application_evaluations",
+      "conname": "application_evaluations_application_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL application_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "application_evaluations",
+      "conname": "application_evaluations_evaluator_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL evaluator_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "application_evaluations",
+      "conname": "pk_application_evaluations",
+      "contype": "p",
+      "definition": "PRIMARY KEY (application_id, evaluator_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "ck_applications_status",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['submitted'::text, 'under_review'::text, 'accepted'::text, 'rejected'::text, 'withdrawn'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "fk_applications_project_id_opportunity_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id, opportunity_id) REFERENCES projects(id, opportunity_id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "fk_applications_submitted_by_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (submitted_by) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "applications_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "applications_opportunity_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL opportunity_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "applications_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "applications_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "applications_submitted_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL submitted_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "applications_submitted_by_not_null",
+      "contype": "n",
+      "definition": "NOT NULL submitted_by",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "pk_applications",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "applications",
+      "conname": "uq_applications_project_id_opportunity_id",
+      "contype": "u",
+      "definition": "UNIQUE (project_id, opportunity_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "fk_audit_logs_actor_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_action_not_null",
+      "contype": "n",
+      "definition": "NOT NULL action",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_entity_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL entity_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_entity_type_not_null",
+      "contype": "n",
+      "definition": "NOT NULL entity_type",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_occurred_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL occurred_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "pk_audit_logs",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "ck_budgets_allocated_amount",
+      "contype": "c",
+      "definition": "CHECK (((allocated_amount >= (0)::numeric) AND (allocated_amount < 'Infinity'::numeric)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "ck_budgets_currency_iso4217",
+      "contype": "c",
+      "definition": "CHECK (((currency COLLATE \"C\") = ANY (ARRAY['AED'::text, 'AFN'::text, 'ALL'::text, 'AMD'::text, 'AOA'::text, 'ARS'::text, 'AUD'::text, 'AWG'::text, 'AZN'::text, 'BAM'::text, 'BBD'::text, 'BDT'::text, 'BHD'::text, 'BIF'::text, 'BMD'::text, 'BND'::text, 'BOB'::text, 'BOV'::text, 'BRL'::text, 'BSD'::text, 'BTN'::text, 'BWP'::text, 'BYN'::text, 'BZD'::text, 'CAD'::text, 'CDF'::text, 'CHE'::text, 'CHF'::text, 'CHW'::text, 'CLF'::text, 'CLP'::text, 'CNY'::text, 'COP'::text, 'COU'::text, 'CRC'::text, 'CUP'::text, 'CVE'::text, 'CZK'::text, 'DJF'::text, 'DKK'::text, 'DOP'::text, 'DZD'::text, 'EGP'::text, 'ERN'::text, 'ETB'::text, 'EUR'::text, 'FJD'::text, 'FKP'::text, 'GBP'::text, 'GEL'::text, 'GHS'::text, 'GIP'::text, 'GMD'::text, 'GNF'::text, 'GTQ'::text, 'GYD'::text, 'HKD'::text, 'HNL'::text, 'HTG'::text, 'HUF'::text, 'IDR'::text, 'ILS'::text, 'INR'::text, 'IQD'::text, 'IRR'::text, 'ISK'::text, 'JMD'::text, 'JOD'::text, 'JPY'::text, 'KES'::text, 'KGS'::text, 'KHR'::text, 'KMF'::text, 'KPW'::text, 'KRW'::text, 'KWD'::text, 'KYD'::text, 'KZT'::text, 'LAK'::text, 'LBP'::text, 'LKR'::text, 'LRD'::text, 'LSL'::text, 'LYD'::text, 'MAD'::text, 'MDL'::text, 'MGA'::text, 'MKD'::text, 'MMK'::text, 'MNT'::text, 'MOP'::text, 'MRU'::text, 'MUR'::text, 'MVR'::text, 'MWK'::text, 'MXN'::text, 'MXV'::text, 'MYR'::text, 'MZN'::text, 'NAD'::text, 'NGN'::text, 'NIO'::text, 'NOK'::text, 'NPR'::text, 'NZD'::text, 'OMR'::text, 'PAB'::text, 'PEN'::text, 'PGK'::text, 'PHP'::text, 'PKR'::text, 'PLN'::text, 'PYG'::text, 'QAR'::text, 'RON'::text, 'RSD'::text, 'RUB'::text, 'RWF'::text, 'SAR'::text, 'SBD'::text, 'SCR'::text, 'SDG'::text, 'SEK'::text, 'SGD'::text, 'SHP'::text, 'SLE'::text, 'SOS'::text, 'SRD'::text, 'SSP'::text, 'STN'::text, 'SVC'::text, 'SYP'::text, 'SZL'::text, 'THB'::text, 'TJS'::text, 'TMT'::text, 'TND'::text, 'TOP'::text, 'TRY'::text, 'TTD'::text, 'TWD'::text, 'TZS'::text, 'UAH'::text, 'UGX'::text, 'USD'::text, 'USN'::text, 'UYI'::text, 'UYU'::text, 'UYW'::text, 'UZS'::text, 'VED'::text, 'VES'::text, 'VND'::text, 'VUV'::text, 'WST'::text, 'XAD'::text, 'XAF'::text, 'XAG'::text, 'XAU'::text, 'XBA'::text, 'XBB'::text, 'XBC'::text, 'XBD'::text, 'XCD'::text, 'XCG'::text, 'XDR'::text, 'XOF'::text, 'XPD'::text, 'XPF'::text, 'XPT'::text, 'XSU'::text, 'XTS'::text, 'XUA'::text, 'XXX'::text, 'YER'::text, 'ZAR'::text, 'ZMW'::text, 'ZWG'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "fk_budgets_project_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "budgets_allocated_amount_not_null",
+      "contype": "n",
+      "definition": "NOT NULL allocated_amount",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "budgets_currency_not_null",
+      "contype": "n",
+      "definition": "NOT NULL currency",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "budgets_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "budgets_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "pk_budgets",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "budgets",
+      "conname": "uq_budgets_project_id",
+      "contype": "u",
+      "definition": "UNIQUE (project_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "ck_expenses_amount",
+      "contype": "c",
+      "definition": "CHECK (((amount > (0)::numeric) AND (amount < 'Infinity'::numeric)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "ck_expenses_decision_pair",
+      "contype": "c",
+      "definition": "CHECK (((decided_by IS NULL) = (decided_at IS NULL)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "ck_expenses_decision_status",
+      "contype": "c",
+      "definition": "CHECK ((((status = 'pending'::text) AND (decided_at IS NULL)) OR ((status = ANY (ARRAY['approved'::text, 'rejected'::text])) AND (decided_at IS NOT NULL)) OR (status = 'cancelled'::text)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "ck_expenses_decision_time",
+      "contype": "c",
+      "definition": "CHECK ((decided_at >= submitted_at))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "ck_expenses_no_self_approval",
+      "contype": "c",
+      "definition": "CHECK (((status <> 'approved'::text) OR (decided_by <> requester_id)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "ck_expenses_status",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'cancelled'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "fk_expenses_budget_id_budgets",
+      "contype": "f",
+      "definition": "FOREIGN KEY (budget_id) REFERENCES budgets(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "fk_expenses_decided_by_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (decided_by) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "fk_expenses_requester_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "expenses_amount_not_null",
+      "contype": "n",
+      "definition": "NOT NULL amount",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "expenses_budget_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL budget_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "expenses_category_not_null",
+      "contype": "n",
+      "definition": "NOT NULL category",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "expenses_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "expenses_requester_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL requester_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "expenses_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "expenses_submitted_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL submitted_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "expenses",
+      "conname": "pk_expenses",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "ck_mentor_sessions_status",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['scheduled'::text, 'completed'::text, 'cancelled'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "fk_mentor_sessions_project_id_advisor_id_project_advisors",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id, advisor_id) REFERENCES project_advisors(project_id, advisor_id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "mentor_sessions_advisor_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL advisor_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "mentor_sessions_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "mentor_sessions_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "mentor_sessions_scheduled_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL scheduled_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "mentor_sessions_session_version_not_null",
+      "contype": "n",
+      "definition": "NOT NULL session_version",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "mentor_sessions_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "mentor_sessions",
+      "conname": "pk_mentor_sessions",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "ck_milestones_status",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['open'::text, 'done'::text, 'cancelled'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "fk_milestones_project_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "milestones_due_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL due_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "milestones_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "milestones_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "milestones_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "milestones_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "pk_milestones",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "milestones",
+      "conname": "uq_milestones_project_id_id",
+      "contype": "u",
+      "definition": "UNIQUE (project_id, id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "ck_opportunities_max_team_size",
+      "contype": "c",
+      "definition": "CHECK ((max_team_size > 0))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "ck_opportunities_status",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'open'::text, 'closed'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "ck_opportunities_window",
+      "contype": "c",
+      "definition": "CHECK ((closes_at > opens_at))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "fk_opportunities_coordinator_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (coordinator_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_category_not_null",
+      "contype": "n",
+      "definition": "NOT NULL category",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_closes_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL closes_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_coordinator_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL coordinator_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_eligibility_text_not_null",
+      "contype": "n",
+      "definition": "NOT NULL eligibility_text",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_max_team_size_not_null",
+      "contype": "n",
+      "definition": "NOT NULL max_team_size",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_opens_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL opens_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_organizer_not_null",
+      "contype": "n",
+      "definition": "NOT NULL organizer",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "opportunities_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "opportunities",
+      "conname": "pk_opportunities",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "ck_project_advisors_interval",
+      "contype": "c",
+      "definition": "CHECK (((ended_at IS NULL) OR (ended_at >= assigned_at)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "fk_project_advisors_advisor_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (advisor_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "fk_project_advisors_project_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "project_advisors_advisor_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL advisor_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "project_advisors_assigned_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL assigned_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "project_advisors_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "pk_project_advisors",
+      "contype": "p",
+      "definition": "PRIMARY KEY (project_id, advisor_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_advisors",
+      "conname": "project_advisors_rh004_active_work",
+      "contype": "t",
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+      "condeferrable": true,
+      "condeferred": true
+    },
+    {
+      "table_name": "project_members",
+      "conname": "ck_project_members_interval",
+      "contype": "c",
+      "definition": "CHECK ((ended_at >= joined_at))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "ck_project_members_member_role",
+      "contype": "c",
+      "definition": "CHECK ((member_role = ANY (ARRAY['leader'::text, 'member'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "fk_project_members_project_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "fk_project_members_user_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "project_members_joined_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL joined_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "project_members_member_role_not_null",
+      "contype": "n",
+      "definition": "NOT NULL member_role",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "project_members_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "project_members_user_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "pk_project_members",
+      "contype": "p",
+      "definition": "PRIMARY KEY (project_id, user_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_members",
+      "conname": "project_members_rh004_active_work",
+      "contype": "t",
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+      "condeferrable": true,
+      "condeferred": true
+    },
+    {
+      "table_name": "project_members",
+      "conname": "rh004_member_required_leader",
+      "contype": "t",
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+      "condeferrable": true,
+      "condeferred": true
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "ck_project_skills_required_count",
+      "contype": "c",
+      "definition": "CHECK ((required_count > 0))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "ck_project_skills_required_level",
+      "contype": "c",
+      "definition": "CHECK (((required_level >= 1) AND (required_level <= 5)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "fk_project_skills_project_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "fk_project_skills_skill_id_skills",
+      "contype": "f",
+      "definition": "FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "project_skills_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "project_skills_required_count_not_null",
+      "contype": "n",
+      "definition": "NOT NULL required_count",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "project_skills_required_level_not_null",
+      "contype": "n",
+      "definition": "NOT NULL required_level",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "project_skills_skill_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL skill_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "project_skills",
+      "conname": "pk_project_skills",
+      "contype": "p",
+      "definition": "PRIMARY KEY (project_id, skill_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "ck_projects_date_order",
+      "contype": "c",
+      "definition": "CHECK ((target_end_at >= starts_at))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "ck_projects_status",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['planning'::text, 'active'::text, 'completed'::text, 'archived'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "ck_projects_team_limit",
+      "contype": "c",
+      "definition": "CHECK ((((opportunity_id IS NULL) AND (independent_team_limit IS NOT NULL) AND (independent_team_limit > 0)) OR ((opportunity_id IS NOT NULL) AND (independent_team_limit IS NULL))))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "fk_projects_created_by_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "fk_projects_opportunity_id_opportunities",
+      "contype": "f",
+      "definition": "FOREIGN KEY (opportunity_id) REFERENCES opportunities(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "projects_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "projects_created_by_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_by",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "projects_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "projects_starts_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL starts_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "projects_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "projects_summary_not_null",
+      "contype": "n",
+      "definition": "NOT NULL summary",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "projects_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "pk_projects",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "projects",
+      "conname": "rh004_project_required_leader",
+      "contype": "t",
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+      "condeferrable": true,
+      "condeferred": true
+    },
+    {
+      "table_name": "projects",
+      "conname": "uq_projects_id_opportunity_id",
+      "contype": "u",
+      "definition": "UNIQUE (id, opportunity_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "recommendation_profiles",
+      "conname": "ck_recommendation_profiles_availability_hours",
+      "contype": "c",
+      "definition": "CHECK (((availability_hours >= (0)::numeric) AND (availability_hours < 'Infinity'::numeric)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "recommendation_profiles",
+      "conname": "ck_recommendation_profiles_consent_state",
+      "contype": "c",
+      "definition": "CHECK ((((consent_granted_at IS NULL) AND (consent_withdrawn_at IS NULL) AND (consent_version IS NULL)) OR ((consent_granted_at IS NOT NULL) AND isfinite(consent_granted_at) AND (consent_version IS NOT NULL) AND (consent_version > 0) AND ((consent_withdrawn_at IS NULL) OR (isfinite(consent_withdrawn_at) AND (consent_withdrawn_at >= consent_granted_at))))))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "recommendation_profiles",
+      "conname": "ck_recommendation_profiles_experience_count",
+      "contype": "c",
+      "definition": "CHECK ((experience_count >= 0))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "recommendation_profiles",
+      "conname": "fk_recommendation_profiles_user_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "recommendation_profiles",
+      "conname": "recommendation_profiles_user_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "recommendation_profiles",
+      "conname": "pk_recommendation_profiles",
+      "contype": "p",
+      "definition": "PRIMARY KEY (user_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "ck_research_resources_doi_nonblank",
+      "contype": "c",
+      "definition": "CHECK (((doi IS NULL) OR (btrim(doi) <> ''::text)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "ck_research_resources_locator",
+      "contype": "c",
+      "definition": "CHECK (((doi IS NOT NULL) OR (NULLIF(btrim(url), ''::text) IS NOT NULL)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "fk_research_resources_created_by_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "fk_research_resources_project_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "research_resources_created_by_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_by",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "research_resources_edit_version_not_null",
+      "contype": "n",
+      "definition": "NOT NULL edit_version",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "research_resources_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "research_resources_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "research_resources_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "research_resources",
+      "conname": "pk_research_resources",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "roles",
+      "conname": "roles_code_not_null",
+      "contype": "n",
+      "definition": "NOT NULL code",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "roles",
+      "conname": "roles_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "roles",
+      "conname": "pk_roles",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "roles",
+      "conname": "uq_roles_code",
+      "contype": "u",
+      "definition": "UNIQUE (code)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "skills",
+      "conname": "skills_code_not_null",
+      "contype": "n",
+      "definition": "NOT NULL code",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "skills",
+      "conname": "skills_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "skills",
+      "conname": "skills_label_not_null",
+      "contype": "n",
+      "definition": "NOT NULL label",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "skills",
+      "conname": "pk_skills",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "skills",
+      "conname": "uq_skills_code",
+      "contype": "u",
+      "definition": "UNIQUE (code)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "ck_tasks_completion",
+      "contype": "c",
+      "definition": "CHECK ((((status = 'done'::text) AND (completed_at IS NOT NULL)) OR ((status <> ALL (ARRAY['done'::text, 'archived'::text])) AND (completed_at IS NULL)) OR (status = 'archived'::text)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "ck_tasks_priority",
+      "contype": "c",
+      "definition": "CHECK ((priority = ANY (ARRAY['low'::text, 'normal'::text, 'high'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "ck_tasks_status",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['todo'::text, 'in_progress'::text, 'review'::text, 'done'::text, 'cancelled'::text, 'archived'::text])))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "fk_tasks_project_id_assignee_id_project_members",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id, assignee_id) REFERENCES project_members(project_id, user_id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "fk_tasks_project_id_milestone_id_milestones",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id, milestone_id) REFERENCES milestones(project_id, id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "fk_tasks_project_id_projects",
+      "contype": "f",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "tasks_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "tasks_priority_not_null",
+      "contype": "n",
+      "definition": "NOT NULL priority",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "tasks_project_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL project_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "tasks_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "tasks_title_not_null",
+      "contype": "n",
+      "definition": "NOT NULL title",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "tasks_updated_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL updated_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "tasks",
+      "conname": "pk_tasks",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_roles",
+      "conname": "fk_user_roles_role_id_roles",
+      "contype": "f",
+      "definition": "FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_roles",
+      "conname": "fk_user_roles_user_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_roles",
+      "conname": "user_roles_role_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL role_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_roles",
+      "conname": "user_roles_user_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_roles",
+      "conname": "pk_user_roles",
+      "contype": "p",
+      "definition": "PRIMARY KEY (user_id, role_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_skills",
+      "conname": "ck_user_skills_proficiency",
+      "contype": "c",
+      "definition": "CHECK (((proficiency >= 1) AND (proficiency <= 5)))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_skills",
+      "conname": "fk_user_skills_skill_id_skills",
+      "contype": "f",
+      "definition": "FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_skills",
+      "conname": "fk_user_skills_user_id_users",
+      "contype": "f",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_skills",
+      "conname": "user_skills_proficiency_not_null",
+      "contype": "n",
+      "definition": "NOT NULL proficiency",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_skills",
+      "conname": "user_skills_skill_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL skill_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_skills",
+      "conname": "user_skills_user_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL user_id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "user_skills",
+      "conname": "pk_user_skills",
+      "contype": "p",
+      "definition": "PRIMARY KEY (user_id, skill_id)",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "ck_users_email_nonblank",
+      "contype": "c",
+      "definition": "CHECK ((btrim(email) <> ''::text))",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "users_created_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL created_at",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "users_display_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL display_name",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "users_email_not_null",
+      "contype": "n",
+      "definition": "NOT NULL email",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "users_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "users_is_active_not_null",
+      "contype": "n",
+      "definition": "NOT NULL is_active",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "users_password_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL password_hash",
+      "condeferrable": false,
+      "condeferred": false
+    },
+    {
+      "table_name": "users",
+      "conname": "pk_users",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)",
+      "condeferrable": false,
+      "condeferred": false
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "application_evaluations",
+      "index_name": "pk_application_evaluations",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_application_evaluations ON public.application_evaluations USING btree (application_id, evaluator_id)"
+    },
+    {
+      "table_name": "applications",
+      "index_name": "pk_applications",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_applications ON public.applications USING btree (id)"
+    },
+    {
+      "table_name": "applications",
+      "index_name": "uq_applications_project_id_opportunity_id",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX uq_applications_project_id_opportunity_id ON public.applications USING btree (project_id, opportunity_id)"
+    },
+    {
+      "table_name": "audit_logs",
+      "index_name": "pk_audit_logs",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_audit_logs ON public.audit_logs USING btree (id)"
+    },
+    {
+      "table_name": "budgets",
+      "index_name": "pk_budgets",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_budgets ON public.budgets USING btree (id)"
+    },
+    {
+      "table_name": "budgets",
+      "index_name": "uq_budgets_project_id",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX uq_budgets_project_id ON public.budgets USING btree (project_id)"
+    },
+    {
+      "table_name": "expenses",
+      "index_name": "ix_rh011_expense_budget_state",
+      "indisunique": false,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE INDEX ix_rh011_expense_budget_state ON public.expenses USING btree (budget_id, status)"
+    },
+    {
+      "table_name": "expenses",
+      "index_name": "pk_expenses",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_expenses ON public.expenses USING btree (id)"
+    },
+    {
+      "table_name": "mentor_sessions",
+      "index_name": "pk_mentor_sessions",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_mentor_sessions ON public.mentor_sessions USING btree (id)"
+    },
+    {
+      "table_name": "milestones",
+      "index_name": "pk_milestones",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_milestones ON public.milestones USING btree (id)"
+    },
+    {
+      "table_name": "milestones",
+      "index_name": "uq_milestones_project_id_id",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX uq_milestones_project_id_id ON public.milestones USING btree (project_id, id)"
+    },
+    {
+      "table_name": "opportunities",
+      "index_name": "pk_opportunities",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_opportunities ON public.opportunities USING btree (id)"
+    },
+    {
+      "table_name": "project_advisors",
+      "index_name": "pk_project_advisors",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_project_advisors ON public.project_advisors USING btree (project_id, advisor_id)"
+    },
+    {
+      "table_name": "project_members",
+      "index_name": "pk_project_members",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_project_members ON public.project_members USING btree (project_id, user_id)"
+    },
+    {
+      "table_name": "project_members",
+      "index_name": "ux_project_members_active_leader",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": true,
+      "definition": "CREATE UNIQUE INDEX ux_project_members_active_leader ON public.project_members USING btree (project_id) WHERE ((ended_at IS NULL) AND (member_role = 'leader'::text))"
+    },
+    {
+      "table_name": "project_skills",
+      "index_name": "pk_project_skills",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_project_skills ON public.project_skills USING btree (project_id, skill_id)"
+    },
+    {
+      "table_name": "projects",
+      "index_name": "pk_projects",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_projects ON public.projects USING btree (id)"
+    },
+    {
+      "table_name": "projects",
+      "index_name": "uq_projects_id_opportunity_id",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX uq_projects_id_opportunity_id ON public.projects USING btree (id, opportunity_id)"
+    },
+    {
+      "table_name": "recommendation_profiles",
+      "index_name": "pk_recommendation_profiles",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_recommendation_profiles ON public.recommendation_profiles USING btree (user_id)"
+    },
+    {
+      "table_name": "research_resources",
+      "index_name": "pk_research_resources",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_research_resources ON public.research_resources USING btree (id)"
+    },
+    {
+      "table_name": "research_resources",
+      "index_name": "ux_research_resources_project_doi_normalized",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX ux_research_resources_project_doi_normalized ON public.research_resources USING btree (project_id, lower(btrim(doi)))"
+    },
+    {
+      "table_name": "roles",
+      "index_name": "pk_roles",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_roles ON public.roles USING btree (id)"
+    },
+    {
+      "table_name": "roles",
+      "index_name": "uq_roles_code",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX uq_roles_code ON public.roles USING btree (code)"
+    },
+    {
+      "table_name": "skills",
+      "index_name": "pk_skills",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_skills ON public.skills USING btree (id)"
+    },
+    {
+      "table_name": "skills",
+      "index_name": "uq_skills_code",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX uq_skills_code ON public.skills USING btree (code)"
+    },
+    {
+      "table_name": "tasks",
+      "index_name": "ix_rh011_tasks_kanban",
+      "indisunique": false,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE INDEX ix_rh011_tasks_kanban ON public.tasks USING btree (project_id, status, due_at, id)"
+    },
+    {
+      "table_name": "tasks",
+      "index_name": "ix_rh011_tasks_member_state",
+      "indisunique": false,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE INDEX ix_rh011_tasks_member_state ON public.tasks USING btree (project_id, assignee_id, status)"
+    },
+    {
+      "table_name": "tasks",
+      "index_name": "ix_rh011_tasks_project_updated",
+      "indisunique": false,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE INDEX ix_rh011_tasks_project_updated ON public.tasks USING btree (project_id, updated_at DESC, id DESC)"
+    },
+    {
+      "table_name": "tasks",
+      "index_name": "pk_tasks",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_tasks ON public.tasks USING btree (id)"
+    },
+    {
+      "table_name": "user_roles",
+      "index_name": "pk_user_roles",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_user_roles ON public.user_roles USING btree (user_id, role_id)"
+    },
+    {
+      "table_name": "user_skills",
+      "index_name": "pk_user_skills",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_user_skills ON public.user_skills USING btree (user_id, skill_id)"
+    },
+    {
+      "table_name": "users",
+      "index_name": "pk_users",
+      "indisunique": true,
+      "indisprimary": true,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX pk_users ON public.users USING btree (id)"
+    },
+    {
+      "table_name": "users",
+      "index_name": "ux_users_email_normalized",
+      "indisunique": true,
+      "indisprimary": false,
+      "is_partial": false,
+      "definition": "CREATE UNIQUE INDEX ux_users_email_normalized ON public.users USING btree (lower(btrim(email)))"
+    }
+  ],
+  "triggers": [
+    {
+      "table_name": "applications",
+      "tgname": "rh004_application_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_application_write BEFORE INSERT OR DELETE OR UPDATE ON public.applications FOR EACH ROW EXECUTE FUNCTION rh004_guard_application()"
+    },
+    {
+      "table_name": "applications",
+      "tgname": "rh004_applications_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_applications_truncate BEFORE TRUNCATE ON public.applications FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "audit_logs",
+      "tgname": "rh010_append_only",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh010_append_only BEFORE DELETE OR UPDATE OR TRUNCATE ON public.audit_logs FOR EACH STATEMENT EXECUTE FUNCTION rh_private.reject_audit_mutation()"
+    },
+    {
+      "table_name": "audit_logs",
+      "tgname": "rh010_validate_audit",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh010_validate_audit BEFORE INSERT ON public.audit_logs FOR EACH ROW WHEN ((new.action <> ALL (ARRAY['research_resource_created'::text, 'research_resource_edited'::text, 'mentor_session_scheduled'::text, 'mentor_session_rescheduled'::text, 'mentor_session_completed'::text, 'mentor_session_cancelled'::text, 'user_role_assigned'::text, 'user_role_revoked'::text, 'user_account_status_changed'::text, 'password_changed'::text]))) EXECUTE FUNCTION rh_private.guard_audit_insert()"
+    },
+    {
+      "table_name": "audit_logs",
+      "tgname": "rh020_validate_mentor_audit",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh020_validate_mentor_audit BEFORE INSERT ON public.audit_logs FOR EACH ROW WHEN ((new.action = ANY (ARRAY['mentor_session_scheduled'::text, 'mentor_session_rescheduled'::text, 'mentor_session_completed'::text, 'mentor_session_cancelled'::text]))) EXECUTE FUNCTION rh_private.mentor_validate_audit()"
+    },
+    {
+      "table_name": "audit_logs",
+      "tgname": "rh020_validate_resource_audit",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh020_validate_resource_audit BEFORE INSERT ON public.audit_logs FOR EACH ROW WHEN ((new.action = ANY (ARRAY['research_resource_created'::text, 'research_resource_edited'::text]))) EXECUTE FUNCTION rh_private.library_validate_audit()"
+    },
+    {
+      "table_name": "audit_logs",
+      "tgname": "rh023_validate_audit",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh023_validate_audit BEFORE INSERT ON public.audit_logs FOR EACH ROW WHEN ((new.action = ANY (ARRAY['user_role_assigned'::text, 'user_role_revoked'::text, 'user_account_status_changed'::text, 'password_changed'::text]))) EXECUTE FUNCTION rh_private.admin_validate_audit()"
+    },
+    {
+      "table_name": "budgets",
+      "tgname": "rh004_budget_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_budget_write BEFORE INSERT OR DELETE OR UPDATE ON public.budgets FOR EACH ROW EXECUTE FUNCTION rh004_guard_budget()"
+    },
+    {
+      "table_name": "budgets",
+      "tgname": "rh004_budgets_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_budgets_truncate BEFORE TRUNCATE ON public.budgets FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "expenses",
+      "tgname": "rh004_expense_total",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_expense_total AFTER UPDATE ON public.expenses FOR EACH ROW EXECUTE FUNCTION rh004_verify_expense_total()"
+    },
+    {
+      "table_name": "expenses",
+      "tgname": "rh004_expense_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_expense_write BEFORE INSERT OR DELETE OR UPDATE ON public.expenses FOR EACH ROW EXECUTE FUNCTION rh004_guard_expense()"
+    },
+    {
+      "table_name": "expenses",
+      "tgname": "rh004_expenses_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_expenses_truncate BEFORE TRUNCATE ON public.expenses FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "mentor_sessions",
+      "tgname": "mentor_sessions_rh004_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER mentor_sessions_rh004_truncate BEFORE TRUNCATE ON public.mentor_sessions FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "mentor_sessions",
+      "tgname": "mentor_sessions_rh004_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER mentor_sessions_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.mentor_sessions FOR EACH ROW EXECUTE FUNCTION rh004_guard_mentor_session()"
+    },
+    {
+      "table_name": "mentor_sessions",
+      "tgname": "rh020_mentor_session_version",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh020_mentor_session_version BEFORE INSERT OR UPDATE ON public.mentor_sessions FOR EACH ROW EXECUTE FUNCTION rh_private.mentor_session_version()"
+    },
+    {
+      "table_name": "milestones",
+      "tgname": "milestones_rh004_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER milestones_rh004_truncate BEFORE TRUNCATE ON public.milestones FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "milestones",
+      "tgname": "milestones_rh004_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER milestones_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.milestones FOR EACH ROW EXECUTE FUNCTION rh004_guard_milestone()"
+    },
+    {
+      "table_name": "opportunities",
+      "tgname": "rh004_block_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_block_truncate BEFORE TRUNCATE ON public.opportunities FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "opportunities",
+      "tgname": "rh004_guard_opportunity",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_guard_opportunity BEFORE INSERT OR DELETE OR UPDATE ON public.opportunities FOR EACH ROW EXECUTE FUNCTION rh004_guard_opportunity()"
+    },
+    {
+      "table_name": "project_advisors",
+      "tgname": "project_advisors_rh004_active_work",
+      "tgisinternal": false,
+      "is_constraint_trigger": true,
+      "definition": "CREATE CONSTRAINT TRIGGER project_advisors_rh004_active_work AFTER UPDATE ON public.project_advisors DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN ((old.ended_at IS DISTINCT FROM new.ended_at)) EXECUTE FUNCTION rh004_validate_relationship_activity()"
+    },
+    {
+      "table_name": "project_advisors",
+      "tgname": "project_advisors_rh004_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER project_advisors_rh004_truncate BEFORE TRUNCATE ON public.project_advisors FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "project_advisors",
+      "tgname": "project_advisors_rh004_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER project_advisors_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.project_advisors FOR EACH ROW EXECUTE FUNCTION rh004_guard_advisor_assignment()"
+    },
+    {
+      "table_name": "project_members",
+      "tgname": "project_members_rh004_active_work",
+      "tgisinternal": false,
+      "is_constraint_trigger": true,
+      "definition": "CREATE CONSTRAINT TRIGGER project_members_rh004_active_work AFTER UPDATE ON public.project_members DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN ((old.ended_at IS DISTINCT FROM new.ended_at)) EXECUTE FUNCTION rh004_validate_relationship_activity()"
+    },
+    {
+      "table_name": "project_members",
+      "tgname": "rh004_block_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_block_truncate BEFORE TRUNCATE ON public.project_members FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "project_members",
+      "tgname": "rh004_check_membership_capacity",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_check_membership_capacity AFTER INSERT OR UPDATE ON public.project_members FOR EACH ROW WHEN ((new.ended_at IS NULL)) EXECUTE FUNCTION rh004_check_membership_capacity()"
+    },
+    {
+      "table_name": "project_members",
+      "tgname": "rh004_lock_membership_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_lock_membership_write BEFORE INSERT OR DELETE OR UPDATE ON public.project_members FOR EACH ROW EXECUTE FUNCTION rh004_lock_membership_write()"
+    },
+    {
+      "table_name": "project_members",
+      "tgname": "rh004_member_required_leader",
+      "tgisinternal": false,
+      "is_constraint_trigger": true,
+      "definition": "CREATE CONSTRAINT TRIGGER rh004_member_required_leader AFTER INSERT OR DELETE OR UPDATE ON public.project_members DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rh004_check_required_leader()"
+    },
+    {
+      "table_name": "projects",
+      "tgname": "rh004_block_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_block_truncate BEFORE TRUNCATE ON public.projects FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "projects",
+      "tgname": "rh004_guard_project",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh004_guard_project BEFORE INSERT OR DELETE OR UPDATE ON public.projects FOR EACH ROW EXECUTE FUNCTION rh004_guard_project()"
+    },
+    {
+      "table_name": "projects",
+      "tgname": "rh004_project_required_leader",
+      "tgisinternal": false,
+      "is_constraint_trigger": true,
+      "definition": "CREATE CONSTRAINT TRIGGER rh004_project_required_leader AFTER INSERT OR UPDATE ON public.projects DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rh004_check_required_leader()"
+    },
+    {
+      "table_name": "research_resources",
+      "tgname": "rh020_resource_version",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER rh020_resource_version BEFORE INSERT OR UPDATE ON public.research_resources FOR EACH ROW EXECUTE FUNCTION rh_private.library_resource_version()"
+    },
+    {
+      "table_name": "tasks",
+      "tgname": "tasks_rh004_truncate",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER tasks_rh004_truncate BEFORE TRUNCATE ON public.tasks FOR EACH STATEMENT EXECUTE FUNCTION rh004_reject_truncate()"
+    },
+    {
+      "table_name": "tasks",
+      "tgname": "tasks_rh004_write",
+      "tgisinternal": false,
+      "is_constraint_trigger": false,
+      "definition": "CREATE TRIGGER tasks_rh004_write BEFORE INSERT OR DELETE OR UPDATE ON public.tasks FOR EACH ROW EXECUTE FUNCTION rh004_guard_task()"
+    }
+  ],
+  "roles": [
+    {
+      "rolname": "rh_app",
+      "rolcanlogin": true,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_authz",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_command",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_credential_owner",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_credential_reader",
+      "rolcanlogin": true,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_mask",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_observer",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_owner",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_recommend",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    },
+    {
+      "rolname": "rh_report",
+      "rolcanlogin": false,
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false
+    }
+  ],
+  "private_tables": [
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "relrowsecurity": true,
+      "relforcerowsecurity": true
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "audit_task": "RH-026",
+  "baseline_commit": "2237d01024e2f11aaf503749138f05b96e602fc6",
+  "baseline_main_ci": 47562917709,
+  "postgres_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "alembic_revision": "0032_secure_administration",
+  "unique_test_inventory": 660,
+  "score_guarantee_claimed": false,
+  "criteria": [
+    {
+      "id": "AC-01",
+      "max_points": 10,
+      "requirement": "ER modeli ve en az 6 anlamli iliskisel varlik",
+      "implementation": "20 alan tablosu, 20 PK, 30 FK, 1 ozel riza gecmisi tablosu",
+      "evidence_files": ["docs/evidence/RH-003.md", "docs/evidence/RH-026/schema-inventory.json"],
+      "status": "VERIFIED",
+      "limitations": "Gozlemevi katalog sunumu salt okunur admin/auditor kapsamindadir."
+    },
+    {
+      "id": "AC-02",
+      "max_points": 10,
+      "requirement": "1NF-3NF normalizasyon, aday anahtarlar ve islevsel bagimliliklar",
+      "implementation": "Bagimsiz beceri/rol/uyelik/danisman/degerlendirme baglanti tablolari; applications ve tasks uzerinde bilesik FK ile kontrollu tekrar analizi",
+      "evidence_files": ["docs/NORMALIZATION.md", "docs/evidence/RH-003.md", "docs/evidence/RH-026/schema-inventory.json"],
+      "status": "VERIFIED",
+      "limitations": "applications.opportunity_id ve tasks.project_id bilesik FK hedefi icin kontrollu tekrar olarak acikca belgelenmistir."
+    },
+    {
+      "id": "AC-03",
+      "max_points": 10,
+      "requirement": "Islem butunlugu, ertelenebilir iliski denetimi ve eszamanli yazim kontrolu",
+      "implementation": "Atomik proje+lider olusturma, satir kilitleri, 4 constraint trigger, 13+ eszamanlilik yarisi testi",
+      "evidence_files": ["docs/DATA_INTEGRITY.md", "docs/evidence/RH-004.md", "docs/evidence/RH-006.md"],
+      "status": "VERIFIED",
+      "limitations": "Yuksek eszamanlilikta gercek cok dugumlu yuk testi kapsam disidir."
+    },
+    {
+      "id": "AC-04",
+      "max_points": 10,
+      "requirement": "PK, FK, UNIQUE, NOT NULL, CHECK, kismi UNIQUE ve tetikleyici kisitlari",
+      "implementation": "20 PK, 30 FK, 34 CHECK, 91 NOT NULL, 6 UNIQUE, 1 kismi UNIQUE indeks, 4 constraint trigger, 33 kullanici tetikleyicisi",
+      "evidence_files": ["docs/DATA_INTEGRITY.md", "docs/evidence/RH-004.md", "docs/evidence/RH-026/schema-inventory.json"],
+      "status": "VERIFIED",
+      "limitations": "Kisitlar sentetik test verileri uzerinde dogrulanmistir."
+    },
+    {
+      "id": "AC-05",
+      "max_points": 10,
+      "requirement": "Indeks tasarimi ve EXPLAIN ANALYZE performans analizi",
+      "implementation": "33 indeks (29 zorunlu + 4 istege bagli); RH-011 tarihsel benchmark arşivi (273 blob, 480 senaryo, SHA-256 304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c) + ayri RH-025 kisitli rh_app SQL/HTTP deneyi",
+      "evidence_files": ["docs/PERFORMANCE_BENCHMARKS.md", "docs/evidence/RH-011/windows-comparison.md", "docs/evidence/RH-025/performance.md", "docs/evidence/RH-025/runtime-performance-v2.json"],
+      "status": "VERIFIED",
+      "limitations": "Kucuk orneklem (n=7 SQL, n=8 HTTP); uretim performansi garantisi verilmez."
+    },
+    {
+      "id": "AC-06",
+      "max_points": 10,
+      "requirement": "Gercek PostgreSQL CREATE PROCEDURE / CALL sakli yordamlari",
+      "implementation": "14 gercek CREATE PROCEDURE (sp_*) nesnesi; atomik audit, satir kilidi, OUT parametreleri",
+      "evidence_files": ["docs/evidence/RH-006.md", "docs/evidence/RH-020.md", "docs/evidence/RH-023.md", "docs/evidence/RH-026/sql-object-inventory.json"],
+      "status": "VERIFIED",
+      "limitations": "Yordamlar yalniz yetkili roller ve kisitli rh_app baglantisi uzerinden cagirilir."
+    },
+    {
+      "id": "AC-07",
+      "max_points": 10,
+      "requirement": "Gercek PostgreSQL CREATE VIEW rapor gorunumleri",
+      "implementation": "9 public CREATE VIEW (v_*) + 1 rh_observation.authorization_inventory security_barrier gorunumu",
+      "evidence_files": ["docs/evidence/RH-007.md", "docs/evidence/RH-021.md", "docs/evidence/RH-026/sql-object-inventory.json"],
+      "status": "VERIFIED",
+      "limitations": "Gorunumler canli sorgulanir; materialized view kullanilmamistir."
+    },
+    {
+      "id": "AC-08",
+      "max_points": 10,
+      "requirement": "Gercek PostgreSQL CREATE FUNCTION kanonik islevleri",
+      "implementation": "9 gercek public CREATE FUNCTION (fn_*) nesnesi (butce, ilerleme, ortalama puan, maskeleme, oneriler)",
+      "evidence_files": ["docs/evidence/RH-008.md", "docs/evidence/RH-019.md", "docs/evidence/RH-026/sql-object-inventory.json"],
+      "status": "VERIFIED",
+      "limitations": "Oneri puanlama agirliklari sabit akademik model katsayilaridir."
+    },
+    {
+      "id": "AC-09",
+      "max_points": 10,
+      "requirement": "RBAC, GRANT/REVOKE, FORCE RLS, audit ve uygulama guvenligi",
+      "implementation": "10 yonetilen rol, 2 kisitli LOGIN (rh_app, rh_credential_reader), 20 FORCE RLS tablosu, 98 RLS politikasi, append-only audit, Argon2id + HS256 JWT, SQLSTATE 42501 redleri, pg_backend_pid() havuz yalitimi, ozel proje cache yalitimi",
+      "evidence_files": ["docs/SECURITY_ACCEPTANCE.md", "docs/evidence/RH-009.md", "docs/evidence/RH-010.md", "docs/evidence/RH-012.md", "docs/evidence/RH-025.md", "docs/evidence/RH-026/endpoint-security-matrix.json"],
+      "status": "VERIFIED",
+      "limitations": "Stateless JWT (parola degisikligi/yeniden etkinlestirmede eski suresi dolmamis token iptal edilmez); frontend dev-only vitest@3.2.7/tinypool bulgulari (major vitest@5 gerekir); 58 islemin tamaminda bireysel negatif matris yerine kritik operasyonlar dogrudan sinanmistir."
+    },
+    {
+      "id": "AC-10",
+      "max_points": 10,
+      "requirement": "Gercek PostgreSQL destekli web uygulamasi ve uctan uca butunlesme",
+      "implementation": "FastAPI + React/TypeScript + PostgreSQL 18.6; 50 Chromium E2E testi, 58 urun API operasyonu, 0 OpenAPI drift, gercek gider onayi SQL/Butce/Dashboard/Analytics UI esitligi, Kutuphane UI kayip-yanit uzlasmasi, bagimsiz Windows + CI kanitlari",
+      "evidence_files": ["docs/CORE_E2E_ACCEPTANCE.md", "docs/evidence/RH-015.md", "docs/evidence/RH-018.md", "docs/evidence/RH-024.md", "docs/evidence/RH-025.md", "docs/evidence/RH-025/windows/README.md"],
+      "status": "VERIFIED",
+      "limitations": "Tum moduller arasi ikincil UI kombinasyonlari (gorev/basvuru/manuel uyelik/kaynak duzenleme/danisman ek capraz UI senaryolari) ve 93 tarihsel PNG'nin tekil gorsel gizlilik incelemesi acik izlenebilirlik maddesi olarak korunmustur."
+    }
+  ]
+}

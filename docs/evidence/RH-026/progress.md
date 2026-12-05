@@ -1,0 +1,8 @@
+# RH-026 · İlerleme ve Doğrulama Günlüğü
+
+- Taban doğrulaması: `origin/main` = `2237d01024e2f11aaf503749138f05b96e602fc6`, RH-025 kapanış Main CI `47562917709` (`SUCCESS`), PR #51 (`MERGED`). İzole worktree `C:\Dev\ResearchHub-RH026`, dal `docs/rh-026-academic-audit`.
+- Canlı PostgreSQL 18.6 katalog çıkarımı (`rh026audit` geçici Compose): `schema-inventory.json` ve `sql-object-inventory.json` üretildi; beklenen 17 katalog ölçütünün tamamı `0` farkla doğrulandı.
+- Test ve uç nokta envanterleri: `pytest --collect-only` (`395`), `vitest list` (`173`), `npm run contract:test` (`42`), Playwright spec envanteri (`50`) → `660` benzersiz test (`test-inventory.json`) ve `58` ürün operasyonlu `endpoint-security-matrix.json` oluşturuldu.
+- Bağımlılık taraması: `npm audit --omit=dev --json` (`0` üretim açığı), `npm audit --json` (`3` dev-only bulgu: `GHSA-5gmw-xhrv-c9v3`, `GHSA-85c8-ppgw-ccpr`, `GHSA-82fw-gwwq-j7x9`, `GHSA-qxg6-89mg-rqv8`), OSV.dev PyPI API üzerinde `38/38` hash-locked Python paketi (`0` bulgu).
+- Gizlilik & erişilebilirlik: RH-025 Windows arşivi SHA-256 doğrulandı (`86ae35fd018071e3aae04902808490bf0f573aaf48d880c08fee281af520d532`, `140` manifest dosyası, `96` PNG); `3` RH-025 PNG görsel olarak incelendi (`rh025-private-project-desktop.png` yükleme karesi açıkça not edildi), `93` tarihsel PNG `NOT_INSPECTED` olarak kaydedildi; `8` `color-contrast` incomplete işaretçisi CSS gradyan/SVG katmanına ve WCAG AA/AAA renk oranlarına bağlandı.
+- Akademik rapor (`ACADEMIC_AUDIT.md`), `ACCEPTANCE_MATRIX.md` (`AC-09`/`AC-10` VERIFIED önerisi), `ROADMAP.md` ve `PROJECT_STATUS.md` güncellendi.

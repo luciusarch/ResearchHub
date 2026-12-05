@@ -1,0 +1,384 @@
+{
+  "postgres_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "alembic_revision": "0032_secure_administration",
+  "summary": {
+    "stored_procedures": 14,
+    "views_public": 9,
+    "views_total": 10,
+    "canonical_functions_public_fn": 9
+  },
+  "procedures": [
+    {
+      "schema_name": "public",
+      "proname": "sp_add_project_member",
+      "args": "IN project_id bigint, IN candidate_id bigint, OUT member_user_id bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_admin_set_account_status",
+      "args": "IN target bigint, IN expected boolean, IN active boolean",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_admin_set_role",
+      "args": "IN target bigint, IN role_code text, IN assigned boolean",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_approve_expense",
+      "args": "IN expense_id bigint, OUT expense_status text, OUT remaining_amount numeric",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_cancel_mentor_session",
+      "args": "IN target_project bigint, IN target_session bigint, IN expected_version bigint, OUT session_version bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_change_own_password",
+      "args": "IN previous_hash text, IN replacement_hash text",
+      "owner": "rh_credential_owner",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_complete_mentor_session",
+      "args": "IN target_project bigint, IN target_session bigint, IN expected_version bigint, IN new_feedback text, OUT session_version bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_create_project",
+      "args": "IN title text, IN summary text, IN starts_at timestamp with time zone, IN target_end_at timestamp with time zone, IN opportunity_id bigint, IN independent_team_limit integer, OUT project_id bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_create_research_resource",
+      "args": "IN target_project bigint, IN resource_title text, IN resource_doi text, IN resource_url text, IN resource_notes text, OUT resource_id bigint, OUT edit_version bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_edit_research_resource",
+      "args": "IN target_project bigint, IN resource_id bigint, IN expected_version bigint, IN resource_title text, IN resource_url text, IN resource_notes text, OUT edit_version bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_reschedule_mentor_session",
+      "args": "IN target_project bigint, IN target_session bigint, IN expected_version bigint, IN new_time timestamp with time zone, OUT session_version bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_schedule_mentor_session",
+      "args": "IN target_project bigint, IN new_time timestamp with time zone, OUT session_id bigint, OUT session_version bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_submit_application",
+      "args": "IN project_id bigint, OUT application_id bigint",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "sp_update_task_status",
+      "args": "IN task_id bigint, IN expected_status text, IN new_status text, OUT applied_status text",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    }
+  ],
+  "views": [
+    {
+      "schema_name": "public",
+      "view_name": "v_active_opportunities",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_audit_events",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_masked_student_profiles",
+      "owner": "rh_mask",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_mentor_workload",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_project_budget_summary",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_project_progress",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_project_success_stats",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_student_skills",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "public",
+      "view_name": "v_team_workload",
+      "owner": "rh_report",
+      "reloptions": [
+        "security_invoker=false",
+        "security_barrier=true"
+      ]
+    },
+    {
+      "schema_name": "rh_observation",
+      "view_name": "authorization_inventory",
+      "owner": "rh_owner",
+      "reloptions": [
+        "security_barrier=true"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "schema_name": "public",
+      "proname": "fn_admin_accounts",
+      "args": "",
+      "return_type": "TABLE(id bigint, display_name text, is_active boolean, created_at timestamp with time zone, roles text[])",
+      "owner": "rh_command",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_calculate_project_eval_score",
+      "args": "project_id bigint",
+      "return_type": "numeric",
+      "owner": "rh_owner",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_calculate_project_progress",
+      "args": "project_id bigint",
+      "return_type": "numeric",
+      "owner": "rh_owner",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_calculate_team_compatibility",
+      "args": "project_id bigint, candidate_id bigint",
+      "return_type": "TABLE(coverage_score numeric, availability_score numeric, interest_score numeric, experience_score numeric, total_score numeric, total_gap numeric, covered_slots bigint, matched_skills jsonb)",
+      "owner": "rh_owner",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_completed_mentor_feedback",
+      "args": "target_project bigint",
+      "return_type": "TABLE(session_id bigint, scheduled_at timestamp with time zone, feedback text)",
+      "owner": "rh_report",
+      "security_definer": true,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_get_remaining_budget",
+      "args": "project_id bigint",
+      "return_type": "numeric",
+      "owner": "rh_owner",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_mask_email",
+      "args": "email text",
+      "return_type": "text",
+      "owner": "rh_owner",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_mask_phone",
+      "args": "phone text",
+      "return_type": "text",
+      "owner": "rh_owner",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "public_execute": false
+    },
+    {
+      "schema_name": "public",
+      "proname": "fn_recommend_team_members",
+      "args": "project_id bigint, max_results integer",
+      "return_type": "TABLE(user_id bigint, total_score numeric, explanation jsonb)",
+      "owner": "rh_owner",
+      "security_definer": false,
+      "proconfig": [
+        "search_path=pg_catalog, pg_temp",
+        "row_security=on"
+      ],
+      "public_execute": false
+    }
+  ]
+}

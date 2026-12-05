@@ -1,0 +1,1851 @@
+{
+  "source_commit": "2237d01024e2f11aaf503749138f05b96e602fc6",
+  "product_operations": 58,
+  "generated_client_operations": 60,
+  "total_openapi_operations": 63,
+  "semantic_drift": 0,
+  "operations_with_matched_tests": 60,
+  "operations_with_negative_test_files": 60,
+  "stateless_jwt_limitations": [
+    "Password change does not revoke an existing unexpired access token (stateless JWT contract from RH-012/RH-023).",
+    "Account reactivation allows a previously issued unexpired access token to resume until natural exp."
+  ],
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit-events",
+      "operation_id": "list_admin_audit_events",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/roles",
+      "operation_id": "list_admin_roles",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_migrations.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/summary",
+      "operation_id": "get_admin_summary",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "operation_id": "list_admin_accounts",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_authorization.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/users/{user_id}",
+      "operation_id": "get_admin_account",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_authorization.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/{user_id}/roles",
+      "operation_id": "set_admin_account_role",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_migrations.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/users/{user_id}/status",
+      "operation_id": "set_admin_account_status",
+      "authenticated": true,
+      "authorized_roles": "admin (read/write), auditor (read-only)",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_migrations.py",
+        "backend\\tests\\core_api\\budget_fixture.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/projects",
+      "operation_id": "list_analytics_projects",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "frontend\\e2e\\analytics.spec.ts",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\observatory.spec.ts",
+        "frontend\\e2e\\security-acceptance.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/summary",
+      "operation_id": "get_analytics_summary",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "frontend\\e2e\\analytics.spec.ts",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\observatory.spec.ts",
+        "frontend\\e2e\\security-acceptance.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/applications",
+      "operation_id": "list_applications",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_finance.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/applications/{application_id}",
+      "operation_id": "get_application",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_finance.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "operation_id": "login_api_v1_auth_login_post",
+      "authenticated": false,
+      "authorized_roles": "public (credential login)",
+      "expected_statuses": [
+        "200"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authentication\\test_security.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\core_api\\conftest.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\conftest.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "operation_id": "me_api_v1_auth_me_get",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_credentials.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authentication\\test_passwords.py",
+        "backend\\tests\\authentication\\test_security.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboard/summary",
+      "operation_id": "get_dashboard_summary",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\workspace_fixture.py",
+        "frontend\\e2e\\administration.spec.ts",
+        "frontend\\e2e\\budgets.spec.ts",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\dashboard.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/expenses/{expense_id}/approve",
+      "operation_id": "approve_expense",
+      "authenticated": true,
+      "authorized_roles": "coordinator / project leader / advisor",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_finance.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/password",
+      "operation_id": "change_own_password",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "429",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_credentials.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\authentication\\test_passwords.py",
+        "backend\\tests\\authentication\\test_security.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\conftest.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/skills",
+      "operation_id": "list_own_skills",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\team_builder_fixture.py",
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\workspace_fixture.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/assigned-projects",
+      "operation_id": "list_mentor_assigned_projects",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/managed-sessions",
+      "operation_id": "list_managed_mentor_sessions",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/sessions",
+      "operation_id": "list_mentor_sessions",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\integrity\\test_concurrency.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_reports.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/mentor/workload",
+      "operation_id": "list_mentor_workload",
+      "authenticated": true,
+      "authorized_roles": "advisor / assigned project scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\mentor\\test_commands.py",
+        "backend\\tests\\views\\test_catalog.py",
+        "backend\\tests\\views\\test_reporting.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_observatory.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "frontend\\e2e\\mentor.spec.ts",
+        "frontend\\e2e\\observatory.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/benchmarks",
+      "operation_id": "list_observatory_benchmarks",
+      "authenticated": true,
+      "authorized_roles": "admin, auditor",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_observatory.py",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\observatory.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_observatory.py",
+        "frontend\\e2e\\observatory.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/catalog",
+      "operation_id": "get_observatory_catalog",
+      "authenticated": true,
+      "authorized_roles": "admin, auditor",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_observatory.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\observatory.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\conftest.py",
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_observatory.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "backend\\tests\\library\\test_resources.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/observatory/plans/{scenario_id}",
+      "operation_id": "get_observatory_plan",
+      "authenticated": true,
+      "authorized_roles": "admin, auditor",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_observatory.py",
+        "frontend\\e2e\\observatory.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_observatory.py",
+        "frontend\\e2e\\observatory.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/opportunities",
+      "operation_id": "list_opportunities",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\opportunity_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/opportunities/{opportunity_id}",
+      "operation_id": "get_opportunity",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\opportunity_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects",
+      "operation_id": "list_projects",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_credentials.py",
+        "backend\\tests\\authentication\\test_security.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_policy.py",
+        "backend\\tests\\authorization\\test_reports.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects",
+      "operation_id": "create_project",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_credentials.py",
+        "backend\\tests\\authentication\\test_security.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_policy.py",
+        "backend\\tests\\authorization\\test_reports.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}",
+      "operation_id": "get_project",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_credentials.py",
+        "backend\\tests\\authentication\\test_security.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_policy.py",
+        "backend\\tests\\authorization\\test_reports.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/applications",
+      "operation_id": "submit_application",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_finance.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/budget",
+      "operation_id": "get_project_budget",
+      "authenticated": true,
+      "authorized_roles": "coordinator / project leader / advisor",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\dashboard_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/expenses",
+      "operation_id": "list_project_expenses",
+      "authenticated": true,
+      "authorized_roles": "coordinator / project leader / advisor",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_security.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_finance.py",
+        "backend\\tests\\core_api\\test_reports.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/library-resources",
+      "operation_id": "list_library_resources",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\library.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "frontend\\e2e\\library.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/members",
+      "operation_id": "list_project_members",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/members",
+      "operation_id": "add_project_member",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/mentor-feedback",
+      "operation_id": "list_completed_mentor_feedback",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions",
+      "operation_id": "schedule_mentor_session",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\core-e2e.spec.ts",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/cancel",
+      "operation_id": "cancel_mentor_session",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\budget_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/complete",
+      "operation_id": "complete_mentor_session",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\dashboard_fixture.py",
+        "backend\\tests\\core_api\\test_finance.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_work.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_finance.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_work.py",
+        "backend\\tests\\mentor\\test_migration.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/projects/{project_id}/mentor-sessions/{session_id}/reschedule",
+      "operation_id": "reschedule_mentor_session",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\mentor\\test_commands.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_mentor.py",
+        "frontend\\e2e\\mentor.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/milestones",
+      "operation_id": "list_project_milestones",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\workspace_fixture.py",
+        "backend\\tests\\integrity\\test_concurrency.py",
+        "backend\\tests\\integrity\\test_work.py",
+        "backend\\tests\\schema\\test_schema.py",
+        "backend\\tests\\seed\\support.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_reads.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/progress",
+      "operation_id": "get_project_progress",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\dashboard_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendation-context",
+      "operation_id": "get_recommendation_context",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\recommendations\\test_product.py",
+        "frontend\\e2e\\team-builder.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendations",
+      "operation_id": "list_team_recommendations",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\team_builder_fixture.py",
+        "backend\\tests\\library\\test_resources.py",
+        "backend\\tests\\mentor\\test_commands.py",
+        "backend\\tests\\mentor\\test_migration.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\library\\test_resources.py",
+        "backend\\tests\\mentor\\test_migration.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/recommendations/{candidate_id}",
+      "operation_id": "get_team_compatibility",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\team_builder_fixture.py",
+        "backend\\tests\\library\\test_resources.py",
+        "backend\\tests\\mentor\\test_commands.py",
+        "backend\\tests\\mentor\\test_migration.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\library\\test_resources.py",
+        "backend\\tests\\mentor\\test_migration.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/resources",
+      "operation_id": "list_project_resources",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "backend\\tests\\library\\test_migration.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "backend\\tests\\library\\test_migration.py",
+        "backend\\tests\\library\\test_resources.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/resources",
+      "operation_id": "create_research_resource",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "backend\\tests\\library\\test_migration.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "backend\\tests\\library\\test_migration.py",
+        "backend\\tests\\library\\test_resources.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/projects/{project_id}/resources/{resource_id}",
+      "operation_id": "edit_research_resource",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "backend\\tests\\library\\test_migration.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_library.py",
+        "backend\\tests\\core_api\\test_library_mentor_runtime.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\test_security_acceptance.py",
+        "backend\\tests\\library\\test_migration.py",
+        "backend\\tests\\library\\test_resources.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/skills",
+      "operation_id": "list_project_skills",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\team_builder_fixture.py",
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\workspace_fixture.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/success",
+      "operation_id": "get_project_success",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_reports.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\test_transactions.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/tasks",
+      "operation_id": "list_project_tasks",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\dashboard_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py",
+        "backend\\tests\\core_api\\runtime_smoke.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_observatory.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/workload",
+      "operation_id": "list_project_workload",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_observatory.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\mentor\\test_commands.py",
+        "backend\\tests\\views\\test_catalog.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_mentor.py",
+        "backend\\tests\\core_api\\test_observatory.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "frontend\\e2e\\mentor.spec.ts",
+        "frontend\\e2e\\observatory.spec.ts"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/skills",
+      "operation_id": "list_skills",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\team_builder_fixture.py",
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\core_api\\workspace_fixture.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\core_api\\test_reads.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/students/masked",
+      "operation_id": "list_masked_students",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\masking_audit\\test_profile_security.py",
+        "backend\\tests\\views\\test_reporting.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_reports.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tasks/{task_id}",
+      "operation_id": "get_task",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\dashboard_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_authorization.py",
+        "backend\\tests\\core_api\\test_concurrency.py",
+        "backend\\tests\\core_api\\test_denials.py",
+        "backend\\tests\\core_api\\test_observatory.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/tasks/{task_id}/status",
+      "operation_id": "update_task_status",
+      "authenticated": true,
+      "authorized_roles": "authenticated role + RLS object scope",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authorization\\test_boundaries.py",
+        "backend\\tests\\authorization\\test_commands.py",
+        "backend\\tests\\authorization\\test_reports.py",
+        "backend\\tests\\core_api\\dashboard_fixture.py",
+        "backend\\tests\\core_api\\rh020_fixture.py"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\authentication\\test_http.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_administration.py",
+        "backend\\tests\\core_api\\test_analytics.py",
+        "backend\\tests\\core_api\\test_authorization.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/team-builder/consent",
+      "operation_id": "grant_recommendation_consent",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\recommendations\\test_product.py",
+        "frontend\\e2e\\security-acceptance.spec.ts",
+        "frontend\\e2e\\team-builder.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\library\\test_migration.py",
+        "backend\\tests\\mentor\\test_migration.py",
+        "backend\\tests\\recommendations\\conftest.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/team-builder/preferences",
+      "operation_id": "update_recommendation_preferences",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\recommendations\\test_product.py",
+        "frontend\\e2e\\security-acceptance.spec.ts",
+        "frontend\\e2e\\team-builder.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/team-builder/profile",
+      "operation_id": "get_recommendation_profile",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "expected_statuses": [
+        "200",
+        "401",
+        "403",
+        "404",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\recommendations\\test_product.py",
+        "frontend\\e2e\\team-builder.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\authentication\\test_actor_context.py",
+        "backend\\tests\\core_api\\runtime_smoke.py",
+        "backend\\tests\\core_api\\test_reports.py",
+        "backend\\tests\\recommendations\\conftest.py",
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/team-builder/withdrawal",
+      "operation_id": "withdraw_recommendation_consent",
+      "authenticated": true,
+      "authorized_roles": "authenticated consenting student",
+      "expected_statuses": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "413",
+        "422",
+        "503"
+      ],
+      "positive_test_files": [
+        "backend\\tests\\recommendations\\test_product.py",
+        "frontend\\e2e\\security-acceptance.spec.ts",
+        "frontend\\e2e\\team-builder.spec.ts"
+      ],
+      "negative_test_files": [
+        "backend\\tests\\recommendations\\test_product.py"
+      ],
+      "direct_negative_coverage_verified": true
+    }
+  ]
+}
