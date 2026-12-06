@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "task": "RH-027",
+  "status": "VERIFIED_TESTED_SCOPE",
+  "source_commit": "a5c18c1ed82dd8be2bc6fb6d249fd30257159d51",
+  "merged_main_commit": "f2741c0941c303ec6b5a9ff1417ab0dc825b4649",
+  "utc_completed": "2026-12-06T09:17:05Z",
+  "ci": {
+    "delivery_pr": 54,
+    "delivery_pr_run": 47624930761,
+    "delivery_main_run": 47626321741,
+    "hotfix_pr": 55,
+    "hotfix_pr_run": 47629211798,
+    "hotfix_main_run": 47630338751,
+    "conclusion": "success"
+  },
+  "archive": {
+    "filename": "ResearchHub-RH-027-Windows-Evidence-20261206T090726Z-e2b7bc59-a5c18c1ed82d.zip",
+    "bytes": 6176232,
+    "sha256": "4255bc007067c8f8ff242a1bbc9a78664facf9288552a1d5722cd5ce6cd58abb",
+    "entries": 154,
+    "manifest_entries_verified": 153,
+    "crc_ok": true,
+    "sidecar_matches": true,
+    "png_format_verified": 96,
+    "new_visual_inspection": false,
+    "raw_archive_retained_externally": true
+  },
+  "tests": {
+    "windows": {
+      "node": 42,
+      "vitest": 173,
+      "chromium": 50,
+      "observatory_backend": 18,
+      "administration_backend": 16,
+      "security_backend": 9,
+      "total": 308,
+      "browser_groups": 17,
+      "browser_markers": 415,
+      "browser_validators": 11
+    },
+    "canonical": {
+      "backend": 395,
+      "vitest": 173,
+      "node": 42,
+      "chromium": 50,
+      "total": 660
+    },
+    "windows_repeats_not_added": true,
+    "full_backend_suite_not_run_in_windows": true
+  },
+  "checks": {
+    "markdown_links": 1952,
+    "manifest_files": 61,
+    "manifest_selftests": 14,
+    "academic_id_selftests": 4,
+    "criterion_references": 52,
+    "unresolved_test_ids": 0,
+    "postgres": "18.6",
+    "migration": "0032_secure_administration",
+    "public_tables": 20,
+    "foreign_keys": 30,
+    "procedures": 14,
+    "public_views": 9,
+    "canonical_functions": 9,
+    "force_rls_tables": 20,
+    "policies": 98,
+    "indexes": 33,
+    "managed_roles": 10,
+    "protected_consent_tables": 1
+  },
+  "performance": {
+    "sql_runs": 10,
+    "http_runs": 10,
+    "http_requests": 80,
+    "http_success": 80,
+    "raw_median_p95_recomputed": true,
+    "all_median_thresholds_passed": true,
+    "max_sql_median_ms": 67.918,
+    "max_http_median_ms": 214.507,
+    "sql": [
+      {
+        "query": "P01",
+        "median_ms": 7.457,
+        "p95_ms": 11.803
+      },
+      {
+        "query": "P02",
+        "median_ms": 67.918,
+        "p95_ms": 78.788
+      },
+      {
+        "query": "P03",
+        "median_ms": 25.26,
+        "p95_ms": 27.488
+      },
+      {
+        "query": "P04",
+        "median_ms": 0.474,
+        "p95_ms": 0.494
+      },
+      {
+        "query": "P05",
+        "median_ms": 23.93,
+        "p95_ms": 25.955
+      },
+      {
+        "query": "P06",
+        "median_ms": 4.552,
+        "p95_ms": 4.653
+      },
+      {
+        "query": "P04b",
+        "median_ms": 0.662,
+        "p95_ms": 0.732
+      },
+      {
+        "query": "P06b",
+        "median_ms": 6.27,
+        "p95_ms": 6.546
+      },
+      {
+        "query": "P07",
+        "median_ms": 0.075,
+        "p95_ms": 0.117
+      },
+      {
+        "query": "P08",
+        "median_ms": 0.017,
+        "p95_ms": 0.017
+      }
+    ],
+    "http": [
+      {
+        "endpoint": "dashboard",
+        "concurrency": 1,
+        "median_ms": 160.162,
+        "p95_ms": 212.138
+      },
+      {
+        "endpoint": "dashboard",
+        "concurrency": 4,
+        "median_ms": 214.507,
+        "p95_ms": 234.584
+      },
+      {
+        "endpoint": "opportunities",
+        "concurrency": 1,
+        "median_ms": 5.179,
+        "p95_ms": 7.251
+      },
+      {
+        "endpoint": "opportunities",
+        "concurrency": 4,
+        "median_ms": 18.77,
+        "p95_ms": 21.754
+      },
+      {
+        "endpoint": "projects",
+        "concurrency": 1,
+        "median_ms": 12.884,
+        "p95_ms": 15.45
+      },
+      {
+        "endpoint": "projects",
+        "concurrency": 4,
+        "median_ms": 22.134,
+        "p95_ms": 30.29
+      },
+      {
+        "endpoint": "analytics",
+        "concurrency": 1,
+        "median_ms": 119.203,
+        "p95_ms": 126.846
+      },
+      {
+        "endpoint": "analytics",
+        "concurrency": 4,
+        "median_ms": 172.843,
+        "p95_ms": 199.333
+      },
+      {
+        "endpoint": "resources",
+        "concurrency": 1,
+        "median_ms": 4.688,
+        "p95_ms": 6.272
+      },
+      {
+        "endpoint": "resources",
+        "concurrency": 4,
+        "median_ms": 17.453,
+        "p95_ms": 24.726
+      }
+    ],
+    "limitation": "Controlled demo dataset; not production load certification."
+  },
+  "demo": {
+    "utc": "2026-12-06T09:16:57Z",
+    "source_commit": "a5c18c1ed82dd8be2bc6fb6d249fd30257159d51",
+    "http_pass": 11,
+    "native_ui_pass": 10,
+    "not_rehearsed": [
+      "ui_library_write",
+      "ui_mentor_write"
+    ],
+    "project_id": 102,
+    "project_persisted_in_dom": true,
+    "task_transition": "in_progress -> done",
+    "application_id": 61,
+    "expense_try": "15.00",
+    "remaining_before_try": "42.25",
+    "remaining_after_try": "27.25",
+    "recommendation_count": 1,
+    "top_score": "19.06",
+    "student_observatory_http": 403,
+    "admin_observatory_http": 200
+  },
+  "candidate_package": {
+    "status": "CANDIDATE",
+    "tracked_files": 2361,
+    "entries": 2362,
+    "bytes": 73148396,
+    "reported_sha256": "a234f797ade2e8dc4c76c94080757ea9ee342d3fd0683ab8fbad5ead590b8932",
+    "independent_package_bytes_available": false
+  },
+  "open_risks": [
+    "R-01",
+    "R-02",
+    "R-03",
+    "R-04",
+    "R-05",
+    "R-06"
+  ],
+  "pdf_status": "NOT_GENERATED",
+  "pptx_status": "NOT_GENERATED",
+  "release_status": "NOT_PUBLISHED",
+  "closure_gate": "Closure PR CI, merge and final main CI required. No grade or production certification claimed."
+}
