@@ -5,6 +5,8 @@ Bu senaryo, izole demo ortamında ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md
 - **Tekrar Üretilebilir Prova Scripti:** [run-rh027-rehearsal.ps1](../evidence/run-rh027-rehearsal.ps1) + [rh027_provision_rehearsal.py](../tools/rh027_provision_rehearsal.py) + [rh027_ui_rehearsal.mjs](../tools/rh027_ui_rehearsal.mjs)
 - **Kayıtlı RH-027 Prova Sonuç JSON'u:** [demo-rehearsal-result.json](../evidence/RH-027/demo-rehearsal-result.json) (`2026-12-06T07:40:21Z`, rastgele `rh027reh_<8hex>` izole Compose, CSPRNG secret'lar, Argon2id geçici parolalar, kısıtlı `rh_app` başlangıcı, `11/11` HTTP + **`10` native Playwright Chromium UI adımı `PASS`**, `2` ek modül yazımı açıkça `NOT_REHEARSED`).
 
+- **Bağımsız Windows tekrar provası:** 2026-12-06T09:16:57Z, `a5c18c1ed82dd8be2bc6fb6d249fd30257159d51`, 11 HTTP + 10 native UI PASS; 2 NOT_REHEARSED. [Kanıt özeti](../evidence/RH-027/windows-acceptance-summary.json).
+
 ## Çekirdek Demo Akışı ve Prova Durumu Ayrımı
 
 | # | Rol | UI İşlemi ve Sentetik Girdi | API / SQL Nesnesi | RH-027 Yeni Prova Gözlemi | Tarihsel Kanıt (Ayrı) | Yedek Plan |
