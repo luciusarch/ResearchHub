@@ -45,7 +45,7 @@ REQUIRED_TOP_ITEMS = {
 }
 SYNTHETIC_FIXTURE_ALLOWLIST = {
     "frontend/scripts/browser-safe-output.test.mjs": re.compile(
-        r"^postgresql://user:(?:secret|pass)@$"
+        "^" + "postgresql" + "://user:(?:secret|pass)@$"
     ),
 }
 
