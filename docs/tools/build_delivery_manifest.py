@@ -36,6 +36,7 @@ INCLUDE_FILES = [
     "docs/evidence/RH-026/test-inventory.json", "docs/evidence/RH-026/dependency-audit.json",
     "docs/evidence/RH-026/open-risks.md",
     "docs/evidence/RH-027.md", "docs/evidence/RH-027-windows.md", "docs/evidence/RH-027/progress.md",
+    "docs/evidence/RH-027/windows-acceptance-summary.json",
     "docs/evidence/RH-027/schema-columns.json", "docs/evidence/RH-027/er-verification.json",
     "docs/evidence/RH-027/manifest-selftest.json", "docs/evidence/RH-027/demo-rehearsal-result.json",
     "docs/evidence/run-rh027-windows.ps1", "docs/evidence/run-rh027-rehearsal.ps1",
