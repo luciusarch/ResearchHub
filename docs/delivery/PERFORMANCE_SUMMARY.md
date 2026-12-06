@@ -70,3 +70,7 @@ xychart-beta
     bar [150.679, 6.502, 12.337, 123.126, 5.615]
     bar [187.412, 17.902, 22.845, 154.402, 17.474]
 ```
+
+## 3. RH-027 bağımsız Windows tekrar ölçümü (6 Aralık 2026)
+
+`a5c18c1ed82dd8be2bc6fb6d249fd30257159d51` üzerinde 10 SQL ve 80/80 HTTP isteği geçti. Ham örneklerden medyan ve nearest-rank P95 yeniden hesaplandı. En yüksek SQL medyanı 67.918 ms (P02), HTTP medyanı 214.507 ms (Dashboard c=4); bütün medyan eşikleri geçildi. Tarihsel RH-025 ve RH-011 sonuçları değiştirilmedi. Kontrollü demo örneklemi üretim yük garantisi değildir. [Sorgu ve HTTP ölçüm tablosu](../evidence/RH-027/windows-acceptance-summary.json).
