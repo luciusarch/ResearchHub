@@ -4,7 +4,7 @@
   "task": "RH-027",
   "scope": "documentation and evidence inventory only; the full source package is built by docs/tools/build_delivery_package.py",
   "baseline_main_commit": "ce28f1f45103d447fb64075281a70138ad3452bd",
-  "source_commit": "66f97be96c294d541282468e5384624bcbd9622b",
+  "source_commit": "d27589b231e872cbb9952bc25d3c366fc66ae25f",
   "pdf_status": "NOT_GENERATED",
   "pptx_status": "NOT_GENERATED",
   "file_count": 60,
@@ -266,8 +266,8 @@
     },
     {
       "path": "docs/tools/build_delivery_package.py",
-      "bytes": 9691,
-      "sha256": "7a9420b444fb672079214832ec61b63f133af2412b4e16356cb83badad355d24"
+      "bytes": 9700,
+      "sha256": "5030d044d0e9c164ee1d973eabcf906d202f98e3a1841da0154e8e297d50e9b7"
     },
     {
       "path": "docs/tools/build_er_diagrams.py",
@@ -306,8 +306,8 @@
     },
     {
       "path": "docs/tools/verify_delivery_manifest.py",
-      "bytes": 11877,
-      "sha256": "0e0a2ba9f726c4f9142e0c5cb0f738af09910517a17dddc124d1fc5b7a2d1444"
+      "bytes": 11930,
+      "sha256": "52762a4661f7b0edf37acf4932cd6c928e2ff654b7b37943a3e431176976f9c5"
     }
   ]
 }
