@@ -4,10 +4,10 @@
   "task": "RH-027",
   "scope": "documentation and evidence inventory only; the full source package is built by docs/tools/build_delivery_package.py",
   "baseline_main_commit": "ce28f1f45103d447fb64075281a70138ad3452bd",
-  "source_commit": "d27589b231e872cbb9952bc25d3c366fc66ae25f",
+  "source_commit": "f58049e3a65502a1d42f7d5cda8809a5430bb049",
   "pdf_status": "NOT_GENERATED",
   "pptx_status": "NOT_GENERATED",
-  "file_count": 60,
+  "file_count": 61,
   "files": [
     {
       "path": "LICENSE",
@@ -66,8 +66,8 @@
     },
     {
       "path": "docs/delivery/INSTALLATION_GUIDE.md",
-      "bytes": 9218,
-      "sha256": "501bd9e8e67fea9022a3a6dbe277407d6eb36fb6b33f3705db68d2f9acba8017"
+      "bytes": 9335,
+      "sha256": "0f8135391db57f37ec3b4823fcc85668ec5829137aa347f9ab640b63b1086ecc"
     },
     {
       "path": "docs/delivery/PERFORMANCE_SUMMARY.md",
@@ -216,8 +216,8 @@
     },
     {
       "path": "docs/evidence/RH-027-windows.md",
-      "bytes": 3759,
-      "sha256": "81394075e6c6067846dbad0e3a38d40f3c7bc37eabde27ca52405e1d9152e4d0"
+      "bytes": 4135,
+      "sha256": "f147d2aeb843494f1074270d748205afa6cc110211de97dc5acf5606e25b7837"
     },
     {
       "path": "docs/evidence/RH-027.md",
@@ -257,12 +257,12 @@
     {
       "path": "docs/evidence/run-rh027-windows.ps1",
       "bytes": 13457,
-      "sha256": "b8f9136db21addb6bcb992c2e3c912d024b2a0717af04b6ad00d9feecdbe991d"
+      "sha256": "41dfc4cab8a1ad011fcf1ae73c24c8d32f394a214c1580b64a4671dea5f8e559"
     },
     {
       "path": "docs/tools/build_delivery_manifest.py",
-      "bytes": 5128,
-      "sha256": "ff4482b08bd295c233984c0e56a7f1c7cd9ce06ce11ea2034ea4233b1c0c5319"
+      "bytes": 5169,
+      "sha256": "168a20a5207be75bbac71013288f05cdee85320945e71cdede78955adc2a69fe"
     },
     {
       "path": "docs/tools/build_delivery_package.py",
@@ -298,6 +298,11 @@
       "path": "docs/tools/rh027_ui_rehearsal.mjs",
       "bytes": 19246,
       "sha256": "a841d355aa5dffce67b8a42bb8232e61160321e0dba40734221a47ff0756b99b"
+    },
+    {
+      "path": "docs/tools/validate_foundation.py",
+      "bytes": 4821,
+      "sha256": "b1386a44288ab929fd5067383d2df2f60e82a5a0ae870d8b470b3d2624cc40b1"
     },
     {
       "path": "docs/tools/verify_academic_test_ids.py",
