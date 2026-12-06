@@ -1,0 +1,27 @@
+{
+  "postgres_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "alembic_revision": "0032_secure_administration",
+  "public_tables": 20,
+  "public_columns": 120,
+  "public_foreign_keys": 30,
+  "private_tables": [
+    "recommendation_consent_events"
+  ],
+  "private_foreign_keys": 1,
+  "missing_tables": [],
+  "missing_columns": [],
+  "missing_foreign_keys": [],
+  "nullable_foreign_keys": [
+    "audit_logs(actor_id)",
+    "expenses(decided_by)",
+    "projects(opportunity_id)",
+    "tasks(project_id,assignee_id)",
+    "tasks(project_id,milestone_id)"
+  ],
+  "one_to_one_foreign_keys": [
+    "applications(project_id,opportunity_id)",
+    "budgets(project_id)",
+    "recommendation_profiles(user_id)"
+  ],
+  "verified": true
+}

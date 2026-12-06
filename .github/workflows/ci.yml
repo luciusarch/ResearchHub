@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Validate Docker Compose configuration
@@ -22,8 +23,13 @@ jobs:
           cp .env.example .env
           docker compose config --quiet
 
-      - name: Validate documentation
-        run: python3 docs/tools/validate_foundation.py
+      - name: Validate documentation, delivery manifest and academic test IDs
+        run: |
+          python3 docs/tools/validate_foundation.py
+          python3 docs/tools/verify_delivery_manifest.py docs/delivery/delivery-manifest.json --commit HEAD
+          python3 docs/tools/verify_delivery_manifest.py --self-test
+          python3 docs/tools/verify_academic_test_ids.py
+          python3 docs/tools/verify_academic_test_ids.py --self-test
 
       - name: Install locked dependencies and start PostgreSQL 18, API and web
         run: docker compose up --build -d --wait --wait-timeout 90

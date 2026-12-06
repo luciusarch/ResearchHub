@@ -1,0 +1,1841 @@
+{
+  "postgres_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+  "alembic_revision": "0032_secure_administration",
+  "columns": [
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "column_name": "application_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "column_name": "evaluator_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "column_name": "score",
+      "data_type": "numeric(5,2)",
+      "nullable": true,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "column_name": "feedback",
+      "data_type": "text",
+      "nullable": true,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "column_name": "published_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "column_name": "opportunity_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "column_name": "submitted_by",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "column_name": "submitted_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "column_name": "status",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "actor_id",
+      "data_type": "bigint",
+      "nullable": true,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "action",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "entity_type",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "entity_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "occurred_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "old_data",
+      "data_type": "jsonb",
+      "nullable": true,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "column_name": "new_data",
+      "data_type": "jsonb",
+      "nullable": true,
+      "ordinal": 8
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "column_name": "allocated_amount",
+      "data_type": "numeric(14,2)",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "column_name": "currency",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "budget_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "requester_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "decided_by",
+      "data_type": "bigint",
+      "nullable": true,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "category",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "amount",
+      "data_type": "numeric(14,2)",
+      "nullable": false,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "status",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "submitted_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 8
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "column_name": "decided_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 9
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "advisor_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "scheduled_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "status",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "feedback",
+      "data_type": "text",
+      "nullable": true,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "session_version",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "column_name": "changed_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 8
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "column_name": "title",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "column_name": "due_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "column_name": "status",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "coordinator_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "title",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "organizer",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "category",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "eligibility_text",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "opens_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "closes_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 8
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "status",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 9
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "column_name": "max_team_size",
+      "data_type": "integer",
+      "nullable": false,
+      "ordinal": 10
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "column_name": "advisor_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "column_name": "assigned_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "column_name": "ended_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "column_name": "member_role",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "column_name": "joined_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "column_name": "ended_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "column_name": "skill_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "column_name": "required_level",
+      "data_type": "integer",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "column_name": "required_count",
+      "data_type": "integer",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "opportunity_id",
+      "data_type": "bigint",
+      "nullable": true,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "created_by",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "title",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "summary",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "starts_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "target_end_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "status",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 8
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "independent_team_limit",
+      "data_type": "integer",
+      "nullable": true,
+      "ordinal": 9
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 10
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "column_name": "availability_hours",
+      "data_type": "numeric",
+      "nullable": true,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "column_name": "interest_category",
+      "data_type": "text",
+      "nullable": true,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "column_name": "experience_count",
+      "data_type": "integer",
+      "nullable": true,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "column_name": "consent_granted_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "column_name": "consent_withdrawn_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "column_name": "consent_version",
+      "data_type": "integer",
+      "nullable": true,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "title",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "doi",
+      "data_type": "text",
+      "nullable": true,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "url",
+      "data_type": "text",
+      "nullable": true,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "notes",
+      "data_type": "text",
+      "nullable": true,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "created_by",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "column_name": "edit_version",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 8
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "column_name": "code",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "column_name": "code",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "column_name": "label",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "project_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "milestone_id",
+      "data_type": "bigint",
+      "nullable": true,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "assignee_id",
+      "data_type": "bigint",
+      "nullable": true,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "title",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "priority",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "status",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "due_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 8
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "nullable": true,
+      "ordinal": 9
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 10
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "column_name": "role_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "column_name": "skill_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "column_name": "proficiency",
+      "data_type": "integer",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "column_name": "email",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "column_name": "phone",
+      "data_type": "text",
+      "nullable": true,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "column_name": "display_name",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "column_name": "password_hash",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 5
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "column_name": "is_active",
+      "data_type": "boolean",
+      "nullable": false,
+      "ordinal": 6
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 7
+    },
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "column_name": "id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 1
+    },
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "column_name": "user_id",
+      "data_type": "bigint",
+      "nullable": false,
+      "ordinal": 2
+    },
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "column_name": "event_kind",
+      "data_type": "text",
+      "nullable": false,
+      "ordinal": 3
+    },
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "column_name": "consent_version",
+      "data_type": "integer",
+      "nullable": false,
+      "ordinal": 4
+    },
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "column_name": "occurred_at",
+      "data_type": "timestamp with time zone",
+      "nullable": false,
+      "ordinal": 5
+    }
+  ],
+  "constraints": [
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "conname": "fk_application_evaluations_application_id_applications",
+      "contype": "f",
+      "columns": [
+        "application_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "applications",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (application_id) REFERENCES applications(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "conname": "fk_application_evaluations_evaluator_id_users",
+      "contype": "f",
+      "columns": [
+        "evaluator_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (evaluator_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "application_evaluations",
+      "conname": "pk_application_evaluations",
+      "contype": "p",
+      "columns": [
+        "application_id",
+        "evaluator_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (application_id, evaluator_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "conname": "fk_applications_project_id_opportunity_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id",
+        "opportunity_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id",
+        "opportunity_id"
+      ],
+      "definition": "FOREIGN KEY (project_id, opportunity_id) REFERENCES projects(id, opportunity_id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "conname": "fk_applications_submitted_by_users",
+      "contype": "f",
+      "columns": [
+        "submitted_by"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (submitted_by) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "conname": "pk_applications",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "applications",
+      "conname": "uq_applications_project_id_opportunity_id",
+      "contype": "u",
+      "columns": [
+        "project_id",
+        "opportunity_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "UNIQUE (project_id, opportunity_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "conname": "fk_audit_logs_actor_id_users",
+      "contype": "f",
+      "columns": [
+        "actor_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "audit_logs",
+      "conname": "pk_audit_logs",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "conname": "fk_budgets_project_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "conname": "pk_budgets",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "budgets",
+      "conname": "uq_budgets_project_id",
+      "contype": "u",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "UNIQUE (project_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "conname": "fk_expenses_budget_id_budgets",
+      "contype": "f",
+      "columns": [
+        "budget_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "budgets",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (budget_id) REFERENCES budgets(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "conname": "fk_expenses_decided_by_users",
+      "contype": "f",
+      "columns": [
+        "decided_by"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (decided_by) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "conname": "fk_expenses_requester_id_users",
+      "contype": "f",
+      "columns": [
+        "requester_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "expenses",
+      "conname": "pk_expenses",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "conname": "fk_mentor_sessions_project_id_advisor_id_project_advisors",
+      "contype": "f",
+      "columns": [
+        "project_id",
+        "advisor_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "project_advisors",
+      "ref_columns": [
+        "project_id",
+        "advisor_id"
+      ],
+      "definition": "FOREIGN KEY (project_id, advisor_id) REFERENCES project_advisors(project_id, advisor_id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "mentor_sessions",
+      "conname": "pk_mentor_sessions",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "conname": "fk_milestones_project_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "conname": "pk_milestones",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "milestones",
+      "conname": "uq_milestones_project_id_id",
+      "contype": "u",
+      "columns": [
+        "project_id",
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "UNIQUE (project_id, id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "conname": "fk_opportunities_coordinator_id_users",
+      "contype": "f",
+      "columns": [
+        "coordinator_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (coordinator_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "opportunities",
+      "conname": "pk_opportunities",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "conname": "fk_project_advisors_advisor_id_users",
+      "contype": "f",
+      "columns": [
+        "advisor_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (advisor_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "conname": "fk_project_advisors_project_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_advisors",
+      "conname": "pk_project_advisors",
+      "contype": "p",
+      "columns": [
+        "project_id",
+        "advisor_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (project_id, advisor_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "conname": "fk_project_members_project_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "conname": "fk_project_members_user_id_users",
+      "contype": "f",
+      "columns": [
+        "user_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_members",
+      "conname": "pk_project_members",
+      "contype": "p",
+      "columns": [
+        "project_id",
+        "user_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (project_id, user_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "conname": "fk_project_skills_project_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "conname": "fk_project_skills_skill_id_skills",
+      "contype": "f",
+      "columns": [
+        "skill_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "skills",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "project_skills",
+      "conname": "pk_project_skills",
+      "contype": "p",
+      "columns": [
+        "project_id",
+        "skill_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (project_id, skill_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "conname": "fk_projects_created_by_users",
+      "contype": "f",
+      "columns": [
+        "created_by"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "conname": "fk_projects_opportunity_id_opportunities",
+      "contype": "f",
+      "columns": [
+        "opportunity_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "opportunities",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (opportunity_id) REFERENCES opportunities(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "conname": "pk_projects",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "projects",
+      "conname": "uq_projects_id_opportunity_id",
+      "contype": "u",
+      "columns": [
+        "id",
+        "opportunity_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "UNIQUE (id, opportunity_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "conname": "fk_recommendation_profiles_user_id_users",
+      "contype": "f",
+      "columns": [
+        "user_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "recommendation_profiles",
+      "conname": "pk_recommendation_profiles",
+      "contype": "p",
+      "columns": [
+        "user_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "conname": "fk_research_resources_created_by_users",
+      "contype": "f",
+      "columns": [
+        "created_by"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "conname": "fk_research_resources_project_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "research_resources",
+      "conname": "pk_research_resources",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "conname": "pk_roles",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "roles",
+      "conname": "uq_roles_code",
+      "contype": "u",
+      "columns": [
+        "code"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "UNIQUE (code)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "conname": "pk_skills",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "skills",
+      "conname": "uq_skills_code",
+      "contype": "u",
+      "columns": [
+        "code"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "UNIQUE (code)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "conname": "fk_tasks_project_id_assignee_id_project_members",
+      "contype": "f",
+      "columns": [
+        "project_id",
+        "assignee_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "project_members",
+      "ref_columns": [
+        "project_id",
+        "user_id"
+      ],
+      "definition": "FOREIGN KEY (project_id, assignee_id) REFERENCES project_members(project_id, user_id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "conname": "fk_tasks_project_id_milestone_id_milestones",
+      "contype": "f",
+      "columns": [
+        "project_id",
+        "milestone_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "milestones",
+      "ref_columns": [
+        "project_id",
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id, milestone_id) REFERENCES milestones(project_id, id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "conname": "fk_tasks_project_id_projects",
+      "contype": "f",
+      "columns": [
+        "project_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "projects",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "tasks",
+      "conname": "pk_tasks",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "conname": "fk_user_roles_role_id_roles",
+      "contype": "f",
+      "columns": [
+        "role_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "roles",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "conname": "fk_user_roles_user_id_users",
+      "contype": "f",
+      "columns": [
+        "user_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_roles",
+      "conname": "pk_user_roles",
+      "contype": "p",
+      "columns": [
+        "user_id",
+        "role_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (user_id, role_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "conname": "fk_user_skills_skill_id_skills",
+      "contype": "f",
+      "columns": [
+        "skill_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "skills",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (skill_id) REFERENCES skills(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "conname": "fk_user_skills_user_id_users",
+      "contype": "f",
+      "columns": [
+        "user_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "user_skills",
+      "conname": "pk_user_skills",
+      "contype": "p",
+      "columns": [
+        "user_id",
+        "skill_id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (user_id, skill_id)"
+    },
+    {
+      "schema_name": "public",
+      "table_name": "users",
+      "conname": "pk_users",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "conname": "fk_recommendation_consent_events_users",
+      "contype": "f",
+      "columns": [
+        "user_id"
+      ],
+      "ref_schema": "public",
+      "ref_table": "users",
+      "ref_columns": [
+        "id"
+      ],
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT"
+    },
+    {
+      "schema_name": "rh_private",
+      "table_name": "recommendation_consent_events",
+      "conname": "pk_recommendation_consent_events",
+      "contype": "p",
+      "columns": [
+        "id"
+      ],
+      "ref_schema": null,
+      "ref_table": null,
+      "ref_columns": null,
+      "definition": "PRIMARY KEY (id)"
+    }
+  ]
+}

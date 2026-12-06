@@ -1,0 +1,7 @@
+flowchart LR
+    U["Student Consent Toggle"] -->|"POST /team-builder/consent"| C["recommendation_profiles + rh_private.recommendation_consent_events"]
+    L["Project Leader"] -->|"GET /projects/{id}/recommendations"| FN["public.fn_recommend_team_members(project_id, limit)"]
+    C -->|"consent_granted = true"| FN
+    S["project_skills & user_skills"] --> FN
+    FN -->|"55% skill gap + 20% availability + 15% interest + 10% experience"| OUT["Deterministic Explainable Score (e.g. 78.25)"]
+    OUT -->|"Manual leader review (no auto-membership)"| MEM["POST /projects/{id}/members -> sp_add_project_member"]

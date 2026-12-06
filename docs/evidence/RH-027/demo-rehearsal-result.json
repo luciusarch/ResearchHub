@@ -1,0 +1,111 @@
+{
+    "schema_version":  1,
+    "task":  "RH-027",
+    "rehearsal_utc":  "2026-12-06T07:40:21Z",
+    "source_commit":  "9599e197bd72dd0aaf357c63e2a116af28fc9992",
+    "compose_project_prefix":  "rh027reh_\u003cephemeral_8hex\u003e",
+    "postgres_version":  "18.6 (Debian 18.6-1.pgdg12+2)",
+    "alembic_revision":  "0032_secure_administration",
+    "rh_app_role_verified":  true,
+    "seed_profile":  "demo",
+    "seed_value":  42,
+    "ephemeral_secrets_generated":  true,
+    "http_rehearsal":  {
+                           "ready":  200,
+                           "login":  200,
+                           "me":  200,
+                           "opportunities":  200,
+                           "create":  201,
+                           "reread":  200,
+                           "title_match":  true,
+                           "dashboard":  200,
+                           "analytics":  200,
+                           "student_observatory":  403,
+                           "admin_observatory":  200
+                       },
+    "native_ui_rehearsal":  {
+                                "ui_login":  {
+                                                 "status":  "PASS",
+                                                 "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                 "http_status":  200,
+                                                 "route":  "/projects"
+                                             },
+                                "ui_create_project":  {
+                                                          "status":  "PASS",
+                                                          "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                          "http_status":  201,
+                                                          "project_id":  "102"
+                                                      },
+                                "ui_reread_project_persistence":  {
+                                                                      "status":  "PASS",
+                                                                      "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                                      "reread_route":  "/projects/102",
+                                                                      "persisted_in_dom":  true
+                                                                  },
+                                "ui_kanban_task_status_change":  {
+                                                                     "status":  "PASS",
+                                                                     "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                                     "http_status":  200,
+                                                                     "from_status":  "in_progress",
+                                                                     "applied_status":  "done"
+                                                                 },
+                                "ui_application_flow":  {
+                                                            "status":  "PASS",
+                                                            "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                            "http_status":  201,
+                                                            "application_id":  "61"
+                                                        },
+                                "ui_nonempty_team_recommendation":  {
+                                                                        "status":  "PASS",
+                                                                        "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                                        "http_status":  200,
+                                                                        "recommended_count":  1,
+                                                                        "top_score":  "19.06"
+                                                                    },
+                                "ui_analytics":  {
+                                                     "status":  "PASS",
+                                                     "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                     "http_status":  200,
+                                                     "currencies":  [
+                                                                        "TRY"
+                                                                    ]
+                                                 },
+                                "ui_unauthorized_access_denial":  {
+                                                                      "status":  "PASS",
+                                                                      "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                                      "denied_route":  "/observatory",
+                                                                      "ui_heading":  "Erişim kısıtlı",
+                                                                      "catalog_http_status":  403
+                                                                  },
+                                "ui_expense_approval":  {
+                                                            "status":  "PASS",
+                                                            "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                            "http_status":  200,
+                                                            "approved_amount":  "15.00",
+                                                            "currency":  "TRY",
+                                                            "remaining_before":  "42.25",
+                                                            "remaining_after":  "27.25"
+                                                        },
+                                "ui_admin_observatory":  {
+                                                             "status":  "PASS",
+                                                             "mode":  "NATIVE_PLAYWRIGHT_UI",
+                                                             "http_status":  200,
+                                                             "tables":  20,
+                                                             "procedures":  14,
+                                                             "views":  9,
+                                                             "functions":  9,
+                                                             "force_rls_tables":  20,
+                                                             "rls_policies":  98
+                                                         },
+                                "ui_library_write":  {
+                                                         "status":  "NOT_REHEARSED",
+                                                         "note":  "Not executed in standalone RH-027 demo rehearsal; verified separately in canonical Chromium E2E (library-mentor.spec.ts, security-acceptance.spec.ts, core-e2e.spec.ts)."
+                                                     },
+                                "ui_mentor_write":  {
+                                                        "status":  "NOT_REHEARSED",
+                                                        "note":  "Not executed in standalone RH-027 demo rehearsal; verified separately in canonical Chromium E2E (library-mentor.spec.ts, core-e2e.spec.ts)."
+                                                    }
+                            },
+    "rehearsed_ui_step_count":  10,
+    "not_rehearsed_ui_step_count":  2
+}

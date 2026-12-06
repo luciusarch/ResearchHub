@@ -1,0 +1,192 @@
+erDiagram
+    %% Generated from live PostgreSQL catalog (docs/tools/build_er_diagrams.py).
+    application_evaluations {
+        bigint application_id PK,FK
+        bigint evaluator_id PK,FK
+        numeric_5_2 score "nullable"
+        text feedback "nullable"
+        timestamp_with_time_zone published_at "nullable"
+    }
+    applications {
+        bigint id PK
+        bigint project_id FK
+        bigint opportunity_id FK
+        bigint submitted_by FK
+        timestamp_with_time_zone submitted_at
+        text status
+    }
+    audit_logs {
+        bigint id PK
+        bigint actor_id FK "nullable"
+        text action
+        text entity_type
+        bigint entity_id
+        timestamp_with_time_zone occurred_at
+        jsonb old_data "nullable"
+        jsonb new_data "nullable"
+    }
+    budgets {
+        bigint id PK
+        bigint project_id FK,UK
+        numeric_14_2 allocated_amount
+        text currency
+    }
+    expenses {
+        bigint id PK
+        bigint budget_id FK
+        bigint requester_id FK
+        bigint decided_by FK "nullable"
+        text category
+        numeric_14_2 amount
+        text status
+        timestamp_with_time_zone submitted_at
+        timestamp_with_time_zone decided_at "nullable"
+    }
+    mentor_sessions {
+        bigint id PK
+        bigint project_id FK
+        bigint advisor_id FK
+        timestamp_with_time_zone scheduled_at
+        text status
+        text feedback "nullable"
+        bigint session_version
+        timestamp_with_time_zone changed_at "nullable"
+    }
+    milestones {
+        bigint id PK
+        bigint project_id FK
+        text title
+        timestamp_with_time_zone due_at
+        text status
+    }
+    opportunities {
+        bigint id PK
+        bigint coordinator_id FK
+        text title
+        text organizer
+        text category
+        text eligibility_text
+        timestamp_with_time_zone opens_at
+        timestamp_with_time_zone closes_at
+        text status
+        integer max_team_size
+    }
+    project_advisors {
+        bigint project_id PK,FK
+        bigint advisor_id PK,FK
+        timestamp_with_time_zone assigned_at
+        timestamp_with_time_zone ended_at "nullable"
+    }
+    project_members {
+        bigint project_id PK,FK
+        bigint user_id PK,FK
+        text member_role
+        timestamp_with_time_zone joined_at
+        timestamp_with_time_zone ended_at "nullable"
+    }
+    project_skills {
+        bigint project_id PK,FK
+        bigint skill_id PK,FK
+        integer required_level
+        integer required_count
+    }
+    projects {
+        bigint id PK
+        bigint opportunity_id FK "nullable"
+        bigint created_by FK
+        text title
+        text summary
+        timestamp_with_time_zone starts_at
+        timestamp_with_time_zone target_end_at "nullable"
+        text status
+        integer independent_team_limit "nullable"
+        timestamp_with_time_zone created_at
+    }
+    recommendation_profiles {
+        bigint user_id PK,FK
+        numeric availability_hours "nullable"
+        text interest_category "nullable"
+        integer experience_count "nullable"
+        timestamp_with_time_zone consent_granted_at "nullable"
+        timestamp_with_time_zone consent_withdrawn_at "nullable"
+        integer consent_version "nullable"
+    }
+    research_resources {
+        bigint id PK
+        bigint project_id FK
+        text title
+        text doi "nullable"
+        text url "nullable"
+        text notes "nullable"
+        bigint created_by FK
+        bigint edit_version
+    }
+    roles {
+        bigint id PK
+        text code UK
+    }
+    skills {
+        bigint id PK
+        text code UK
+        text label
+    }
+    tasks {
+        bigint id PK
+        bigint project_id FK
+        bigint milestone_id FK "nullable"
+        bigint assignee_id FK "nullable"
+        text title
+        text priority
+        text status
+        timestamp_with_time_zone due_at "nullable"
+        timestamp_with_time_zone completed_at "nullable"
+        timestamp_with_time_zone updated_at
+    }
+    user_roles {
+        bigint user_id PK,FK
+        bigint role_id PK,FK
+    }
+    user_skills {
+        bigint user_id PK,FK
+        bigint skill_id PK,FK
+        integer proficiency
+    }
+    users {
+        bigint id PK
+        text email
+        text phone "nullable"
+        text display_name
+        text password_hash
+        boolean is_active
+        timestamp_with_time_zone created_at
+    }
+    applications ||--o{ application_evaluations : "application_id -> id"
+    users ||--o{ application_evaluations : "evaluator_id -> id"
+    projects ||--o| applications : "project_id,opportunity_id -> id,opportunity_id"
+    users ||--o{ applications : "submitted_by -> id"
+    users |o--o{ audit_logs : "actor_id -> id"
+    projects ||--o| budgets : "project_id -> id"
+    budgets ||--o{ expenses : "budget_id -> id"
+    users |o--o{ expenses : "decided_by -> id"
+    users ||--o{ expenses : "requester_id -> id"
+    project_advisors ||--o{ mentor_sessions : "project_id,advisor_id -> project_id,advisor_id"
+    projects ||--o{ milestones : "project_id -> id"
+    users ||--o{ opportunities : "coordinator_id -> id"
+    users ||--o{ project_advisors : "advisor_id -> id"
+    projects ||--o{ project_advisors : "project_id -> id"
+    projects ||--o{ project_members : "project_id -> id"
+    users ||--o{ project_members : "user_id -> id"
+    projects ||--o{ project_skills : "project_id -> id"
+    skills ||--o{ project_skills : "skill_id -> id"
+    users ||--o{ projects : "created_by -> id"
+    opportunities |o--o{ projects : "opportunity_id -> id"
+    users ||--o| recommendation_profiles : "user_id -> id"
+    users ||--o{ research_resources : "created_by -> id"
+    projects ||--o{ research_resources : "project_id -> id"
+    project_members |o--o{ tasks : "project_id,assignee_id -> project_id,user_id"
+    milestones |o--o{ tasks : "project_id,milestone_id -> project_id,id"
+    projects ||--o{ tasks : "project_id -> id"
+    roles ||--o{ user_roles : "role_id -> id"
+    users ||--o{ user_roles : "user_id -> id"
+    skills ||--o{ user_skills : "skill_id -> id"
+    users ||--o{ user_skills : "user_id -> id"

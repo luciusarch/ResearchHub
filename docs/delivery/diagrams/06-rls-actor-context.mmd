@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant API as FastAPI Request
+    participant POOL as SQLAlchemy Pool (rh_app)
+    participant PG as PostgreSQL 18.6 (FORCE RLS)
+    API->>POOL: Checkout physical connection (pg_backend_pid)
+    POOL->>PG: BEGIN
+    POOL->>PG: SELECT set_config('researchhub.actor_id', :uid, true)
+    POOL->>PG: Execute query / CALL sp_* / SELECT v_*
+    PG->>PG: Enforce 98 FORCE RLS policies via rh_private.actor_id()
+    PG-->>POOL: Scoped rows or SQLSTATE 42501
+    POOL->>PG: COMMIT / ROLLBACK (clears transaction-local actor_id)

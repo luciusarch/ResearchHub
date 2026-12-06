@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "package_status": "CANDIDATE",
+  "task": "RH-027",
+  "scope": "documentation and evidence inventory only; the full source package is built by docs/tools/build_delivery_package.py",
+  "baseline_main_commit": "ce28f1f45103d447fb64075281a70138ad3452bd",
+  "source_commit": "d27589b231e872cbb9952bc25d3c366fc66ae25f",
+  "pdf_status": "NOT_GENERATED",
+  "pptx_status": "NOT_GENERATED",
+  "file_count": 60,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1073,
+      "sha256": "2a94aef1c622130ac1d0061789829b777d03c38856630ebf0b2eb9cbc204cafd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3897,
+      "sha256": "b5abc5d950991300e9afb9d1d02938e95f2ce366b14b5232893d1d3fd3c195eb"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 9281,
+      "sha256": "46163da83db6aa6234d239f279328be341cf3ec0ccd116a902bfbbdae87a55cb"
+    },
+    {
+      "path": "docs/ACADEMIC_AUDIT.md",
+      "bytes": 12151,
+      "sha256": "e5856ed5a283968765dc843f1827ff8b4c8a71c60fb8dbe795bb36543854f7a2"
+    },
+    {
+      "path": "docs/ACCEPTANCE_MATRIX.md",
+      "bytes": 17273,
+      "sha256": "0492ebd545331d6948ff5632f6a2c549ec4c951204a44ad93d6b888a5af75f7f"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "bytes": 14615,
+      "sha256": "bb1e017a8c3cecd815f4f1f4451def528377702fc7da0ba893f55e712c5e0364"
+    },
+    {
+      "path": "docs/delivery/DEFENSE_GUIDE.md",
+      "bytes": 10857,
+      "sha256": "b7756812894bc043f068286af484b39e9fee834b22501e382b90db54287140b2"
+    },
+    {
+      "path": "docs/delivery/DELIVERY_CHECKLIST.md",
+      "bytes": 2984,
+      "sha256": "c5a3afeea6386746a26bf34d79095ef7a6b4e7e6e2c2191224db75f0411fba4c"
+    },
+    {
+      "path": "docs/delivery/DELIVERY_MANIFEST.md",
+      "bytes": 4250,
+      "sha256": "11b2fcfd329dfb01ea4d9794e027198ae31c507a1acb9787d4316e4c7595f583"
+    },
+    {
+      "path": "docs/delivery/DEMO_SCRIPT.md",
+      "bytes": 4993,
+      "sha256": "f489b8a305c9f1c681ac08999b66ab28958b4d0a4bc048f2e3e8fdec3bee70d8"
+    },
+    {
+      "path": "docs/delivery/FINAL_REPORT.md",
+      "bytes": 22619,
+      "sha256": "80e13e00ce176d7c20685d48ff33fcd097e1fa44b1a90fff4995002dd557d8d2"
+    },
+    {
+      "path": "docs/delivery/INSTALLATION_GUIDE.md",
+      "bytes": 9218,
+      "sha256": "501bd9e8e67fea9022a3a6dbe277407d6eb36fb6b33f3705db68d2f9acba8017"
+    },
+    {
+      "path": "docs/delivery/PERFORMANCE_SUMMARY.md",
+      "bytes": 6235,
+      "sha256": "fbb1846a6c94df04698f2bc169beb42117a2bab1990006bdb0a271d20ea4381d"
+    },
+    {
+      "path": "docs/delivery/PRESENTATION.md",
+      "bytes": 10744,
+      "sha256": "771a4444104a1378bbd826477fedb0952dc187d7aad06ae3cfe2692d50023dd9"
+    },
+    {
+      "path": "docs/delivery/RH011_PERFORMANCE_TABLE.md",
+      "bytes": 40876,
+      "sha256": "5443fad06e829e648418af8917aa1d7179063e6c450fb5e95f4cbaa65676b194"
+    },
+    {
+      "path": "docs/delivery/SCREENSHOT_CATALOG.md",
+      "bytes": 5591,
+      "sha256": "daea14a8a55257a4c6cbcd224f732538d26a85eec64392a2ff9b7c98b738f736"
+    },
+    {
+      "path": "docs/delivery/USER_GUIDE.md",
+      "bytes": 4203,
+      "sha256": "ea21491442ef17b3878a86fac73843abf5b2bc3176b98b5f4c5a0a17640789ab"
+    },
+    {
+      "path": "docs/delivery/diagrams/01-system-context.mmd",
+      "bytes": 421,
+      "sha256": "e3dcf04bf824c40cd288538ed0c56a6bb10937c18d906b9eaacc1f1635bb7794"
+    },
+    {
+      "path": "docs/delivery/diagrams/02-architecture.mmd",
+      "bytes": 947,
+      "sha256": "fd178818c56d8ad7774e101718aa341e1e563e175c4eab8d621be28394c96c52"
+    },
+    {
+      "path": "docs/delivery/diagrams/03-er-full-20-tables.mmd",
+      "bytes": 6150,
+      "sha256": "f8217d02d27611e47ef777ec1a499433991a2f001fb9ae40e7a8f01725b77ba1"
+    },
+    {
+      "path": "docs/delivery/diagrams/03b-er-private-consent.mmd",
+      "bytes": 589,
+      "sha256": "2e9eaaaf39184fb3ac89d17ffbd42e14af346b6bbff8649afb8c048fb1f38934"
+    },
+    {
+      "path": "docs/delivery/diagrams/04a-er-identity-skills.mmd",
+      "bytes": 1274,
+      "sha256": "cfd54210d8706dc7dd97e5ba812a7a19ee912786221ef9ce03f99c14b2f7ed80"
+    },
+    {
+      "path": "docs/delivery/diagrams/04b-er-projects-work.mmd",
+      "bytes": 2707,
+      "sha256": "8661255cb9a978dcb608bc2e43e76b5c45c17a43198bae237e31e57e8fdacbe2"
+    },
+    {
+      "path": "docs/delivery/diagrams/04c-er-applications-finance.mmd",
+      "bytes": 1574,
+      "sha256": "35324e37ceef6774ea7d3d93ebb84c81595e48be91b2347b362d1f1086fc6386"
+    },
+    {
+      "path": "docs/delivery/diagrams/04d-er-library-mentoring-audit.mmd",
+      "bytes": 1347,
+      "sha256": "4d7149851d310862d54a1e24c2b0d0b20826f863aed99c7beb4b38e6103ee19a"
+    },
+    {
+      "path": "docs/delivery/diagrams/05-auth-jwt-flow.mmd",
+      "bytes": 536,
+      "sha256": "f11b2252e4b2c03198ace36ecd9333c7681cd1aa3a093788765b86a72347c543"
+    },
+    {
+      "path": "docs/delivery/diagrams/06-rls-actor-context.mmd",
+      "bytes": 544,
+      "sha256": "18d5bd5e84b4ff884448c181cf4309d47ee1fe8069574056cca059c8f99e70eb"
+    },
+    {
+      "path": "docs/delivery/diagrams/07-project-creation-tx.mmd",
+      "bytes": 611,
+      "sha256": "c2045f44c4a57f3ae6e5633ae04abcb41bf4f24c8e23f8ca1c69c854a3de05ef"
+    },
+    {
+      "path": "docs/delivery/diagrams/08-budget-approval-lock.mmd",
+      "bytes": 606,
+      "sha256": "b852fafeb5319c99c5ce7c9191a99266094cb7e075351d75e7f627e414135f98"
+    },
+    {
+      "path": "docs/delivery/diagrams/09-team-recommendation-flow.mmd",
+      "bytes": 607,
+      "sha256": "9706b4f9b56154ff511e108867908564e8a8e34709b629cdc0f1636d93e7b5fb"
+    },
+    {
+      "path": "docs/delivery/diagrams/10-ci-acceptance-flow.mmd",
+      "bytes": 469,
+      "sha256": "fbed12b21556297c9a30d0865115c205f7c8a90002e0acf38580b2eb667fc347"
+    },
+    {
+      "path": "docs/delivery/diagrams/ER_CARDINALITY.md",
+      "bytes": 3788,
+      "sha256": "3cb43d3b3099544baf804af60cbfb9e134aa254a421cfae795cdf000f042a9d2"
+    },
+    {
+      "path": "docs/delivery/diagrams/README.md",
+      "bytes": 2377,
+      "sha256": "ae3392505a1e7e588ce78039004a0ffbb8e9f7cc2c44749e132ee8b40428ef70"
+    },
+    {
+      "path": "docs/evidence/RH-025/runtime-performance-v2.json",
+      "bytes": 19927,
+      "sha256": "48b51ce3f8913eeff4a095f45622695a19fce45f94f5b6b89814f1b245f6ebf5"
+    },
+    {
+      "path": "docs/evidence/RH-026/criterion-traceability.json",
+      "bytes": 19437,
+      "sha256": "bc22af3f08302b23a88de413d59ec040882f8d144b902ba21d5795bce57bf25d"
+    },
+    {
+      "path": "docs/evidence/RH-026/dependency-audit.json",
+      "bytes": 9653,
+      "sha256": "cd5e3a6f269299e000512fb71d9540deda3e058157445b14e4f986252276bcf8"
+    },
+    {
+      "path": "docs/evidence/RH-026/endpoint-security-matrix.json",
+      "bytes": 78022,
+      "sha256": "bd6fa4c35996a6acd79d072c91309b6c7618da2e980b700df14d37f9c3a2f211"
+    },
+    {
+      "path": "docs/evidence/RH-026/open-risks.md",
+      "bytes": 2834,
+      "sha256": "9dd35f1bd830e2ef4c92dda8902968aa8690078fd9f286c5e8368c7cdcbd1b3f"
+    },
+    {
+      "path": "docs/evidence/RH-026/schema-inventory.json",
+      "bytes": 73369,
+      "sha256": "d7f5e13ecb375e99736e1fc2a8fb5b04e746d462079cb9437d24118481da7232"
+    },
+    {
+      "path": "docs/evidence/RH-026/sql-object-inventory.json",
+      "bytes": 11341,
+      "sha256": "5566f2c4aa86d58a6e7e9913e846b3482106cfb649b45a0fa229dc9daeb40250"
+    },
+    {
+      "path": "docs/evidence/RH-026/test-inventory.json",
+      "bytes": 72537,
+      "sha256": "86e16b41ae6100fef06a446dfd523170fc69fc7976f5d3ca80d9b5a380f480cb"
+    },
+    {
+      "path": "docs/evidence/RH-027-windows.md",
+      "bytes": 3759,
+      "sha256": "81394075e6c6067846dbad0e3a38d40f3c7bc37eabde27ca52405e1d9152e4d0"
+    },
+    {
+      "path": "docs/evidence/RH-027.md",
+      "bytes": 3814,
+      "sha256": "edb22c667616301acbe6db97f77b68fd2bc031e1d1c05c7fed45ec17db10a17a"
+    },
+    {
+      "path": "docs/evidence/RH-027/demo-rehearsal-result.json",
+      "bytes": 7800,
+      "sha256": "14658a5bda76e779f177ddac6fb7686c3321d323ac402e21c51b406c8d7045cf"
+    },
+    {
+      "path": "docs/evidence/RH-027/er-verification.json",
+      "bytes": 723,
+      "sha256": "bafe1a705a7d88a2c778e8d8476f2fb8f31cb0f8152d4ea47d6e4216da8d2dac"
+    },
+    {
+      "path": "docs/evidence/RH-027/manifest-selftest.json",
+      "bytes": 1795,
+      "sha256": "d3f28c4562029a35345bf20d3025a9c700fdafc19fab5ece6422adc6c044319e"
+    },
+    {
+      "path": "docs/evidence/RH-027/progress.md",
+      "bytes": 2412,
+      "sha256": "ef41595d858b29d9b9624305b58167d36b17e248259900cdb8a0a843e1f51672"
+    },
+    {
+      "path": "docs/evidence/RH-027/schema-columns.json",
+      "bytes": 45234,
+      "sha256": "3600d1b76e51d782de0e3fcaaa9e3e1f6572b2c88b748b3556471901de1ac36f"
+    },
+    {
+      "path": "docs/evidence/run-rh027-rehearsal.ps1",
+      "bytes": 10313,
+      "sha256": "0f395b578ad5648ea7c3c7e85c1b8f46a7e0236f905667675a9df0b81cd58e4b"
+    },
+    {
+      "path": "docs/evidence/run-rh027-windows.ps1",
+      "bytes": 13457,
+      "sha256": "b8f9136db21addb6bcb992c2e3c912d024b2a0717af04b6ad00d9feecdbe991d"
+    },
+    {
+      "path": "docs/tools/build_delivery_manifest.py",
+      "bytes": 5128,
+      "sha256": "ff4482b08bd295c233984c0e56a7f1c7cd9ce06ce11ea2034ea4233b1c0c5319"
+    },
+    {
+      "path": "docs/tools/build_delivery_package.py",
+      "bytes": 9700,
+      "sha256": "5030d044d0e9c164ee1d973eabcf906d202f98e3a1841da0154e8e297d50e9b7"
+    },
+    {
+      "path": "docs/tools/build_er_diagrams.py",
+      "bytes": 9220,
+      "sha256": "5c63ace72c4474b6d1c302eabf4816f8cadd86e998066b9c4650c5cac1164767"
+    },
+    {
+      "path": "docs/tools/build_rh011_table.py",
+      "bytes": 5078,
+      "sha256": "dd8a51bcdb36c546d5076c0ea1a9f2979b36af55647f46ebbf7af449e6fe9f8a"
+    },
+    {
+      "path": "docs/tools/extract_presentation_screenshots.ps1",
+      "bytes": 4277,
+      "sha256": "e5023550ab302e844cfba4f9ac07b68a4e74a818c6eaafefbbbb43adc07af002"
+    },
+    {
+      "path": "docs/tools/extract_schema_columns.py",
+      "bytes": 2917,
+      "sha256": "eb7d120c9e3dc143c29a73c9693bb8b0e3a8dee386f057b37704ed2edd017df2"
+    },
+    {
+      "path": "docs/tools/rh027_provision_rehearsal.py",
+      "bytes": 11464,
+      "sha256": "935897f28295cd1ef6e75f8d2c5ca089320c9cc0e28d9f3c757c08a980a793fb"
+    },
+    {
+      "path": "docs/tools/rh027_ui_rehearsal.mjs",
+      "bytes": 19246,
+      "sha256": "a841d355aa5dffce67b8a42bb8232e61160321e0dba40734221a47ff0756b99b"
+    },
+    {
+      "path": "docs/tools/verify_academic_test_ids.py",
+      "bytes": 10864,
+      "sha256": "d447b8ce6dca862ba09ae7d48cf6dfb73a731f13730fc01dd5f9579ff95b4b19"
+    },
+    {
+      "path": "docs/tools/verify_delivery_manifest.py",
+      "bytes": 11930,
+      "sha256": "52762a4661f7b0edf37acf4932cd6c928e2ff654b7b37943a3e431176976f9c5"
+    }
+  ]
+}

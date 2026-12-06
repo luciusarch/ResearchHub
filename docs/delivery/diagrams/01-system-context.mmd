@@ -1,0 +1,9 @@
+flowchart LR
+    S["Student / Researcher"] --> RH["ResearchHub Web (React 19 + TS)"]
+    A["Advisor / Mentor"] --> RH
+    C["Coordinator"] --> RH
+    E["Evaluator"] --> RH
+    AD["Admin / Auditor"] --> RH
+    RH -->|"HTTPS / JSON (Bearer JWT)"| API["FastAPI REST API (63 OpenAPI ops)"]
+    API -->|"rh_app (FORCE RLS)"| PG["PostgreSQL 18.6 (0032_secure_administration)"]
+    API -->|"rh_credential_reader (Argon2id)"| PG

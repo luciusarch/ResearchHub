@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant C1 as Actor 1 (POST /expenses/id1/approve)
+    participant C2 as Actor 2 (POST /expenses/id2/approve)
+    participant PG as public.sp_approve_expense
+    C1->>PG: BEGIN + SELECT ... FROM public.budgets FOR UPDATE
+    C2->>PG: BEGIN + waits on budget row lock
+    PG->>PG: Check remaining = fn_get_remaining_budget(budget_id)
+    PG->>PG: UPDATE expenses SET status='approved' + INSERT audit_logs
+    PG-->>C1: COMMIT -> 200 OK
+    PG->>PG: C2 acquires lock, re-reads updated remaining balance
+    PG-->>C2: Insufficient remaining -> ROLLBACK -> 409 Conflict (audit_delta=0)

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case": "1_valid_manifest",
+      "expected": "PASS",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "3_wrong_hash",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "5_wrong_size",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "6_duplicate_path",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "7_path_traversal",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "10_absolute_path",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "4_missing_file",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "8_wrong_source_commit",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "9_forbidden_file",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "11_file_count_mismatch",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "12_sensitive_content",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "2_modified_file_after_manifest",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    },
+    {
+      "case": "13_valid_manifest_with_unchanged_files_only",
+      "expected": "PASS",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "14_source_commit_not_ancestor",
+      "expected": "FAIL",
+      "exit_code": 1,
+      "passed": true
+    }
+  ],
+  "positive_cases": 2,
+  "negative_cases": 12,
+  "all_passed": true
+}

@@ -1,0 +1,48 @@
+erDiagram
+    %% Module: 04c-er-applications-finance (exact columns; foreign targets outside the module appear as stubs)
+    applications {
+        bigint id PK
+        bigint project_id FK
+        bigint opportunity_id FK
+        bigint submitted_by FK
+        timestamp_with_time_zone submitted_at
+        text status
+    }
+    application_evaluations {
+        bigint application_id PK,FK
+        bigint evaluator_id PK,FK
+        numeric_5_2 score "nullable"
+        text feedback "nullable"
+        timestamp_with_time_zone published_at "nullable"
+    }
+    budgets {
+        bigint id PK
+        bigint project_id FK,UK
+        numeric_14_2 allocated_amount
+        text currency
+    }
+    expenses {
+        bigint id PK
+        bigint budget_id FK
+        bigint requester_id FK
+        bigint decided_by FK "nullable"
+        text category
+        numeric_14_2 amount
+        text status
+        timestamp_with_time_zone submitted_at
+        timestamp_with_time_zone decided_at "nullable"
+    }
+    projects {
+        string see_full_diagram
+    }
+    users {
+        string see_full_diagram
+    }
+    applications ||--o{ application_evaluations : "application_id -> id"
+    users ||--o{ application_evaluations : "evaluator_id -> id"
+    projects ||--o| applications : "project_id,opportunity_id -> id,opportunity_id"
+    users ||--o{ applications : "submitted_by -> id"
+    projects ||--o| budgets : "project_id -> id"
+    budgets ||--o{ expenses : "budget_id -> id"
+    users |o--o{ expenses : "decided_by -> id"
+    users ||--o{ expenses : "requester_id -> id"
