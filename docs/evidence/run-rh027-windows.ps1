@@ -139,7 +139,7 @@ try {
   }
 
   # Demo seed inventory and restricted runtime SQL/HTTP performance probe
-  Invoke-Logged 'runtime-performance-command.txt' node @('frontend/scripts/rh025-runtime-perf.mjs', (Join-Path $files 'rh027-runtime-performance.json'), '--demo-seed-out', (Join-Path $files 'rh027-demo-seed.txt'))
+  Invoke-Logged 'runtime-performance-command.txt' node @('frontend/scripts/rh025-runtime-perf.mjs', (Join-Path $files 'rh027-runtime-performance.json'), '--demo-seed-out', (Join-Path $files 'rh025-demo-seed.txt'))
   Invoke-Logged 'runtime-performance-validation.txt' node @('frontend/scripts/runtime-performance-evidence.mjs', (Join-Path $files 'rh027-runtime-performance.json'), '--evidence-dir', $files, '--commit', $commit)
 
   # RH-027 real isolated HTTP + native Playwright UI demo rehearsal
@@ -153,7 +153,7 @@ try {
   foreach ($required in @(
     'docs-validation.txt','manifest-verify.txt','manifest-selftest.txt','academic-test-ids.txt',
     'archive-integrity.txt','contract-check.txt','node-results.txt','vitest-results.txt','typecheck.txt','build.txt',
-    'rh025-backend.txt','rh023-backend.txt','rh022-backend.txt','rh027-demo-seed.txt','rh027-runtime-performance.json',
+    'rh025-backend.txt','rh023-backend.txt','rh022-backend.txt','rh025-demo-seed.txt','rh027-runtime-performance.json',
     'runtime-performance-validation.txt','rh027-demo-rehearsal.json','candidate-package-check.txt',
     'observatory-validation.txt','administration-validation.txt','core-e2e-validation.txt','security-acceptance-validation.txt',
     'runtime.txt','revision.txt'
