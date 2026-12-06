@@ -4,9 +4,24 @@ Bu belge, tarihsel indeks kıyaslama deneyini (**RH-011**) ve tekrar üretilebil
 
 ## 1. Tarihsel İndeks Kıyaslama Deneyi (RH-011)
 
-- **Arşiv bütünlüğü:** `273` Git blob · **`480` toplam tarihsel okuma senaryosu** (`3` ölçek × `2` dağılım) · Paket SHA-256: `304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c` (`observatory-integrity.mjs` ile doğrulanmış).
+- **Arşiv bütünlüğü:** `273` Git blob · **`480` toplam tarihsel okuma senaryosu** (`3` ölçek × `2` dağılım, bulut Linux ve Windows ortamları dahil) · Paket SHA-256: `304773745bd1a35da9682d0e7854532ebd8b5a623c7226cda0a237368adac54c` (`observatory-integrity.mjs` ile doğrulanmış).
 - **Katalog:** `29` zorunlu + `4` isteğe bağlı indeks (`0021_performance_indexes`) = `33` indeks.
-- **Kayıtlı kaynaklar:** [PERFORMANCE_BENCHMARKS.md](../PERFORMANCE_BENCHMARKS.md), [RH-011 Windows karşılaştırması](../evidence/RH-011/windows-comparison.md).
+- **Eşdeğerlik ve Dürüst Yorum:** Birleştirilmiş (`optimized`, `84` satır) ve tekil aday (`72` satır) kıyaslamaları ile tüm `240/240` paketli senaryoda sonuç eşdeğerliği **`equivalent=true`** (`%100`) doğrulanmıştır. İndekslerin **her sorguyu hızlandırmadığı** gözlemlenmiştir: birleştirilmiş 84 senaryoda **`58` daha hızlı (`FASTER`)**, **`12` nötr (`NEUTRAL`)**, **`14` daha yavaş (`SLOWER`)** sonuç elde edilmiştir (tekil 72 aday senaryosunda `43` `FASTER`, `14` `NEUTRAL`, `15` `SLOWER`).
+- **Tam 84+72 Satırlık Öncesi/Sonrası Tablo:** [RH011_PERFORMANCE_TABLE.md](RH011_PERFORMANCE_TABLE.md) (üretici: [build_rh011_table.py](../tools/build_rh011_table.py), ham kaynak: `docs/evidence/RH-022/observatory-summary.json` ve `plans-*-baseline.json.gz`).
+- **Diğer kayıtlı kaynaklar:** [PERFORMANCE_BENCHMARKS.md](../PERFORMANCE_BENCHMARKS.md), [RH-011 Windows karşılaştırması](../evidence/RH-011/windows-comparison.md).
+
+### 1.1 RH-011 Seçilmiş Öncesi/Sonrası Temsili Örnekler (Hızlanan, Nötr ve Yavaşlayan Dahil)
+
+| Ortam | Ölçek | Dağılım | Sorgu | İndekssiz Medyan (ms) | İndeksli Medyan (ms) | Süre Değişimi (%) | Sonuç | EXPLAIN Plan Farkı | Eşdeğer |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| `cloud` | `large` | `balanced` | `Q02` | 35.932 | 1.981 | +94.49% | `FASTER` | `Seq Scan -> Index Scan` | `true` |
+| `cloud` | `large` | `skewed` | `Q03` | 15.106 | 1.388 | +90.81% | `FASTER` | `Seq Scan -> Index Scan` | `true` |
+| `windows` | `large` | `skewed` | `Q01` | 15.656 | 2.660 | +83.01% | `FASTER` | `Seq Scan -> Index Scan` | `true` |
+| `cloud` | `small` | `balanced` | `Q07` (`application`) | 0.177 | 0.183 | -3.39% | `SLOWER` | `Nested Loop / Sort` (küçük tabloda ek maliyet) | `true` |
+| `windows` | `small` | `balanced` | `Q07` (`application`) | 0.117 | 0.120 | -2.56% | `SLOWER` | Küçük veri kümesinde indeks bakışı ek maliyeti | `true` |
+| `cloud` | `medium` | `balanced` | `Q05` (`optimized`) | 0.049 | 0.049 | +0.00% | `NEUTRAL` | Plan değişmedi | `true` |
+
+> Tüm `84` birleştirilmiş (`optimized`) ve `72` tekil aday satırının eksiksiz dökümü için [RH011_PERFORMANCE_TABLE.md](RH011_PERFORMANCE_TABLE.md) dosyasına bakın.
 
 ## 2. Kısıtlı Çalışma Zamanı SQL ve HTTP Deneyi (RH-025 v2)
 

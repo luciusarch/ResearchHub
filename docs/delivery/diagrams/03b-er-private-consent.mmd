@@ -1,0 +1,19 @@
+erDiagram
+    %% rh_private.recommendation_consent_events is NOT one of the 20 public domain tables.
+    rh_private_recommendation_consent_events {
+        bigint id PK
+        bigint user_id FK
+        text event_kind
+        integer consent_version
+        timestamp_with_time_zone occurred_at
+    }
+    users {
+        bigint id PK
+        text email
+        text phone "nullable"
+        text display_name
+        text password_hash
+        boolean is_active
+        timestamp_with_time_zone created_at
+    }
+    users ||--o{ rh_private_recommendation_consent_events : "user_id -> id"

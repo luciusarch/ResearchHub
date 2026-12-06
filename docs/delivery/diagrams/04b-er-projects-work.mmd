@@ -1,0 +1,83 @@
+erDiagram
+    %% Module: 04b-er-projects-work (exact columns; foreign targets outside the module appear as stubs)
+    opportunities {
+        bigint id PK
+        bigint coordinator_id FK
+        text title
+        text organizer
+        text category
+        text eligibility_text
+        timestamp_with_time_zone opens_at
+        timestamp_with_time_zone closes_at
+        text status
+        integer max_team_size
+    }
+    projects {
+        bigint id PK
+        bigint opportunity_id FK "nullable"
+        bigint created_by FK
+        text title
+        text summary
+        timestamp_with_time_zone starts_at
+        timestamp_with_time_zone target_end_at "nullable"
+        text status
+        integer independent_team_limit "nullable"
+        timestamp_with_time_zone created_at
+    }
+    project_members {
+        bigint project_id PK,FK
+        bigint user_id PK,FK
+        text member_role
+        timestamp_with_time_zone joined_at
+        timestamp_with_time_zone ended_at "nullable"
+    }
+    project_skills {
+        bigint project_id PK,FK
+        bigint skill_id PK,FK
+        integer required_level
+        integer required_count
+    }
+    project_advisors {
+        bigint project_id PK,FK
+        bigint advisor_id PK,FK
+        timestamp_with_time_zone assigned_at
+        timestamp_with_time_zone ended_at "nullable"
+    }
+    milestones {
+        bigint id PK
+        bigint project_id FK
+        text title
+        timestamp_with_time_zone due_at
+        text status
+    }
+    tasks {
+        bigint id PK
+        bigint project_id FK
+        bigint milestone_id FK "nullable"
+        bigint assignee_id FK "nullable"
+        text title
+        text priority
+        text status
+        timestamp_with_time_zone due_at "nullable"
+        timestamp_with_time_zone completed_at "nullable"
+        timestamp_with_time_zone updated_at
+    }
+    skills {
+        string see_full_diagram
+    }
+    users {
+        string see_full_diagram
+    }
+    projects ||--o{ milestones : "project_id -> id"
+    users ||--o{ opportunities : "coordinator_id -> id"
+    users ||--o{ project_advisors : "advisor_id -> id"
+    projects ||--o{ project_advisors : "project_id -> id"
+    projects ||--o{ project_members : "project_id -> id"
+    users ||--o{ project_members : "user_id -> id"
+    projects ||--o{ project_skills : "project_id -> id"
+    skills ||--o{ project_skills : "skill_id -> id"
+    users ||--o{ projects : "created_by -> id"
+    opportunities |o--o{ projects : "opportunity_id -> id"
+    project_members |o--o{ tasks : "project_id,assignee_id -> project_id,user_id"
+    milestones |o--o{ tasks : "project_id,milestone_id -> project_id,id"
+    projects ||--o{ tasks : "project_id -> id"

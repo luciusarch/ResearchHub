@@ -1,16 +1,48 @@
-# ResearchHub — Nihai Teslim Manifestosu (`CANDIDATE`)
+# ResearchHub — Teslim Dokümantasyon Manifestosu ve Kaynak Paketi (`CANDIDATE`)
 
 - **Paket Durumu:** **`CANDIDATE`** (RH-027 PR birleşimi, nihai Main CI ve kullanıcı tarafından bağımsız Windows teslim kabulü tamamlanmadan `RELEASE` / `FINAL` ilan edilmez; gelecekteki merge commit hash'i uydurulmaz).
 - **Doğrulanmış Taban `origin/main`:** `ce28f1f45103d447fb64075281a70138ad3452bd` (RH-026 kapanış Main CI [`47571314468`](https://github.com/luciusarch/ResearchHub/actions/runs/47571314468)).
 - **Lisans:** [LICENSE](../../LICENSE)
-- **Makinece Okunur SHA-256 Manifestosu:** [delivery-manifest.json](delivery-manifest.json)
+- **Makinece Okunur Dokümantasyon ve Kanıt Manifestosu:** [delivery-manifest.json](delivery-manifest.json)
+
+## Kapsam Ayrımı: Dokümantasyon Manifestosu vs. Tam Kaynak Kodlu Paket
+
+1. **`docs/delivery/delivery-manifest.json` (Dokümantasyon ve Kanıt Envanteri):**
+   - Yalnız `docs/delivery/` dosyalarını, üst seviye akademik belgeleri, RH-025/RH-026/RH-027 kanıt JSON'larını ve teslim doğrulama/paketleme araçlarını kapsar. **Tüm kaynak kod paketinin manifestosu değildir.**
+   - Özetler Windows CRLF/LF farkından etkilenmemesi için doğrudan Git blob baytları (`git show <commit>:<path>`) üzerinden hesaplanır.
+   - Kendine referanslı hash döngüsünü önlemek için `delivery-manifest.json` kendisini listelemez; doğrulanmış içerik commit'i (`source_commit`) üzerinden üretilir ve bir sonraki mühür commit'i (`HEAD`) üzerinde `merge-base --is-ancestor` + tam blob eşitliği ile doğrulanır.
+2. **Tam Kaynak Kodlu `CANDIDATE` Arşivi ([build_delivery_package.py](../tools/build_delivery_package.py)):**
+   - Immutable 40 karakterlik Git commit'inden yalnız Git izli (`git ls-tree -r -z`) dosyaları (`frontend/`, `backend/`, `database/`, `tests/`, `docs/`, `.github/`, `compose.yaml`, `compose.runtime.yaml`, `.env.example`, `LICENSE`, `README.md`, `ROADMAP.md`, `.gitattributes`, `.dockerignore`) ve arşiv içi `package-manifest.json` dosyasını içeren deterministik `.zip` ve harici `.zip.sha256` sidecar dosyası üretir.
+   - ZIP içine kendi SHA-256 değerini yazmaz; üretim sonrasında arşivi yeniden açarak her girdinin bayt boyutunu ve SHA-256 değerini tek tek doğrular.
 
 ## Hariç Tutulan İçerikler (Güvenlik ve Hijyen)
 
-Teslim paketi ve manifesto üretiminde `.env`, JWT, parola/secret, gerçek kullanıcı verisi, `node_modules/`, Python `venv/`, önbellek, geçici build klasörleri (`dist/`), ham Windows ZIP arşivleri ve PostgreSQL volume içeriği **kesinlikle hariç tutulur**. Tarihsel araştırma ve RH-001–RH-026 kanıt arşivleri korunmuştur.
+Hem manifesto doğrulayıcısı hem kaynak paketleyici `.env` (`.env.example` hariç), özel anahtar (`.pem`, `.key`, `.p12`, `.pfx`), JWT/DSN/parola kalıpları, gerçek kullanıcı verisi, `node_modules/`, Python `venv/`, `dist/`, `__pycache__/`, ham Windows `.zip` arşivleri ve geçici çalışma dosyalarını **fail-closed** biçimde reddeder.
 
-## Tekrar Üretilebilir Doğrulama
+## Fail-Closed Manifesto Doğrulaması
 
 ```powershell
-python -c "import hashlib, json, pathlib; m=json.loads(pathlib.Path('docs/delivery/delivery-manifest.json').read_text(encoding='utf-8')); [print('FAIL', r['path']) for r in m['files'] if hashlib.sha256(pathlib.Path(r['path']).read_bytes()).hexdigest()!=r['sha256']]; print('MANIFEST_VERIFIED', len(m['files']))"
+python docs/tools/verify_delivery_manifest.py docs/delivery/delivery-manifest.json --commit HEAD
+if ($LASTEXITCODE -ne 0) { throw "Manifesto doğrulaması başarısız ($LASTEXITCODE)" }
+```
+
+Pozitif ve negatif kendi kendini sınama (`14` senaryo: geçerli manifesto, değiştirilmiş dosya, eksik dosya, yanlış hash, yanlış boyut, yinelenen yol, path traversal, mutlak yol, yanlış commit, ata olmayan commit, `file_count` uyuşmazlığı, yasaklı `.env`, hassas JWT içeriği; kayıtlı kanıt: [manifest-selftest.json](../evidence/RH-027/manifest-selftest.json)):
+
+```powershell
+python docs/tools/verify_delivery_manifest.py --self-test --report docs/evidence/RH-027/manifest-selftest.json
+if ($LASTEXITCODE -ne 0) { throw "Manifesto self-test başarısız ($LASTEXITCODE)" }
+```
+
+## Manifestoyu Yeniden Üretme ve Tam Kaynak Paketi Oluşturma
+
+```powershell
+# 1. Doğrulanmış içerik commit'inden dokümantasyon/kanıt manifestosunu yeniden üret
+$contentCommit = (git rev-parse HEAD).Trim()
+python docs/tools/build_delivery_manifest.py --source-commit $contentCommit --output docs/delivery/delivery-manifest.json
+if ($LASTEXITCODE -ne 0) { throw "Manifesto üretimi başarısız ($LASTEXITCODE)" }
+
+# 2. Doğrulanmış immutable commit'ten deterministik CANDIDATE tam kaynak kod paketini üret (depo dışına)
+$targetCommit = (git rev-parse HEAD).Trim()
+python docs/tools/build_delivery_package.py --commit $targetCommit --output "$env:TEMP\ResearchHub-RH-027-Candidate-$($targetCommit.Substring(0,12)).zip"
+if ($LASTEXITCODE -ne 0) { throw "Kaynak paketi üretimi başarısız ($LASTEXITCODE)" }
 ```

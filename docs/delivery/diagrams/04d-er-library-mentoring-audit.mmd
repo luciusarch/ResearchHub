@@ -1,0 +1,45 @@
+erDiagram
+    %% Module: 04d-er-library-mentoring-audit (exact columns; foreign targets outside the module appear as stubs)
+    research_resources {
+        bigint id PK
+        bigint project_id FK
+        text title
+        text doi "nullable"
+        text url "nullable"
+        text notes "nullable"
+        bigint created_by FK
+        bigint edit_version
+    }
+    mentor_sessions {
+        bigint id PK
+        bigint project_id FK
+        bigint advisor_id FK
+        timestamp_with_time_zone scheduled_at
+        text status
+        text feedback "nullable"
+        bigint session_version
+        timestamp_with_time_zone changed_at "nullable"
+    }
+    audit_logs {
+        bigint id PK
+        bigint actor_id FK "nullable"
+        text action
+        text entity_type
+        bigint entity_id
+        timestamp_with_time_zone occurred_at
+        jsonb old_data "nullable"
+        jsonb new_data "nullable"
+    }
+    project_advisors {
+        string see_full_diagram
+    }
+    projects {
+        string see_full_diagram
+    }
+    users {
+        string see_full_diagram
+    }
+    users |o--o{ audit_logs : "actor_id -> id"
+    project_advisors ||--o{ mentor_sessions : "project_id,advisor_id -> project_id,advisor_id"
+    users ||--o{ research_resources : "created_by -> id"
+    projects ||--o{ research_resources : "project_id -> id"

@@ -10,11 +10,11 @@ Bu rehber, 18 teknik kategoride 42 jüri sorusunu gerçek kaynak sembolleri ve d
 ## ER Modeli
 4. **Neden 20 alan tablosu var?** Araştırma yaşam döngüsündeki kimlik, rol, beceri, fırsat, proje, üyelik, danışman, görev, başvuru, değerlendirme, bütçe, gider, kaynak, mentorluk, rıza ve audit olguları 3NF bağlantı tablolarına ayrıştırıldığı için (`03-er-full-20-tables.mmd`).
 5. **`rh_private.recommendation_consent_events` neden 20 tabloya dahil değil?** Kişisel rıza geçmişini `public` alan şemasından yalıtan ayrı özel şemada salt eklemeli tablodur (`0023_recommendation_consent.py`).
-6. **Neden tüm 30 FK'da `ON DELETE RESTRICT` kullanıldı?** Akademik denetim izini ve tarihsel proje/finans kayıtlarını yanlışlıkla kaskad silinmekten korumak için (`schema-inventory.json`).
+6. **Neden tüm 30 FK'da `ON DELETE RESTRICT` kullanıldı ve hangi FK'ler `NULL` kabul eder?** Akademik denetim izini korumak için `ON DELETE RESTRICT` uygulanmıştır. `5` FK isteğe bağlı (`NULL` kabul eder): `projects.opportunity_id`, `tasks(project_id,milestone_id)`, `tasks(project_id,assignee_id)`, `expenses.decided_by`, `audit_logs.actor_id`; `3` ilişki `1:0..1` sınırındadır (`budgets.project_id`, `recommendation_profiles.user_id`, `applications(project_id,opportunity_id)`) ([ER_CARDINALITY.md](diagrams/ER_CARDINALITY.md)).
 
 ## Normalizasyon
-7. **1NF–3NF nasıl sağlandı?** Çok değerli listeler bağlantı tablolarına (`user_roles`, `user_skills`, `project_skills`, `project_members`, `project_advisors`) alındı; harcama para birimi `budgets.currency` üzerinde tutularak geçişli bağımlılık engellendi (`NORMALIZATION.md`).
-8. **Hiç denormalizasyon / kontrollü tekrar var mı?** Evet: `applications.opportunity_id` ve `tasks.project_id` bileşik FK hedefini proje sınırına kilitlemek için kontrollü tekrar olarak açıkça belgelenmiştir (`NORMALIZATION.md`).
+7. **1NF–3NF nasıl sağlandı ve bileşik FK hedefleri aday anahtar mıdır?** Çok değerli listeler bağlantı tablolarına alındı; harcama para birimi `budgets.currency` üzerinde tutuldu. `projects(id,opportunity_id)` ve `milestones(project_id,id)` minimal aday anahtar değil, bileşik FK hedefi olan **süper anahtarlardır** (`NORMALIZATION.md`).
+8. **Hiç denormalizasyon / kontrollü tekrar var mı?** Evet: `applications.opportunity_id` ve `tasks.project_id` (kilometre taşı atanmış görevlerde koşullu geçişli bağımlılık oluşturur) bileşik FK hedefini proje sınırına ve RLS kapsamına kilitlemek için kontrollü tekrar olarak belgelenmiştir (`NORMALIZATION.md`).
 
 ## SQL Kısıtları
 9. **Proje başına tek aktif lider nasıl korunuyor?** Kısmi indeks + ertelenebilir constraint trigger (`0009_integrity.py`, `tests/integrity/test_team.py::test_leader_unique_transfer_and_archiving`).
@@ -37,7 +37,7 @@ Bu rehber, 18 teknik kategoride 42 jüri sorusunu gerçek kaynak sembolleri ve d
 
 ## İndeks ve `EXPLAIN ANALYZE`
 20. **Kaç indeks var ve nasıl seçildi?** `29` zorunlu + `4` isteğe bağlı (`0021_performance_indexes.py`) = `33` indeks.
-21. **RH-011 ile RH-025 performans deneyleri neden ayrı?** RH-011 `480` senaryoda indeks öncesi/sonrası karşılaştırmasıdır (`273` blob); RH-025 ise kısıtlı `rh_app` + HTTP eşzamanlılık çalışma zamanı ölçümüdür (`PERFORMANCE_SUMMARY.md`).
+21. **RH-011 ile RH-025 performans deneyleri neden ayrı ve indeksler her sorguyu hızlandırdı mı?** RH-011 `480` senaryoda indeks öncesi/sonrası karşılaştırmasıdır (`273` blob, `240/240` `equivalent=true`); birleştirilmiş 84 senaryoda `58` hızlı, `12` nötr, `14` yavaş sonuç (örn. küçük ölçekte `Q07` `-3,39%`) dürüstçe korunmuştur ([RH011_PERFORMANCE_TABLE.md](RH011_PERFORMANCE_TABLE.md)). RH-025 ise kısıtlı `rh_app` + HTTP eşzamanlılık çalışma zamanı ölçümüdür (`PERFORMANCE_SUMMARY.md`).
 22. **Neden medyan ve P95 ayrı raporlanıyor?** Küçük örneklemlerde (`n=7` SQL, `n=8` HTTP) nearest-rank P95 tek kuyruk örneğine duyarlıdır; eşikler medyana uygulanır, P95 şeffaflık için ayrı verilir.
 
 ## Transaction ve Concurrency

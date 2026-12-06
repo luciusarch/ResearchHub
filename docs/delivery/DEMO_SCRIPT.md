@@ -1,28 +1,32 @@
 # ResearchHub — Canlı Jüri Demo Senaryosu (5–7 Dakika)
 
-Bu senaryo, izole demo ortamında (`INSTALLATION_GUIDE.md`) gerçek PostgreSQL 18.6, FastAPI ve React arayüzü üzerinden yürütülebilecek 12 çekirdek adımı ve yedek planlarını tanımlar. Tüm UI etiketleri gerçek uygulama ekranlarından (`SCREENSHOT_CATALOG.md`) alınmıştır.
+Bu senaryo, izole demo ortamında ([INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md)) gerçek PostgreSQL 18.6, FastAPI ve React arayüzü üzerinden yürütülen canlı demo adımlarını, **RH-027 yeni prova gözlemleri ile tarihsel RH-025/RH-020 kanıtlarının ayrımını** ve yedek planlarını tanımlar.
 
-## Çekirdek Demo Akışı (12 Adım)
+- **Tekrar Üretilebilir Prova Scripti:** [run-rh027-rehearsal.ps1](../evidence/run-rh027-rehearsal.ps1) + [rh027_provision_rehearsal.py](../tools/rh027_provision_rehearsal.py) + [rh027_ui_rehearsal.mjs](../tools/rh027_ui_rehearsal.mjs)
+- **Kayıtlı RH-027 Prova Sonuç JSON'u:** [demo-rehearsal-result.json](../evidence/RH-027/demo-rehearsal-result.json) (`2026-12-06T07:40:21Z`, rastgele `rh027reh_<8hex>` izole Compose, CSPRNG secret'lar, Argon2id geçici parolalar, kısıtlı `rh_app` başlangıcı, `11/11` HTTP + **`10` native Playwright Chromium UI adımı `PASS`**, `2` ek modül yazımı açıkça `NOT_REHEARSED`).
 
-| # | Rol | UI İşlemi ve Sentetik Girdi | Beklenen UI Sonucu | API / SQL Nesnesi | Veritabanı Sonucu / AC | Yedek Plan |
+## Çekirdek Demo Akışı ve Prova Durumu Ayrımı
+
+| # | Rol | UI İşlemi ve Sentetik Girdi | API / SQL Nesnesi | RH-027 Yeni Prova Gözlemi | Tarihsel Kanıt (Ayrı) | Yedek Plan |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 1 | `student` | `/login` → `E-posta adresi` + `Parola` → `Oturum aç` | Ana Panel açılır, bellek içi oturum kurulur | `POST /api/v1/auth/login` (`rh_credential_reader`) | Argon2id doğrulama, `200` (`AC-09`, `AC-10`) | `curl /health/ready` ile API durumunu göster |
-| 2 | `student` | Yan menü `Fırsat Merkezi` → `Ara` | Yayındaki kurgu fırsat kartları listelenir | `GET /api/v1/opportunities` (`v_active_opportunities`) | Yetkili fırsat satırları (`AC-07`) | Sayfayı `Yenile` ile tazele |
-| 3 | `student` | `Projelerim` → `+ Yeni proje` → sentetik başlık gir → kaydet | Yeni proje kartı oluşur | `POST /api/v1/projects` (`CALL sp_create_project`) | `projects` + `project_members(leader)` + `audit_logs` atomik commit (`AC-03`, `AC-06`) | Mevcut kurgu projeyi aç |
-| 4 | `student` | Projeyi yeniden aç / `Projeyi yenile` | Kayıt PostgreSQL'den geri okunur | `GET /api/v1/projects/{id}` | Kalıcılık doğrulandı (`AC-10`) | `psql` ile satırı göster |
-| 5 | `student` | Proje içinde `Ekip` ve `Kanban` sekmeleri | Ekip listesi ve 4 sütunlu Kanban (`Yapılacak`, `Devam ediyor`, `İncelemede`, `Tamamlandı`) | `GET /api/v1/projects/{id}/members`, `/tasks` | `project_members` + `tasks` RLS kapsamı (`AC-01`, `AC-09`) | Filtreyi `Tümü` yap |
-| 6 | `student` | Kanban'da bir görevi `Tamamlandı` durumuna geçir | `Proje ilerlemesi` yüzdesi anında güncellenir | `PATCH /api/v1/tasks/{id}/status` (`CALL sp_update_task_status`) | `v_project_progress` + `fn_calculate_project_progress` + `1` audit (`AC-06`, `AC-07`, `AC-08`) | `Görevleri yenile` tıkla |
-| 7 | `student` | `Başvuru Merkezi` → yetkili başvuru detayını aç | `Gönderildi` durumu, proje ve fırsat eşleşmesi | `GET /api/v1/applications/{id}` (`sp_submit_application`) | Bileşik FK bütünlüğü (`AC-02`, `AC-04`) | Fırsat detayından başvuruyu göster |
-| 8 | `coordinator` | `Bütçe Yönetimi` → `Gider durumu: Bekliyor` → `... giderini onaya hazırla` → `Gideri onayla` | `Gider onayı kaydedildi.`, `Kalan bütçe` düşer | `POST /api/v1/expenses/{id}/approve` (`CALL sp_approve_expense`) | `FOR UPDATE` kilit + `v_project_budget_summary` + `1` `expense_approved` audit (`AC-03`, `AC-06`) | `rh025-finance-consistency-desktop.png` göster |
-| 9 | `student` | `Akıllı Ekip Oluşturucu` → proje seç | Aday puanı (`Uyumluluk puanı 78.25`) ve 4 ağırlık kırılımı | `GET /api/v1/projects/{id}/recommendations` (`fn_recommend_team_members`) | Yalnız rızalı adaylar, otomatik üyelik yok (`AC-08`, `AC-09`) | `rh019-ranking-desktop.png` göster |
-| 10 | `student` / `coordinator` | `Analitik` → `Özeti yenile` | Ağırlıklı görev ilerlemesi, para birimi ayrımı | `GET /api/v1/analytics/summary` (`v_project_progress`, `v_project_budget_summary`) | SQL ↔ API ↔ UI eşitliği (`AC-07`, `AC-10`) | `Ana Panel` özetini göster |
-| 11 | `student` | Doğrudan `/observatory` veya `/admin` rotasına git | Erişim reddedildi; API `403 Forbidden` | `GET /api/v1/observatory/catalog` / `/admin/users` | RBAC + FORCE RLS reddi, `audit_delta=0` (`AC-09`) | Tarayıcı DevTools Network `403` göster |
-| 12 | `admin` | `Veritabanı Gözlemevi` → `Genel bakış`, `SQL nesneleri`, `Performans laboratuvarı` | Canlı PG 18.6: `20` tablo, `30` FK, `33` indeks, `14` prosedür, `9` görünüm, `9` fonksiyon, `20` FORCE RLS | `GET /api/v1/observatory/catalog`, `/benchmarks` | Canlı katalog + RH-011 SHA-256 arşiv kanıtı (`AC-01`–`AC-09`) | `rh022-overview.png` göster |
+| 1 | `student` | `/login` → `E-posta adresi` + `Parola` → `Oturum aç` | `POST /api/v1/auth/login` (`rh_credential_reader`) | `PASS` (`ui_login`, `200`, `/projects`) | RH-014/RH-025 E2E | `/health/ready` göster |
+| 2 | `student` | Yan menü `Fırsat Merkezi` → fırsat listesi ve detay | `GET /api/v1/opportunities` (`v_active_opportunities`) | `PASS` (HTTP `200` + UI detay akışı) | RH-016 `opportunities.spec.ts` | Sayfayı yenile |
+| 3 | `student` | `Projelerim` → `Yeni proje` → `Oluşturmaya hazırlan` → `Projeyi oluştur` | `POST /api/v1/projects` (`CALL sp_create_project`) | `PASS` (`ui_create_project`, `201`, `project_id=102`) | RH-017 `workspace.spec.ts` | Mevcut kurgu projeyi aç |
+| 4 | `student` | `page.reload()` → yeniden `/login` → `/projects/102` kalıcılık okuması | `GET /api/v1/projects/{id}` | `PASS` (`ui_reread_project_persistence`, `persisted_in_dom=true`) | RH-024 `core-e2e.spec.ts` | `psql` ile satırı göster |
+| 5 | `student` | Etkin proje → `Kanban` sekmesi → `Yeni görev durumu` → `Değişikliğe hazırlan` → `Durumu değiştir` | `PATCH /api/v1/tasks/{id}/status` (`CALL sp_update_task_status`) | `PASS` (`ui_kanban_task_status_change`, `200`, `in_progress -> done`) | RH-017 `workspace.spec.ts` | `Görevleri yenile` tıkla |
+| 6 | `student` | Bağlı proje + açık fırsat → `Başvuruya hazırlan` → `Başvuruyu gönder` → `Başvuruyu görüntüle` | `POST /api/v1/projects/{id}/applications` (`CALL sp_submit_application`) | `PASS` (`ui_application_flow`, `201`, `application_id=61`) | RH-016 `opportunities.spec.ts` | Başvuru detayını aç |
+| 7 | `coordinator` | `/budgets/{id}` → `... giderini onaya hazırla` → `Gideri onayla` | `POST /api/v1/expenses/{id}/approve` (`CALL sp_approve_expense`) | `PASS` (`ui_expense_approval`, `200`, `15.00 TRY`, `42.25 -> 27.25`) | RH-018 / RH-025 `RH025_FINANCE_UI` | `rh025-finance-consistency-desktop.png` |
+| 8 | `student` | Aday rızası (`/settings`) + lider `/team-builder/{id}` öneri listesi | `GET /api/v1/projects/{id}/recommendations` (`fn_recommend_team_members`) | `PASS` (`ui_nonempty_team_recommendation`, `200`, `count=1`, `score=19.06`) | RH-019 `team-builder.spec.ts` | `rh019-ranking-desktop.png` |
+| 9 | `student` | Yan menü `Analitik` → özet ve para birimi kırılımı | `GET /api/v1/analytics/summary` | `PASS` (`ui_analytics`, `200`, `TRY`) | RH-021 `analytics.spec.ts` | Ana Panel özetini göster |
+| 10 | `student` | Doğrudan `/observatory` erişimi | `GET /api/v1/observatory/catalog` | `PASS` (`ui_unauthorized_access_denial`, `Erişim kısıtlı`, HTTP `403`) | RH-022 `observatory.spec.ts` | DevTools `403` göster |
+| 11 | `admin` | `/observatory` canlı PostgreSQL `18.6` kataloğu | `GET /api/v1/observatory/catalog` | `PASS` (`ui_admin_observatory`, `200`, `20` tablo, `14` proc, `9` view, `9` fn, `20` FORCE RLS, `98` politika) | RH-022 `observatory.spec.ts` | `rh022-overview.png` |
+| 12 | `student` / `advisor` | Kütüphane ve Mentor yazma akışları | `sp_create_research_resource`, `sp_schedule_mentor_session` | `NOT_REHEARSED` (RH-027 izole provasında yürütülmedi) | RH-020 `library-mentor.spec.ts`, RH-024/RH-025 E2E | `rh025-library-security-desktop.png`, `rh020-mentor-desktop.png` |
 
-## Demo Sonrası Güvenli Sıfırlama
-
-Demo sırasında oluşturulan sentetik verileri temizlemek için yalnız izole demo Compose projesini sıfırlayın:
+## Tek Komutla Tekrar Üretilebilir Demo Provası ve Otomatik Temizlik
 
 ```powershell
-docker compose -p rh_clean_demo -f compose.yaml -f compose.runtime.yaml down --volumes --remove-orphans
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File docs\evidence\run-rh027-rehearsal.ps1
+if ($LASTEXITCODE -ne 0) { throw "RH-027 demo provası başarısız ($LASTEXITCODE)" }
 ```
+
+Script her koşuda benzersiz `rh027reh_<8hex>` Compose projesi oluşturur ve `finally` bloğunda **yalnız kendi izole ortamını** (`down --volumes --remove-orphans`) temizler; mevcut geliştirme veritabanlarına dokunmaz.

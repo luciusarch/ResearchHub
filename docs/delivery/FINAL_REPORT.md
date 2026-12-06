@@ -74,63 +74,74 @@ Ayrıntılı diyagramlar: [01-system-context.mmd](diagrams/01-system-context.mmd
 
 ## 13. Veritabanı ER Modeli
 
-Canlı katalogdan (`0032_secure_administration`) üretilmiş tam ER diyagramı: [03-er-full-20-tables.mmd](diagrams/03-er-full-20-tables.mmd) ve alt modül diyagramı: [04-er-submodules.mmd](diagrams/04-er-submodules.mmd). Model `20` `public` alan tablosunu ve ayrı özel şemada `rh_private.recommendation_consent_events` tablosunu kapsar.
+Canlı PostgreSQL `18.6` kataloğundan (`0032_secure_administration`, [schema-columns.json](../evidence/RH-027/schema-columns.json)) üretilmiş tam ER diyagramı (`20` `public` tablo, `120` sütun, PK/FK/UK/NULL işaretlemeleri ve `30` gerçek FK): [03-er-full-20-tables.mmd](diagrams/03-er-full-20-tables.mmd). Ayrı özel şema diyagramı (`rh_private.recommendation_consent_events`, `1` şema-arası FK): [03b-er-private-consent.mmd](diagrams/03b-er-private-consent.mmd). Okunabilir alt modül ER diyagramları: [04a-er-identity-skills.mmd](diagrams/04a-er-identity-skills.mmd), [04b-er-projects-work.mmd](diagrams/04b-er-projects-work.mmd), [04c-er-applications-finance.mmd](diagrams/04c-er-applications-finance.mmd), [04d-er-library-mentoring-audit.mmd](diagrams/04d-er-library-mentoring-audit.mmd) ve tam kardinalite doğrulama matrisi: [ER_CARDINALITY.md](diagrams/ER_CARDINALITY.md) ([er-verification.json](../evidence/RH-027/er-verification.json)).
 
 ## 14. 20 Tablonun Veri Sözlüğü
 
-Tam sütun sözlüğü [DATA_DICTIONARY.md](../DATA_DICTIONARY.md) ve makinece okunur [schema-inventory.json](../evidence/RH-026/schema-inventory.json) içindedir:
-`users`, `roles`, `user_roles`, `skills`, `user_skills`, `recommendation_profiles`, `opportunities`, `projects`, `project_members`, `project_skills`, `project_advisors`, `milestones`, `tasks`, `applications`, `application_evaluations`, `budgets`, `expenses`, `research_resources`, `mentor_sessions`, `audit_logs` (ek özel tablo: `rh_private.recommendation_consent_events`).
+Tam sütun sözlüğü [DATA_DICTIONARY.md](../DATA_DICTIONARY.md) ve makinece okunur [schema-inventory.json](../evidence/RH-026/schema-inventory.json) / [schema-columns.json](../evidence/RH-027/schema-columns.json) içindedir:
+`users`, `roles`, `user_roles`, `skills`, `user_skills`, `recommendation_profiles`, `opportunities`, `projects`, `project_members`, `project_skills`, `project_advisors`, `milestones`, `tasks`, `applications`, `application_evaluations`, `budgets`, `expenses`, `research_resources`, `mentor_sessions`, `audit_logs` (`120` sütun; ek özel tablo: `rh_private.recommendation_consent_events`, `5` sütun).
 
 ## 15. Kardinaliteler ve İlişkiler
 
-Toplam `30` yabancı anahtar (`ON DELETE RESTRICT`) canlı katalogda doğrulanmıştır: `users 1:N projects`, `opportunities 0..1:N projects`, `projects 1:1 budgets`, `budgets 1:N expenses`, `projects N:M users` (`project_members`, `project_advisors`), `users N:M roles` (`user_roles`), `users N:M skills` (`user_skills`), `projects N:M skills` (`project_skills`), `projects 1:N milestones/tasks/research_resources`, `project_advisors 1:N mentor_sessions`, `projects 1:0..1 applications` (bileşik FK), `applications 1:N application_evaluations`.
+Toplam `30` `public` yabancı anahtar (`ON DELETE RESTRICT`) canlı katalogda sütun-bazlı nullability ve tekillik kısıtlarıyla doğrulanmıştır ([ER_CARDINALITY.md](diagrams/ER_CARDINALITY.md)):
+- **`1:0..1` ilişkiler (`3` adet, `PK`/`UNIQUE` sınırı):** `projects 1:0..1 budgets` (`budgets.project_id` `UNIQUE`), `users 1:0..1 recommendation_profiles` (`recommendation_profiles.user_id` `PK`) ve `projects 1:0..1 applications` (`applications.project_id` `UNIQUE` + bileşik FK `(project_id, opportunity_id)`).
+- **`NULL` kabul eden isteğe bağlı FK'ler (`5` adet):** `projects.opportunity_id` (bağımsız projeler için `NULL`), `tasks(project_id, milestone_id)` (kilometre taşına bağlı olmayan görevler için `milestone_id NULL`), `tasks(project_id, assignee_id)` (atanmamış görevler için `assignee_id NULL`), `expenses.decided_by` (bekleyen giderlerde `NULL`) ve `audit_logs.actor_id` (sistem/anonim olaylar için `NULL`).
+- **Zorunlu `1:N` ve `N:M` ilişkiler:** `users 1:N projects (created_by)`, `budgets 1:N expenses`, `projects 1:N milestones/tasks/research_resources`, `project_advisors 1:N mentor_sessions`, `applications 1:N application_evaluations`, `projects N:M users` (`project_members`, `project_advisors`), `users N:M roles` (`user_roles`), `users N:M skills` (`user_skills`) ve `projects N:M skills` (`project_skills`).
 
-## 16. Aday Anahtarlar ve İşlevsel Bağımlılıklar
+## 16. Aday Anahtarlar, Süper Anahtarlar ve İşlevsel Bağımlılıklar
 
-Her alan tablosunda yapay `id` veya doğal bileşik anahtar (`user_roles`, `user_skills`, `project_skills`, `project_members`, `project_advisors`, `application_evaluations`) birincil anahtardır. Alternatif aday anahtarlar: `roles.code`, `skills.code`, normalize edilmiş `users.email`, `budgets.project_id` ve DOI dolu kayıtlarda `(project_id, normalize(doi))`.
+Her alan tablosunda yapay `id` veya doğal bileşik anahtar (`user_roles`, `user_skills`, `project_skills`, `project_members`, `project_advisors`, `application_evaluations`) birincil anahtardır.
+- **Alternatif aday anahtarlar:** `roles.code`, `skills.code`, normalize edilmiş `users.email`, `budgets.project_id`.
+- **Kısmi alternatif kimlik (DOI):** `research_resources` üzerindeki `(project_id, normalize(doi))` kısmi `UNIQUE` indeksi **yalnız `doi IS NOT NULL` alt kümesinde** geçerlidir; DOI taşımayan kaynaklar `NULL` olarak birden fazla kez eklenebilir.
+- **Bileşik FK hedefleri olarak süper anahtarlar:** `projects(id, opportunity_id)` ve `milestones(project_id, id)` `UNIQUE` kısıtları minimal aday anahtar değildir (`id` tek başına birincil anahtardır); bunlar `applications(project_id, opportunity_id)` ve `tasks(project_id, milestone_id)` bileşik yabancı anahtarlarının üst düzey proje tutarlılığını zorunlu kılması için tanımlanmış **süper anahtarlardır**.
 
 ## 17. 1NF, 2NF ve 3NF
 
 - **1NF:** Tüm alanlar atomiktir; çok değerli beceri/rol/üye listeleri ayrı satırlardadır.
 - **2NF:** Tüm bağlantı tablolarında anahtar dışı öznitelikler bileşik anahtarın tamamına bağlıdır (örn. `(project_id, user_id) -> (member_role, joined_at, ended_at)`).
-- **3NF:** Geçişli bağımlılıklar ayrıştırılmıştır (örn. harcama para birimi `expenses` içinde değil `budgets.currency` üzerinde tutulur; tam analiz: [NORMALIZATION.md](../NORMALIZATION.md)).
+- **3NF ve Koşullu Geçişli Bağımlılık:** Harcama para birimi `expenses` içinde değil `budgets.currency` üzerinde tutularak genel geçişli bağımlılıklar ayrıştırılmıştır. Kilometre taşı atanmış görevlerde (`milestone_id IS NOT NULL`) `tasks.milestone_id -> milestones.project_id` ilişkisi nedeniyle `tasks.project_id` üzerinde **koşullu geçişli bağımlılık** oluşur; bu durum Bölüm 18'de belgelenmiş bilinçli bir kontrollü tekrardır ([NORMALIZATION.md](../NORMALIZATION.md)).
 
 ## 18. Kontrollü Tekrarların Gerekçeleri
 
-- **`applications.opportunity_id`:** `projects(id, opportunity_id)` üzerine bileşik FK ile kilitlenmiştir; projenin bağlı olduğu fırsatla çelişen başvuruyu ve ikinci başvuruyu engeller.
-- **`tasks.project_id`:** Kilometre taşı olmayan görevleri kapsamak ve hem `milestones(project_id, id)` hem `project_members(project_id, user_id)` bileşik FK'lerini proje sınırına sabitlemek için bilinçli kontrollü tekrardır.
+- **`applications.opportunity_id`:** `projects(id, opportunity_id)` süper anahtarı üzerine bileşik FK ile kilitlenmiştir; projenin bağlı olduğu fırsatla çelişen başvuruyu ve aynı proje için ikinci başvuruyu veritabanı düzeyinde engeller.
+- **`tasks.project_id`:** Kilometre taşı atanmamış görevleri (`milestone_id IS NULL`) kapsamak, hem `milestones(project_id, id)` hem `project_members(project_id, user_id)` bileşik FK'lerini proje sınırına sabitlemek ve `FORCE RLS` politikalarının ek `JOIN` maliyeti olmadan proje kapsamını denetleyebilmesi için bilinçli kontrollü tekrardır.
 
 ## 19. PostgreSQL Veri Bütünlüğü
 
 Canlı PostgreSQL `18.6` katalog envanteri: `20` PK, `30` FK, `34` CHECK, `91` NOT NULL, `6` UNIQUE, `1` kısmi UNIQUE indeks (proje kapsamlı DOI), `4` ertelenebilir constraint trigger ve `33` toplam kullanıcı tetikleyicisi ([DATA_INTEGRITY.md](../DATA_INTEGRITY.md)).
 
-## 20. Stored Procedure Envanteri ve Örnekleri (`14` `public.sp_*`)
+## 20. Stored Procedure Envanteri ve İmza Örneği (`14` `public.sp_*` · AC-06 Minimum `>= 5`)
 
 `sp_create_project`, `sp_add_project_member`, `sp_update_task_status`, `sp_submit_application`, `sp_approve_expense`, `sp_create_research_resource`, `sp_edit_research_resource`, `sp_schedule_mentor_session`, `sp_reschedule_mentor_session`, `sp_complete_mentor_session`, `sp_cancel_mentor_session`, `sp_change_own_password`, `sp_admin_set_role`, `sp_admin_set_account_status` ([sql-object-inventory.json](../evidence/RH-026/sql-object-inventory.json)).
 
+Canlı katalogdaki doğrulanmış imza: `public.sp_approve_expense(IN expense_id bigint, OUT expense_status text, OUT remaining_amount numeric)` (`SECURITY DEFINER`, `owner=rh_command`, `search_path=pg_catalog, pg_temp`, `row_security=on`, `public_execute=false`). Yordam, `researchhub.actor_id` işlem-yerel bağlamındaki aktörün yetkili bir `coordinator` veya `admin` olmasını zorunlu kılar:
+
 ```sql
--- İzole sentetik veritabanında işlem-yerel aktörle örnek CALL:
+-- Şematik çağrı imzası (bu blok raporda çalıştırılmamıştır; gerçek yürütme kanıtları
+-- backend/tests/procedures/ ve backend/tests/core_api/test_security_acceptance.py içindedir):
 BEGIN;
-SELECT set_config('researchhub.actor_id', '2', true);
-CALL public.sp_approve_expense(101, NULL, NULL);
+SELECT set_config('researchhub.actor_id', '<authorized_coordinator_or_admin_user_id>', true);
+CALL public.sp_approve_expense(<pending_expense_id>, NULL, NULL);
 COMMIT;
 ```
 
-## 21. View Envanteri ve Örnekleri (`9` `public` + `1` `rh_observation`)
+## 21. View Envanteri (`9` `public` + `1` `rh_observation` · AC-07 Minimum `>= 8`)
 
 `v_active_opportunities`, `v_audit_events`, `v_masked_student_profiles`, `v_mentor_workload`, `v_project_budget_summary`, `v_project_progress`, `v_project_success_stats`, `v_student_skills`, `v_team_workload` + `rh_observation.authorization_inventory` (`8` public görünümde `security_invoker=false, security_barrier=true`; `v_audit_events` ve `authorization_inventory` üzerinde `security_barrier=true`).
 
 ```sql
+-- Şematik okuma örneği (gerçek yürütme kanıtı: backend/tests/views/):
 SELECT project_id, currency, allocated_amount, approved_amount, remaining_amount
 FROM public.v_project_budget_summary ORDER BY project_id LIMIT 5;
 ```
 
-## 22. UDF Envanteri ve Örnekleri (`9` kanonik `public.fn_*`)
+## 22. UDF Envanteri (`9` kanonik `public.fn_*` · AC-08 Minimum `>= 4`)
 
 `fn_admin_accounts`, `fn_calculate_project_eval_score`, `fn_calculate_project_progress`, `fn_calculate_team_compatibility`, `fn_completed_mentor_feedback`, `fn_get_remaining_budget`, `fn_mask_email`, `fn_mask_phone`, `fn_recommend_team_members`. Python tarafındaki hesaplamalar UDF olarak sınıflandırılmaz.
 
 ```sql
-SELECT * FROM public.fn_recommend_team_members(1, 5);
+-- Şematik çağrı örneği (gerçek yürütme kanıtı: backend/tests/recommendations/ ve frontend/e2e/team-builder.spec.ts):
+SELECT user_id, total_score, explanation FROM public.fn_recommend_team_members(<active_project_id>, 5);
 ```
 
 ## 23. İndeks ve Sorgu Optimizasyonu
@@ -153,11 +164,16 @@ Argon2id parola doğrulaması ayrı `rh_credential_reader` rolüyle yapılır; b
 
 ## 27. Ekip Öneri Algoritması
 
-Eğitilmiş makine öğrenmesi modeli veya LLM değildir; açık rızalı (`rh_private.recommendation_consent_events`) adaylar için `public.fn_recommend_team_members` ve `public.fn_calculate_team_compatibility` deterministik ağırlıklarla (`%55` beceri açığı, `%20` uygunluk, `%15` ilgi, `%10` deneyim) açıklanabilir puan üretir ([09-team-recommendation-flow.mmd](diagrams/09-team-recommendation-flow.mmd)).
+Eğitilmiş makine öğrenmesi modeli veya LLM değildir; açık rızalı (`rh_private.recommendation_consent_events`) adaylar için `public.fn_recommend_team_members` ve `public.fn_calculate_team_compatibility` (`0024_recommendation_scoring.py`) deterministik ve açıklanabilir formülle puan üretir ([09-team-recommendation-flow.mmd](diagrams/09-team-recommendation-flow.mmd)):
+- **Beceri açığı kapsaması (azami `55,00`):** `55 * covered_slots / greatest(total_gap, 1)` (kuruş hassasiyetinde yarım-yukarı yuvarlama)
+- **Haftalık uygunluk (azami `20,00`):** `2 * least(coalesce(availability_hours, 0), 10)`
+- **İlgi alanı eşleşmesi (`15,00` veya `0,00`):** `interest_category = linked_category` (`C` collation) ise `15`, aksi hâlde `0`
+- **Deneyim puanı (azami `10,00`):** `2 * least(coalesce(experience_count, 0), 5)`
+- **Toplam puan (azami `100,00`):** Bileşenlerin `numeric(5,2)` toplamı (`ORDER BY total_score DESC, user_id ASC`).
 
 ## 28. Frontend Modülleri ve Kullanıcı Deneyimi
 
-`12` Türkçe ekran (Giriş, Ana Panel, Fırsat Merkezi, Başvuru Merkezi, Projelerim/Kanban, Bütçe Yönetimi, Araştırma Kütüphanesi, Mentor Merkezi, Akıllı Ekip Oluşturucu, Analitik, Veritabanı Gözlemevi, Yönetim Merkezi). Ekran kataloğu: [SCREENSHOT_CATALOG.md](SCREENSHOT_CATALOG.md), rol rehberi: [USER_GUIDE.md](USER_GUIDE.md).
+`12` Türkçe ekran (Giriş, Ana Panel, Fırsat Merkezi, Başvuru Merkezi, Projelerim/Kanban, Bütçe Yönetimi, Araştırma Kütüphanesi, Mentor Merkezi, Akıllı Ekip Oluşturucu, Analitik, Veritabanı Gözlemevi, Yönetim Merkezi). Ekran kataloğu: [SCREENSHOT_CATALOG.md](SCREENSHOT_CATALOG.md), rol rehberi: [USER_GUIDE.md](USER_GUIDE.md). RH-025 bütünleşik finansal kabulünde (`RH025_FINANCE_UI`) gerçek gider onayı Bütçe UI üzerinden yapılarak kanonik SQL ≡ Proje API ≡ **Ana Panel API (`/api/v1/dashboard/summary`)** ≡ **Bütçe API/UI** ≡ **Analitik API/UI** tutarlılığı doğrulanmıştır; Ana Panel UI para birimi metni ayrıca RH-018 (`budgets.spec.ts`) kapsamındadır ve RH-025'te doğrudan Ana Panel UI metni olarak iddia edilmez.
 
 ## 29. API Mimarisi
 

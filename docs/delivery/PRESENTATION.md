@@ -43,15 +43,15 @@
 - **AC / Kanıt:** AC-09, AC-10 · [endpoint-security-matrix.json](../evidence/RH-026/endpoint-security-matrix.json).
 
 ### Slayt 7 · ER Modeli (0:40)
-- **İçerik:** `20` `public` alan tablosu, `20` PK, `30` FK + ayrı `rh_private.recommendation_consent_events`.
-- **Görsel:** [03-er-full-20-tables.mmd](diagrams/03-er-full-20-tables.mmd).
-- **Konuşmacı Notu:** Minimum 6 varlık kriterinin 20 normalize tabloyla karşılandığını canlı katalogla eşleştir.
-- **AC / Kanıt:** AC-01 · [schema-inventory.json](../evidence/RH-026/schema-inventory.json).
+- **İçerik:** `20` `public` alan tablosu (`120` sütun), `20` PK, `30` FK (`5` nullable, `3` `1:0..1`: `budgets`, `recommendation_profiles`, `applications`) + ayrı `rh_private.recommendation_consent_events`.
+- **Görsel:** [03-er-full-20-tables.mmd](diagrams/03-er-full-20-tables.mmd), [03b-er-private-consent.mmd](diagrams/03b-er-private-consent.mmd), [ER_CARDINALITY.md](diagrams/ER_CARDINALITY.md).
+- **Konuşmacı Notu:** Minimum 6 varlık kriterinin 20 normalize tabloyla ve sütun-bazlı kardinalite doğrulamasıyla karşılandığını vurgula.
+- **AC / Kanıt:** AC-01 · [schema-columns.json](../evidence/RH-027/schema-columns.json).
 
 ### Slayt 8 · Normalizasyon ve Veri Bütünlüğü (0:40)
-- **İçerik:** 1NF–3NF, `34` CHECK, `91` NOT NULL, `6` UNIQUE, `1` kısmi UNIQUE (DOI), `4` constraint trigger; kontrollü bileşik FK tekrarları.
-- **Görsel:** [04-er-submodules.mmd](diagrams/04-er-submodules.mmd).
-- **Konuşmacı Notu:** `applications.opportunity_id` ve `tasks.project_id` kontrollü tekrarlarını açıkça gerekçelendir.
+- **İçerik:** 1NF–3NF, `34` CHECK, `91` NOT NULL, `6` UNIQUE, `1` kısmi UNIQUE (`doi IS NOT NULL`), `4` constraint trigger; süper anahtar bileşik FK hedefleri (`projects(id,opportunity_id)`, `milestones(project_id,id)`) ve görevlerde koşullu geçişli bağımlılık gerekçesi.
+- **Görsel:** [04a-er-identity-skills.mmd](diagrams/04a-er-identity-skills.mmd) · [04b-er-projects-work.mmd](diagrams/04b-er-projects-work.mmd) · [04c-er-applications-finance.mmd](diagrams/04c-er-applications-finance.mmd) · [04d-er-library-mentoring-audit.mmd](diagrams/04d-er-library-mentoring-audit.mmd).
+- **Konuşmacı Notu:** `applications.opportunity_id` ve `tasks.project_id` kontrollü tekrarlarını ve DOI kısmi tekilliğini açıkça gerekçelendir.
 - **AC / Kanıt:** AC-02, AC-04 · [NORMALIZATION.md](../NORMALIZATION.md).
 
 ### Slayt 9 · Stored Procedure (`14` `public.sp_*`) (0:35)
@@ -79,9 +79,9 @@
 - **AC / Kanıt:** AC-03 · [DATA_INTEGRITY.md](../DATA_INTEGRITY.md).
 
 ### Slayt 13 · İndeks ve Performans Deneyleri (0:40)
-- **İçerik:** `33` indeks; RH-011 (`480` senaryo, `273` blob, SHA-256 doğrulamalı) + RH-025 (`8` kısıtlı `rh_app` SQL + `2` owner SQL + `80` HTTP).
-- **Görsel:** [PERFORMANCE_SUMMARY.md](PERFORMANCE_SUMMARY.md) grafikleri.
-- **Konuşmacı Notu:** İki deneyi karıştırma; medyan/P95 ayrımını ve küçük örneklem sınırını dürüstçe belirt.
+- **İçerik:** `33` indeks; RH-011 (`480` senaryo, `273` blob; birleştirilmiş 84 satırda `58` hızlı / `12` nötr / `14` yavaş, `240/240` eşdeğer) + RH-025 (`8` kısıtlı `rh_app` SQL + `2` owner SQL + `80` HTTP).
+- **Görsel:** [PERFORMANCE_SUMMARY.md](PERFORMANCE_SUMMARY.md) ve [RH011_PERFORMANCE_TABLE.md](RH011_PERFORMANCE_TABLE.md).
+- **Konuşmacı Notu:** İndeksin her sorguyu hızlandırmadığını (`Q07` küçük ölçekte `-3,39%`), medyan/P95 ayrımını ve küçük örneklem sınırını dürüstçe belirt.
 - **AC / Kanıt:** AC-05 · [PERFORMANCE_SUMMARY.md](PERFORMANCE_SUMMARY.md).
 
 ### Slayt 14 · RBAC, FORCE RLS ve Audit (0:40)
@@ -97,9 +97,9 @@
 - **AC / Kanıt:** AC-08, AC-09 · [TEAM_RECOMMENDATION.md](../TEAM_RECOMMENDATION.md).
 
 ### Slayt 16 · Gerçek Ürün Ekranları (0:35)
-- **İçerik:** Bütçe onayı (`$250 -> $235`), Kütüphane kayıp-yanıt uzlaşması, Gözlemevi canlı katalog, Yönetim Merkezi.
+- **İçerik:** Bütçe UI onayı (`$250 -> $235`; SQL ≡ Dashboard API ≡ Bütçe/Analitik UI), Kütüphane kayıp-yanıt uzlaşması, Gözlemevi canlı katalog, Yönetim Merkezi.
 - **Görsel:** `screenshots/rh025-finance-consistency-desktop.png`, `screenshots/rh025-library-security-desktop.png`.
-- **Konuşmacı Notu:** Tüm ekranlar gerçek PostgreSQL 18.6 verisiyle yakalanmıştır; yükleme karesi olan `rh025-private-project-desktop.png` hariç tutulmuştur.
+- **Konuşmacı Notu:** `13` sunum ekranının tamamı tam 64 karakter SHA-256 ile doğrulanmıştır; yükleme karesi olan `rh025-private-project-desktop.png` hariç tutulmuştur.
 - **AC / Kanıt:** AC-10 · [SCREENSHOT_CATALOG.md](SCREENSHOT_CATALOG.md).
 
 ### Slayt 17 · 660 Kanonik Test ve CI/Windows Kanıtı (0:35)

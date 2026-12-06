@@ -1,0 +1,43 @@
+erDiagram
+    %% Module: 04a-er-identity-skills (exact columns; foreign targets outside the module appear as stubs)
+    users {
+        bigint id PK
+        text email
+        text phone "nullable"
+        text display_name
+        text password_hash
+        boolean is_active
+        timestamp_with_time_zone created_at
+    }
+    roles {
+        bigint id PK
+        text code UK
+    }
+    user_roles {
+        bigint user_id PK,FK
+        bigint role_id PK,FK
+    }
+    skills {
+        bigint id PK
+        text code UK
+        text label
+    }
+    user_skills {
+        bigint user_id PK,FK
+        bigint skill_id PK,FK
+        integer proficiency
+    }
+    recommendation_profiles {
+        bigint user_id PK,FK
+        numeric availability_hours "nullable"
+        text interest_category "nullable"
+        integer experience_count "nullable"
+        timestamp_with_time_zone consent_granted_at "nullable"
+        timestamp_with_time_zone consent_withdrawn_at "nullable"
+        integer consent_version "nullable"
+    }
+    users ||--o| recommendation_profiles : "user_id -> id"
+    roles ||--o{ user_roles : "role_id -> id"
+    users ||--o{ user_roles : "user_id -> id"
+    skills ||--o{ user_skills : "skill_id -> id"
+    users ||--o{ user_skills : "user_id -> id"
