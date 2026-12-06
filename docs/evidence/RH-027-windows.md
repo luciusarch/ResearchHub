@@ -11,11 +11,16 @@
 3. Docker Desktop **Linux konteyner motoru** çalışır durumda (`docker info --format '{{.OSType}}'` -> `linux`) ve `docker compose version` erişilebilir.
 4. `C:\Dev\ResearchHub` deposu `origin = luciusarch/ResearchHub` olarak yapılandırılmış (runner mevcut çalışma dizinini değiştirmez; `%TEMP%` altında geçici detached worktree açar).
 
+Windows üzerinde Python araçları için oturum bazında `$env:PYTHONUTF8 = '1'` ve `$env:PYTHONIOENCODING = 'utf-8'` kullanın. Dokümantasyon doğrulayıcısı UTF-8 kodlamasını ayrıca açıkça belirtir. Runtime performans doğrulayıcısının kanonik demo seed kanıt adı `rh025-demo-seed.txt` olarak korunur.
+
 ## Doğrulanmış Komutlar
 
 `<EXPECTED_40_HEX_COMMIT>` yerine PR #54 üzerinde doğrulanmış ve CI'dan geçmiş tam 40 karakterlik commit SHA değerini yazın (kılavuz gelecekteki kendi commit hash'ini uydurmaz; runner `-ExpectedCommit` parametresini `^[0-9a-f]{40}$` ve `git merge-base --is-ancestor` ile doğrular):
 
 ```powershell
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+
 # Varsayılan Node sürümü 22.x değilse yalnızca bu oturum için portable Node 22 ekleyin:
 # $env:PATH = "C:\Tools\node-v22.23.0-win-x64;$env:PATH"
 

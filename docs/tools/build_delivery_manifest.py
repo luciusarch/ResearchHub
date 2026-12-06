@@ -39,6 +39,7 @@ INCLUDE_FILES = [
     "docs/evidence/RH-027/schema-columns.json", "docs/evidence/RH-027/er-verification.json",
     "docs/evidence/RH-027/manifest-selftest.json", "docs/evidence/RH-027/demo-rehearsal-result.json",
     "docs/evidence/run-rh027-windows.ps1", "docs/evidence/run-rh027-rehearsal.ps1",
+    "docs/tools/validate_foundation.py",
     "docs/tools/verify_delivery_manifest.py", "docs/tools/build_delivery_manifest.py",
     "docs/tools/build_delivery_package.py", "docs/tools/verify_academic_test_ids.py",
     "docs/tools/build_er_diagrams.py", "docs/tools/extract_schema_columns.py",

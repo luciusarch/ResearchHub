@@ -19,7 +19,7 @@ def check_links():
     for path in markdown_files():
         if path.parent == Path('docs/research/markdown') and path.name != 'README.md':
             continue
-        content = path.read_text()
+        content = path.read_text(encoding='utf-8')
         for href in re.findall(r'(?<!!)\[[^\]\n]+\]\(([^)\s]+)\)', content):
             if '://' in href or href.startswith('#'):
                 continue
@@ -31,7 +31,7 @@ def check_links():
 
 def check_roadmap():
     graph = {}
-    for line in Path('ROADMAP.md').read_text().splitlines():
+    for line in Path('ROADMAP.md').read_text(encoding='utf-8').splitlines():
         if line.startswith('| RH-'):
             task, _, dependencies, *_ = (cell.strip() for cell in line.split('|')[1:-1])
             assert task not in graph, task
@@ -43,10 +43,10 @@ def check_roadmap():
 
 
 def check_inventories():
-    dictionary = Path('docs/DATA_DICTIONARY.md').read_text()
+    dictionary = Path('docs/DATA_DICTIONARY.md').read_text(encoding='utf-8')
     tables = set(re.findall(r'^\| ([a-z_]+) \|', dictionary, re.M))
     assert len(tables) == 20
-    erd = Path('docs/diagrams/03-erd.mmd').read_text()
+    erd = Path('docs/diagrams/03-erd.mmd').read_text(encoding='utf-8')
     edges = re.findall(r'^\s+(\w+) [|o{}-]+ (\w+) : \w+$', erd, re.M)
     assert len(edges) == len(erd.splitlines()) - 2
     assert {name for edge in edges for name in edge} == tables
@@ -55,17 +55,17 @@ def check_inventories():
     assert [item.name[:2] for item in diagrams] == [f'{n:02}' for n in range(1, 11)]
     assert erd.startswith('%% RH-003 implemented foreign keys\n')
     assert all(
-        path.read_text().startswith('%% RH-001 proposed architecture\n')
+        path.read_text(encoding='utf-8').startswith('%% RH-001 proposed architecture\n')
         for path in diagrams if path.name != '03-erd.mmd'
     )
 
-    objects = Path('docs/SQL_OBJECTS_PLAN.md').read_text()
+    objects = Path('docs/SQL_OBJECTS_PLAN.md').read_text(encoding='utf-8')
     counts = []
     for prefix, expected in [('sp', 5), ('v', 8), ('fn', 7)]:
         identifiers = re.findall(rf'^\| ({prefix}_[a-z_]+)', objects, re.M)
         assert len(identifiers) == len(set(identifiers)) == expected, (prefix, identifiers)
         counts.append(expected)
-    matrix = Path('docs/ACCEPTANCE_MATRIX.md').read_text()
+    matrix = Path('docs/ACCEPTANCE_MATRIX.md').read_text(encoding='utf-8')
     rows = re.findall(r'^\| (AC-\d+) / 10 \|.*\| (?:PLANNED|IN_PROGRESS|IMPLEMENTED|TESTED|VERIFIED|BLOCKED) \|$', matrix, re.M)
     assert rows == [f'AC-{n:02}' for n in range(1, 11)]
     adrs = sorted(Path('docs/architecture').glob('ADR-*.md'))
@@ -74,7 +74,7 @@ def check_inventories():
 
 
 def check_schema_catalog(dictionary, edges):
-    catalog = Path("docs/evidence/RH-003/catalog.txt").read_text()
+    catalog = Path("docs/evidence/RH-003/catalog.txt").read_text(encoding='utf-8')
     catalog_columns = set(re.findall(
         r"^(\w+)\|(\w+)\|([^|]+)\|(YES|NO)\|([^|]*)\|(ALWAYS|)$", catalog, re.M
     ))
