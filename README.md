@@ -6,6 +6,8 @@ ResearchHub, üniversite öğrencileri ve akademisyenler için gerçek PostgreSQ
 
 ## Nihai Akademik Teslim Giriş Noktası (RH-027)
 
+Bağımsız Windows kabulü PASS (308 tekrar, 660 kanonik test, 52/52 referans); [kanıt özeti](docs/evidence/RH-027/windows-acceptance-summary.json). Akademik kapanış PR/son Main CI yayın kapısıdır. PDF/PPTX ve nihai paket henüz üretilmedi.
+
 - **Nihai Rapor:** [docs/delivery/FINAL_REPORT.md](docs/delivery/FINAL_REPORT.md) (`38` bölüm · PDF: `NOT_GENERATED`)
 - **Jüri Sunumu:** [docs/delivery/PRESENTATION.md](docs/delivery/PRESENTATION.md) (`20` slayt · PPTX: `NOT_GENERATED`)
 - **Diyagramlar ve ER Kardinalite:** [docs/delivery/diagrams/README.md](docs/delivery/diagrams/README.md) (`20` `public` tablo + `30` FK + `03b` `rh_private` ayrı + `04a`–`04d` alt modül ER + [ER_CARDINALITY.md](docs/delivery/diagrams/ER_CARDINALITY.md))

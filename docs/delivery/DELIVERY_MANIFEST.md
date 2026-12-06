@@ -1,6 +1,6 @@
 # ResearchHub — Teslim Dokümantasyon Manifestosu ve Kaynak Paketi (`CANDIDATE`)
 
-- **Paket Durumu:** **`CANDIDATE`** (RH-027 PR birleşimi, nihai Main CI ve kullanıcı tarafından bağımsız Windows teslim kabulü tamamlanmadan `RELEASE` / `FINAL` ilan edilmez; gelecekteki merge commit hash'i uydurulmaz).
+- **Paket Durumu:** **`CANDIDATE`** (Bağımsız Windows kabulü ve hotfix Main CI #128 başarılı; akademik kapanış PR/son Main CI ve ayrı nihai paket üretimi tamamlanmadan `RELEASE` / `FINAL` ilan edilmez; PDF/PPTX NOT_GENERATED. Gelecekteki merge commit hash'i uydurulmaz).
 - **Doğrulanmış Taban `origin/main`:** `ce28f1f45103d447fb64075281a70138ad3452bd` (RH-026 kapanış Main CI [`47571314468`](https://github.com/luciusarch/ResearchHub/actions/runs/47571314468)).
 - **Lisans:** [LICENSE](../../LICENSE)
 - **Makinece Okunur Dokümantasyon ve Kanıt Manifestosu:** [delivery-manifest.json](delivery-manifest.json)

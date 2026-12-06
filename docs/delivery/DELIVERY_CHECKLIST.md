@@ -1,6 +1,6 @@
 # ResearchHub — Nihai Teslim Kontrol Listesi (RH-027)
 
-- **Durum:** `CANDIDATE` / RH-027 **`TESTED`** (nihai `main` birleşimi ve bağımsız kullanıcı Windows teslim kabulü tamamlanmadan `%100`, `FINAL` veya `VERIFIED` ilan edilmez)
+- **Durum:** `CANDIDATE` / RH-027 akademik kabulü doğrulandı; kapanış PR CI, birleşim ve son Main CI yayın kapısıdır. PDF/PPTX ve nihai paket/release açık.
 - **Akademik Son Teslim:** 27 Aralık 2026 `23:59 Europe/Istanbul`
 
 | # | Teslim Bileşeni | Dosya / Konum | Durum |
@@ -17,4 +17,8 @@
 | 10 | Fail-Closed Teslim Manifestosu + `14` Self-Test | [DELIVERY_MANIFEST.md](DELIVERY_MANIFEST.md) · [verify_delivery_manifest.py](../tools/verify_delivery_manifest.py) · [manifest-selftest.json](../evidence/RH-027/manifest-selftest.json) | Doğrulandı |
 | 11 | Deterministik `CANDIDATE` Tam Kaynak Paketi Üreticisi | [build_delivery_package.py](../tools/build_delivery_package.py) (`git ls-tree` izli dosyalar + yeniden açma bütünlük doğrulaması + `.sha256` sidecar) | Doğrulandı |
 | 12 | Akademik Test Kimliği Kapısı (`660` ID, `52/52` ref, `0` çözülmemiş) | [verify_academic_test_ids.py](../tools/verify_academic_test_ids.py) (CI ve Windows runner'da zorunlu) | Doğrulandı |
-| 13 | Bağımsız Windows PowerShell 5.1 Teslim Koşucusu | [run-rh027-windows.ps1](../evidence/run-rh027-windows.ps1) (`-ExpectedCommit <40-hex>`) · [RH-027-windows.md](../evidence/RH-027-windows.md) | Kullanıcı koşusu bekleniyor |
+| 13 | Bağımsız Windows PowerShell 5.1 Teslim Koşucusu | [run-rh027-windows.ps1](../evidence/run-rh027-windows.ps1) (`-ExpectedCommit <40-hex>`) · [RH-027-windows.md](../evidence/RH-027-windows.md) | PASS — [Windows kanıt özeti](../evidence/RH-027/windows-acceptance-summary.json) |
+
+| 14 | Profesyonel PDF dosyası | FINAL_REPORT.md kaynak | NOT_GENERATED |
+| 15 | Düzenlenebilir PPTX dosyası | PRESENTATION.md kaynak | NOT_GENERATED |
+| 16 | Nihai kaynak ZIP ve GitHub Release | Kapanış sonrası ayrı üretim | CANDIDATE / NOT_PUBLISHED |

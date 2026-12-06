@@ -1,7 +1,7 @@
 # RH-027 — Bağımsız Windows PowerShell 5.1 Teslim Kabul Kılavuzu
 
 - **Kapsam:** Bu kılavuz, kullanıcının kendi Windows PowerShell 5.1 oturumunda **immutable 40 karakterlik commit SHA** üzerinden tam bağımsız teslim kabulünü tekrar üretmesi için hazırlanmıştır.
-- **Kayıtlı Durum:** Bağımsız kullanıcı Windows koşusu ve nihai PR birleşimi tamamlanmadan RH-027 **`TESTED`** olarak kalır; `%100` veya `VERIFIED` ilan edilmez.
+- **Kayıtlı Durum:** Bağımsız Windows koşusu `a5c18c1ed82dd8be2bc6fb6d249fd30257159d51` üzerinde PASS; [kanıt özeti](RH-027/windows-acceptance-summary.json). Akademik kapanış PR ve son Main CI yayın kapısıdır. PDF/PPTX ve nihai kaynak paketi ayrı açık teslimatlardır.
 - **Test Sayım Kuralı:** Kanonik benzersiz envanter **`660`** testtir (`395` pytest, `173` Vitest, `42` Node, `50` Chromium). Windows koşusunda yeniden çalıştırılan testler (`42` Node + `173` Vitest + `50` Chromium E2E + `43` hedefli backend güvenlik/yönetim/gözlemevi testi) `660` sayısına **eklenmez**. Tüm `395` backend pytest testi Linux GitHub Actions CI üzerinde çalışır; Windows runner yalnızca `43` hedefli backend kabul testini (`18` Gözlemevi + `16` Yönetim + `9` RH-025 güvenlik) + tam tarayıcı/performans/demo kapılarını yeniden yürütür.
 
 ## Ön Koşullar

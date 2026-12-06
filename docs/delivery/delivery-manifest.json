@@ -4,10 +4,10 @@
   "task": "RH-027",
   "scope": "documentation and evidence inventory only; the full source package is built by docs/tools/build_delivery_package.py",
   "baseline_main_commit": "ce28f1f45103d447fb64075281a70138ad3452bd",
-  "source_commit": "f58049e3a65502a1d42f7d5cda8809a5430bb049",
+  "source_commit": "90d83456fce9e0ee425f6f09745e5891421fea99",
   "pdf_status": "NOT_GENERATED",
   "pptx_status": "NOT_GENERATED",
-  "file_count": 61,
+  "file_count": 62,
   "files": [
     {
       "path": "LICENSE",
@@ -16,13 +16,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3897,
-      "sha256": "b5abc5d950991300e9afb9d1d02938e95f2ce366b14b5232893d1d3fd3c195eb"
+      "bytes": 4149,
+      "sha256": "70d27f81396b7c91673f7883d21016cf809dfcba162b810bed4b17b7ff4466fc"
     },
     {
       "path": "ROADMAP.md",
-      "bytes": 9281,
-      "sha256": "46163da83db6aa6234d239f279328be341cf3ec0ccd116a902bfbbdae87a55cb"
+      "bytes": 9316,
+      "sha256": "e08535f61ddde476ce37ebd199e10d0243679bff89ef314a077f80c4115d0ece"
     },
     {
       "path": "docs/ACADEMIC_AUDIT.md",
@@ -31,13 +31,13 @@
     },
     {
       "path": "docs/ACCEPTANCE_MATRIX.md",
-      "bytes": 17273,
-      "sha256": "0492ebd545331d6948ff5632f6a2c549ec4c951204a44ad93d6b888a5af75f7f"
+      "bytes": 17550,
+      "sha256": "0a4f9eb13ee6ec9026f4724e6dd24bca356ac9c66b17b79ddc122956086d3a1c"
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 14615,
-      "sha256": "bb1e017a8c3cecd815f4f1f4451def528377702fc7da0ba893f55e712c5e0364"
+      "bytes": 14572,
+      "sha256": "7cf40605bf9b7427dcd412ae3071dc405a3cc66314651717c7a79434b383c8d3"
     },
     {
       "path": "docs/delivery/DEFENSE_GUIDE.md",
@@ -46,23 +46,23 @@
     },
     {
       "path": "docs/delivery/DELIVERY_CHECKLIST.md",
-      "bytes": 2984,
-      "sha256": "c5a3afeea6386746a26bf34d79095ef7a6b4e7e6e2c2191224db75f0411fba4c"
+      "bytes": 3287,
+      "sha256": "1c92146a9a1ce48cdafa3d2de4c373eab94bddbb137019c7236fe88e1ae1182c"
     },
     {
       "path": "docs/delivery/DELIVERY_MANIFEST.md",
-      "bytes": 4250,
-      "sha256": "11b2fcfd329dfb01ea4d9794e027198ae31c507a1acb9787d4316e4c7595f583"
+      "bytes": 4304,
+      "sha256": "aa6a2613e66bdd236e42251e31a62c5285059bf9caf90c5cb867904ff2943363"
     },
     {
       "path": "docs/delivery/DEMO_SCRIPT.md",
-      "bytes": 4993,
-      "sha256": "f489b8a305c9f1c681ac08999b66ab28958b4d0a4bc048f2e3e8fdec3bee70d8"
+      "bytes": 5218,
+      "sha256": "aec93b8781093e123a4b7842865afc0028c41413a99569dd58c5c9c3f0d3cd62"
     },
     {
       "path": "docs/delivery/FINAL_REPORT.md",
-      "bytes": 22619,
-      "sha256": "80e13e00ce176d7c20685d48ff33fcd097e1fa44b1a90fff4995002dd557d8d2"
+      "bytes": 23310,
+      "sha256": "c50fafa29ec3994be3cc53a26f7eb8611982f5645f50aad2cce5277450ae95f2"
     },
     {
       "path": "docs/delivery/INSTALLATION_GUIDE.md",
@@ -71,13 +71,13 @@
     },
     {
       "path": "docs/delivery/PERFORMANCE_SUMMARY.md",
-      "bytes": 6235,
-      "sha256": "fbb1846a6c94df04698f2bc169beb42117a2bab1990006bdb0a271d20ea4381d"
+      "bytes": 6781,
+      "sha256": "8f5ec9e6c5cbedaba96c8930e856ab060ba03fef711f5f865fcd22111ae27907"
     },
     {
       "path": "docs/delivery/PRESENTATION.md",
-      "bytes": 10744,
-      "sha256": "771a4444104a1378bbd826477fedb0952dc187d7aad06ae3cfe2692d50023dd9"
+      "bytes": 10869,
+      "sha256": "001bf52edd3d67293dda0042fdd1a785d40bd1f63f63192f3a49829f4664f4ea"
     },
     {
       "path": "docs/delivery/RH011_PERFORMANCE_TABLE.md",
@@ -216,13 +216,13 @@
     },
     {
       "path": "docs/evidence/RH-027-windows.md",
-      "bytes": 4135,
-      "sha256": "f147d2aeb843494f1074270d748205afa6cc110211de97dc5acf5606e25b7837"
+      "bytes": 4250,
+      "sha256": "34afefdef70cc4f777498b98d2ff4a0bcf37817ade6a2d008571aca2ddd642e6"
     },
     {
       "path": "docs/evidence/RH-027.md",
-      "bytes": 3814,
-      "sha256": "edb22c667616301acbe6db97f77b68fd2bc031e1d1c05c7fed45ec17db10a17a"
+      "bytes": 4963,
+      "sha256": "3e8dae3c6f9ded14cf07ab6f8d5d2c04b46e7c099c1e99051f2a78a3a3ea919e"
     },
     {
       "path": "docs/evidence/RH-027/demo-rehearsal-result.json",
@@ -241,13 +241,18 @@
     },
     {
       "path": "docs/evidence/RH-027/progress.md",
-      "bytes": 2412,
-      "sha256": "ef41595d858b29d9b9624305b58167d36b17e248259900cdb8a0a843e1f51672"
+      "bytes": 3295,
+      "sha256": "4a0eaf8c17c89c2327ef597ddebad132982a9109f0d3327226331fda934f18ec"
     },
     {
       "path": "docs/evidence/RH-027/schema-columns.json",
       "bytes": 45234,
       "sha256": "3600d1b76e51d782de0e3fcaaa9e3e1f6572b2c88b748b3556471901de1ac36f"
+    },
+    {
+      "path": "docs/evidence/RH-027/windows-acceptance-summary.json",
+      "bytes": 5786,
+      "sha256": "9afda4c1ce31065fa4bcb92ca774069eba68f6f26355d98dbc63277ec3ee0b17"
     },
     {
       "path": "docs/evidence/run-rh027-rehearsal.ps1",
@@ -261,8 +266,8 @@
     },
     {
       "path": "docs/tools/build_delivery_manifest.py",
-      "bytes": 5169,
-      "sha256": "168a20a5207be75bbac71013288f05cdee85320945e71cdede78955adc2a69fe"
+      "bytes": 5229,
+      "sha256": "557cde49953dd1fbe871f3da73bfe734499b447884356920123bc18673eab7e9"
     },
     {
       "path": "docs/tools/build_delivery_package.py",

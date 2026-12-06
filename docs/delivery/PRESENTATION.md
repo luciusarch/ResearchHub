@@ -103,9 +103,9 @@
 - **AC / Kanıt:** AC-10 · [SCREENSHOT_CATALOG.md](SCREENSHOT_CATALOG.md).
 
 ### Slayt 17 · 660 Kanonik Test ve CI/Windows Kanıtı (0:35)
-- **İçerik:** `395` pytest + `173` Vitest + `42` Node + `50` Chromium = `660` (`unresolved_test_ids=0`, `135` Windows tekrarı ayrı).
+- **İçerik:** `395` pytest + `173` Vitest + `42` Node + `50` Chromium = `660` (`unresolved_test_ids=0`, `308` RH-027 Windows tekrarı ayrı).
 - **Görsel:** [10-ci-acceptance-flow.mmd](diagrams/10-ci-acceptance-flow.mmd).
-- **Konuşmacı Notu:** Main CI #123 (`47571314468`) SUCCESS ve SHA-256 doğrulamalı Windows kanıtını özetle.
+- **Konuşmacı Notu:** Main CI #128 (`47630338751`) SUCCESS, RH-027 Windows 308 tekrar ve 153/153 arşiv manifest girdisini özetle; kapanış CI ayrı kapıdır. [Kanıt özeti](../evidence/RH-027/windows-acceptance-summary.json).
 - **AC / Kanıt:** AC-01–AC-10 · [test-inventory.json](../evidence/RH-026/test-inventory.json).
 
 ### Slayt 18 · Akademik Kabul Kriterleri (AC-01–AC-10) (0:35)
