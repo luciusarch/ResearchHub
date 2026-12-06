@@ -17,6 +17,10 @@ Bu kılavuz, ResearchHub uygulamasını temiz bir bilgisayarda **mevcut gelişti
 # İsteğe bağlı: Sistem Node sürümü 22.x değilse yalnız bu oturum için portable Node 22 kullanın
 # $env:PATH = "C:\Tools\node-v22.23.0-win-x64;$env:PATH"
 
+# UTF-8 Python araçları (yalnız mevcut PowerShell oturumu)
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+
 git --version; if ($LASTEXITCODE -ne 0) { throw "git bulunamadı" }
 python --version; if ($LASTEXITCODE -ne 0) { throw "python bulunamadı" }
 node --version; if ($LASTEXITCODE -ne 0) { throw "node bulunamadı" }
