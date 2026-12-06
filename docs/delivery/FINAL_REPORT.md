@@ -9,6 +9,7 @@
 - **Danışman:** `[Danışman Unvanı ve Adı — Kullanıcı tarafından doldurulacak]`
 - **Teslim Tarihi:** 27 Aralık 2026 (`23:59 Europe/Istanbul` akademik teslim hedefi)
 - **Doğrulanmış Kaynak Tabanı:** `ce28f1f45103d447fb64075281a70138ad3452bd` (RH-026 kapanış Main CI [`47571314468`](https://github.com/luciusarch/ResearchHub/actions/runs/47571314468))
+- **Güncel kabul tabanı:** `f2741c0941c303ec6b5a9ff1417ab0dc825b4649` (Main CI #128 SUCCESS); bağımsız Windows kabulü `a5c18c1ed82dd8be2bc6fb6d249fd30257159d51` üzerinde PASS. [Kanıt özeti](../evidence/RH-027/windows-acceptance-summary.json).
 - **PDF Durumu:** `NOT_GENERATED` (yerel ortamda `weasyprint`, `reportlab`, `pandoc`, `wkhtmltopdf` kurulu değildir; kesin kaynak bu Markdown belgesidir)
 
 ## 2. Türkçe Özet
@@ -186,6 +187,8 @@ Eğitilmiş makine öğrenmesi modeli veya LLM değildir; açık rızalı (`rh_p
 ## 31. CI/CD ve Windows Kabul Kanıtları
 
 GitHub Actions (`ci.yml`) tüm 660 testi, tam demo seed'i ve tekrar üretilebilir runtime performans probe'unu çalıştırır ([10-ci-acceptance-flow.mmd](diagrams/10-ci-acceptance-flow.mmd)). RH-026 kapanış Main CI [`47571314468`](https://github.com/luciusarch/ResearchHub/actions/runs/47571314468) `SUCCESS`; bağımsız RH-025 Windows arşivi (`135` tekrar, `12` doğrulayıcı, SHA-256 `86ae35fd018071e3aae04902808490bf0f573aaf48d880c08fee281af520d532`) doğrulanmıştır.
+
+RH-027 bağımsız Windows kabulünde 308 test tekrarı (42 Node, 173 Vitest, 50 Chromium, 43 hedefli backend), 153/153 arşiv manifest girdisi, 61 teslim manifest girdisi, 52/52 kriter referansı, 11 HTTP ve 10 native UI demo kontrolü geçti. Kanonik 660 toplamına tekrarlar eklenmez. Kapanış PR ve son Main CI yayın kapısıdır; PDF/PPTX ve nihai paket açık. [Kanıt özeti](../evidence/RH-027/windows-acceptance-summary.json).
 
 ## 32. Performans Deneyleri
 
