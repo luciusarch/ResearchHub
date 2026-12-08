@@ -4,7 +4,7 @@
   "task": "RH-027",
   "scope": "documentation and evidence inventory only; the full source package is built by docs/tools/build_delivery_package.py",
   "baseline_main_commit": "ce28f1f45103d447fb64075281a70138ad3452bd",
-  "source_commit": "90d83456fce9e0ee425f6f09745e5891421fea99",
+  "source_commit": "9afe29aca7cc883c2b10357da7e156392e5620aa",
   "pdf_status": "NOT_GENERATED",
   "pptx_status": "NOT_GENERATED",
   "file_count": 62,
@@ -16,8 +16,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4149,
-      "sha256": "70d27f81396b7c91673f7883d21016cf809dfcba162b810bed4b17b7ff4466fc"
+      "bytes": 4398,
+      "sha256": "3e98996b9c9e92400ae557418571a992be438e5ce0289e4c0b6fb6cc47cdd4c4"
     },
     {
       "path": "ROADMAP.md",
