@@ -4,6 +4,13 @@
 
 ResearchHub, üniversite öğrencileri ve akademisyenler için gerçek PostgreSQL `18.6` (`0032_secure_administration`), FastAPI ve React 19 / TypeScript üzerine kurulu araştırma, ekip oluşturma ve proje yönetimi platformudur.
 
+## Kabul testleri
+
+36 kabul senaryosunun sonucu **33 PASS, 1 FAIL, 2 BLOCKED**.
+
+- [Kabul testi raporu (PDF)](docs/testing/ResearchHub_Test_Sonuclari%20%281%29.pdf)
+- [Kabul testi videosu (MP4)](docs/testing/ResearchHub_Test_Videosu%20%281%29.mp4)
+
 ## Nihai Akademik Teslim Giriş Noktası (RH-027)
 
 Bağımsız Windows kabulü PASS (308 tekrar, 660 kanonik test, 52/52 referans); [kanıt özeti](docs/evidence/RH-027/windows-acceptance-summary.json). Akademik kapanış PR/son Main CI yayın kapısıdır. PDF/PPTX ve nihai paket henüz üretilmedi.
