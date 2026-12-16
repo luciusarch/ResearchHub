@@ -2,7 +2,7 @@
 
 ## Şu an
 
-RH-028 taslak PR aşamasında. **RH-029 başlamadı**; ayrı onay ister.
+RH-028 [taslak PR #58](https://github.com/luciusarch/ResearchHub/pull/58): kod commit'inde CI başarılı; inceleme ve birleştirme kararı bekliyor. **RH-029 başlamadı**; ayrı onay ister.
 
 - Token'lar `frontend/src/styles/tokens.css`; kurallar ve iyileştirme listesi [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 - Doğrulama sonuçları ve açık konular [STATUS.md](STATUS.md).

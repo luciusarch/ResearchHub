@@ -2,7 +2,8 @@
 
 ## RH-028 — Tasarım sistemi
 
-Aşama: **IMPLEMENTED**, yerel doğrulama tamam; CI sonucu bekleniyor.
+Aşama: **TESTED**. Taslak [PR #58](https://github.com/luciusarch/ResearchHub/pull/58); birleştirilmedi.
+Kod commit'i `4f89ef67ce7b4bd55b1c6bd6d653915ff4ae2a8e`: [CI başarılı](https://github.com/luciusarch/ResearchHub/actions/runs/49771603416) (tam regresyon).
 Başlangıç: `54df07e6a1d78ab74c5d30fc5fccf30d15d16c5d`. Dal: `feat/rh-028-design-system`.
 
 ### Yerel doğrulama (Windows 11, Node 24.16, Docker 29.5.2)
