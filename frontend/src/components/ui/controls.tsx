@@ -32,6 +32,10 @@ export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input {...props} className={`input${className ? ` ${className}` : ''}`} />
 }
 
+export function Select({ className, ...props }: ComponentProps<'select'>) {
+  return <select {...props} className={`input select${className ? ` ${className}` : ''}`} />
+}
+
 export function PasswordInput(props: Omit<ComponentProps<'input'>, 'type'>) {
   const [visible, setVisible] = useState(false)
   return (
